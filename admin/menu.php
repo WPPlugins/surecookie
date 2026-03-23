@@ -1,0 +1,235 @@
+<?php
+/**
+ * Menu handler for SureCookie plugin.
+ *
+ * @package    SureCookie
+ * @subpackage SureCookie\Admin
+ * @since      0.0.1
+ */
+
+namespace SureCookie\Admin;
+
+use SureCookie\Inc\Functions\Get;
+use SureCookie\Inc\Functions\Sanitize;
+use SureCookie\Inc\Functions\Settings;
+use SureCookie\Inc\Traits\GetInstance;
+use SureCookie\Inc\Utils\LocalizeData;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Menu handler for SureCookie plugin.
+ *
+ * This class handles the registration and rendering of the admin menu.
+ *
+ * @since 0.0.1
+ */
+class Menu {
+	use GetInstance;
+
+	/**
+	 * Constructor.
+	 *
+	 * @since 0.0.1
+	 */
+	public function __construct() {
+		add_action( 'admin_menu', [ $this, 'register_admin_menu' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_assets' ] );
+		add_filter( 'plugin_action_links_' . SURECOOKIE_BASE, [ $this, 'plugin_action_links' ] );
+	}
+
+	/**
+	 * Register the admin menu.
+	 *
+	 * @since 0.0.1
+	 * @return void
+	 */
+	public function register_admin_menu(): void {
+		$show_top_level = Settings::get( 'top_level_menu_enabled' );
+
+		if ( $show_top_level ) {
+			add_menu_page(
+				'SureCookie',
+				'SureCookie',
+				SURECOOKIE_CAPABILITY,
+				SURECOOKIE_PREFIX,
+				[ $this, 'render_admin_page' ],
+				'none',
+				58
+			);
+			return;
+		}
+
+		add_options_page(
+			'SureCookie',
+			'SureCookie',
+			SURECOOKIE_CAPABILITY,
+			SURECOOKIE_PREFIX,
+			[ $this, 'render_admin_page' ]
+		);
+	}
+
+	/**
+	 * Render the admin page.
+	 *
+	 * @since 0.0.1
+	 * @return void
+	 */
+	public function render_admin_page(): void {
+		if ( ! current_user_can( SURECOOKIE_CAPABILITY ) ) {
+			wp_die( esc_html__( 'You don\'t have access to this page.', 'surecookie' ) );
+		}
+
+		echo '<div class="wrap">';
+		echo '<div id="surecookie-admin-root"></div>';
+		echo '</div>';
+	}
+
+	/**
+	 * Enqueue admin assets.
+	 *
+	 * @since 0.0.1
+	 * @param string $hook The current admin page.
+	 * @return void
+	 */
+	public function enqueue_admin_assets( $hook ): void {
+		$this->enqueue_admin_menu_icon_style();
+
+		$allowed_hooks = [
+			'toplevel_page_surecookie',
+			'settings_page_surecookie',
+			'surecookie_page_surecookie-banner',
+			'surecookie_page_surecookie-settings',
+			'surecookie_page_surecookie-advanced',
+		];
+
+		if ( ! in_array( $hook, $allowed_hooks, true ) ) {
+			return;
+		}
+
+		$asset_file = SURECOOKIE_DIR . 'build/admin.asset.php';
+
+		if ( ! file_exists( $asset_file ) ) {
+			return;
+		}
+
+		$assets             = require $asset_file;
+		$extra_dependencies = [ 'updates' ];
+
+		// Enqueue WordPress media uploader.
+		wp_enqueue_media();
+
+		// Enqueue CodeMirror for CSS editor.
+		wp_enqueue_code_editor( [ 'type' => 'text/css' ] );
+
+		wp_enqueue_script(
+			'surecookie-admin',
+			SURECOOKIE_URL . 'build/admin.js',
+			array_merge( $assets['dependencies'] ?? [], $extra_dependencies ),
+			$assets['version'] ?? SURECOOKIE_VERSION,
+			true
+		);
+		wp_set_script_translations( 'surecookie-admin', 'surecookie', SURECOOKIE_DIR . 'languages' );
+
+		wp_enqueue_style(
+			'surecookie-admin',
+			SURECOOKIE_URL . 'build/' . Get::admin_style_css(),
+			[],
+			SURECOOKIE_VERSION
+		);
+
+		wp_enqueue_style(
+			'surecookie-admin-styles',
+			SURECOOKIE_URL . 'assets/css/' . Get::shared_style_css(),
+			[ 'surecookie-admin' ],
+			SURECOOKIE_VERSION
+		);
+
+		// Add palette CSS variables from stored option.
+		$palette_css = Sanitize::stylesheet( Get::palette_root_css() );
+		if ( ! empty( $palette_css ) ) {
+			wp_add_inline_style( 'surecookie-admin', wp_strip_all_tags( $palette_css ) );
+		}
+
+		do_action( 'surecookie_admin_enqueue_scripts_after', $hook );
+
+		// Localize admin data using utility.
+		LocalizeData::localize_admin_script( 'surecookie-admin' );
+	}
+
+	/**
+	 * Add action links to the plugin list page.
+	 *
+	 * @since 0.0.1
+	 * @param array<string, string> $links Existing action links.
+	 * @return array<string, string> Modified action links.
+	 */
+	public function plugin_action_links( $links ): array {
+		$admin_url = admin_url( 'admin.php' );
+
+		$new_links = [
+			'onboarding-wizard' => sprintf(
+				'<a href="%s">%s</a>',
+				esc_url( add_query_arg( 'page', 'surecookie-onboarding', $admin_url ) ),
+				esc_html__( 'Setup Wizard', 'surecookie' )
+			),
+			'settings'          => sprintf(
+				'<a href="%s">%s</a>',
+				esc_url( add_query_arg( 'page', SURECOOKIE_PREFIX, $admin_url ) . '#/banner/content' ),
+				esc_html__( 'Settings', 'surecookie' )
+			),
+		];
+
+		return array_merge( $new_links, $links );
+	}
+
+	/**
+	 * Enqueue the inline style used for the top-level admin menu icon.
+	 *
+	 * @since 0.0.1
+	 * @return void
+	 */
+	private function enqueue_admin_menu_icon_style(): void {
+		if ( ! is_admin() || ! current_user_can( SURECOOKIE_CAPABILITY ) ) {
+			return;
+		}
+
+		if ( ! Settings::get( 'top_level_menu_enabled' ) ) {
+			return;
+		}
+
+		wp_register_style( 'surecookie-admin-menu-icon', false, [], SURECOOKIE_VERSION );
+		wp_enqueue_style( 'surecookie-admin-menu-icon' );
+		wp_add_inline_style( 'surecookie-admin-menu-icon', $this->get_admin_menu_icon_css() );
+	}
+
+	/**
+	 * Build the admin menu icon stylesheet.
+	 *
+	 * @since 0.0.1
+	 * @return string
+	 */
+	private function get_admin_menu_icon_css(): string {
+		$icon_svg        = 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none"><path d="M97.0156 9.74499C120.404 0.0570803 146.141 -2.47884 170.971 2.45983C195.8 7.39873 218.609 19.59 236.51 37.4911L200.307 73.6942C189.566 62.9535 175.88 55.64 160.982 52.6766C146.085 49.7134 130.643 51.233 116.609 57.0458C102.576 62.8586 90.5814 72.7032 82.1426 85.3329C73.7038 97.9625 69.1992 112.811 69.1992 128.001C69.1992 140.594 72.2983 152.952 78.166 164.007C78.2596 164.006 78.3534 164.001 78.4473 164.001C89.4146 164.001 98.5033 172.026 100.17 182.524C105.185 179.335 111.141 177.497 117.525 177.518C133.572 177.572 146.835 189.36 149.221 204.729C153.155 204.564 157.087 204.1 160.982 203.325C175.88 200.362 189.566 193.046 200.307 182.306L236.51 218.511C218.609 236.412 195.8 248.603 170.971 253.542C146.141 258.48 120.404 255.945 97.0156 246.257C73.6273 236.569 53.6369 220.163 39.5723 199.114C25.5075 178.065 18 153.317 18 128.001C18 102.685 25.5074 77.9371 39.5723 56.8876C53.6369 35.8385 73.6272 19.433 97.0156 9.74499Z" fill="#A0A5AA"/><path d="M164 140.001C170.627 140.001 176 145.373 176 152.001C176 158.628 170.627 164.001 164 164.001C157.373 164.001 152 158.628 152 152.001C152 145.373 157.373 140.001 164 140.001Z" fill="#A0A5AA"/><path d="M108 108.001C114.627 108.001 120 113.373 120 120.001C120 126.628 114.627 132.001 108 132.001C101.373 132.001 96.0004 126.628 96 120.001C96 113.373 101.373 108.001 108 108.001Z" fill="#A0A5AA"/><path d="M152 76.0008C158.627 76.0008 164 81.3734 164 88.0008C164 94.6279 158.627 100.001 152 100.001C145.373 100.001 140 94.6279 140 88.0008C140 81.3734 145.373 76.0008 152 76.0008Z" fill="#A0A5AA"/></svg>' );
+		$active_icon_svg = 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none"><path d="M97.0156 9.74499C120.404 0.0570803 146.141 -2.47884 170.971 2.45983C195.8 7.39873 218.609 19.59 236.51 37.4911L200.307 73.6942C189.566 62.9535 175.88 55.64 160.982 52.6766C146.085 49.7134 130.643 51.233 116.609 57.0458C102.576 62.8586 90.5814 72.7032 82.1426 85.3329C73.7038 97.9625 69.1992 112.811 69.1992 128.001C69.1992 140.594 72.2983 152.952 78.166 164.007C78.2596 164.006 78.3534 164.001 78.4473 164.001C89.4146 164.001 98.5033 172.026 100.17 182.524C105.185 179.335 111.141 177.497 117.525 177.518C133.572 177.572 146.835 189.36 149.221 204.729C153.155 204.564 157.087 204.1 160.982 203.325C175.88 200.362 189.566 193.046 200.307 182.306L236.51 218.511C218.609 236.412 195.8 248.603 170.971 253.542C146.141 258.48 120.404 255.945 97.0156 246.257C73.6273 236.569 53.6369 220.163 39.5723 199.114C25.5075 178.065 18 153.317 18 128.001C18 102.685 25.5074 77.9371 39.5723 56.8876C53.6369 35.8385 73.6272 19.433 97.0156 9.74499Z" fill="#FFFFFF"/><path d="M164 140.001C170.627 140.001 176 145.373 176 152.001C176 158.628 170.627 164.001 164 164.001C157.373 164.001 152 158.628 152 152.001C152 145.373 157.373 140.001 164 140.001Z" fill="#FFFFFF"/><path d="M108 108.001C114.627 108.001 120 113.373 120 120.001C120 126.628 114.627 132.001 108 132.001C101.373 132.001 96.0004 126.628 96 120.001C96 113.373 101.373 108.001 108 108.001Z" fill="#FFFFFF"/><path d="M152 76.0008C158.627 76.0008 164 81.3734 164 88.0008C164 94.6279 158.627 100.001 152 100.001C145.373 100.001 140 94.6279 140 88.0008C140 81.3734 145.373 76.0008 152 76.0008Z" fill="#FFFFFF"/></svg>' );
+
+		return implode(
+			"\n",
+			[
+				'#toplevel_page_surecookie .wp-menu-image:before {',
+				"\tcontent: '';",
+				"\tbackground-image: url(" . wp_json_encode( $icon_svg ) . ');',
+				"\tbackground-position: center center;",
+				"\tbackground-repeat: no-repeat;",
+				"\tbackground-size: contain;",
+				'}',
+				'#toplevel_page_surecookie .wp-menu-image {',
+				"\talign-content: center;",
+				'}',
+				'#toplevel_page_surecookie.current .wp-menu-image:before {',
+				"\tbackground-image: url(" . wp_json_encode( $active_icon_svg ) . ');',
+				'}',
+			]
+		);
+	}
+}

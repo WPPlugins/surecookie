@@ -1,0 +1,57 @@
+/**
+ * Cookie Policy Shortcode Styles
+ *
+ * Structural-only styles for [surecookie_cookie_policy_content] output.
+ * Typography (font-family, font-size, color) is inherited from the theme.
+ *
+ * @package SureCookie
+ * @since x.x.x
+ */
+
+.surecookie-cookie-policy {
+	max-width: 100%;
+}
+
+.surecookie-cookie-policy-category {
+	margin-bottom: 2em;
+}
+
+.surecookie-cookie-policy-category h3 {
+	margin-bottom: 0.25em;
+}
+
+.surecookie-cookie-policy-category > p {
+	margin-bottom: 1em;
+}
+
+.surecookie-cookie-policy-table-wrap {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.surecookie-cookie-policy-table {
+	width: 100%;
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+.surecookie-cookie-policy-table th,
+.surecookie-cookie-policy-table td {
+	padding: 0.625em 0.75em;
+	text-align: left;
+	border-bottom: 1px solid rgba( 0, 0, 0, 0.1 );
+}
+
+.surecookie-cookie-policy-table th {
+	font-weight: 600;
+	background: rgba( 0, 0, 0, 0.03 );
+}
+
+.surecookie-cookie-policy-table tbody tr:nth-child( even ) {
+	background: rgba( 0, 0, 0, 0.015 );
+}
+
+.surecookie-cookie-policy-table td:first-child {
+	font-weight: 500;
+	word-break: break-all;
+}

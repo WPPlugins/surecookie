@@ -1,0 +1,2095 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SureCookie 0.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/surecookie\n"
+"Last-Translator: gpt-po v1.2.4\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-02-17T04:00:51+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Language: \n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: surecookie\n"
+
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: surecookie.php
+msgid "SureCookie"
+msgstr "SureCookie"
+
+#. Plugin URI of the plugin
+#: surecookie.php
+msgid "https://surecookie.com"
+msgstr "https://surecookie.com"
+
+#. Description of the plugin
+#: surecookie.php
+msgid "Smarter Cookie Consent solution for WordPress."
+msgstr "Solusi Persetujuan Cookie yang Lebih Pintar untuk WordPress."
+
+#. Author URI of the plugin
+#: surecookie.php
+msgid "https://surecookie.com/"
+msgstr "https://surecookie.com/"
+
+#: admin/menu.php:86
+#: admin/onboarding.php:74
+msgid "You do not have sufficient permissions to access this page."
+msgstr "Anda tidak memiliki izin yang cukup untuk mengakses halaman ini."
+
+#: admin/menu.php:217
+msgid "Setup Wizard"
+msgstr "Panduan Pengaturan"
+
+#: admin/menu.php:222
+#: build/admin.js:1
+msgid "Settings"
+msgstr "Pengaturan"
+
+#: admin/product-promotion.php:98
+msgid "Grow traffic of your website with SureRank — a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity."
+msgstr "Tingkatkan lalu lintas situs web Anda dengan SureRank — plugin toolkit SEO ringan untuk pengguna WordPress yang menginginkan peringkat lebih baik tanpa kerumitan."
+
+#: admin/product-promotion.php:104
+msgid "A simple yet powerful way to create modern forms for your website."
+msgstr "Cara sederhana namun kuat untuk membuat formulir modern untuk situs web Anda."
+
+#: admin/product-promotion.php:110
+msgid "WordPress emails often go missing or land in spam because web hosts aren’t built for reliable delivery. SureMail fixes this by connecting to trusted SMTP services, so your emails reach inboxes—no more lost messages or frustrated customers."
+msgstr "Email WordPress sering hilang atau masuk ke spam karena penyedia hosting tidak dirancang untuk pengiriman yang andal. SureMail memperbaiki ini dengan terhubung ke layanan SMTP terpercaya, sehingga email Anda sampai ke kotak masuk—tidak ada lagi pesan yang hilang atau pelanggan yang frustrasi."
+
+#: admin/product-promotion.php:116
+msgid "The Spectra extends the Gutenberg functionality with several unique and feature-rich blocks that help build websites faster."
+msgstr "Spectra memperluas fungsi Gutenberg dengan beberapa blok unik dan kaya fitur yang membantu membangun situs web lebih cepat."
+
+#: inc/api/base.php:59
+msgid "You do not have permission to perform this action."
+msgstr "Anda tidak memiliki izin untuk melakukan tindakan ini."
+
+#: inc/api/base.php:71
+msgid "Nonce is missing."
+msgstr "Nonce hilang."
+
+#: inc/api/base.php:80
+msgid "Nonce is invalid."
+msgstr "Nonce tidak valid."
+
+#: inc/api/consent-logs.php:212
+msgid "Consent logs retrieved successfully."
+msgstr "Log persetujuan berhasil diambil."
+
+#: inc/api/consent-logs.php:244
+msgid "Consent processed successfully (logging disabled)"
+msgstr "Persetujuan diproses dengan sukses (pencatatan dinonaktifkan)"
+
+#: inc/api/consent-logs.php:260
+msgid "Preferences should not be empty."
+msgstr "Preferensi tidak boleh kosong."
+
+#: inc/api/consent-logs.php:286
+msgid "Consent saved successfully."
+msgstr "Persetujuan berhasil disimpan."
+
+#: inc/api/consent-logs.php:294
+msgid "Failed to save consent."
+msgstr "Gagal menyimpan persetujuan."
+
+#: inc/api/consent-logs.php:311
+#: inc/api/consent-logs.php:427
+msgid "Invalid log ID"
+msgstr "ID log tidak valid"
+
+#: inc/api/consent-logs.php:321
+msgid "Log not found."
+msgstr "Log tidak ditemukan."
+
+#: inc/api/consent-logs.php:329
+#: inc/api/consent-logs.php:364
+msgid "Log details retrieved successfully."
+msgstr "Detail log berhasil diambil."
+
+#: inc/api/consent-logs.php:386
+msgid "Invalid log IDs"
+msgstr "ID log tidak valid"
+
+#. translators: %d: number of logs deleted
+#: inc/api/consent-logs.php:407
+#, php-format
+msgid "%d log(s) deleted successfully."
+msgstr "%d log berhasil dihapus."
+
+#: inc/api/consent-logs.php:417
+#: inc/api/consent-logs.php:471
+msgid "Failed to delete logs."
+msgstr "Gagal menghapus log."
+
+#: inc/api/consent-logs.php:437
+msgid "Log deleted successfully."
+msgstr "Log berhasil dihapus."
+
+#: inc/api/consent-logs.php:445
+msgid "Failed to delete log."
+msgstr "Gagal menghapus log."
+
+#: inc/api/consent-logs.php:463
+msgid "All logs deleted successfully."
+msgstr "Semua log berhasil dihapus."
+
+#: inc/api/cookie-categories.php:158
+msgid "Cookie categories retrieved successfully."
+msgstr "Kategori cookie berhasil diambil."
+
+#: inc/api/cookie-categories.php:181
+msgid "Category name is required."
+msgstr "Nama kategori diperlukan."
+
+#: inc/api/cookie-categories.php:192
+msgid "A category with this name already exists."
+msgstr "Kategori dengan nama ini sudah ada."
+
+#: inc/api/cookie-categories.php:210
+msgid "Category created successfully."
+msgstr "Kategori berhasil dibuat."
+
+#: inc/api/cookie-categories.php:217
+msgid "Failed to create category: "
+msgstr "Gagal membuat kategori: "
+
+#: inc/api/cookie-categories.php:237
+#: inc/api/cookie-categories.php:312
+msgid "Category ID is required."
+msgstr "ID kategori diperlukan."
+
+#: inc/api/cookie-categories.php:248
+#: inc/api/cookie-categories.php:333
+msgid "Category not found."
+msgstr "Kategori tidak ditemukan."
+
+#: inc/api/cookie-categories.php:284
+msgid "Category updated successfully."
+msgstr "Kategori berhasil diperbarui."
+
+#: inc/api/cookie-categories.php:291
+msgid "Failed to update category: "
+msgstr "Gagal memperbarui kategori: "
+
+#: inc/api/cookie-categories.php:322
+msgid "Default categories cannot be deleted."
+msgstr "Kategori default tidak dapat dihapus."
+
+#: inc/api/cookie-categories.php:373
+msgid "Category deleted successfully."
+msgstr "Kategori berhasil dihapus."
+
+#: inc/api/cookie-categories.php:381
+msgid "Failed to delete category: "
+msgstr "Gagal menghapus kategori: "
+
+#: inc/api/cookies.php:237
+#: inc/api/cookies.php:534
+msgid "No scanned cookies found."
+msgstr "Tidak ditemukan cookie yang dipindai."
+
+#: inc/api/cookies.php:262
+msgid "Scanned cookies retrieved successfully."
+msgstr "Cookie yang dipindai berhasil diambil."
+
+#: inc/api/cookies.php:281
+msgid "Custom cookies retrieved successfully."
+msgstr "Cookie kustom berhasil diambil."
+
+#: inc/api/cookies.php:309
+#: inc/api/cookies.php:506
+msgid "Cookie name is required."
+msgstr "Nama cookie diperlukan."
+
+#: inc/api/cookies.php:315
+msgid "Cookie category is required."
+msgstr "Kategori cookie diperlukan."
+
+#: inc/api/cookies.php:326
+msgid "A cookie with this name already exists."
+msgstr "Cookie dengan nama ini sudah ada."
+
+#: inc/api/cookies.php:359
+msgid "Custom cookie created successfully."
+msgstr "Cookie kustom berhasil dibuat."
+
+#: inc/api/cookies.php:366
+msgid "Failed to create custom cookie: "
+msgstr "Gagal membuat cookie kustom: "
+
+#: inc/api/cookies.php:385
+#: inc/api/cookies.php:460
+msgid "Cookie ID is required."
+msgstr "ID cookie diperlukan."
+
+#: inc/api/cookies.php:393
+#: inc/api/cookies.php:468
+msgid "Cookie not found."
+msgstr "Cookie tidak ditemukan."
+
+#: inc/api/cookies.php:436
+msgid "Custom cookie updated successfully."
+msgstr "Cookie kustom berhasil diperbarui."
+
+#: inc/api/cookies.php:442
+msgid "Failed to update custom cookie: "
+msgstr "Gagal memperbarui cookie kustom: "
+
+#: inc/api/cookies.php:478
+msgid "Custom cookie deleted successfully."
+msgstr "Cookie kustom berhasil dihapus."
+
+#: inc/api/cookies.php:483
+msgid "Failed to delete custom cookie: "
+msgstr "Gagal menghapus cookie kustom: "
+
+#: inc/api/cookies.php:512
+msgid "Current category is required."
+msgstr "Kategori saat ini diperlukan."
+
+#: inc/api/cookies.php:518
+msgid "New category is required."
+msgstr "Kategori baru diperlukan."
+
+#: inc/api/cookies.php:525
+msgid "Cookie is already in the selected category."
+msgstr "Cookie sudah ada di kategori yang dipilih."
+
+#: inc/api/cookies.php:541
+msgid "Current category not found in scanned cookies."
+msgstr "Kategori saat ini tidak ditemukan dalam cookie yang dipindai."
+
+#: inc/api/cookies.php:559
+msgid "Cookie not found in the specified category."
+msgstr "Cookie tidak ditemukan dalam kategori yang ditentukan."
+
+#: inc/api/cookies.php:579
+msgid "Cookie category updated successfully."
+msgstr "Kategori cookie berhasil diperbarui."
+
+#: inc/api/cookies.php:587
+msgid "Failed to update cookie category: "
+msgstr "Gagal memperbarui kategori cookie: "
+
+#: inc/api/geolocation.php:101
+msgid "Invalid IP address"
+msgstr "Alamat IP tidak valid"
+
+#: inc/api/geolocation.php:143
+msgid "Country code not found for IP address"
+msgstr "Kode negara tidak ditemukan untuk alamat IP"
+
+#: inc/api/onboarding.php:131
+msgid "Onboarding data saved successfully."
+msgstr "Data onboarding berhasil disimpan."
+
+#: inc/api/onboarding.php:149
+msgid "Onboarding is already marked as complete."
+msgstr "Onboarding sudah ditandai sebagai selesai."
+
+#: inc/api/onboarding.php:158
+msgid "Onboarding marked as complete."
+msgstr "Onboarding ditandai sebagai selesai."
+
+#: inc/api/plugin.php:137
+msgid "You do not have permission to deactivate plugins."
+msgstr "Anda tidak memiliki izin untuk menonaktifkan plugin."
+
+#: inc/api/plugin.php:141
+#: inc/api/plugin.php:188
+msgid "Plugin not found."
+msgstr "Plugin tidak ditemukan."
+
+#: inc/api/plugin.php:151
+msgid "Plugin is already inactive."
+msgstr "Plugin sudah tidak aktif."
+
+#: inc/api/plugin.php:156
+#: build/admin.js:13
+msgid "Plugin deactivated successfully."
+msgstr "Plugin berhasil dinonaktifkan."
+
+#: inc/api/plugin.php:170
+msgid "Promotional plugins data retrieved."
+msgstr "Data plugin promosi berhasil diambil."
+
+#: inc/api/plugin.php:185
+msgid "You do not have permission to activate plugins."
+msgstr "Anda tidak memiliki izin untuk mengaktifkan plugin."
+
+#: inc/api/plugin.php:202
+#: build/admin.js:1
+msgid "Plugin activated successfully."
+msgstr "Plugin berhasil diaktifkan."
+
+#: inc/api/plugin.php:268
+msgid "Conflicting plugins retrieved."
+msgstr "Plugin yang bertentangan berhasil diambil."
+
+#: inc/api/scan-history.php:61
+msgid "Scanned history retrieved successfully."
+msgstr "Riwayat pemindaian berhasil diambil."
+
+#: inc/api/settings.php:111
+msgid "No data found"
+msgstr "Tidak ada data ditemukan"
+
+#: inc/api/settings.php:128
+msgid "Settings updated"
+msgstr "Pengaturan diperbarui"
+
+#: inc/functions/get.php:56
+msgid "Essential Cookies"
+msgstr "Cookies Esensial"
+
+#: inc/functions/get.php:57
+msgid "Required for core website functionality."
+msgstr "Diperlukan untuk fungsi inti situs web."
+
+#: inc/functions/get.php:62
+msgid "Functional Cookies"
+msgstr "Cookies Fungsional"
+
+#: inc/functions/get.php:63
+msgid "Provide enhanced functionality and personalization."
+msgstr "Memberikan fungsi tambahan dan personalisasi."
+
+#: inc/functions/get.php:68
+msgid "Analytics Cookies"
+msgstr "Cookies Analitik"
+
+#: inc/functions/get.php:69
+msgid "Allow us to count visits and traffic sources so we can measure."
+msgstr "Memungkinkan kami menghitung kunjungan dan sumber lalu lintas sehingga kami dapat mengukurnya."
+
+#: inc/functions/get.php:74
+msgid "Marketing Cookies"
+msgstr "Cookies Pemasaran"
+
+#: inc/functions/get.php:75
+msgid "These cookies may be set by our advertising partners."
+msgstr "Cookies ini mungkin disetel oleh mitra iklan kami."
+
+#: inc/functions/get.php:80
+msgid "Uncategorized Cookies"
+msgstr "Cookies Tanpa Kategori"
+
+#: inc/functions/get.php:81
+msgid "Cookies that do not fit into the other categories."
+msgstr "Cookies yang tidak termasuk dalam kategori lain."
+
+#: inc/modules/laws/base.php:84
+msgid "GDPR Compliance"
+msgstr "Kepatuhan GDPR"
+
+#: inc/modules/laws/base.php:85
+msgid "Configure GDPR compliance settings"
+msgstr "Atur pengaturan kepatuhan GDPR"
+
+#: inc/modules/laws/base.php:86
+#: inc/modules/laws/base.php:115
+#: inc/utils/options.php:48
+#: build/admin.js:1
+#: build/public.js:1
+msgid "This website uses cookies to enhance your browsing experience, personalize content, provide social media features, and analyze our traffic. You can review and manage your cookie settings at any time, or accept all cookies to proceed."
+msgstr "Situs web ini menggunakan cookies untuk meningkatkan pengalaman browsing Anda, personalisasi konten, menyediakan fitur media sosial, dan menganalisis lalu lintas kami. Anda dapat meninjau dan mengelola pengaturan cookie kapan saja, atau menerima semua cookies untuk melanjutkan."
+
+#: inc/modules/laws/base.php:91
+#: inc/modules/laws/base.php:120
+#: inc/utils/options.php:62
+#: build/admin.js:1
+#: build/admin.js:13
+msgid "Only Necessary"
+msgstr "Hanya yang Penting"
+
+#: inc/modules/laws/base.php:92
+#: inc/modules/laws/base.php:121
+#: inc/utils/options.php:71
+#: build/admin.js:1
+#: build/admin.js:13
+#: build/public.js:1
+msgid "Accept All"
+msgstr "Terima Semua"
+
+#: inc/modules/laws/base.php:93
+#: inc/modules/laws/base.php:122
+#: inc/utils/options.php:75
+#: build/admin.js:1
+#: build/admin.js:13
+msgid "Decline"
+msgstr "Tolak"
+
+#: inc/modules/laws/base.php:99
+msgid "CCPA Compliance"
+msgstr "Kepatuhan CCPA"
+
+#: inc/modules/laws/base.php:100
+msgid "Configure CCPA compliance settings"
+msgstr "Atur pengaturan kepatuhan CCPA"
+
+#: inc/modules/laws/base.php:101
+msgid "In case of sale of your personal information, you may opt out by using the link."
+msgstr "Dalam hal penjualan informasi pribadi Anda, Anda dapat memilih keluar dengan menggunakan tautan ini."
+
+#: inc/modules/laws/base.php:106
+#: build/admin.js:13
+msgid "Accept"
+msgstr "Terima"
+
+#: inc/modules/laws/base.php:107
+#: build/admin.js:13
+msgid "Do Not Sell My Personal Information"
+msgstr "Jangan Jual Informasi Pribadi Saya"
+
+#: inc/modules/laws/base.php:113
+msgid "LGPD Compliance"
+msgstr "Kepatuhan LGPD"
+
+#: inc/modules/laws/base.php:114
+msgid "Configure LGPD compliance settings"
+msgstr "Atur pengaturan kepatuhan LGPD"
+
+#: inc/modules/nudges/api.php:69
+msgid "Invalid type provided."
+msgstr "Jenis yang diberikan tidak valid."
+
+#: inc/modules/nudges/api.php:90
+msgid "Could not disable the nudge. Please try again."
+msgstr "Tidak dapat menonaktifkan dorongan. Silakan coba lagi."
+
+#. translators: %s: nudge type
+#: inc/modules/nudges/api.php:96
+#, php-format
+msgid "\"%s\" has been disabled."
+msgstr "\"%s\" telah dinonaktifkan."
+
+#. translators: %s: Service name (e.g., YouTube, Google Maps)
+#: inc/modules/script-blocking/blocker.php:603
+#, php-format
+msgid "This content is blocked because it requires %s cookies."
+msgstr "Konten ini diblokir karena memerlukan %s cookies."
+
+#: inc/modules/script-blocking/blocker.php:608
+msgid "Accept & Load"
+msgstr "Terima & Muat"
+
+#: inc/modules/site-scanner/api.php:148
+msgid "Scan cancelled successfully."
+msgstr "Pemindaian dibatalkan dengan sukses."
+
+#: inc/modules/site-scanner/api.php:154
+msgid "No active scan to cancel."
+msgstr "Tidak ada pemindaian aktif untuk dibatalkan."
+
+#: inc/modules/site-scanner/api.php:185
+#: inc/modules/site-scanner/saas-client.php:174
+msgid "A scan is already in progress. Please wait for it to complete."
+msgstr "Pemindaian sudah berlangsung. Harap tunggu hingga selesai."
+
+#: inc/modules/site-scanner/api.php:200
+msgid "Cookie scan has been initiated."
+msgstr "Pemindaian cookie telah dimulai."
+
+#: inc/modules/site-scanner/api.php:201
+msgid "The scan is running. You will be notified when it completes."
+msgstr "Pemindaian sedang berjalan. Anda akan diberitahu saat selesai."
+
+#. translators: %s: Error message
+#: inc/modules/site-scanner/api.php:209
+#, php-format
+msgid "Failed to start site scanner: %s"
+msgstr "Gagal memulai pemindai situs: %s"
+
+#: inc/modules/site-scanner/cron.php:62
+msgid "Starting site scan (triggered by user)."
+msgstr "Memulai pemindaian situs (dipicu oleh pengguna)."
+
+#: inc/modules/site-scanner/cron.php:68
+#: inc/modules/site-scanner/saas-client.php:181
+msgid "No pages selected for scanning."
+msgstr "Tidak ada halaman yang dipilih untuk dipindai."
+
+#. translators: %s: Plan name
+#: inc/modules/site-scanner/cron.php:79
+#, php-format
+msgid "Plan: %s."
+msgstr "Rencana: %s."
+
+#. translators: %d: Number of pages
+#: inc/modules/site-scanner/cron.php:80
+#, php-format
+msgid "Pages selected: %d."
+msgstr "Halaman yang dipilih: %d."
+
+#: inc/modules/site-scanner/cron.php:82
+msgid "Sending scan request…"
+msgstr "Mengirim permintaan pemindaian…"
+
+#: inc/modules/site-scanner/cron.php:88
+msgid "Scan already in progress. Skipping."
+msgstr "Pemindaian sudah berlangsung. Mengabaikan."
+
+#: inc/modules/site-scanner/cron.php:96
+msgid "Scan started successfully."
+msgstr "Pemindaian berhasil dimulai."
+
+#. translators: %s: Group ID
+#: inc/modules/site-scanner/cron.php:97
+#, php-format
+msgid "Group ID: %s"
+msgstr "ID Grup: %s"
+
+#: inc/modules/site-scanner/cron.php:99
+msgid "Checking scan progress…"
+msgstr "Memeriksa kemajuan pemindaian…"
+
+#: inc/modules/site-scanner/cron.php:119
+msgid "No active scan."
+msgstr "Tidak ada pemindaian aktif."
+
+#: inc/modules/site-scanner/cron.php:132
+msgid "Scan in progress..."
+msgstr "Sedang dalam proses pemindaian..."
+
+#: inc/modules/site-scanner/cron.php:152
+msgid "Scan cancelled by user."
+msgstr "Pemindaian dibatalkan oleh pengguna."
+
+#: inc/modules/site-scanner/saas-client.php:73
+msgid "Every 1 Minute (SureCookie Polling)"
+msgstr "Setiap 1 Menit (Polling SureCookie)"
+
+#: inc/modules/site-scanner/saas-client.php:165
+msgid "Cookie scanning is not available for localhost or development sites. Please use a live domain."
+msgstr "Pemindaian cookie tidak tersedia untuk localhost atau situs pengembangan. Silakan gunakan domain langsung."
+
+#: inc/modules/site-scanner/saas-client.php:200
+msgid "Failed to encode scan request."
+msgstr "Gagal mengkodekan permintaan pemindaian."
+
+#. translators: %s: Error message
+#: inc/modules/site-scanner/saas-client.php:219
+#, php-format
+msgid "Failed to start scan: %s"
+msgstr "Gagal memulai pemindaian: %s"
+
+#: inc/modules/site-scanner/saas-client.php:231
+msgid "Unknown error occurred."
+msgstr "Terjadi kesalahan yang tidak diketahui."
+
+#: inc/modules/site-scanner/saas-client.php:271
+msgid "Scan has been started. You will be notified when it completes."
+msgstr "Pemindaian telah dimulai. Anda akan diberitahu saat selesai."
+
+#: inc/modules/site-scanner/saas-client.php:308
+msgid "Failed to check scan status."
+msgstr "Gagal memeriksa status pemindaian."
+
+#: inc/modules/site-scanner/saas-client.php:369
+msgid "Failed to get scan group."
+msgstr "Gagal mendapatkan grup pemindaian."
+
+#: inc/modules/site-scanner/saas-client.php:458
+msgid "Scan timed out. Please try again."
+msgstr "Pemindaian waktu habis. Silakan coba lagi."
+
+#: inc/modules/site-scanner/saas-client.php:485
+msgid "Scan failed on server."
+msgstr "Pemindaian gagal di server."
+
+#: inc/modules/site-scanner/saas-client.php:573
+msgid "Failed to fetch results."
+msgstr "Gagal mengambil hasil."
+
+#: inc/utils/options.php:79
+msgid "Cookie Settings"
+msgstr "Pengaturan Cookie"
+
+#: inc/utils/options.php:144
+#: build/admin.js:1
+#: build/admin.js:13
+msgid "Preferences"
+msgstr "Preferensi"
+
+#: build/admin.js:1
+msgid "Accepted"
+msgstr "Diterima"
+
+#: build/admin.js:1
+msgid "Partially Accepted"
+msgstr "Diterima Sebagian"
+
+#: build/admin.js:1
+msgid "Declined"
+msgstr "Ditolak"
+
+#: build/admin.js:1
+msgid "Failed to load consent logs"
+msgstr "Gagal memuat log persetujuan"
+
+#: build/admin.js:1
+msgid "Failed to load cookie categories"
+msgstr "Gagal memuat kategori cookie"
+
+#: build/admin.js:1
+msgid "Failed to load settings"
+msgstr "Gagal memuat pengaturan"
+
+#: build/admin.js:1
+msgid "Failed to save settings"
+msgstr "Gagal menyimpan pengaturan"
+
+#: build/admin.js:1
+#: build/admin.js:10
+#: build/onboarding.js:1
+#: build/public.js:1
+msgid "Never"
+msgstr "Tidak Pernah"
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+#: build/public.js:1
+msgid "30 days"
+msgstr "30 hari"
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+#: build/public.js:1
+msgid "45 days"
+msgstr "45 hari"
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+#: build/public.js:1
+msgid "60 days"
+msgstr "60 hari"
+
+#: build/admin.js:1
+msgid "Decline All"
+msgstr "Tolak Semua"
+
+#: build/admin.js:1
+msgid "Dashboard"
+msgstr "Dasbor"
+
+#: build/admin.js:1
+msgid "Cookie Manager"
+msgstr "Pengelola Cookie"
+
+#: build/admin.js:1
+#: build/admin.js:13
+msgid "Cookie Scanner"
+msgstr "Pemindai Cookie"
+
+#: build/admin.js:1
+#: build/admin.js:13
+msgid "All Cookies"
+msgstr "Semua Cookie"
+
+#: build/admin.js:1
+msgid "Banner"
+msgstr "Banner"
+
+#: build/admin.js:1
+msgid "Content"
+msgstr "Konten"
+
+#: build/admin.js:1
+msgid "Layout"
+msgstr "Tata Letak"
+
+#: build/admin.js:1
+#: build/admin.js:13
+msgid "Custom CSS"
+msgstr "CSS Kustom"
+
+#: build/admin.js:1
+msgid "Geo Location"
+msgstr "Lokasi Geografis"
+
+#: build/admin.js:1
+#: build/admin.js:10
+#: build/admin.js:13
+msgid "General Settings"
+msgstr "Pengaturan Umum"
+
+#: build/admin.js:1
+msgid "Logs"
+msgstr "Log"
+
+#: build/admin.js:1
+#: build/admin.js:10
+msgid "Consent Logs"
+msgstr "Log Persetujuan"
+
+#: build/admin.js:1
+#: build/admin.js:13
+msgid "Cancel"
+msgstr "Batal"
+
+#: build/admin.js:1
+#: build/admin.js:10
+msgid "Delete"
+msgstr "Hapus"
+
+#: build/admin.js:1
+#: build/admin.js:10
+#: build/admin.js:13
+msgid "Save"
+msgstr "Simpan"
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+msgid "No options available"
+msgstr "Tidak ada opsi yang tersedia"
+
+#: build/admin.js:1
+msgid "Settings saved!"
+msgstr "Pengaturan disimpan!"
+
+#: build/admin.js:1
+msgid "Your settings have been successfully saved."
+msgstr "Pengaturan Anda telah berhasil disimpan."
+
+#: build/admin.js:1
+msgid "Save failed!"
+msgstr "Gagal menyimpan!"
+
+#: build/admin.js:1
+msgid "There was an error saving your settings. Please try again."
+msgstr "Terjadi kesalahan saat menyimpan pengaturan Anda. Silakan coba lagi."
+
+#: build/admin.js:1
+msgid "Saving…"
+msgstr "Menyimpan…"
+
+#: build/admin.js:1
+msgid "WordPress updates API not available."
+msgstr "API pembaruan WordPress tidak tersedia."
+
+#: build/admin.js:1
+msgid "Plugin activation failed."
+msgstr "Aktivasi plugin gagal."
+
+#: build/admin.js:1
+msgid "Plugin installation failed."
+msgstr "Instalasi plugin gagal."
+
+#: build/admin.js:1
+msgid "Plugin installed and activated successfully."
+msgstr "Plugin berhasil diinstal dan diaktifkan."
+
+#: build/admin.js:1
+msgid "Failed to install and activate plugin."
+msgstr "Gagal menginstal dan mengaktifkan plugin."
+
+#: build/admin.js:1
+msgid "Failed to activate plugin."
+msgstr "Gagal mengaktifkan plugin."
+
+#: build/admin.js:1
+msgid "Install and Activate"
+msgstr "Pasang dan Aktifkan"
+
+#: build/admin.js:1
+msgid "Activate"
+msgstr "Aktifkan"
+
+#: build/admin.js:1
+msgid "Activated"
+msgstr "Aktif"
+
+#: build/admin.js:1
+msgid "Banner Content"
+msgstr "Konten Banner"
+
+#: build/admin.js:1
+msgid "Configure the text content that appears in your cookie consent banner"
+msgstr "Konfigurasikan konten teks yang muncul di banner persetujuan cookie Anda"
+
+#: build/admin.js:1
+msgid "Enable Cookie Banner Switch"
+msgstr "Aktifkan Switch Banner Cookie"
+
+#: build/admin.js:1
+msgid "Show cookie consent banner on frontend to comply with privacy regulations."
+msgstr "Tampilkan banner persetujuan cookie di frontend untuk mematuhi peraturan privasi."
+
+#: build/admin.js:1
+msgid "Enable Cookie Banner"
+msgstr "Aktifkan Banner Cookie"
+
+#: build/admin.js:1
+msgid "Message Heading (GDPR)"
+msgstr "Judul Pesan (GDPR)"
+
+#: build/admin.js:1
+msgid "Cookie Notice (optional)"
+msgstr "Pemberitahuan Cookie (opsional)"
+
+#: build/admin.js:1
+msgid "Message Description (GDPR)"
+msgstr "Deskripsi Pesan (GDPR)"
+
+#: build/admin.js:1
+msgid "Default GDPR-compliant message is provided. You can customize it as needed."
+msgstr "Pesan standar yang sesuai GDPR disediakan. Anda dapat menyesuaikannya sesuai kebutuhan."
+
+#: build/admin.js:1
+msgid "Enable Accept All Button"
+msgstr "Aktifkan Tombol Terima Semua"
+
+#: build/admin.js:1
+msgid "Turn on the \"Accept All\" button to streamline user consent."
+msgstr "Nyalakan tombol \"Terima Semua\" untuk mempercepat persetujuan pengguna."
+
+#: build/admin.js:1
+#: build/admin.js:13
+msgid "Button Order"
+msgstr "Urutan Tombol"
+
+#: build/admin.js:1
+#: build/admin.js:13
+msgid "Drag and drop to reorder buttons"
+msgstr "Seret dan lepas untuk mengurutkan ulang tombol"
+
+#: build/admin.js:1
+msgid "Banner Layout"
+msgstr "Tata Letak Banner"
+
+#: build/admin.js:1
+msgid "Configure how and where your cookie banner appears on your website"
+msgstr "Konfigurasikan bagaimana dan di mana banner cookie Anda muncul di situs web Anda"
+
+#: build/admin.js:1
+msgid "Logo"
+msgstr "Logo"
+
+#: build/admin.js:1
+msgid "Upload Logo"
+msgstr "Unggah Logo"
+
+#: build/admin.js:1
+msgid "Select Logo"
+msgstr "Pilih Logo"
+
+#: build/admin.js:1
+msgid "Use this logo"
+msgstr "Gunakan logo ini"
+
+#: build/admin.js:1
+msgid "Banner Type"
+msgstr "Jenis Banner"
+
+#: build/admin.js:1
+msgid "Floating Banner"
+msgstr "Spanduk Mengambang"
+
+#: build/admin.js:1
+msgid "Full-width Banner"
+msgstr "Spanduk Lebar Penuh"
+
+#: build/admin.js:1
+msgid "Banner Width"
+msgstr "Lebar Spanduk"
+
+#: build/admin.js:1
+msgid "px"
+msgstr "px"
+
+#: build/admin.js:1
+msgid "Position"
+msgstr "Posisi"
+
+#: build/admin.js:1
+msgid "Bottom Left"
+msgstr "Kiri Bawah"
+
+#: build/admin.js:1
+msgid "Bottom Center"
+msgstr "Tengah Bawah"
+
+#: build/admin.js:1
+msgid "Bottom Right"
+msgstr "Kanan Bawah"
+
+#: build/admin.js:1
+msgid "Middle"
+msgstr "Tengah"
+
+#: build/admin.js:1
+msgid "Top"
+msgstr "Atas"
+
+#: build/admin.js:1
+msgid "Bottom"
+msgstr "Bawah"
+
+#: build/admin.js:1
+msgid "Color Palette: <span></span>"
+msgstr "Palet Warna: <span></span>"
+
+#: build/admin.js:1
+msgid "Default"
+msgstr "Default"
+
+#: build/admin.js:1
+msgid "Consent Details"
+msgstr "Detail Persetujuan"
+
+#: build/admin.js:1
+#: build/admin.js:10
+msgid "Unknown"
+msgstr "Tidak Diketahui"
+
+#: build/admin.js:1
+msgid "No data available."
+msgstr "Data tidak tersedia."
+
+#: build/admin.js:1
+#: build/admin.js:10
+msgid "Actions"
+msgstr "Tindakan"
+
+#: build/admin.js:1
+msgid "Date & Time"
+msgstr "Tanggal & Waktu"
+
+#: build/admin.js:1
+msgid "IP Address"
+msgstr "Alamat IP"
+
+#: build/admin.js:1
+msgid "Country"
+msgstr "Negara"
+
+#: build/admin.js:1
+msgid "Status"
+msgstr "Status"
+
+#: build/admin.js:1
+msgid "Download PDF"
+msgstr "Unduh PDF"
+
+#: build/admin.js:1
+msgid "Consent log is empty"
+msgstr "Log persetujuan kosong"
+
+#: build/admin.js:1
+msgid "Your consent logs will be displayed here once users interact with the banner"
+msgstr "Log persetujuan Anda akan ditampilkan di sini setelah pengguna berinteraksi dengan spanduk"
+
+#: build/admin.js:1
+msgid "<span></span> Selected"
+msgstr "<span></span> Dipilih"
+
+#: build/admin.js:1
+msgid "Deleting…"
+msgstr "Menghapus…"
+
+#: build/admin.js:1
+msgid "View All Logs"
+msgstr "Lihat Semua Log"
+
+#: build/admin.js:1
+msgid "Consent Logging Disabled"
+msgstr "Pencatatan Persetujuan Dinonaktifkan"
+
+#: build/admin.js:1
+msgid "Enable consent logging to view analytics data and recent consent logs."
+msgstr "Aktifkan pencatatan persetujuan untuk melihat data analitik dan log persetujuan terbaru."
+
+#: build/admin.js:1
+#: build/admin.js:10
+msgid "Enable Consent Logging"
+msgstr "Aktifkan Pencatatan Persetujuan"
+
+#: build/admin.js:1
+msgid "Consents"
+msgstr "Persetujuan"
+
+#: build/admin.js:1
+msgid "No Consents Yet"
+msgstr "Belum Ada Persetujuan"
+
+#: build/admin.js:1
+msgid "Data will appear here once visitors interact with the cookie banner."
+msgstr "Data akan muncul di sini setelah pengunjung berinteraksi dengan spanduk cookie."
+
+#. translators: %s: log/logs
+#: build/admin.js:4
+#, js-format
+msgid "Failed to delete consent %s"
+msgstr "Gagal menghapus persetujuan %s"
+
+#: build/admin.js:4
+#: build/admin.js:7
+#: build/admin.js:10
+msgid "log"
+msgid_plural "logs"
+msgstr[0] "log"
+msgstr[1] ""
+
+#. translators: %s: log/logs
+#: build/admin.js:7
+#, js-format
+msgid "Successfully deleted consent %s"
+msgstr "Berhasil menghapus persetujuan %s"
+
+#: build/admin.js:7
+msgid "Failed to delete consent log"
+msgstr "Gagal menghapus log persetujuan"
+
+#: build/admin.js:7
+#: build/admin.js:10
+msgid "Delete Consent Log"
+msgstr "Hapus Log Persetujuan"
+
+#: build/admin.js:7
+#: build/admin.js:10
+msgid "Are you sure you want to delete this consent log? This action cannot be undone."
+msgstr "Anda yakin ingin menghapus log persetujuan ini? Tindakan ini tidak dapat dibatalkan."
+
+#: build/admin.js:7
+msgid "Delete Selected Consent Logs"
+msgstr "Hapus Log Persetujuan yang Dipilih"
+
+#. translators: %s: the log string pluralized.
+#: build/admin.js:10
+#, js-format
+msgid "Are you sure you want to delete the selected consent %s? This action cannot be undone."
+msgstr "Anda yakin ingin menghapus persetujuan %s yang dipilih? Tindakan ini tidak dapat dibatalkan."
+
+#: build/admin.js:10
+msgid "Page"
+msgstr "Halaman"
+
+#: build/admin.js:10
+msgid "of"
+msgstr "dari"
+
+#: build/admin.js:10
+msgid "Consent Logs Pagination"
+msgstr "Pagination Log Persetujuan"
+
+#: build/admin.js:10
+msgid "Manage cookie and consent preferences for your website"
+msgstr "Kelola preferensi cookie dan persetujuan untuk situs web Anda"
+
+#: build/admin.js:10
+msgid "Consent Duration (in days)"
+msgstr "Durasi Persetujuan (dalam hari)"
+
+#: build/admin.js:10
+msgid "How long user consent remains valid before requiring renewal (1–365 days)."
+msgstr "Berapa lama persetujuan pengguna tetap berlaku sebelum memerlukan pembaruan (1–365 hari)."
+
+#: build/admin.js:10
+msgid "Enable Consent Logging Switch"
+msgstr "Aktifkan Switch Pencatatan Persetujuan"
+
+#: build/admin.js:10
+msgid "Store consent records in database for compliance reporting and analytics."
+msgstr "Simpan catatan persetujuan di database untuk pelaporan kepatuhan dan analitik."
+
+#: build/admin.js:10
+msgid "Clear Logs After"
+msgstr "Hapus Log Setelah"
+
+#: build/admin.js:10
+msgid "Select retention period"
+msgstr "Pilih periode retensi"
+
+#: build/admin.js:10
+msgid "Automatically delete consent logs older than the selected period."
+msgstr "Hapus otomatis log persetujuan yang lebih lama dari periode yang dipilih."
+
+#: build/admin.js:10
+msgid "Enable Script Blocking Switch"
+msgstr "Aktifkan Switch Pemblokiran Skrip"
+
+#: build/admin.js:10
+msgid "Scripts blocking until user consents, supported blocking scripts enlisted <a>here</a>."
+msgstr "Blokir skrip sampai pengguna memberi persetujuan, skrip yang didukung tercantum <a>di sini</a>."
+
+#: build/admin.js:10
+msgid "here"
+msgstr "di sini"
+
+#: build/admin.js:10
+#: build/admin.js:13
+msgid "Enable Script Blocking"
+msgstr "Aktifkan Pemblokiran Skrip"
+
+#: build/admin.js:10
+#: build/admin.js:13
+msgid "Enable cookie banner to configure this setting"
+msgstr "Aktifkan banner cookie untuk mengonfigurasi pengaturan ini"
+
+#: build/admin.js:10
+msgid "Enable Content Blocking Switch"
+msgstr "Aktifkan Switch Pemblokiran Konten"
+
+#: build/admin.js:10
+#: build/admin.js:13
+msgid "Enable Content Blocking"
+msgstr "Aktifkan Pemblokiran Konten"
+
+#: build/admin.js:10
+msgid "Content blocking until user consents, supported services enlisted <a>here</a>."
+msgstr "Pemblokiran konten sampai pengguna memberi persetujuan, layanan yang didukung tercantum <a>di sini</a>."
+
+#: build/admin.js:10
+msgid "Plugin in top level menu switch"
+msgstr "Switch plugin di menu tingkat atas"
+
+#: build/admin.js:10
+msgid "Admin Menu"
+msgstr "Menu Admin"
+
+#: build/admin.js:10
+msgid "Toggle to show"
+msgstr "Alihkan untuk menampilkan"
+
+#: build/admin.js:10
+msgid "in the main menu or under Settings →"
+msgstr "di menu utama atau di bawah Pengaturan →"
+
+#: build/admin.js:10
+msgid "Name"
+msgstr "Nama"
+
+#: build/admin.js:10
+msgid "Category"
+msgstr "Kategori"
+
+#: build/admin.js:10
+msgid "Provider"
+msgstr "Penyedia"
+
+#: build/admin.js:10
+msgid "Domain"
+msgstr "Domain"
+
+#: build/admin.js:10
+msgid "Duration (Days)"
+msgstr "Durasi (Hari)"
+
+#: build/admin.js:10
+msgid "Type"
+msgstr "Jenis"
+
+#: build/admin.js:10
+msgid "Uncategorized"
+msgstr "Tidak dikategorikan"
+
+#: build/admin.js:10
+msgid "Change Category"
+msgstr "Ubah Kategori"
+
+#: build/admin.js:10
+msgid "Edit"
+msgstr "Edit"
+
+#: build/admin.js:10
+msgid "Scanned"
+msgstr "Dipindai"
+
+#: build/admin.js:10
+msgid "Custom"
+msgstr "Kustom"
+
+#: build/admin.js:10
+msgid "Are you sure you want to delete the cookie \"<strong></strong>\"? This action cannot be undone."
+msgstr "Anda yakin ingin menghapus cookie \"<strong></strong>\"? Tindakan ini tidak dapat dibatalkan."
+
+#: build/admin.js:10
+msgid "Are you sure you want to delete this cookie? This action cannot be undone."
+msgstr "Anda yakin ingin menghapus cookie ini? Tindakan ini tidak dapat dibatalkan."
+
+#: build/admin.js:10
+msgid "Delete Custom Cookie"
+msgstr "Hapus Cookie Kustom"
+
+#: build/admin.js:10
+msgid "Change Cookie Category"
+msgstr "Ubah Kategori Cookie"
+
+#: build/admin.js:10
+msgid "Update Category"
+msgstr "Perbarui Kategori"
+
+#: build/admin.js:10
+msgid "Edit Cookie"
+msgstr "Edit Cookie"
+
+#: build/admin.js:10
+msgid "Update Cookie"
+msgstr "Perbarui Cookie"
+
+#: build/admin.js:10
+msgid "Add New Cookie"
+msgstr "Tambah Cookie Baru"
+
+#: build/admin.js:10
+msgid "Save Cookie"
+msgstr "Simpan Cookie"
+
+#: build/admin.js:10
+msgid "Cookie Name"
+msgstr "Nama Cookie"
+
+#: build/admin.js:10
+msgid "e.g., my_custom_cookie"
+msgstr "contoh, my_custom_cookie"
+
+#: build/admin.js:10
+msgid "Select a category"
+msgstr "Pilih kategori"
+
+#: build/admin.js:10
+msgid "No categories available. Please create a category first."
+msgstr "Tidak ada kategori yang tersedia. Silakan buat kategori terlebih dahulu."
+
+#: build/admin.js:10
+msgid "e.g., 30"
+msgstr "contoh, 30"
+
+#: build/admin.js:10
+msgid "e.g., Your Company Name"
+msgstr "contoh, Nama Perusahaan Anda"
+
+#: build/admin.js:10
+msgid "e.g., .example.com"
+msgstr "contoh, .contoh.com"
+
+#: build/admin.js:10
+msgid "Description"
+msgstr "Deskripsi"
+
+#: build/admin.js:10
+msgid "Enter a description for this cookie…"
+msgstr "Masukkan deskripsi untuk cookie ini…"
+
+#: build/admin.js:10
+msgid "Purpose"
+msgstr "Tujuan"
+
+#: build/admin.js:10
+msgid "Describe the purpose of this cookie…"
+msgstr "Jelaskan tujuan dari cookie ini…"
+
+#: build/admin.js:10
+msgid "No cookie categories found. Click \"Add New Category\" to create one."
+msgstr "Tidak ditemukan kategori cookie. Klik \"Tambah Kategori Baru\" untuk membuatnya."
+
+#: build/admin.js:10
+#: build/admin.js:13
+msgid "Manage Categories"
+msgstr "Kelola Kategori"
+
+#: build/admin.js:10
+msgid "Manage cookie categories that appear in the privacy preferences modal"
+msgstr "Kelola kategori cookie yang muncul di modal preferensi privasi"
+
+#: build/admin.js:10
+msgid "Add New Category"
+msgstr "Tambah Kategori Baru"
+
+#: build/admin.js:10
+msgid "Edit Category"
+msgstr "Edit Kategori"
+
+#: build/admin.js:10
+msgid "Add Category"
+msgstr "Tambah Kategori"
+
+#: build/admin.js:10
+msgid "Category Name"
+msgstr "Nama Kategori"
+
+#: build/admin.js:10
+msgid "e.g., Performance Cookies"
+msgstr "contoh, Cookies Performa"
+
+#: build/admin.js:10
+msgid "Enter a description for this cookie category…"
+msgstr "Masukkan deskripsi untuk kategori cookie ini…"
+
+#. translators: %1$s is the category name, %2$s is the number of cookies
+#: build/admin.js:13
+#, js-format
+msgid "Are you sure you want to delete this cookie category? <br/> The category \"%1$s\" has %2$s assigned to it:"
+msgstr "Anda yakin ingin menghapus kategori cookie ini? <br/> Kategori \"%1$s\" memiliki %2$s yang ditugaskan ke dalamnya:"
+
+#: build/admin.js:13
+msgid "cookie"
+msgid_plural "cookies"
+msgstr[0] "cookie"
+msgstr[1] ""
+
+#: build/admin.js:13
+msgid "Are you sure you want to delete this cookie category? This action cannot be undone."
+msgstr "Anda yakin ingin menghapus kategori cookie ini? Tindakan ini tidak dapat dibatalkan."
+
+#: build/admin.js:13
+msgid "Delete Cookie Category"
+msgstr "Hapus Kategori Cookie"
+
+#: build/admin.js:13
+msgid "Keep cookies"
+msgstr "Pertahankan cookie"
+
+#: build/admin.js:13
+msgid "Assigned cookies will be moved to \"Uncategorized\"."
+msgstr "Cookie yang ditugaskan akan dipindahkan ke \"Tidak Dikategorikan\"."
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Please enter a cookie name"
+msgstr "Silakan masukkan nama cookie"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Please select a category"
+msgstr "Silakan pilih kategori"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Please enter a category name"
+msgstr "Silakan masukkan nama kategori"
+
+#: build/admin.js:13
+msgid "Failed to load custom cookies"
+msgstr "Gagal memuat cookie kustom"
+
+#: build/admin.js:13
+msgid "Failed to create custom cookie"
+msgstr "Gagal membuat cookie kustom"
+
+#: build/admin.js:13
+msgid "Custom cookie created successfully"
+msgstr "Cookie kustom berhasil dibuat"
+
+#: build/admin.js:13
+msgid "Failed to update custom cookie"
+msgstr "Gagal memperbarui cookie kustom"
+
+#: build/admin.js:13
+msgid "Custom cookie updated successfully"
+msgstr "Cookie kustom berhasil diperbarui"
+
+#: build/admin.js:13
+msgid "Failed to delete custom cookie"
+msgstr "Gagal menghapus cookie kustom"
+
+#: build/admin.js:13
+msgid "Custom cookie deleted successfully"
+msgstr "Cookie kustom berhasil dihapus"
+
+#: build/admin.js:13
+msgid "Failed to update cookie category"
+msgstr "Gagal memperbarui kategori cookie"
+
+#: build/admin.js:13
+msgid "Cookie category updated successfully"
+msgstr "Kategori cookie berhasil diperbarui"
+
+#: build/admin.js:13
+msgid "Failed to create category"
+msgstr "Gagal membuat kategori"
+
+#: build/admin.js:13
+msgid "Category created successfully"
+msgstr "Kategori berhasil dibuat"
+
+#: build/admin.js:13
+msgid "Failed to update category"
+msgstr "Gagal memperbarui kategori"
+
+#: build/admin.js:13
+msgid "Category updated successfully"
+msgstr "Kategori berhasil diperbarui"
+
+#: build/admin.js:13
+msgid "Failed to delete category"
+msgstr "Gagal menghapus kategori"
+
+#: build/admin.js:13
+msgid "Category deleted successfully"
+msgstr "Kategori berhasil dihapus"
+
+#: build/admin.js:13
+msgid "Manage All Cookies"
+msgstr "Kelola Semua Cookie"
+
+#: build/admin.js:13
+msgid "Create and manage all cookies for your website. These cookies will appear in the selected privacy preference categories."
+msgstr "Buat dan kelola semua cookie untuk situs web Anda. Cookie ini akan muncul di kategori preferensi privasi yang dipilih."
+
+#: build/admin.js:13
+msgid "Manage Cookies"
+msgstr "Kelola Cookie"
+
+#: build/admin.js:13
+msgid "New Cookie"
+msgstr "Cookie Baru"
+
+#: build/admin.js:13
+msgid "Your all cookies will be displayed here"
+msgstr "Semua cookie Anda akan ditampilkan di sini"
+
+#: build/admin.js:13
+msgid "Click the button bellow to create your first custom cookie"
+msgstr "Klik tombol di bawah untuk membuat cookie kustom pertama Anda"
+
+#: build/admin.js:13
+msgid "Add custom CSS to style your cookie banner. Changes will be reflected in both preview and frontend after saving."
+msgstr "Tambahkan CSS kustom untuk menata banner cookie Anda. Perubahan akan tercermin di pratinjau dan frontend setelah disimpan."
+
+#: build/admin.js:13
+msgid "CSS Code Editor"
+msgstr "Editor Kode CSS"
+
+#: build/admin.js:13
+msgid "Reset Custom CSS"
+msgstr "Reset CSS Kustom"
+
+#: build/admin.js:13
+msgid "Are you sure you want to reset custom CSS? This will remove all your custom styles."
+msgstr "Anda yakin ingin mengatur ulang CSS kustom? Ini akan menghapus semua gaya kustom Anda."
+
+#: build/admin.js:13
+msgid "Custom CSS has been reset. The banner will now use default styles."
+msgstr "CSS kustom telah direset. Banner sekarang akan menggunakan gaya default."
+
+#: build/admin.js:13
+msgid "Write your custom CSS below. Use <strong>!important</strong> to override inline styles.<br />You can target banner elements using classes like <strong>.surecookie-banner</strong>, <strong>.surecookie-accept-btn</strong>, etc."
+msgstr "Tulis CSS kustom Anda di bawah. Gunakan <strong>!important</strong> untuk menimpa gaya inline.<br />Anda dapat menargetkan elemen banner menggunakan kelas seperti <strong>.surecookie-banner</strong>, <strong>.surecookie-accept-btn</strong>, dll."
+
+#: build/admin.js:13
+msgid "<span></span> Quick Tips:"
+msgstr "<span></span> Tips Cepat:"
+
+#: build/admin.js:13
+msgid "Use <b>.surecookie-banner</b> to target the cookie banner (works in both preview and frontend)"
+msgstr "Gunakan <b>.surecookie-banner</b> untuk menargetkan banner cookie (berfungsi di pratinjau dan frontend)"
+
+#: build/admin.js:13
+msgid "Use <b>.surecookie-accept-btn</b>, <b>.surecookie-decline-btn</b> for buttons"
+msgstr "Gunakan <b>.surecookie-accept-btn</b>, <b>.surecookie-decline-btn</b> untuk tombol"
+
+#: build/admin.js:13
+msgid "Important: Use <b>!important</b> to override inline styles"
+msgstr "Penting: Gunakan <b>!important</b> untuk mengesampingkan gaya inline"
+
+#: build/admin.js:13
+msgid "Changes take effect after clicking \"Save Changes\" below"
+msgstr "Perubahan berlaku setelah mengklik \"Simpan Perubahan\" di bawah"
+
+#: build/admin.js:13
+msgid "Your CSS is saved and will persist after page refresh"
+msgstr "CSS Anda disimpan dan akan tetap setelah penyegaran halaman"
+
+#: build/admin.js:13
+msgid "Overview"
+msgstr "Ikhtisar"
+
+#: build/admin.js:13
+msgid "Active"
+msgstr "Aktif"
+
+#: build/admin.js:13
+msgid "Inactive"
+msgstr "Tidak Aktif"
+
+#: build/admin.js:13
+msgid "Cookie Banner"
+msgstr "Banner Cookie"
+
+#: build/admin.js:13
+msgid "Your website is compliant with cookie consent regulations"
+msgstr "Situs web Anda sesuai dengan regulasi persetujuan cookie"
+
+#: build/admin.js:13
+msgid "Your website is not compliant with cookie consent regulations"
+msgstr "Situs web Anda tidak sesuai dengan regulasi persetujuan cookie"
+
+#: build/admin.js:13
+msgid "Configure"
+msgstr "Konfigurasi"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Open Support Ticket"
+msgstr "Buka Tiket Dukungan"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Help Center"
+msgstr "Pusat Bantuan"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Join our Community"
+msgstr "Gabung dengan Komunitas kami"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Leave Us a Review"
+msgstr "Berikan Ulasan kepada Kami"
+
+#: build/admin.js:13
+msgid "Quick Access"
+msgstr "Akses Cepat"
+
+#: build/admin.js:13
+msgid "Recent Consent Logs"
+msgstr "Log Persetujuan Terbaru"
+
+#: build/admin.js:13
+msgid "Toggle Preview"
+msgstr "Alihkan Pratinjau"
+
+#: build/admin.js:13
+msgid "Click this button to show or hide the cookie consent banner preview."
+msgstr "Klik tombol ini untuk menampilkan atau menyembunyikan pratinjau banner persetujuan cookie."
+
+#: build/admin.js:13
+msgid "Click here to start"
+msgstr "Klik di sini untuk memulai"
+
+#: build/admin.js:13
+msgid "design your banner"
+msgstr "rancang banner Anda"
+
+#: build/admin.js:13
+msgid "Here's a preview of the cookie consent banner."
+msgstr "Berikut adalah pratinjau banner persetujuan cookie."
+
+#: build/admin.js:13
+msgid "You can adjust the content and design settings."
+msgstr "Anda dapat menyesuaikan pengaturan konten dan desain."
+
+#: build/admin.js:13
+msgid "All Countries"
+msgstr "Semua Negara"
+
+#: build/admin.js:13
+msgid "Accept Button Text"
+msgstr "Teks Tombol Terima"
+
+#: build/admin.js:13
+msgid "Opt-out Button Text"
+msgstr "Teks Tombol Keluar"
+
+#: build/admin.js:13
+msgid "Accept All Button Text"
+msgstr "Teks Tombol Terima Semua"
+
+#: build/admin.js:13
+msgid "Decline Button Text"
+msgstr "Teks Tombol Tolak"
+
+#: build/admin.js:13
+msgid "Preferences Button Text"
+msgstr "Teks Tombol Preferensi"
+
+#: build/admin.js:13
+msgid "Countries"
+msgstr "Negara"
+
+#: build/admin.js:13
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#: build/admin.js:13
+msgid "Search countries"
+msgstr "Cari negara"
+
+#: build/admin.js:13
+msgid "Country is already selected"
+msgstr "Negara sudah dipilih"
+
+#: build/admin.js:13
+msgid "Used"
+msgstr "Digunakan"
+
+#: build/admin.js:13
+msgid "No countries found"
+msgstr "Tidak ditemukan negara"
+
+#: build/admin.js:13
+msgid "No results found with your search. Try refining your search keywords"
+msgstr "Tidak ada hasil yang ditemukan dengan pencarian Anda. Coba perbaiki kata kunci pencarian Anda"
+
+#: build/admin.js:13
+msgid "Toggle general settings"
+msgstr "Alihkan pengaturan umum"
+
+#: build/admin.js:13
+msgid "Show Consent Banner"
+msgstr "Tampilkan Banner Persetujuan"
+
+#: build/admin.js:13
+msgid "Display the cookie banner for this location group."
+msgstr "Tampilkan banner cookie untuk grup lokasi ini."
+
+#: build/admin.js:13
+msgid "Block scripts after consent is given."
+msgstr "Blokir skrip setelah persetujuan diberikan."
+
+#: build/admin.js:13
+msgid "Block scripts until consent is given."
+msgstr "Blokir skrip sampai persetujuan diberikan."
+
+#: build/admin.js:13
+msgid "Block content after consent is given."
+msgstr "Blokir konten setelah persetujuan diberikan."
+
+#: build/admin.js:13
+msgid "Block content until consent is given."
+msgstr "Blokir konten sampai persetujuan diberikan."
+
+#: build/admin.js:13
+msgid "Enable script blocking to configure content blocking"
+msgstr "Aktifkan pemblokiran skrip untuk mengonfigurasi pemblokiran konten"
+
+#: build/admin.js:13
+msgid "Show Settings Button"
+msgstr "Tampilkan Tombol Pengaturan"
+
+#: build/admin.js:13
+msgid "Show a floating button to re-open consent settings."
+msgstr "Tampilkan tombol mengambang untuk membuka kembali pengaturan persetujuan."
+
+#: build/admin.js:13
+msgid "Toggle button configuration settings"
+msgstr "Alihkan pengaturan tombol"
+
+#: build/admin.js:13
+msgid "Custom Configuration"
+msgstr "Konfigurasi Kustom"
+
+#: build/admin.js:13
+msgid "Enable Custom Configuration"
+msgstr "Aktifkan Konfigurasi Kustom"
+
+#: build/admin.js:13
+msgid "Override default button and message settings for this law."
+msgstr "Gantikan pengaturan tombol dan pesan default untuk hukum ini."
+
+#: build/admin.js:13
+msgid "Banner Description"
+msgstr "Deskripsi Banner"
+
+#: build/admin.js:13
+msgid "Enter custom banner description"
+msgstr "Masukkan deskripsi banner kustom"
+
+#: build/admin.js:13
+msgid "Configuration applied."
+msgstr "Konfigurasi diterapkan."
+
+#: build/admin.js:13
+msgid "Please save settings to persist changes."
+msgstr "Harap simpan pengaturan untuk mempertahankan perubahan."
+
+#: build/admin.js:13
+msgid "Geographic Targeting"
+msgstr "Penargetan Geografis"
+
+#: build/admin.js:13
+msgid "Configure where to display the cookie consent banner based on user location"
+msgstr "Konfigurasi di mana menampilkan banner persetujuan cookie berdasarkan lokasi pengguna"
+
+#: build/admin.js:13
+msgid "Location-based Rules"
+msgstr "Aturan berbasis lokasi"
+
+#: build/admin.js:13
+msgid "Default: Worldwide. Choose where to display the cookie consent banner."
+msgstr "Default: Seluruh dunia. Pilih di mana menampilkan banner persetujuan cookie."
+
+#: build/admin.js:13
+msgid "Geolocation feature uses GeoLite2 data by MaxMind, available from <link>https://www.maxmind.com</link>."
+msgstr "Fitur geolokasi menggunakan data GeoLite2 dari MaxMind, tersedia dari <link>https://www.maxmind.com</link>."
+
+#: build/admin.js:13
+#: build/public.js:1
+msgid "Privacy Preference"
+msgstr "Preferensi Privasi"
+
+#: build/admin.js:13
+#: build/public.js:1
+msgid "We use cookies and similar technologies to help personalize content, tailor and measure ads, and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookie Policy."
+msgstr "Kami menggunakan cookie dan teknologi serupa untuk membantu mempersonalisasi konten, menyesuaikan dan mengukur iklan, serta memberikan pengalaman yang lebih baik. Dengan mengklik terima, Anda menyetujui ini, sebagaimana dijelaskan dalam Kebijakan Cookie kami."
+
+#: build/admin.js:13
+#: build/public.js:1
+msgid "Always Active"
+msgstr "Selalu Aktif"
+
+#: build/admin.js:13
+#: build/public.js:1
+msgid "Cookies"
+msgstr "Cookie"
+
+#: build/admin.js:13
+#: build/public.js:1
+msgid "Reject All"
+msgstr "Tolak Semua"
+
+#: build/admin.js:13
+#: build/public.js:1
+msgid "Confirm My Choices"
+msgstr "Konfirmasi Pilihan Saya"
+
+#: build/admin.js:13
+#: build/public.js:1
+msgid "Powered by"
+msgstr "Didukung oleh"
+
+#: build/admin.js:13
+msgid "Scan Completed!"
+msgstr "Pemindaian Selesai!"
+
+#: build/admin.js:13
+msgid "Cookie scan has been completed successfully."
+msgstr "Pemindaian cookie telah berhasil diselesaikan."
+
+#: build/admin.js:13
+msgid "Latest Scanning Logs"
+msgstr "Log Pemindaian Terbaru"
+
+#: build/admin.js:13
+msgid "View logs from the most recent cookie scanning process."
+msgstr "Lihat log dari proses pemindaian cookie terbaru."
+
+#: build/admin.js:13
+msgid "Could not copy logs automatically."
+msgstr "Gagal menyalin log secara otomatis."
+
+#: build/admin.js:13
+msgid "Logs copied to clipboard!"
+msgstr "Log disalin ke clipboard!"
+
+#: build/admin.js:13
+msgid "Copied"
+msgstr "Disalin"
+
+#: build/admin.js:13
+msgid "Copy"
+msgstr "Salin"
+
+#: build/admin.js:13
+msgid "This field contains the scanning status results only."
+msgstr "Bidang ini hanya berisi hasil status pemindaian."
+
+#: build/admin.js:13
+msgid "The scan runs in the background, so you can safely navigate away or perform other tasks."
+msgstr "Proses pemindaian berjalan di latar belakang, jadi Anda dapat meninggalkan halaman atau melakukan tugas lain dengan aman."
+
+#: build/admin.js:13
+msgid "The scanning process may take a few minutes depending on your website and server response."
+msgstr "Proses pemindaian mungkin memakan waktu beberapa menit tergantung pada respons situs web dan server Anda."
+
+#: build/admin.js:13
+msgid "If you encounter a persistent failure, please try again later or <a>contact our support team.</a>"
+msgstr "Jika Anda mengalami kegagalan yang terus-menerus, silakan coba lagi nanti atau <a>hubungi tim dukungan kami.</a>"
+
+#: build/admin.js:13
+msgid "contact our support team"
+msgstr "hubungi tim dukungan kami"
+
+#: build/admin.js:13
+msgid "Copy logs and share them with us for better assistance."
+msgstr "Salin log dan bagikan kepada kami untuk bantuan yang lebih baik."
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Failed to initiate scan"
+msgstr "Gagal memulai pemindaian"
+
+#: build/admin.js:13
+msgid "Scan your website to detect all cookies being used."
+msgstr "Pindai situs web Anda untuk mendeteksi semua cookie yang digunakan."
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "(no title)"
+msgstr "(tanpa judul)"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Select 5 pages to scan…"
+msgstr "Pilih 5 halaman untuk dipindai…"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Select Pages"
+msgstr "Pilih Halaman"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "You have selected more than 5 pages"
+msgstr "Anda telah memilih lebih dari 5 halaman"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Select the pages you want to scan."
+msgstr "Pilih halaman yang ingin Anda pindai."
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "The free plan supports scanning up to 5 pages. To scan additional pages and keep your cookie list updated automatically, upgrade to Pro."
+msgstr "Rencana gratis mendukung pemindaian hingga 5 halaman. Untuk memindai halaman tambahan dan menjaga daftar cookie Anda tetap diperbarui secara otomatis, tingkatkan ke Pro."
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "SureCookie platform will visit them like real users to detect all cookies in use. Allowed 5 pages per scan due to resource constraints."
+msgstr "Platform SureCookie akan mengunjungi mereka seperti pengguna nyata untuk mendeteksi semua cookie yang digunakan. Diizinkan 5 halaman per pemindaian karena keterbatasan sumber daya."
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Scan Started!"
+msgstr "Pemindaian Dimulai!"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "SureCookie is scanning your pages for cookies. This may take a few minutes."
+msgstr "SureCookie sedang memindai halaman Anda untuk cookie. Ini mungkin memakan waktu beberapa menit."
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Scanning…"
+msgstr "Memindai…"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Start Scan"
+msgstr "Mulai Pindai"
+
+#: build/admin.js:13
+msgid "View Scanning Logs"
+msgstr "Lihat Log Pemindaian"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "<p>By scanning you accept our <a>terms conditions & policy</a>.</p>"
+msgstr "<p>Dengan memindai Anda menerima <a>syarat ketentuan & kebijakan</a>.</p>"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "Privacy Policy"
+msgstr "Kebijakan Privasi"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "WordPress Cron is Disabled"
+msgstr "Cron WordPress Dinonaktifkan"
+
+#: build/admin.js:13
+#: build/onboarding.js:1
+msgid "The WordPress cron system is disabled on your site. Cookie scanning may not work as expected. Please enable WP-Cron or set up a server cron job to ensure proper functionality."
+msgstr "Sistem cron WordPress dinonaktifkan di situs Anda. Pemindaian cookie mungkin tidak berfungsi seperti yang diharapkan. Silakan aktifkan WP-Cron atau atur cron server untuk memastikan fungsi yang tepat."
+
+#: build/admin.js:13
+msgid "Failed to load conflicting plugins"
+msgstr "Gagal memuat plugin yang bertentangan"
+
+#: build/admin.js:13
+msgid "Failed to deactivate plugin"
+msgstr "Gagal menonaktifkan plugin"
+
+#: build/admin.js:13
+msgid "Conflicting Plugins Detected."
+msgstr "Plugin yang bertentangan terdeteksi."
+
+#: build/admin.js:13
+msgid "It's recommended to deactivate them to avoid issues."
+msgstr "Disarankan untuk menonaktifkan mereka untuk menghindari masalah."
+
+#: build/admin.js:13
+msgid "Deactivate Plugin"
+msgstr "Nonaktifkan Plugin"
+
+#: build/admin.js:13
+msgid "Conflicting Plugins Detected"
+msgstr "Plugin yang bertentangan terdeteksi"
+
+#: build/admin.js:13
+msgid "The following plugins may conflict with SureCookie. It's recommended to deactivate them to avoid issues."
+msgstr "Plugin berikut mungkin bertentangan dengan SureCookie. Disarankan untuk menonaktifkan mereka untuk menghindari masalah."
+
+#: build/admin.js:13
+msgid "Version:"
+msgstr "Versi:"
+
+#: build/admin.js:13
+msgid "Deactivation successful. Reloading the page in 3 seconds."
+msgstr "Deaktivasi berhasil. Memuat ulang halaman dalam 3 detik."
+
+#: build/admin.js:13
+msgid "Failed to deactivate plugin."
+msgstr "Gagal menonaktifkan plugin."
+
+#: build/admin.js:13
+msgid "The plugin could not be deactivated. Please try again."
+msgstr "Plugin tidak dapat dinonaktifkan. Silakan coba lagi."
+
+#: build/admin.js:13
+msgid "Deactivating…"
+msgstr "Menonaktifkan…"
+
+#: build/admin.js:13
+msgid "Deactivate"
+msgstr "Nonaktifkan"
+
+#: build/admin.js:13
+msgid "Close"
+msgstr "Tutup"
+
+#: build/admin.js:13
+msgid "Preview:"
+msgstr "Pratinjau:"
+
+#: build/admin.js:13
+msgid "ON"
+msgstr "NYALA"
+
+#: build/admin.js:13
+msgid "OFF"
+msgstr "MATI"
+
+#: build/admin.js:13
+msgid "What's New?"
+msgstr "Apa yang Baru?"
+
+#: build/admin.js:13
+msgid "Knowledge Base"
+msgstr "Basis Pengetahuan"
+
+#: build/onboarding.js:1
+msgid "First name is required"
+msgstr "Nama depan wajib diisi"
+
+#: build/onboarding.js:1
+msgid "Last name is required"
+msgstr "Nama belakang wajib diisi"
+
+#: build/onboarding.js:1
+msgid "Please enter a valid email address"
+msgstr "Harap masukkan alamat email yang valid"
+
+#: build/onboarding.js:1
+msgid "Welcome to SureCookie"
+msgstr "Selamat datang di SureCookie"
+
+#: build/onboarding.js:1
+msgid "Privacy compliance made effortless 🍪"
+msgstr "Kepatuhan privasi dibuat mudah 🍪"
+
+#: build/onboarding.js:1
+msgid "Let's make your website transparent, trustworthy, and fully compliant in minutes. SureCookie automatically detects, categorizes, and configures cookies - so you can focus on your business."
+msgstr "Mari buat situs web Anda transparan, terpercaya, dan sepenuhnya patuh dalam hitungan menit. SureCookie secara otomatis mendeteksi, mengkategorikan, dan mengonfigurasi cookie - sehingga Anda dapat fokus pada bisnis Anda."
+
+#: build/onboarding.js:1
+msgid "Let's Get Started"
+msgstr "Mari Mulai"
+
+#: build/onboarding.js:1
+msgid "Run a Quick Privacy Scan"
+msgstr "Lakukan Pemindaian Privasi Cepat"
+
+#: build/onboarding.js:1
+msgid "SureCookie will scan your website, detect all cookies, and categorize them automatically.<br/> This helps you stay compliant without spending hours identifying scripts manually."
+msgstr "SureCookie akan memindai situs web Anda, mendeteksi semua cookie, dan mengkategorikannya secara otomatis.<br/> Ini membantu Anda tetap patuh tanpa menghabiskan berjam-jam mengidentifikasi skrip secara manual."
+
+#: build/onboarding.js:1
+msgid "Back"
+msgstr "Kembali"
+
+#: build/onboarding.js:1
+msgid "Okay, just one last step…"
+msgstr "Baik, tinggal satu langkah lagi…"
+
+#: build/onboarding.js:1
+msgid "Help us tailor your SureCookie experience by sharing a bit about yourself:"
+msgstr "Bantu kami menyesuaikan pengalaman SureCookie Anda dengan berbagi sedikit tentang diri Anda:"
+
+#: build/onboarding.js:1
+msgid "First Name"
+msgstr "Nama Depan"
+
+#: build/onboarding.js:1
+msgid "Enter your first name"
+msgstr "Masukkan nama depan Anda"
+
+#: build/onboarding.js:1
+msgid "Last Name"
+msgstr "Nama Belakang"
+
+#: build/onboarding.js:1
+msgid "Enter your last name"
+msgstr "Masukkan nama belakang Anda"
+
+#: build/onboarding.js:1
+msgid "Email Address"
+msgstr "Alamat Email"
+
+#: build/onboarding.js:1
+msgid "Enter your email address"
+msgstr "Masukkan alamat email Anda"
+
+#: build/onboarding.js:1
+msgid "Get notified about privacy issues on your website. Plus help improve SureCookie by sharing how you use the plugin. View our <a></a>."
+msgstr "Dapatkan pemberitahuan tentang masalah privasi di situs web Anda. Plus bantu tingkatkan SureCookie dengan berbagi bagaimana Anda menggunakan plugin ini. Lihat <a></a>."
+
+#: build/onboarding.js:1
+msgid "Next"
+msgstr "Berikutnya"
+
+#: build/onboarding.js:1
+msgid "Skip"
+msgstr "Lewati"
+
+#: build/onboarding.js:1
+msgid "Block non-essential cookies and trackers until explicit consent"
+msgstr "Blokir cookie dan tracker non-esensial sampai ada persetujuan eksplisit"
+
+#: build/onboarding.js:1
+msgid "Auto-discover common services, categorize them, and preconfigure safe rules"
+msgstr "Temukan layanan umum secara otomatis, kategorikan, dan konfigurasikan aturan aman secara pra"
+
+#: build/onboarding.js:1
+msgid "Keep all evidence of consent locally on the site, exportable on demand"
+msgstr "Simpan semua bukti persetujuan secara lokal di situs, dapat diekspor sesuai permintaan"
+
+#: build/onboarding.js:1
+msgid "You're All Set — Let's Go Live 🚀"
+msgstr "Anda Siap — Mari Langsung Live 🚀"
+
+#: build/onboarding.js:1
+msgid "From consent logs to region-based preferences, SureCookie ensures full compliance while keeping your visitors' trust intact."
+msgstr "Dari catatan persetujuan hingga preferensi berbasis wilayah, SureCookie memastikan kepatuhan penuh sambil menjaga kepercayaan pengunjung Anda tetap utuh."
+
+#: build/onboarding.js:1
+msgid "Here's what SureCookie will do for you now:"
+msgstr "Inilah yang akan dilakukan SureCookie untuk Anda sekarang:"
+
+#: build/onboarding.js:1
+msgid "SureCookie Features"
+msgstr "Fitur SureCookie"
+
+#: build/onboarding.js:1
+msgid "Go to Dashboard"
+msgstr "Pergi ke Dashboard"
+
+#: build/onboarding.js:1
+msgid "Exit Setup"
+msgstr "Keluar Pengaturan"

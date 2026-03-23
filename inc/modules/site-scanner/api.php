@@ -1,0 +1,217 @@
+<?php
+/**
+ * Site Scanner API class
+ *
+ * Handles site scanning related REST API endpoints.
+ *
+ * @package SureCookie\Inc\Modules\SiteScanner
+ * @since 0.0.1
+ */
+
+namespace SureCookie\Inc\Modules\SiteScanner;
+
+use SureCookie\Inc\API\Base;
+use SureCookie\Inc\Functions\Helper;
+use SureCookie\Inc\Functions\Sanitize;
+use SureCookie\Inc\Functions\SendJson;
+use SureCookie\Inc\Functions\Settings;
+use SureCookie\Inc\Functions\Update;
+use SureCookie\Inc\Traits\GetInstance;
+use SureCookie\Inc\Utils\Logger;
+use WP_REST_Server;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+/**
+ * Class Api
+ *
+ * @package SureCookie\Inc\Modules\SiteScanner
+ * @since 0.0.1
+ */
+class Api extends Base {
+	use GetInstance;
+
+	/**
+	 * Route for initiating site-scanning (starts SaaS scan).
+	 */
+	protected const INITIATE_SCAN = '/site-scanner/initiate';
+
+	/**
+	 * Route for getting scan status.
+	 */
+	protected const SCAN_STATUS = '/site-scanner/status';
+
+	/**
+	 * Route for getting scan logs.
+	 */
+	protected const GET_LOGS = '/site-scanner/get-logs';
+
+	/**
+	 * Route for cancelling a scan.
+	 */
+	protected const CANCEL_SCAN = '/site-scanner/cancel';
+
+	/**
+	 * Register API routes.
+	 *
+	 * @since 0.0.1
+	 * @return void
+	 */
+	public function register_routes(): void {
+		// Start scan endpoint (triggers SaaS API).
+		register_rest_route(
+			$this->get_api_namespace(),
+			self::INITIATE_SCAN,
+			[
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => [ $this, 'start_scan' ],
+				'permission_callback' => [ $this, 'validate_permission' ],
+			]
+		);
+
+		// Scan progress logs getting endpoint.
+		register_rest_route(
+			$this->get_api_namespace(),
+			self::GET_LOGS,
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_scan_progress_logs' ],
+				'permission_callback' => [ $this, 'validate_permission' ],
+			]
+		);
+
+		// Scan status endpoint.
+		register_rest_route(
+			$this->get_api_namespace(),
+			self::SCAN_STATUS,
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_scan_status' ],
+				'permission_callback' => [ $this, 'validate_permission' ],
+			]
+		);
+
+		// Cancel scan endpoint.
+		register_rest_route(
+			$this->get_api_namespace(),
+			self::CANCEL_SCAN,
+			[
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => [ $this, 'cancel_scan' ],
+				'permission_callback' => [ $this, 'validate_permission' ],
+			]
+		);
+	}
+
+	/**
+	 * Get current scan status.
+	 *
+	 * @param \WP_REST_Request<array<string, mixed>> $request REST API request object.
+	 * @since 0.0.1
+	 * @return void
+	 */
+	public function get_scan_status( $request ): void {
+		$cron   = Cron::get_instance();
+		$status = $cron->get_scan_status();
+
+		SendJson::success( [ 'data' => $status ] );
+	}
+
+	/**
+	 * Get scan progress logs.
+	 *
+	 * @param \WP_REST_Request<array<string, mixed>> $request REST API request object.
+	 * @since 0.0.1
+	 * @return void
+	 */
+	public function get_scan_progress_logs( $request ): void {
+		$logs = Logger::get_instance()->get_log();
+		SendJson::success( [ 'data' => $logs ] );
+	}
+
+	/**
+	 * Cancel the current scan.
+	 *
+	 * @param \WP_REST_Request<array<string, mixed>> $request REST API request object.
+	 * @since 0.0.1
+	 * @return void
+	 */
+	public function cancel_scan( $request ): void {
+		$cron      = Cron::get_instance();
+		$cancelled = $cron->cancel_scan();
+
+		if ( $cancelled ) {
+			SendJson::success(
+				[
+					'message' => __( 'Scan cancelled successfully.', 'surecookie' ),
+				]
+			);
+		} else {
+			SendJson::error(
+				[
+					'message' => __( 'No active scan to cancel.', 'surecookie' ),
+				]
+			);
+		}
+	}
+
+	/**
+	 * Generate sitemap cache (cron-based).
+	 *
+	 * Uses SaaS API for cookie scanning.
+	 *
+	 * @param \WP_REST_Request<array<string, mixed>> $request REST API request object.
+	 * @since 0.0.1
+	 * @return void
+	 */
+	public function start_scan( $request ): void {
+		try {
+			$data = [
+				'scan_pages' => $request->get_param( 'pages' ),
+			];
+
+			$sanitized_settings = Sanitize::settings( $data );
+			Update::option( SURECOOKIE_SETTINGS_OPTION, $sanitized_settings );
+
+			// Check if scan is already in progress.
+			$saas_client = SaasClient::get_instance();
+
+			if ( $saas_client->is_scan_in_progress() ) {
+				SendJson::error(
+					[
+						'code'    => 'scan_in_progress',
+						'message' => __( 'A scan is already in progress. Please wait for it to complete.', 'surecookie' ),
+					]
+				);
+				return;
+			}
+
+			// Cleanup old logs to save new ones.
+			Logger::get_instance()->cleanup_logs();
+
+			// Start scan immediately instead of scheduling via cron.
+			$cron = Cron::get_instance();
+			$cron->start_site_scanning();
+
+			SendJson::success(
+				[
+					'message'     => __( 'Cookie scan has been initiated.', 'surecookie' ),
+					'description' => __( 'The scan is running. You will be notified when it completes.', 'surecookie' ),
+				]
+			);
+		} catch ( \Exception $e ) {
+			SendJson::error(
+				[
+					'message' => sprintf(
+							/* translators: %s: Error message */
+						__( 'Failed to start site scanner: %s', 'surecookie' ),
+						$e->getMessage(),
+					),
+				]
+			);
+		}
+	}
+
+}

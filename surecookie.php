@@ -1,0 +1,52 @@
+<?php
+/**
+ * Plugin Name: SureCookie
+ * Plugin URI: https://surecookie.com
+ * Description: Smarter Cookie Consent solution.
+ * Author: SureCookie
+ * Author URI: https://surecookie.com/
+ * Version: 0.0.0-alpha.1
+ * License: GPL-2.0-or-later
+ * Text Domain: surecookie
+ * Requires at least: 6.7
+ * Requires PHP: 7.4
+ * Tested up to: 6.9
+ *
+ * @package surecookie
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+/**
+ * Define the plugin constants.
+ */
+define( 'SURECOOKIE_FILE', __FILE__ );
+define( 'SURECOOKIE_BASE', plugin_basename( SURECOOKIE_FILE ) );
+define( 'SURECOOKIE_DIR', plugin_dir_path( SURECOOKIE_FILE ) );
+define( 'SURECOOKIE_URL', plugins_url( '/', SURECOOKIE_FILE ) );
+define( 'SURECOOKIE_VERSION', '0.0.0-alpha.1' );
+
+/**
+ * Define the necessary core constants..
+ */
+define( 'SURECOOKIE_PREFIX', 'surecookie' );
+define( 'SURECOOKIE_CAPABILITY', 'manage_options' );
+define( 'SURECOOKIE_CONSENT_LOG_DB', 'surecookie_consent_log' );
+define( 'SURECOOKIE_SETTINGS_OPTION', 'surecookie_settings' );
+define( 'SURECOOKIE_ONBOARDING_OPTION', 'surecookie_onboarding_user_details' );
+define( 'SURECOOKIE_ONBOARDING_COMPLETED_OPTION', 'surecookie_onboarding_completed' );
+define( 'SURECOOKIE_SCANNED_DETAILS_OPTION', 'surecookie_scanned_details' );
+define( 'SURECOOKIE_SCANNED_COOKIES_OPTION', 'surecookie_scanned_cookies' );
+define( 'SURECOOKIE_SCANNED_LOGS_OPTION', 'surecookie_scanned_logs' );
+
+/**
+ * Pro nudges option key.
+ */
+define( 'SURECOOKIE_NUDGES', 'surecookie_nudges' );
+
+/**
+ * Load the plugin.
+ */
+require_once 'loader.php';
