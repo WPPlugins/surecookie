@@ -61,6 +61,21 @@ class Menu {
 			return $items;
 		}
 
+		/**
+		 * Filter whether to show the cookie preferences menu item.
+		 *
+		 * Return false to completely prevent the menu item from being injected.
+		 *
+		 * @param bool     $show  Whether to show the menu item. Default true.
+		 * @param \WP_Term $menu  The menu object.
+		 * @param array    $items Current menu items.
+		 *
+		 * @since 0.0.1
+		 */
+		if ( ! apply_filters( 'surecookie_show_reconsent_menu_item', true, $menu, $items ) ) {
+			return $items;
+		}
+
 		$item                   = new \stdClass();
 		$item->ID               = self::VIRTUAL_ITEM_ID;
 		$item->db_id            = self::VIRTUAL_ITEM_ID;

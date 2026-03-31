@@ -47,9 +47,9 @@ class SaasClient {
 	public const POLL_INTERVAL = 60;
 
 	/**
-	 * Maximum polling attempts (20 minutes = 20 attempts at 60 second intervals).
+	 * Maximum polling attempts (30 minutes = 30 attempts at 60 second intervals).
 	 */
-	public const MAX_POLL_ATTEMPTS = 20;
+	public const MAX_POLL_ATTEMPTS = 30;
 
 	/**
 	 * Constructor
@@ -123,10 +123,10 @@ class SaasClient {
 		}
 
 		// Check if scan is stale (stuck/abandoned).
-		// Timeout = max expected duration (20 min) + buffer (10 min) = 30 min.
+		// Timeout = max expected duration (30 min) + buffer (10 min) = 40 min.
 		if ( isset( $active_scan['started_at'] ) ) {
-			$max_duration  = self::MAX_POLL_ATTEMPTS * self::POLL_INTERVAL; // 1200 seconds (20 min).
-			$stale_timeout = $max_duration + 600; // Add 10 min buffer = 1800 seconds (30 min).
+			$max_duration  = self::MAX_POLL_ATTEMPTS * self::POLL_INTERVAL; // 1800 seconds (30 min).
+			$stale_timeout = $max_duration + 600; // Add 10 min buffer = 2400 seconds (40 min).
 			$elapsed       = time() - $active_scan['started_at'];
 
 			if ( $elapsed > $stale_timeout ) {
@@ -185,10 +185,18 @@ class SaasClient {
 		$site_id  = Utils::generate_site_id();
 		$base_url = Utils::get_site_url();
 
+		// Generate a cryptographically random bypass token so the SaaS scanner can see the full unblocked page.
+		$scan_bypass_token = wp_generate_password( 64, false );
+		// TTL must cover the full scan window: max polling duration + stale buffer.
+		// 30 attempts × 60s = 1800s + 600s buffer = 2400s (40 min).
+		$bypass_ttl = ( self::MAX_POLL_ATTEMPTS * self::POLL_INTERVAL ) + 600;
+		set_transient( 'surecookie_scan_bypass_token', $scan_bypass_token, $bypass_ttl );
+
 		$request_body = [
-			'site_id'  => $site_id,
-			'base_url' => $base_url,
-			'pages'    => $pages,
+			'site_id'           => $site_id,
+			'base_url'          => $base_url,
+			'pages'             => $pages,
+			'scan_bypass_token' => $scan_bypass_token,
 		];
 
 		$body = wp_json_encode( $request_body );
@@ -229,10 +237,15 @@ class SaasClient {
 		// SaaS API returns group_id instead of scan_id (group-based scanning system).
 		if ( $response_code !== 201 || empty( $data['group_id'] ) ) {
 			$error_message = $data['message'] ?? __( 'Unknown error occurred.', 'surecookie' );
-			$error_message = $data['error'] ?? $error_message;
+			$error_code    = $data['error'] ?? null; // Extract error code from response.
+
+			// If error code is missing, use error message as fallback.
+			if ( ! $error_code ) {
+				$error_code = $data['error'] ?? 'unknown_error';
+			}
 
 			// Log detailed error information for debugging.
-			Logger::get_instance()->save_log( sprintf( 'Scan API validation failed - Missing group_id or wrong status code. Error: %s', $error_message ) );
+			Logger::get_instance()->save_log( sprintf( 'Scan API validation failed - Missing group_id or wrong status code. Error: %s (Code: %s)', $error_message, $error_code ) );
 
 			// Log validation errors if present.
 			if ( ! empty( $data['errors'] ) && is_array( $data['errors'] ) ) {
@@ -244,8 +257,13 @@ class SaasClient {
 			}
 
 			return [
-				'success' => false,
-				'message' => $error_message,
+				'success'   => false,
+				'message'   => $error_message,
+				'code'      => $error_code, // Pass error code to API response.
+				'limit'     => $data['limit'] ?? null,
+				'used'      => $data['used'] ?? null,
+				'remaining' => $data['remaining'] ?? 0,
+				'plan'      => $data['plan'] ?? null,
 			];
 		}
 
@@ -278,11 +296,11 @@ class SaasClient {
 	 *
 	 * @param string $group_id The scan group ID to check.
 	 * @since 0.0.1
-	 * @return array{status: string, progress?: array<string, int>, error?: string}
+	 * @return array{status: string, progress?: array<string, int>, error?: string, error_details?: array<int, array{url: string, error: string}>, estimated_remaining_seconds?: int}
 	 */
 	public function check_scan_status( string $group_id ): array {
 		$response = wp_remote_get(
-			$this->get_api_base_url() . 'scan/group/' . $group_id,
+			$this->get_api_base_url() . 'scan/group/' . $this->sanitize_api_id( $group_id ),
 			[
 				'headers' => $this->get_request_headers(),
 				'timeout' => 15,
@@ -323,6 +341,28 @@ class SaasClient {
 				'failed_pages'    => (int) ( $summary['failed'] ?? 0 ),
 				'pending_pages'   => (int) ( ( $summary['queued'] ?? 0 ) + ( $summary['running'] ?? 0 ) ),
 			];
+
+			// Extract estimated remaining time from SaaS response.
+			if ( ! empty( $summary['estimated_remaining_seconds'] ) ) {
+				$result['estimated_remaining_seconds'] = (int) $summary['estimated_remaining_seconds'];
+			}
+		}
+
+		// Extract per-scan error details for failed pages.
+		$scans = $data['scans'] ?? [];
+		if ( ! empty( $scans ) ) {
+			$error_details = [];
+			foreach ( $scans as $scan ) {
+				if ( ! empty( $scan['error'] ) ) {
+					$error_details[] = [
+						'url'   => $scan['url'] ?? '',
+						'error' => $scan['error'],
+					];
+				}
+			}
+			if ( ! empty( $error_details ) ) {
+				$result['error_details'] = $error_details;
+			}
 		}
 
 		return $result;
@@ -343,7 +383,7 @@ class SaasClient {
 
 		// First, get the group data to find individual scan IDs.
 		$response = wp_remote_get(
-			$this->get_api_base_url() . 'scan/group/' . $group_id,
+			$this->get_api_base_url() . 'scan/group/' . $this->sanitize_api_id( $group_id ),
 			[
 				'headers' => $this->get_request_headers(),
 				'timeout' => 30,
@@ -394,7 +434,7 @@ class SaasClient {
 			Logger::get_instance()->save_log( sprintf( 'Fetching detailed results for scan #%d', $scan_id ) );
 
 			$scan_response = wp_remote_get(
-				$this->get_api_base_url() . 'scan/results/' . $scan_id,
+				$this->get_api_base_url() . 'scan/results/' . $this->sanitize_api_id( $scan_id ),
 				[
 					'headers' => $this->get_request_headers(),
 					'timeout' => 30,
@@ -474,21 +514,84 @@ class SaasClient {
 
 		Logger::get_instance()->save_log( sprintf( 'Current status: %s.', $status_result['status'] ) );
 
+		// Persist progress, errors, and ETA into active scan option for frontend display.
+		$needs_update = false;
+
+		if ( ! empty( $status_result['progress'] ) ) {
+			$prev_completed = $active_scan['progress']['completed_pages'] ?? 0;
+			$new_completed  = $status_result['progress']['completed_pages'] ?? 0;
+
+			$active_scan['progress'] = $status_result['progress'];
+			$needs_update            = true;
+
+			// Track when progress last changed for smart stuck detection.
+			if ( $new_completed !== $prev_completed ) {
+				$active_scan['last_progress_change_at'] = time();
+			}
+
+			// Log user-friendly progress message.
+			Logger::get_instance()->save_log(
+				sprintf(
+					/* translators: 1: completed pages count, 2: total pages count */
+					__( 'Progress: %1$d of %2$d pages scanned.', 'surecookie' ),
+					$status_result['progress']['completed_pages'],
+					$status_result['progress']['total_pages']
+				)
+			);
+
+			if ( $status_result['progress']['failed_pages'] > 0 ) {
+				Logger::get_instance()->save_log(
+					sprintf(
+						/* translators: %d: number of failed pages */
+						__( '%d page(s) failed to scan.', 'surecookie' ),
+						$status_result['progress']['failed_pages']
+					)
+				);
+			}
+		}
+
+		if ( ! empty( $status_result['error_details'] ) ) {
+			$active_scan['error_details'] = $status_result['error_details'];
+			$needs_update                 = true;
+		}
+
+		if ( ! empty( $status_result['estimated_remaining_seconds'] ) ) {
+			$active_scan['estimated_remaining_seconds'] = $status_result['estimated_remaining_seconds'];
+			$needs_update                               = true;
+		}
+
+		if ( $needs_update ) {
+			update_option( self::SCAN_OPTION_KEY, $active_scan );
+		}
+
 		switch ( $status_result['status'] ) {
 			case 'completed':
-				Logger::get_instance()->save_log( 'Scan completed!' );
+				Logger::get_instance()->save_log( __( 'Scan completed!', 'surecookie' ) );
 				Logger::get_instance()->save_log( '' ); // Blank line.
 				$this->handle_scan_completion( $group_id );
 				break;
 
 			case 'failed':
+				// Log per-page error details so users can see what went wrong.
+				if ( ! empty( $status_result['error_details'] ) ) {
+					foreach ( $status_result['error_details'] as $detail ) {
+						Logger::get_instance()->save_log(
+							sprintf(
+								/* translators: 1: page URL, 2: error message */
+								__( 'Page failed: %1$s — %2$s', 'surecookie' ),
+								$detail['url'],
+								$detail['error']
+							)
+						);
+					}
+				}
 				$this->handle_scan_failure( $status_result['error'] ?? __( 'Scan failed on server.', 'surecookie' ) );
 				break;
 
 			case 'queued':
 			case 'running':
 				// Continue polling.
-				Logger::get_instance()->save_log( 'Scan is in progress. Checking again…' );
+				Logger::get_instance()->save_log( __( 'Scan is in progress. Checking again…', 'surecookie' ) );
 				Logger::get_instance()->save_log( '' ); // Blank line.
 				break;
 
@@ -510,6 +613,25 @@ class SaasClient {
 	}
 
 	/**
+	 * Sanitize a SaaS-provided ID for safe use in URL paths.
+	 *
+	 * Prevents path traversal if the SaaS ever returns a crafted ID.
+	 *
+	 * @param string|int $id The ID to sanitize.
+	 * @since 0.0.0-alpha.2
+	 * @return string Alphanumeric-only ID.
+	 */
+	private function sanitize_api_id( $id ): string {
+		return (string) preg_replace_callback(
+			'/[^a-zA-Z0-9]/',
+			static function () {
+				return '';
+			},
+			(string) $id
+		);
+	}
+
+	/**
 	 * Get default request headers.
 	 *
 	 * @since 0.0.1
@@ -526,6 +648,11 @@ class SaasClient {
 		$api_key = $this->get_api_key();
 		if ( ! empty( $api_key ) ) {
 			$headers['X-API-Key'] = $api_key;
+		}
+
+		// Signal SaaS to allow local/private URLs when local scanning is enabled.
+		if ( defined( 'SURECOOKIE_ALLOW_LOCAL_SCAN' ) && SURECOOKIE_ALLOW_LOCAL_SCAN ) {
+			$headers['X-Allow-Local'] = 'true';
 		}
 
 		return apply_filters( 'surecookie_scanning_request_header', $headers );

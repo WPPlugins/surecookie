@@ -273,6 +273,11 @@ trait IpManager {
 	 * @return bool True if localhost, false otherwise.
 	 */
 	private static function is_local_url( string $url ): bool {
+		// Allow local scanning via wp-config.php constant for development/testing.
+		if ( defined( 'SURECOOKIE_ALLOW_LOCAL_SCAN' ) && SURECOOKIE_ALLOW_LOCAL_SCAN ) {
+			return false;
+		}
+
 		if ( apply_filters( 'surecookie_bypass_local_url_check', false ) ) {
 			return false;
 		}

@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, privacy, cookie banner
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.0.0-alpha.1
+Stable tag: 0.0.0-alpha.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://www.paypal.me/BrainstormForce
@@ -32,6 +32,8 @@ No SaaS visitor caps.
 No complicated configuration maze.
 
 Just clean, real enforcement.
+
+<a href="https://app.zipwp.com/blueprint/surecookie-n9i" target="_blank" rel="">Try the live demo of SureCookie.</a>
 
 == How SureCookie Actually Works ==
 

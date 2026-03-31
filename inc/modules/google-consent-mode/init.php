@@ -5,7 +5,7 @@
  * Bootstraps the Google Consent Mode v2 module.
  *
  * @package SureCookie
- * @since 1.0.0-alpha.1
+ * @since 0.0.0-alpha.1
  */
 
 namespace SureCookie\Inc\Modules\GoogleConsentMode;
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Initializes the Google Consent Mode module.
  *
- * @since 1.0.0-alpha.1
+ * @since 0.0.0-alpha.1
  */
 class Init {
 	use GetInstance;
@@ -30,7 +30,7 @@ class Init {
 	/**
 	 * Constructor.
 	 *
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function __construct() {
 		// Initialize required hooks (always initialize actions).
@@ -59,13 +59,13 @@ class Init {
 	 * Register WordPress hooks for extensibility.
 	 *
 	 * @return void
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function register_hooks(): void {
 		/**
 		 * Action: Fires after Google Consent Mode module is initialized.
 		 *
-		 * @since 1.0.0-alpha.1
+		 * @since 0.0.0-alpha.1
 		 */
 		do_action( 'surecookie_google_consent_mode_initialized' );
 	}

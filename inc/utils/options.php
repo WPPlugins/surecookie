@@ -31,141 +31,153 @@ class Options {
 		return apply_filters(
 			'surecookie_plugin_settings_dataset',
 			[
-				'banner_enabled'           => [
+				'banner_enabled'                 => [
 					'type'    => 'bool',
 					'default' => true,
 				],
-				'preview_enabled'          => [
+				'preview_enabled'                => [
 					'type'    => 'bool',
 					'default' => true,
 				],
-				'message_heading'          => [
+				'message_heading'                => [
 					'type'    => 'string',
 					'default' => '',
 				],
-				'message_description'      => [
+				'message_description'            => [
 					'type'    => 'string',
 					'default' => __( 'We use cookies to improve your experience and understand how you use our site. You can review your choices at any time.', 'surecookie' ),
 				],
 
-				'banner_position'          => [
+				'banner_position'                => [
 					'type'    => 'string',
 					'default' => 'bottom',
 				],
 
-				'banner_logo'              => [
+				'banner_logo'                    => [
 					'type'    => 'string',
 					'default' => '',
 				],
-				'accept_btn_text'          => [
+				'accept_btn_text'                => [
 					'type'    => 'string',
 					'default' => __( 'Only Essential', 'surecookie' ),
 				],
-				'accept_all_enabled'       => [
+				'accept_all_enabled'             => [
 					'type'    => 'bool',
 					'default' => true,
 				],
 
-				'accept_all_btn_text'      => [
+				'accept_all_btn_text'            => [
 					'type'    => 'string',
 					'default' => __( 'Accept All', 'surecookie' ),
 				],
-				'decline_btn_text'         => [
+				'decline_btn_text'               => [
 					'type'    => 'string',
 					'default' => __( 'Decline', 'surecookie' ),
 				],
-				'settings_btn_text'        => [
+				'settings_btn_text'              => [
 					'type'    => 'string',
 					'default' => __( 'Cookie Settings', 'surecookie' ),
 				],
 
-				'button_order'             => [
+				'button_order'                   => [
 					'type'    => 'string',
 					'default' => 'accept_all,accept,preferences,decline',
 				],
-				'compliance_law'           => [
+				'compliance_law'                 => [
 					'type'    => 'array',
 					'default' => [
 						'id'   => '1',
 						'name' => 'GDPR',
 					],
 				],
-				'notice_type'              => [
+				'notice_type'                    => [
 					'type'    => 'string',
 					'default' => 'banner',
 				],
-				'notice_position'          => [
+				'notice_position'                => [
 					'type'    => 'string',
 					'default' => 'bottom',
 				],
 
-				'show_preview'             => [
+				'show_preview'                   => [
 					'type'    => 'bool',
 					'default' => true,
 				],
-				'cookie_categories'        => [
+				'cookie_categories'              => [
 					'type'    => 'array',
 					'default' => Get::default_cookie_categories(),
 				],
-				'custom_cookies'           => [
+				'custom_cookies'                 => [
 					'type'    => 'array',
 					'default' => [],
 				],
-				'consent_logging_enabled'  => [
+				'consent_logging_enabled'        => [
 					'type'    => 'bool',
 					'default' => true,
 				],
-				'consent_log_retention'    => [
+				'consent_log_retention'          => [
 					'type'    => 'string',
 					'default' => '365_days',
 				],
-				'consent_duration_days'    => [
+				'consent_duration_days'          => [
 					'type'    => 'int',
 					'default' => 365,
 				],
-				'color_palette'            => [
+				'color_palette'                  => [
 					'type'    => 'string',
 					'default' => 'green-lime',
 				],
-				'banner_width'             => [
+				'banner_width'                   => [
 					'type'    => 'int',
 					'default' => 650,
 				],
-				'preferences_btn_text'     => [
+				'preferences_btn_text'           => [
 					'type'    => 'string',
 					'default' => __( 'Preferences', 'surecookie' ),
 				],
-				'scan_pages'               => [
+				'scan_pages'                     => [
 					'type'    => 'array',
 					'default' => [],
 				],
-				'blocking_enabled'         => [
+				'blocking_enabled'               => [
 					'type'    => 'bool',
 					'default' => true,
 				],
-				'top_level_menu_enabled'   => [
+				'top_level_menu_enabled'         => [
 					'type'    => 'bool',
 					'default' => true,
 				],
-				'banner_animation'         => [
+				'banner_animation'               => [
 					'type'    => 'string',
 					'default' => 'fade',
 				],
-				'reconsent_button_label'   => [
+				'reconsent_button_label'         => [
 					'type'    => 'string',
 					'default' => __( 'Cookie Preferences', 'surecookie' ),
 				],
-				'reconsent_menu_id'        => [
+				'reconsent_menu_id'              => [
 					'type'    => 'string',
 					'default' => '',
 				],
-				'cookie_policy_page_id'    => [
+				'cookie_policy_page_id'          => [
 					'type'    => 'int',
 					'default' => 0,
 				],
-				'delete_data_on_uninstall' => [
+				'custom_css'                     => [
+					'type'    => 'stylesheet',
+					'default' => '',
+				],
+				'delete_data_on_uninstall'       => [
 					'type'    => 'bool',
 					'default' => false,
+				],
+				'excluded_scan_resources'        => [
+					'type'    => 'array',
+					'default' => [],
+				],
+				'replace_scan_resources_on_scan' => [
+					'type'    => 'bool',
+					'default' => true,
 				],
 			]
 		);

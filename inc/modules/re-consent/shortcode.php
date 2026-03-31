@@ -52,6 +52,20 @@ class Shortcode {
 			'surecookie_reconsent_button'
 		);
 
+		/**
+		 * Filter whether to show the cookie preferences shortcode button.
+		 *
+		 * Return false to completely prevent the button from rendering.
+		 *
+		 * @param bool                 $show Whether to show the button. Default true.
+		 * @param array<string, mixed> $atts Shortcode attributes.
+		 *
+		 * @since 0.0.1
+		 */
+		if ( ! apply_filters( 'surecookie_show_reconsent_button', true, $atts ) ) {
+			return '';
+		}
+
 		$label = ! empty( $atts['label'] ) ? sanitize_text_field( $atts['label'] ) : Settings::get( 'reconsent_button_label' );
 
 		$extra_class = ! empty( $atts['class'] )

@@ -152,6 +152,11 @@ class Blocker {
 			return false;
 		}
 
+		// Allow the SaaS scanner to bypass blocking so it sees the full unblocked page.
+		if ( $this->is_scan_bypass_request() ) {
+			return false;
+		}
+
 		/**
 		 * Filter whether blocking should run.
 		 *
@@ -538,6 +543,17 @@ class Blocker {
 		// Map API category names to SureCookie category names.
 		$mapped_category = $this->map_category( $category );
 
+		// Preserve the original type attribute for correct restoration on unblock.
+		// Only allow known safe type values to prevent attribute injection.
+		$original_type = 'none';
+		if ( preg_match( '/type\s*=\s*["\']([^"\']+)["\']/i', $attributes, $type_match ) ) {
+			$allowed_types  = [ 'text/javascript', 'module', 'application/javascript', 'application/ecmascript', 'text/ecmascript', 'importmap', 'speculationrules' ];
+			$extracted_type = strtolower( trim( $type_match[1] ) );
+			if ( in_array( $extracted_type, $allowed_types, true ) ) {
+				$original_type = $extracted_type;
+			}
+		}
+
 		// Remove existing type attribute.
 		$new_attributes = preg_replace( '/\s*type\s*=\s*["\'][^"\']*["\']/i', '', $attributes ) ?? $attributes; // phpcs:ignore Generic.PHP.ForbiddenFunctions.FoundWithAlternative -- No /e modifier used, safe replacement.
 
@@ -550,6 +566,7 @@ class Blocker {
 		$new_tag  = '<script type="text/plain"';
 		$new_tag .= ' data-surecookie-category="' . esc_attr( $mapped_category ) . '"';
 		$new_tag .= ' data-surecookie-name="' . esc_attr( $name ) . '"';
+		$new_tag .= ' data-surecookie-original-type="' . esc_attr( $original_type ) . '"';
 
 		if ( ! empty( $src ) ) {
 			$new_tag .= ' data-surecookie-src="' . esc_url( $src ) . '"';
@@ -623,5 +640,28 @@ class Blocker {
 	 */
 	private function map_category( string $category ): string {
 		return apply_filters( 'surecookie_map_category', $category, $category );
+	}
+
+	/**
+	 * Check if this request is from the SaaS scanner with a valid bypass token.
+	 *
+	 * @since 0.0.0-alpha.2
+	 * @return bool
+	 */
+	private function is_scan_bypass_request(): bool {
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Comparing against stored hash, not used for output.
+		$header_value = $_SERVER['HTTP_X_SURECOOKIE_SCAN'] ?? '';
+
+		if ( empty( $header_value ) ) {
+			return false;
+		}
+
+		$stored_token = get_transient( 'surecookie_scan_bypass_token' );
+
+		if ( empty( $stored_token ) ) {
+			return false;
+		}
+
+		return hash_equals( $stored_token, sanitize_text_field( wp_unslash( $header_value ) ) );
 	}
 }

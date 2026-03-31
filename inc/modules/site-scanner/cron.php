@@ -123,13 +123,17 @@ class Cron {
 		$elapsed = time() - ( $active_scan['started_at'] ?? time() );
 
 		return [
-			'in_progress'   => true,
-			'status'        => $active_scan['status'] ?? 'unknown',
-			'group_id'      => $active_scan['group_id'] ?? '',
-			'pages_count'   => $active_scan['pages_count'] ?? 0,
-			'elapsed'       => $elapsed,
-			'poll_attempts' => $active_scan['poll_attempts'] ?? 0,
-			'message'       => __( 'Scan in progress...', 'surecookie' ),
+			'in_progress'                 => true,
+			'status'                      => $active_scan['status'] ?? 'unknown',
+			'group_id'                    => $active_scan['group_id'] ?? '',
+			'pages_count'                 => $active_scan['pages_count'] ?? 0,
+			'elapsed'                     => $elapsed,
+			'poll_attempts'               => $active_scan['poll_attempts'] ?? 0,
+			'progress'                    => $active_scan['progress'] ?? null,
+			'error_details'               => $active_scan['error_details'] ?? [],
+			'estimated_remaining_seconds' => $active_scan['estimated_remaining_seconds'] ?? null,
+			'seconds_since_last_progress' => time() - ( $active_scan['last_progress_change_at'] ?? ( $active_scan['started_at'] ?? time() ) ),
+			'message'                     => __( 'Scan in progress...', 'surecookie' ),
 		];
 	}
 
@@ -160,7 +164,7 @@ class Cron {
 	 * @since 0.0.1
 	 * @return array<int, string> Array of page URLs.
 	 */
-	private function get_pages_urls_to_scan(): array {
+	public function get_pages_urls_to_scan(): array {
 		$scan_pages = Settings::get( 'scan_pages' );
 
 		if ( ! is_array( $scan_pages ) || empty( $scan_pages ) ) {

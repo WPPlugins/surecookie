@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php -l *)",
+      "Bash(composer lint)",
+      "Bash(composer format)",
+      "Bash(composer phpstan*)",
+      "Bash(composer test*)",
+      "Bash(composer insights*)",
+      "Bash(composer lint-and-format)",
+      "Bash(composer stan-and-format)",
+      "Bash(npm run build*)",
+      "Bash(npm run start*)",
+      "Bash(npm run lint*)",
+      "Bash(npm run pretty*)",
+      "Bash(npm run test*)",
+      "Bash(npm run scanner)",
+      "Bash(npm run fixer)",
+      "Bash(npm run i18n*)",
+      "Bash(npm run format)",
+      "Bash(npx wp-scripts*)",
+      "Bash(vendor/bin/phpcs*)",
+      "Bash(vendor/bin/phpcbf*)",
+      "Bash(vendor/bin/phpstan*)",
+      "Bash(vendor/bin/phpunit*)",
+      "Bash(vendor/bin/phpinsights*)",
+      "Bash(git status*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git branch*)",
+      "Bash(git show*)",
+      "Bash(git stash list*)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)",
+      "Bash(git checkout -- .)",
+      "Bash(git clean -f*)"
+    ]
+  }
+}

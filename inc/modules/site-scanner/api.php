@@ -191,9 +191,36 @@ class Api extends Base {
 			// Cleanup old logs to save new ones.
 			Logger::get_instance()->cleanup_logs();
 
-			// Start scan immediately instead of scheduling via cron.
-			$cron = Cron::get_instance();
-			$cron->start_site_scanning();
+			// Get pages to scan and validate before starting.
+			$pages_to_scan = Cron::get_instance()->get_pages_urls_to_scan();
+
+			if ( empty( $pages_to_scan ) ) {
+				SendJson::error(
+					[
+						'code'    => 'no_pages',
+						'message' => __( 'No pages selected for scanning.', 'surecookie' ),
+					]
+				);
+				return;
+			}
+
+			// Start scan via SaaS API directly to catch errors.
+			$saas_client = SaasClient::get_instance();
+			$result      = $saas_client->start_scan( $pages_to_scan );
+
+			if ( ! $result['success'] ) {
+				// Return error with code and rate limit details from SaaS response.
+				SendJson::error(
+					[
+						'code'      => $result['code'] ?? 'scan_failed',
+						'message'   => $result['message'] ?? __( 'Failed to start scan.', 'surecookie' ),
+						'limit'     => $result['limit'] ?? null,
+						'used'      => $result['used'] ?? null,
+						'remaining' => $result['remaining'] ?? 0,
+					]
+				);
+				return;
+			}
 
 			SendJson::success(
 				[

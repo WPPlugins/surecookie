@@ -40,35 +40,39 @@ class ConsentLog extends Base {
 	public function get_schema() {
 		return [
 			// Consent log ID.
-			'id'          => [
+			'id'            => [
 				'type' => 'number',
 			],
 			// IP Address.
-			'ip_address'  => [
+			'ip_address'    => [
 				'type' => 'string',
 			],
 			// User ID.
-			'user_id'     => [
+			'user_id'       => [
 				'type' => 'number',
 			],
 			// Session ID (UUID for tracking anonymous users across visits).
-			'session_id'  => [
+			'session_id'    => [
 				'type' => 'string',
 			],
 			// Preferences.
-			'preferences' => [
+			'preferences'   => [
 				'type' => 'string',
 			],
 			// Action.
-			'action'      => [
+			'action'        => [
 				'type' => 'string',
 			],
 			// Created timestamp.
-			'timestamp'   => [
+			'timestamp'     => [
 				'type' => 'string',
 			],
 			// Country.
-			'country'     => [
+			'country'       => [
+				'type' => 'string',
+			],
+			// Geo preset ID (which geo preset was active when consent was recorded).
+			'geo_preset_id' => [
 				'type' => 'string',
 			],
 		];
@@ -86,7 +90,10 @@ class ConsentLog extends Base {
 			'preferences longtext NOT NULL',
 			'action ENUM(\'accepted\', \'declined\', \'partially_accepted\') NOT NULL DEFAULT \'partially_accepted\'',
 			'country varchar(100) DEFAULT \'Unknown\'',
+			'geo_preset_id varchar(100) DEFAULT NULL',
 			'timestamp datetime NOT NULL DEFAULT CURRENT_TIMESTAMP',
+			// Index for geo preset filtering and audit queries.
+			'KEY geo_preset_id (geo_preset_id)',
 			// Composite index for user consent history queries (most common).
 			// Also covers session_id-only lookups via leftmost prefix rule.
 			'KEY session_timestamp (session_id, timestamp DESC)',
@@ -166,7 +173,7 @@ class ConsentLog extends Base {
 	 * Retrieve all log entries for a given session ID, ordered by timestamp descending.
 	 *
 	 * @param string $session_id The session UUID.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 * @return array<mixed> Array of log rows, or empty array if none found.
 	 */
 	public static function get_by_session_id( string $session_id ): array {
@@ -324,17 +331,18 @@ class ConsentLog extends Base {
 	/**
 	 * Insert or update logs for a post.
 	 *
-	 * @param string $ip_address The IP address of the consent log.
-	 * @param int    $user_id    The user ID of the consent log.
-	 * @param string $session_id The session ID of the consent log (UUID).
-	 * @param string $preferences The preferences of the consent log.
-	 * @param string $action The action of the consent log.
-	 * @param string $country    The country of the consent log.
-	 * @param string $timestamp  The timestamp of the consent log.
+	 * @param string $ip_address    The IP address of the consent log.
+	 * @param int    $user_id       The user ID of the consent log.
+	 * @param string $session_id    The session ID of the consent log (UUID).
+	 * @param string $preferences   The preferences of the consent log.
+	 * @param string $action        The action of the consent log.
+	 * @param string $country       The country of the consent log.
+	 * @param string $timestamp     The timestamp of the consent log.
+	 * @param string $geo_preset_id The geo preset ID active when consent was recorded.
 	 * @since 0.0.1
 	 * @return int|false The ID of the inserted/updated entry, or false on error.
 	 */
-	public static function upsert( $ip_address, $user_id, $session_id, $preferences, $action, $country, $timestamp = null ) {
+	public static function upsert( $ip_address, $user_id, $session_id, $preferences, $action, $country, $timestamp = null, $geo_preset_id = null ) {
 		if ( Validate::is_null( $timestamp ) ) {
 			$timestamp = current_time( 'mysql' );
 		}
@@ -343,18 +351,22 @@ class ConsentLog extends Base {
 			return false;
 		}
 
+		$data = [
+			'ip_address'  => $ip_address,
+			'user_id'     => $user_id,
+			'session_id'  => $session_id,
+			'preferences' => $preferences,
+			'action'      => $action,
+			'country'     => $country,
+			'timestamp'   => $timestamp,
+		];
+
+		if ( ! empty( $geo_preset_id ) ) {
+			$data['geo_preset_id'] = sanitize_text_field( $geo_preset_id );
+		}
+
 		// Insert new record.
-		return self::add(
-			[
-				'ip_address'  => $ip_address,
-				'user_id'     => $user_id,
-				'session_id'  => $session_id,
-				'preferences' => $preferences,
-				'action'      => $action,
-				'country'     => $country,
-				'timestamp'   => $timestamp,
-			]
-		);
+		return self::add( $data );
 	}
 
 	/**

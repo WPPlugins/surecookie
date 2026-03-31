@@ -7,7 +7,7 @@
  * since GCM handles consent programmatically.
  *
  * @package SureCookie
- * @since 1.0.0-alpha.1
+ * @since 0.0.0-alpha.1
  */
 
 namespace SureCookie\Inc\Modules\GoogleConsentMode;
@@ -31,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Whitelist is dynamically loaded from server API (Known_Scripts),
  * controlled by 'gcm_compatible' flag on each service.
  *
- * @since 1.0.0-alpha.1
+ * @since 0.0.0-alpha.1
  */
 class Whitelist_Handler {
 	use GetInstance;
@@ -51,7 +51,7 @@ class Whitelist_Handler {
 	/**
 	 * Constructor.
 	 *
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function __construct() {
 		$this->register_hooks();
@@ -65,7 +65,7 @@ class Whitelist_Handler {
 	 * @param string $name     Service name from known scripts.
 	 * @param string $category Category name from known scripts.
 	 * @return bool True to skip blocking, false to block.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function maybe_whitelist_script( $skip, $src, $name, $category ) {
 		// If already marked to skip, don't override.
@@ -87,7 +87,7 @@ class Whitelist_Handler {
 			 * @param string $src       Script source URL.
 			 * @param string $name      Service name.
 			 * @param string $category  Category name.
-			 * @since 1.0.0-alpha.1
+			 * @since 0.0.0-alpha.1
 			 */
 			return apply_filters( 'surecookie_gcm_whitelist_script', true, $src, $name, $category );
 		}
@@ -103,7 +103,7 @@ class Whitelist_Handler {
 	 * @param string $name     Service name from known scripts.
 	 * @param string $category Category name from known scripts.
 	 * @return bool True to skip blocking, false to block.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function maybe_whitelist_iframe( $skip, $src, $name, $category ) {
 		// If already marked to skip, don't override.
@@ -125,7 +125,7 @@ class Whitelist_Handler {
 			 * @param string $src       Iframe source URL.
 			 * @param string $name      Service name.
 			 * @param string $category  Category name.
-			 * @since 1.0.0-alpha.1
+			 * @since 0.0.0-alpha.1
 			 */
 			return apply_filters( 'surecookie_gcm_whitelist_iframe', true, $src, $name, $category );
 		}
@@ -137,7 +137,7 @@ class Whitelist_Handler {
 	 * Register WordPress hooks.
 	 *
 	 * @return void
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function register_hooks(): void {
 		// Hook into script blocking filters.
@@ -153,7 +153,7 @@ class Whitelist_Handler {
 	 * 2. Script or Content Blocking is enabled
 	 *
 	 * @return bool True if whitelisting should apply.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function should_whitelist() {
 		// Check if GCM is enabled.
@@ -178,7 +178,7 @@ class Whitelist_Handler {
 		 * Filter: Allow developers to control when whitelisting applies.
 		 *
 		 * @param bool $should_whitelist Whether whitelisting should apply.
-		 * @since 1.0.0-alpha.1
+		 * @since 0.0.0-alpha.1
 		 */
 		return apply_filters( 'surecookie_gcm_should_whitelist', true );
 	}
@@ -189,7 +189,7 @@ class Whitelist_Handler {
 	 * @param string $src  Source URL.
 	 * @param string $name Service name.
 	 * @return bool True if service is GCM-compatible.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function is_google_service( $src, $name ) {
 		// Build whitelist cache if not already built.
@@ -226,7 +226,7 @@ class Whitelist_Handler {
 	 * This is called once per request and cached in memory.
 	 *
 	 * @return void
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function build_whitelist_cache(): void {
 		// Initialize cache structure.
@@ -249,7 +249,7 @@ class Whitelist_Handler {
 		}
 
 		// Extract GCM-compatible services and patterns.
-		foreach ( $all_scripts as $category => $services ) {
+		foreach ( $all_scripts as $services ) {
 			if ( ! is_array( $services ) ) {
 				continue;
 			}
@@ -287,7 +287,7 @@ class Whitelist_Handler {
 		 * Filter: Allow developers to modify the GCM whitelist cache.
 		 *
 		 * @param array{services: array<string>, patterns: array<string>} $whitelist_cache Whitelist data.
-		 * @since 1.0.0-alpha.1
+		 * @since 0.0.0-alpha.1
 		 */
 		$this->whitelist_cache = apply_filters( 'surecookie_gcm_whitelist_cache', $this->whitelist_cache );
 	}

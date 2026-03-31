@@ -201,7 +201,7 @@ class ConsentLogs extends Base {
 	 * Allows empty referer values for privacy-focused browsers/extensions.
 	 *
 	 * @param \WP_REST_Request<array<string, mixed>> $request Request object.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 * @return bool|WP_Error True when valid, error on invalid origin.
 	 */
 	public function validate_origin( $request ) {
@@ -439,13 +439,14 @@ class ConsentLogs extends Base {
 		$sanitized_logs = array_map(
 			static function ( $entry ) {
 				return [
-					'id'          => Sanitize::integer( $entry['id'] ?? '' ),
-					'ip_address'  => Sanitize::text( $entry['ip_address'] ?? '' ),
-					'timestamp'   => Sanitize::text( $entry['timestamp'] ?? '' ),
-					'country'     => Sanitize::text( $entry['country'] ?? '' ),
-					'action'      => Sanitize::text( $entry['action'] ?? '' ),
-					'preferences' => json_decode( $entry['preferences'] ?? '', true ),
-					'session_id'  => Sanitize::text( $entry['session_id'] ?? '' ),
+					'id'            => Sanitize::integer( $entry['id'] ?? '' ),
+					'ip_address'    => Sanitize::text( $entry['ip_address'] ?? '' ),
+					'timestamp'     => Sanitize::text( $entry['timestamp'] ?? '' ),
+					'country'       => Sanitize::text( $entry['country'] ?? '' ),
+					'action'        => Sanitize::text( $entry['action'] ?? '' ),
+					'preferences'   => json_decode( $entry['preferences'] ?? '', true ),
+					'session_id'    => Sanitize::text( $entry['session_id'] ?? '' ),
+					'geo_preset_id' => Sanitize::text( $entry['geo_preset_id'] ?? '' ),
 				];
 			},
 			$session_logs

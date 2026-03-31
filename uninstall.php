@@ -57,6 +57,7 @@ function surecookie_get_option_keys() {
 		'surecookie_scanned_details',
 		'surecookie_scanned_cookies',
 		'surecookie_scanned_logs',
+		'surecookie_scanned_resources',
 		'surecookie_nudges',
 		// Runtime options (not constants).
 		'surecookie_do_activation_redirect',

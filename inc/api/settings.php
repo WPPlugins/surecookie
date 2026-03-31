@@ -95,6 +95,13 @@ class Settings extends Base {
 		$data        = FunctionsSettings::get();
 		$data        = apply_filters( 'surecookie_get_admin_settings_data', $data );
 		$decode_data = Helper::decode_html_entities_recursive( $data ) ?? $data;
+
+		// Re-sanitize custom_css after entity decoding to prevent blocklist bypass
+		// (e.g. &#64;import → @import surviving the original sanitization pass).
+		if ( isset( $decode_data['custom_css'] ) && is_string( $decode_data['custom_css'] ) ) {
+			$decode_data['custom_css'] = Sanitize::stylesheet( $decode_data['custom_css'] );
+		}
+
 		SendJson::success( [ 'data' => $decode_data ] );
 	}
 

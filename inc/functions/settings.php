@@ -163,6 +163,8 @@ class Settings {
 				return Sanitize::integer( $value );
 			case 'array':
 				return Sanitize::array( $value );
+			case 'stylesheet':
+				return Sanitize::stylesheet( $value );
 			case 'string':
 			default:
 				return Sanitize::text( $value );

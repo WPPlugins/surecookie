@@ -29,6 +29,29 @@ class Sync {
 	use GetInstance;
 
 	/**
+	 * Category mapping from SaaS tracking categories to plugin categories.
+	 *
+	 * @since 0.0.0-alpha.2
+	 */
+	private const CATEGORY_MAP = [
+		'analytics'    => 'analytics',
+		'advertising'  => 'marketing',
+		'social'       => 'marketing',
+		'social_media' => 'marketing',
+		'video'        => 'marketing',
+		'functional'   => 'functional',
+		'payment'      => 'functional',
+		'consent'      => 'essential',
+	];
+
+	/**
+	 * Maximum number of scan-detected resources to store.
+	 *
+	 * @since 0.0.0-alpha.2
+	 */
+	private const MAX_RESOURCES = 500;
+
+	/**
 	 * Constructor - Hook into SaaS API results.
 	 *
 	 * @since 0.0.1
@@ -68,28 +91,162 @@ class Sync {
 
 		// Store cookies (merges with existing).
 		$this->store_all_cookies_from_agent_app( $cookies_by_category );
+
+		// Process and store scan-detected scripts and iframes (graceful fallback for older SaaS).
+		$this->process_scanned_resources( $pages );
 	}
 
 	/**
-	 * Get pages selected for scanning.
+	 * Process and store scan-detected scripts and iframes.
 	 *
-	 * @since 0.0.1
-	 * @return array<int, array{id: string, name: string}>
+	 * Extracts third-party scripts/iframes from scan results, maps categories,
+	 * deduplicates by domain, and stores for the blocking engine.
+	 *
+	 * @param array<int, array<string, mixed>> $pages Scan result pages.
+	 * @since 0.0.0-alpha.2
+	 * @return void
 	 */
-	public function get_pages_to_scan() {
-		$scan_pages = Settings::get( 'scan_pages' );
+	private function process_scanned_resources( array $pages ): void {
+		$scripts             = [];
+		$iframes             = [];
+		$seen_script_domains = [];
+		$seen_iframe_domains = [];
 
-		if ( ! is_array( $scan_pages ) ) {
-			return [];
+		foreach ( $pages as $page ) {
+			// Process scripts (graceful: skip if not present in response).
+			foreach ( $page['scripts'] ?? [] as $script ) {
+				if ( empty( $script['is_third_party'] ) ) {
+					continue;
+				}
+
+				$domain = sanitize_text_field( $script['domain'] ?? '' );
+				if ( empty( $domain ) || isset( $seen_script_domains[ $domain ] ) ) {
+					continue;
+				}
+
+				$seen_script_domains[ $domain ] = true;
+
+				$scripts[] = [
+					'domain'     => $domain,
+					'url'        => esc_url_raw( $script['url'] ?? '' ),
+					'vendor'     => sanitize_text_field( $script['vendor_name'] ?? '' ),
+					'category'   => $this->map_saas_category( $script['tracking_category'] ?? '' ),
+					'scanned_at' => gmdate( 'c' ),
+				];
+			}
+
+			// Process iframes (graceful: skip if not present in response).
+			foreach ( $page['iframes'] ?? [] as $iframe ) {
+				if ( empty( $iframe['is_third_party'] ) ) {
+					continue;
+				}
+
+				$domain = sanitize_text_field( $iframe['domain'] ?? '' );
+				if ( empty( $domain ) || isset( $seen_iframe_domains[ $domain ] ) ) {
+					continue;
+				}
+
+				$seen_iframe_domains[ $domain ] = true;
+
+				$iframes[] = [
+					'domain'     => $domain,
+					'url'        => esc_url_raw( $iframe['src'] ?? '' ),
+					'vendor'     => sanitize_text_field( $iframe['vendor'] ?? '' ),
+					'category'   => $this->map_saas_category( $iframe['tracking_category'] ?? '' ),
+					'scanned_at' => gmdate( 'c' ),
+				];
+			}
 		}
 
-		/**
-		 * Filter the pages to scan.
-		 *
-		 * @since 0.0.1
-		 * @param array<int, array{id: string, name: string}> $scan_pages Array of pages to scan.
-		 */
-		return apply_filters( 'surecookie_scanner_pages_to_scan', $scan_pages );
+		// If neither scripts nor iframes were found, this is likely an older SaaS version. Skip silently.
+		if ( empty( $scripts ) && empty( $iframes ) ) {
+			return;
+		}
+
+		// Check merge/replace behavior setting (defaults to replace).
+		$replace_on_scan = Settings::get( 'replace_scan_resources_on_scan' );
+		$replace_on_scan = $replace_on_scan === false || $replace_on_scan === null ? true : (bool) $replace_on_scan;
+
+		if ( ! $replace_on_scan ) {
+			// Merge with existing data (union by domain).
+			$existing = get_option( SURECOOKIE_SCANNED_RESOURCES_OPTION, [] );
+
+			if ( is_array( $existing ) ) {
+				$scripts = $this->merge_resources_by_domain( $existing['scripts'] ?? [], $scripts );
+				$iframes = $this->merge_resources_by_domain( $existing['iframes'] ?? [], $iframes );
+			}
+		}
+
+		// Cap each type independently so iframes aren't silently dropped when scripts are large.
+		$half_cap = (int) floor( self::MAX_RESOURCES / 2 );
+		$scripts  = array_slice( $scripts, 0, $half_cap );
+		$iframes  = array_slice( $iframes, 0, $half_cap );
+
+		$resource_data = [
+			'scripts'  => $scripts,
+			'iframes'  => $iframes,
+			'metadata' => [
+				'last_scan_at' => gmdate( 'c' ),
+				'version'      => 1,
+			],
+		];
+
+		update_option( SURECOOKIE_SCANNED_RESOURCES_OPTION, $resource_data, false );
+
+		// Bust the known-scripts cache so the merged dataset rebuilds on next page load.
+		delete_transient( 'surecookie_known_scripts' );
+
+		// Clear the Scan_Scripts static cache.
+		\SureCookie\Inc\Modules\ScriptBlocking\Scan_Scripts::clear_cache();
+
+		Logger::get_instance()->save_log(
+			sprintf( 'Stored %d scripts and %d iframes from scan results.', count( $scripts ), count( $iframes ) )
+		);
+	}
+
+	/**
+	 * Map SaaS tracking category to plugin category.
+	 *
+	 * @param string $saas_category SaaS tracking category.
+	 * @since 0.0.0-alpha.2
+	 * @return string Plugin category.
+	 */
+	private function map_saas_category( string $saas_category ): string {
+		if ( empty( $saas_category ) ) {
+			return 'marketing'; // Unknown defaults to most restrictive.
+		}
+
+		return self::CATEGORY_MAP[ $saas_category ] ?? 'marketing';
+	}
+
+	/**
+	 * Merge two resource arrays by domain (new entries win on conflict).
+	 *
+	 * @param array<int, array<string, mixed>> $existing Existing resources.
+	 * @param array<int, array<string, mixed>> $new_resources New resources.
+	 * @since 0.0.0-alpha.2
+	 * @return array<int, array<string, mixed>> Merged resources.
+	 */
+	private function merge_resources_by_domain( array $existing, array $new_resources ): array {
+		$by_domain = [];
+
+		// Index existing by domain.
+		foreach ( $existing as $resource ) {
+			$domain = $resource['domain'] ?? '';
+			if ( ! empty( $domain ) ) {
+				$by_domain[ $domain ] = $resource;
+			}
+		}
+
+		// New entries overwrite existing on conflict.
+		foreach ( $new_resources as $resource ) {
+			$domain = $resource['domain'] ?? '';
+			if ( ! empty( $domain ) ) {
+				$by_domain[ $domain ] = $resource;
+			}
+		}
+
+		return array_values( $by_domain );
 	}
 
 	/**
@@ -151,6 +308,11 @@ class Sync {
 			'secure'       => ! empty( $cookie['secure'] ),
 			'sameSite'     => $cookie['same_site'] ?? 'lax',
 			'category'     => $category,
+
+			// Cookie policy display fields.
+			'provider'     => $cookie['provider'] ?? '',
+			'description'  => $cookie['description'] ?? '',
+			'purpose'      => $cookie['purpose'] ?? '',
 
 			// Unique identifier for deduplication.
 			'signature_id' => $signature_id,

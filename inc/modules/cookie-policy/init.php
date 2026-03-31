@@ -6,7 +6,7 @@
  * for auto-generating cookie policy pages.
  *
  * @package SureCookie\Inc\Modules\CookiePolicy
- * @since 1.0.0-alpha.1
+ * @since 0.0.0-alpha.1
  */
 
 namespace SureCookie\Inc\Modules\CookiePolicy;
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Init
  *
- * @since 1.0.0-alpha.1
+ * @since 0.0.0-alpha.1
  */
 class Init {
 	use GetInstance;
@@ -28,7 +28,7 @@ class Init {
 	/**
 	 * Constructor.
 	 *
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function __construct() {
 		// Register the shortcode for cookie policy content.
@@ -43,7 +43,7 @@ class Init {
 	 *
 	 * @param array<string> $controllers Existing controllers.
 	 * @return array<string> Updated controllers.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function register_api_controller( $controllers ) {
 		$controllers[] = '\SureCookie\Inc\Modules\CookiePolicy\Api';

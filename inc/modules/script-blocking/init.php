@@ -30,5 +30,6 @@ class Init {
 	private function __construct() {
 		// The blocker's should_process() handles all conditions including settings check.
 		Blocker::get_instance();
+		Scan_Scripts::get_instance();
 	}
 }

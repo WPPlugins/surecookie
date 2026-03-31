@@ -5,7 +5,7 @@
  * Handles default consent script output and consent state updates.
  *
  * @package SureCookie
- * @since 1.0.0-alpha.1
+ * @since 0.0.0-alpha.1
  */
 
 namespace SureCookie\Inc\Modules\GoogleConsentMode;
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Outputs default consent script and handles consent state management.
  *
- * @since 1.0.0-alpha.1
+ * @since 0.0.0-alpha.1
  */
 class Consent_Handler {
 	use GetInstance;
@@ -37,7 +37,7 @@ class Consent_Handler {
 	/**
 	 * Constructor.
 	 *
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function __construct() {
 		// Use output buffering to inject consent script at start of <head>.
@@ -49,7 +49,7 @@ class Consent_Handler {
 	 * Start output buffering to inject consent script.
 	 *
 	 * @return void
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function start_output_buffer(): void {
 		// Skip on admin pages.
@@ -75,7 +75,7 @@ class Consent_Handler {
 	 *
 	 * @param string $buffer HTML buffer.
 	 * @return string Modified HTML buffer with consent script.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function inject_consent_script( $buffer ) {
 		// Check for conflicts before injecting.
@@ -106,7 +106,7 @@ class Consent_Handler {
 	 * Show admin notice about Google Site Kit conflict.
 	 *
 	 * @return void
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function show_site_kit_conflict_notice(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -132,7 +132,7 @@ class Consent_Handler {
 	 * Generate consent script HTML.
 	 *
 	 * @return string Consent script HTML.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function generate_consent_script() {
 		// Parse consent cookie with security validation (Critical Fix #6).
@@ -207,7 +207,7 @@ class Consent_Handler {
 	 * Critical Fix #6: Secure cookie parsing.
 	 *
 	 * @return array<string, mixed>|null Parsed consent data or null if invalid.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function parse_consent_cookie() {
 		if ( ! isset( $_COOKIE['surecookie_user_consent'] ) ) {
@@ -244,7 +244,7 @@ class Consent_Handler {
 	 * Critical Fix #3: GPC support for CCPA compliance.
 	 *
 	 * @return bool True if GPC signal detected.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function is_gpc_enabled() {
 		return isset( $_SERVER['HTTP_SEC_GPC'] ) && $_SERVER['HTTP_SEC_GPC'] === '1';
@@ -255,7 +255,7 @@ class Consent_Handler {
 	 *
 	 * @param array<string, mixed> $preferences User preferences.
 	 * @return array<string, mixed> Google consent state.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function map_to_google_consent( $preferences ) {
 		$mapping = [
@@ -272,7 +272,7 @@ class Consent_Handler {
 		 *
 		 * @param array $mapping    Google consent parameters.
 		 * @param array $preferences User category preferences.
-		 * @since 1.0.0-alpha.1
+		 * @since 0.0.0-alpha.1
 		 */
 		return apply_filters( 'surecookie_google_consent_mapping', $mapping, $preferences );
 	}
@@ -284,7 +284,7 @@ class Consent_Handler {
 	 *
 	 * @param string $value Developer ID value.
 	 * @return string Validated developer ID or empty string.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function validate_developer_id( $value ) {
 		// Allow alphanumeric, underscore, and dots only.
@@ -302,7 +302,7 @@ class Consent_Handler {
 	 *
 	 * @param int $value Wait time in milliseconds.
 	 * @return int Validated wait time (0-2000ms).
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function validate_wait_time( $value ) {
 		$int_value = absint( $value );
@@ -318,7 +318,7 @@ class Consent_Handler {
 	 *
 	 * @param string $buffer HTML buffer to scan as fallback.
 	 * @return bool True if any Google service detected.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function has_google_services( $buffer ) {
 		// Fast path: check cached enqueued script detection first.
@@ -351,7 +351,7 @@ class Consent_Handler {
 	 * Critical Fix #10: Google Site Kit conflict detection.
 	 *
 	 * @return bool True if conflict detected.
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	private function has_consent_mode_conflict() {
 		// Check for Google Site Kit.

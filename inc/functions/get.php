@@ -165,6 +165,8 @@ class Get {
 				'expires'     => $_custom_cookie['expires'],
 				'secure'      => $_custom_cookie['secure'] ?? false,
 				'httpOnly'    => $_custom_cookie['httpOnly'] ?? false,
+				'provider'    => $_custom_cookie['provider'] ?? '',
+				'purpose'     => $_custom_cookie['purpose'] ?? '',
 			];
 		}
 

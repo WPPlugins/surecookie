@@ -2,10 +2,10 @@
 /**
  * Plugin Name: SureCookie
  * Plugin URI: https://surecookie.com
- * Description: Smarter Cookie Consent solution.
+ * Description: Real cookie consent for WordPress. Browser-based scanning, smart categorization, strict script blocking, and consent logs stored in your database.
  * Author: SureCookie
  * Author URI: https://surecookie.com/
- * Version: 0.0.0-alpha.1
+ * Version: 0.0.0-alpha.2
  * License: GPL-2.0-or-later
  * Text Domain: surecookie
  * Requires at least: 6.7
@@ -26,7 +26,7 @@ define( 'SURECOOKIE_FILE', __FILE__ );
 define( 'SURECOOKIE_BASE', plugin_basename( SURECOOKIE_FILE ) );
 define( 'SURECOOKIE_DIR', plugin_dir_path( SURECOOKIE_FILE ) );
 define( 'SURECOOKIE_URL', plugins_url( '/', SURECOOKIE_FILE ) );
-define( 'SURECOOKIE_VERSION', '0.0.0-alpha.1' );
+define( 'SURECOOKIE_VERSION', '0.0.0-alpha.2' );
 
 /**
  * Define the necessary core constants..
@@ -40,6 +40,8 @@ define( 'SURECOOKIE_ONBOARDING_COMPLETED_OPTION', 'surecookie_onboarding_complet
 define( 'SURECOOKIE_SCANNED_DETAILS_OPTION', 'surecookie_scanned_details' );
 define( 'SURECOOKIE_SCANNED_COOKIES_OPTION', 'surecookie_scanned_cookies' );
 define( 'SURECOOKIE_SCANNED_LOGS_OPTION', 'surecookie_scanned_logs' );
+define( 'SURECOOKIE_SCANNED_RESOURCES_OPTION', 'surecookie_scanned_resources' );
+define( 'SURECOOKIE_BILLING_PORTAL', 'https://my.surecookie.com/' );
 
 /**
  * Pro nudges option key.

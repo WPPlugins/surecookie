@@ -8,7 +8,7 @@
  *
  * @package    SureCookie
  * @subpackage SureCookie/Inc/Services
- * @since      1.0.0-alpha.1
+ * @since      0.0.0-alpha.1
  */
 
 namespace SureCookie\Inc\Services;
@@ -28,14 +28,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Returns associative arrays (not JSON responses) so callers
  * can adapt the output to their transport layer.
  *
- * @since 1.0.0-alpha.1
+ * @since 0.0.0-alpha.1
  */
 class CookieCategoryService {
 	/**
 	 * Get all cookie categories.
 	 *
 	 * @return array{success: bool, message: string, categories: array<string, mixed>, count: int}
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function get_categories(): array {
 		$categories = Settings::get( 'cookie_categories' );
@@ -53,7 +53,7 @@ class CookieCategoryService {
 	 *
 	 * @param array<string, mixed> $data Category data with keys: name (required), description, required.
 	 * @return array{success: bool, message: string, category?: array<string, mixed>}
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function create_category( array $data ): array {
 		$name        = sanitize_text_field( $data['name'] ?? '' );
@@ -104,7 +104,7 @@ class CookieCategoryService {
 	 * @param string               $category_id The category ID to update.
 	 * @param array<string, mixed> $data        Fields to update (name, description, required).
 	 * @return array{success: bool, message: string, category?: array<string, mixed>}
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function update_category( string $category_id, array $data ): array {
 		$category_id = sanitize_text_field( $category_id );
@@ -170,7 +170,7 @@ class CookieCategoryService {
 	 * @param string $category_id  The category ID to delete.
 	 * @param bool   $keep_cookies Whether to transfer cookies to "uncategorized" (true) or delete them (false).
 	 * @return array{success: bool, message: string, cookies_moved?: int, cookies_deleted?: int}
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function delete_category( string $category_id, bool $keep_cookies = false ): array {
 		$category_id = sanitize_text_field( $category_id );

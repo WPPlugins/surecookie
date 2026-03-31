@@ -8,7 +8,7 @@
  *
  * @package    SureCookie
  * @subpackage SureCookie/Inc/Services
- * @since      1.0.0-alpha.1
+ * @since      0.0.0-alpha.1
  */
 
 namespace SureCookie\Inc\Services;
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Returns associative arrays (not JSON responses) so callers
  * can adapt the output to their transport layer.
  *
- * @since 1.0.0-alpha.1
+ * @since 0.0.0-alpha.1
  */
 class CookieService {
 	/**
@@ -39,7 +39,7 @@ class CookieService {
 	 * grouped under their assigned cookie categories.
 	 *
 	 * @return array{success: bool, message: string, cookies?: array<int, array<string, mixed>>, scanning_details?: array<string, mixed>}
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function get_scanned_cookies(): array {
 		$scanned_cookies       = Get::option( SURECOOKIE_SCANNED_COOKIES_OPTION, [], 'array' );
@@ -83,7 +83,7 @@ class CookieService {
 	 * Get all custom cookies.
 	 *
 	 * @return array{success: bool, message: string, cookies: array<string, mixed>, count: int}
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function get_custom_cookies(): array {
 		$custom_cookies = Settings::get( 'custom_cookies' );
@@ -102,7 +102,7 @@ class CookieService {
 	 * @param array<string, mixed> $data Cookie data with keys: name (required), category (required),
 	 *                                   description, duration, provider, purpose, domain, type.
 	 * @return array{success: bool, message: string, cookie?: array<string, mixed>}
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function create_custom_cookie( array $data ): array {
 		$name        = sanitize_text_field( $data['name'] ?? '' );
@@ -179,7 +179,7 @@ class CookieService {
 	 * @param string               $cookie_id The cookie ID to update.
 	 * @param array<string, mixed> $data      Fields to update (name, category, description, duration, provider, purpose, domain).
 	 * @return array{success: bool, message: string, cookie?: array<string, mixed>}
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function update_custom_cookie( string $cookie_id, array $data ): array {
 		$cookie_id = sanitize_text_field( $cookie_id );
@@ -249,7 +249,7 @@ class CookieService {
 	 *
 	 * @param string $cookie_id The cookie ID to delete.
 	 * @return array{success: bool, message: string}
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function delete_custom_cookie( string $cookie_id ): array {
 		$cookie_id = sanitize_text_field( $cookie_id );
@@ -287,7 +287,7 @@ class CookieService {
 	 * @param string $current_category  The source category ID.
 	 * @param string $new_category      The target category ID.
 	 * @return array{success: bool, message: string, cookie_name?: string, old_category?: string, new_category?: string}
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function update_scanned_cookie_category( string $cookie_name, string $current_category, string $new_category ): array {
 		$cookie_name      = sanitize_text_field( $cookie_name );

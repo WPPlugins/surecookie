@@ -46,6 +46,7 @@ class Init {
 			'\SureCookie\Inc\API\ScanHistory',
 			'\SureCookie\Inc\API\CookieCategories',
 			'\SureCookie\Inc\API\Onboarding',
+			'\SureCookie\Inc\API\ScannedResources',
 			'\SureCookie\Inc\Modules\Nudges\Api',
 		];
 

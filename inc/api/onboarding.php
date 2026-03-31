@@ -63,10 +63,9 @@ class Onboarding extends Base {
 						'validate_callback' => [ $this, 'validate_params' ],
 					],
 					'last_name'  => [
-						'required'          => true,
+						'required'          => false,
 						'type'              => 'string',
 						'sanitize_callback' => 'sanitize_text_field',
-						'validate_callback' => [ $this, 'validate_params' ],
 					],
 					'email'      => [
 						'required'          => true,
@@ -182,6 +181,7 @@ class Onboarding extends Base {
 			'first_name' => $data['firstName'] ?? '',
 			'last_name'  => $data['lastName'] ?? '',
 			'source'     => 'surecookie',
+			'domain'     => get_site_url(),
 		];
 		$body    = wp_json_encode( $payload );
 

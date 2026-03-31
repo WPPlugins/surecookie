@@ -56,7 +56,7 @@ class Onboarding {
 
 		add_submenu_page(
 			'surecookie-hidden',
-			'Hidden SureCookie Settings',
+			__( 'Onboarding', 'surecookie' ),
 			'',
 			SURECOOKIE_CAPABILITY,
 			'surecookie-onboarding',

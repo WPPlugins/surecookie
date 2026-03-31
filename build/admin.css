@@ -732,14 +732,20 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   margin-bottom: 0px;
 }.surecookie-styles .mb-1 {
   margin-bottom: 0.25rem;
+}.surecookie-styles .mb-2 {
+  margin-bottom: 0.5rem;
 }.surecookie-styles .mb-3 {
   margin-bottom: 0.75rem;
 }.surecookie-styles .mb-4 {
   margin-bottom: 1rem;
+}.surecookie-styles .mb-6 {
+  margin-bottom: 1.5rem;
 }.surecookie-styles .mb-8 {
   margin-bottom: 2rem;
 }.surecookie-styles .ml-0 {
   margin-left: 0px;
+}.surecookie-styles .ml-0\.5 {
+  margin-left: 0.125rem;
 }.surecookie-styles .ml-1 {
   margin-left: 0.25rem;
 }.surecookie-styles .ml-10 {
@@ -1082,28 +1088,34 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   width: 100%;
 }.surecookie-styles .w-px {
   width: 1px;
+}.surecookie-styles .min-w-0 {
+  min-width: 0px;
 }.surecookie-styles .min-w-10 {
   min-width: 2.5rem;
 }.surecookie-styles .min-w-12 {
   min-width: 3rem;
+}.surecookie-styles .min-w-52 {
+  min-width: 13rem;
 }.surecookie-styles .min-w-6 {
   min-width: 1.5rem;
 }.surecookie-styles .min-w-8 {
   min-width: 2rem;
 }.surecookie-styles .min-w-80 {
   min-width: 20rem;
-}.surecookie-styles .min-w-\[160px\] {
-  min-width: 160px;
 }.surecookie-styles .min-w-\[180px\] {
   min-width: 180px;
 }.surecookie-styles .min-w-\[8rem\] {
   min-width: 8rem;
+}.surecookie-styles .min-w-\[92px\] {
+  min-width: 92px;
 }.surecookie-styles .min-w-fit {
   min-width: fit-content;
 }.surecookie-styles .min-w-full {
   min-width: 100%;
 }.surecookie-styles .max-w-120 {
   max-width: 30rem;
+}.surecookie-styles .max-w-28 {
+  max-width: 7rem;
 }.surecookie-styles .max-w-2xl {
   max-width: 42rem;
 }.surecookie-styles .max-w-32 {
@@ -1118,6 +1130,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   max-width: 130px;
 }.surecookie-styles .max-w-\[160px\] {
   max-width: 160px;
+}.surecookie-styles .max-w-\[24\.75rem\] {
+  max-width: 24.75rem;
 }.surecookie-styles .max-w-\[42rem\] {
   max-width: 42rem;
 }.surecookie-styles .max-w-\[768px\] {
@@ -1219,6 +1233,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   cursor: not-allowed;
 }.surecookie-styles .cursor-pointer {
   cursor: pointer;
+}.surecookie-styles .select-none {
+  -webkit-user-select: none;
+          user-select: none;
 }.surecookie-styles .resize {
   resize: both;
 }.surecookie-styles .list-inside {
@@ -1373,6 +1390,10 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   --tw-space-x-reverse: 0;
   margin-right: calc(0.25rem * var(--tw-space-x-reverse));
   margin-left: calc(0.25rem * calc(1 - var(--tw-space-x-reverse)));
+}.surecookie-styles .space-y-0 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0px * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0px * var(--tw-space-y-reverse));
 }.surecookie-styles .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) {
   --tw-space-y-reverse: 0;
   margin-top: calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));
@@ -1457,6 +1478,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.surecookie-styles .truncate {
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}.surecookie-styles .whitespace-nowrap {
   white-space: nowrap;
 }.surecookie-styles .whitespace-pre-wrap {
   white-space: pre-wrap;
@@ -1635,6 +1658,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   border-color: rgb(189 193 199 / var(--tw-border-opacity, 1));
 }.surecookie-styles .border-transparent {
   border-color: transparent;
+}.surecookie-styles .bg-\[\#F0F7EB\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(240 247 235 / var(--tw-bg-opacity, 1));
 }.surecookie-styles .bg-alert-background-danger {
   --tw-bg-opacity: 1;
   background-color: rgb(254 242 242 / var(--tw-bg-opacity, 1));
@@ -1914,6 +1940,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.surecookie-styles .py-6 {
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
+}.surecookie-styles .py-8 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
 }.surecookie-styles .pb-1 {
   padding-bottom: 0.25rem;
 }.surecookie-styles .pb-16 {
@@ -2016,6 +2045,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   font-weight: 400;
 }.surecookie-styles .font-semibold {
   font-weight: 600;
+}.surecookie-styles .uppercase {
+  text-transform: uppercase;
 }.surecookie-styles .capitalize {
   text-transform: capitalize;
 }.surecookie-styles .italic {
@@ -2040,11 +2071,16 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   line-height: 1.43;
 }.surecookie-styles .leading-none {
   line-height: 1;
+}.surecookie-styles .leading-tight {
+  line-height: 1.25;
 }.surecookie-styles .tracking-2 {
   letter-spacing: 0.125em;
 }.surecookie-styles .\!text-link-primary {
   --tw-text-opacity: 1 !important;
   color: rgb(37 99 235 / var(--tw-text-opacity, 1)) !important;
+}.surecookie-styles .text-amber-500 {
+  --tw-text-opacity: 1;
+  color: rgb(245 158 11 / var(--tw-text-opacity, 1));
 }.surecookie-styles .text-background-primary {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
@@ -2129,6 +2165,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.surecookie-styles .text-icon-disabled {
   --tw-text-opacity: 1;
   color: rgb(189 193 199 / var(--tw-text-opacity, 1));
+}.surecookie-styles .text-icon-interactive {
+  --tw-text-opacity: 1;
+  color: rgb(37 99 235 / var(--tw-text-opacity, 1));
 }.surecookie-styles .text-icon-inverse {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
@@ -2431,7 +2470,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   grid-area: 1/1/2/3;
 }.surecookie-styles .\[word-break\:break-word\] {
   word-break: break-word;
-}.surecookie-styles,#surecookie-admin-root,#surecookie-public-root{font-family:Figtree,sans-serif}.surecookie-styles *,.surecookie-styles *::before,.surecookie-styles *::after,#surecookie-admin-root *,#surecookie-admin-root *::before,#surecookie-admin-root *::after,#surecookie-public-root *,#surecookie-public-root *::before,#surecookie-public-root *::after{font-family:Figtree,sans-serif !important}.surecookie-styles *,.surecookie-styles *::before,.surecookie-styles *::after{box-sizing:border-box}.surecookie-styles ::-webkit-scrollbar{width:6px}.surecookie-styles ::-webkit-scrollbar-track{background:#f1f1f1}.surecookie-styles ::-webkit-scrollbar-thumb{background:#c1c1c1;border-radius:3px}.surecookie-styles ::-webkit-scrollbar-thumb:hover{background:#a8a8a8}.surecookie-styles div.recharts-tooltip-wrapper>div{min-width:10rem;display:flex}.surecookie-styles div.recharts-tooltip-wrapper span{white-space:nowrap}.surecookie-styles div.recharts-tooltip-wrapper div:has(span){gap:.5rem !important}#wpcontent .notice{display:none}.surecookie-styles .CodeMirror-wrap .CodeMirror-scroll{width:100%;overflow:auto !important}.surecookie-styles .CodeMirror-wrap .CodeMirror-sizer{border-right:unset}.surecookie-styles .CodeMirror-wrap span.CodeMirror-matchingbracket{color:#ffc200}.surecookie-styles .CodeMirror-wrap .CodeMirror-vscrollbar{overflow-y:hidden}.surecookie-styles .CodeMirror-placeholder{color:#999 !important;opacity:.6 !important;font-style:normal !important}.surecookie-styles .CodeMirror-focused .CodeMirror-placeholder{display:none !important}.surecookie-styles .CodeMirror{color:#111827 !important}.surecookie-styles .CodeMirror span[class^=cm-]{color:revert !important}.surecookie-styles .wp-admin select{height:auto}.surecookie-styles .submenu-item:not(.active-submenu-item) svg{color:#94a3b8}.surecookie-styles .active-submenu-item svg{color:#377a00 !important}#wpcontent:has(#surecookie-admin-root){padding-left:0}#wpbody-content:has(#surecookie-admin-root){padding-bottom:0}#wpbody-content:has(#surecookie-admin-root) .wrap{margin:0;padding:0}#wpfooter{display:none}#surecookie-admin-root *{box-sizing:border-box;font-family:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif}.surecookie-preview-banner{position:fixed;display:block;visibility:visible;opacity:1;pointer-events:auto}.surecookie-preview-banner[data-preview=true]{box-sizing:border-box;border-top-right-radius:0}.surecookie-preview-banner.surecookie-banner-position-top{top:32px}.surecookie-preview-banner.surecookie-banner-position-top,.surecookie-preview-banner.surecookie-banner-position-bottom,.surecookie-preview-banner.surecookie-banner-position-box-base,.surecookie-preview-banner.surecookie-banner-position-bottom-center,.surecookie-preview-banner.surecookie-banner-position-middle,.surecookie-preview-banner.surecookie-banner-position-popup{z-index:99999}.surecookie-styles .file\:border-0::file-selector-button {
+}.surecookie-styles,#surecookie-admin-root,#surecookie-public-root{font-family:Figtree,sans-serif}.surecookie-styles *,.surecookie-styles *::before,.surecookie-styles *::after,#surecookie-admin-root *,#surecookie-admin-root *::before,#surecookie-admin-root *::after,#surecookie-public-root *,#surecookie-public-root *::before,#surecookie-public-root *::after{font-family:Figtree,sans-serif !important}.surecookie-styles *,.surecookie-styles *::before,.surecookie-styles *::after{box-sizing:border-box}.surecookie-styles ::-webkit-scrollbar{width:6px}.surecookie-styles ::-webkit-scrollbar-track{background:#f1f1f1}.surecookie-styles ::-webkit-scrollbar-thumb{background:#c1c1c1;border-radius:3px}.surecookie-styles ::-webkit-scrollbar-thumb:hover{background:#a8a8a8}.surecookie-styles div.recharts-tooltip-wrapper>div{min-width:10rem;display:flex}.surecookie-styles div.recharts-tooltip-wrapper span{white-space:nowrap}.surecookie-styles div.recharts-tooltip-wrapper div:has(span){gap:.5rem !important}#wpcontent .notice{display:none}.surecookie-styles .CodeMirror-wrap .CodeMirror-scroll{width:100%;overflow:auto !important}.surecookie-styles .CodeMirror-wrap .CodeMirror-sizer{border-right:unset}.surecookie-styles .CodeMirror-wrap span.CodeMirror-matchingbracket{color:#ffc200}.surecookie-styles .CodeMirror-wrap .CodeMirror-vscrollbar{overflow-y:hidden}.surecookie-styles .CodeMirror-placeholder{color:#999 !important;opacity:.6 !important;font-style:normal !important}.surecookie-styles .CodeMirror-focused .CodeMirror-placeholder{display:none !important}.surecookie-styles .CodeMirror{color:#111827 !important}.surecookie-styles .CodeMirror span[class^=cm-]{color:revert !important}.surecookie-styles .wp-admin select{height:auto}.surecookie-styles .submenu-item:not(.active-submenu-item) svg{color:#94a3b8}.surecookie-styles .active-submenu-item svg{color:#377a00 !important}#wpcontent:has(#surecookie-admin-root){padding-left:0}#wpbody-content:has(#surecookie-admin-root){padding-bottom:0}#wpbody-content:has(#surecookie-admin-root) .wrap{margin:0;padding:0}#wpfooter{display:none}#surecookie-admin-root *{box-sizing:border-box;font-family:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif}.surecookie-preview-banner{position:fixed;display:block;visibility:visible;opacity:1;pointer-events:auto}.surecookie-preview-banner[data-preview=true]{box-sizing:border-box;border-top-right-radius:0}.surecookie-preview-banner.surecookie-banner-position-top{top:32px}.surecookie-preview-banner.surecookie-banner-position-top,.surecookie-preview-banner.surecookie-banner-position-bottom,.surecookie-preview-banner.surecookie-banner-position-box-base,.surecookie-preview-banner.surecookie-banner-position-bottom-center,.surecookie-preview-banner.surecookie-banner-position-middle,.surecookie-preview-banner.surecookie-banner-position-popup{z-index:99999}.surecookie-preview-root-container .surecookie-accept-btn,.surecookie-preview-root-container .surecookie-accept-all-btn,.surecookie-preview-root-container .surecookie-decline-btn{background-color:var(--surecookie-banner-primary-color, #2563eb);color:#fff}.surecookie-preview-root-container .surecookie-accept-btn:hover,.surecookie-preview-root-container .surecookie-accept-all-btn:hover,.surecookie-preview-root-container .surecookie-decline-btn:hover,.surecookie-preview-root-container .surecookie-btn-primary:hover{background-color:var(--surecookie-banner-primary-hover-color, #1d4ed8);border-color:var(--surecookie-banner-primary-hover-color, #1d4ed8)}.surecookie-preview-root-container .surecookie-preferences-btn{background-color:rgba(0,0,0,0)}.surecookie-preview-root-container .surecookie-preferences-btn:hover{opacity:.8}.surecookie-styles .file\:border-0::file-selector-button {
   border-width: 0px;
 }.surecookie-styles .file\:bg-transparent::file-selector-button {
   background-color: transparent;
@@ -2545,6 +2584,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   border-top-right-radius: 0.25rem;
 }.surecookie-styles .last\:border-0:last-child {
   border-width: 0px;
+}.surecookie-styles .last\:border-b-0:last-child {
+  border-bottom-width: 0px;
 }.surecookie-styles .checked\:border-border-interactive:checked {
   --tw-border-opacity: 1;
   border-color: rgb(55 122 0 / var(--tw-border-opacity, 1));
@@ -2641,6 +2682,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   background-color: rgb(254 249 195 / var(--tw-bg-opacity, 1));
 }.surecookie-styles .hover\:bg-black\/10:hover {
   background-color: rgb(0 0 0 / 0.1);
+}.surecookie-styles .hover\:bg-black\/5:hover {
+  background-color: rgb(0 0 0 / 0.05);
 }.surecookie-styles .hover\:bg-button-danger-hover:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(185 28 28 / var(--tw-bg-opacity, 1));
@@ -2696,6 +2739,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.surecookie-styles .hover\:text-link-primary-hover:hover {
   --tw-text-opacity: 1;
   color: rgb(29 78 216 / var(--tw-text-opacity, 1));
+}.surecookie-styles .hover\:text-red-600:hover {
+  --tw-text-opacity: 1;
+  color: rgb(220 38 38 / var(--tw-text-opacity, 1));
 }.surecookie-styles .hover\:text-text-disabled:hover {
   --tw-text-opacity: 1;
   color: rgb(189 193 199 / var(--tw-text-opacity, 1));
@@ -2705,6 +2751,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.surecookie-styles .hover\:text-text-primary:hover {
   --tw-text-opacity: 1;
   color: rgb(17 24 39 / var(--tw-text-opacity, 1));
+}.surecookie-styles .hover\:text-text-secondary:hover {
+  --tw-text-opacity: 1;
+  color: rgb(75 85 99 / var(--tw-text-opacity, 1));
 }.surecookie-styles .hover\:text-white:hover {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
@@ -2988,8 +3037,12 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     display: inline;
   }
 
-  .surecookie-styles .sm\:w-64 {
-    width: 16rem;
+  .surecookie-styles .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .surecookie-styles .sm\:gap-3 {
+    gap: 0.75rem;
   }
 }@media (min-width: 768px) {
 
@@ -3985,6 +4038,12 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   right: 0px;
 }.surecookie-styles .group\/switch:hover .rtl\:group-hover\/switch\:right-0\.5:where([dir="rtl"], [dir="rtl"] *) {
   right: 0.125rem;
+}@media (prefers-color-scheme: dark) {
+
+  .surecookie-styles .dark\:bg-gray-700 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(55 65 81 / var(--tw-bg-opacity, 1));
+  }
 }.surecookie-styles .\[\&\:hover\:has\(\:disabled\)\]\:outline-field-border-disabled:hover:has(:disabled) {
   outline-color: #F3F4F6;
 }.surecookie-styles .\[\&\:hover\:not\(\:focus\)\:not\(\:disabled\)\]\:outline-border-strong:hover:not(:focus):not(:disabled) {
@@ -4034,6 +4093,10 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.surecookie-styles .\[\&\>\*\]\:text-support-error>* {
   --tw-text-opacity: 1;
   color: rgb(220 38 38 / var(--tw-text-opacity, 1));
+}.surecookie-styles .\[\&\>a\]\:p-0\.5>a {
+  padding: 0.125rem;
+}.surecookie-styles .\[\&\>a\]\:pl-0>a {
+  padding-left: 0px;
 }.surecookie-styles .\[\&\>div\]\:m-0>div {
   margin: 0px;
 }.surecookie-styles .\[\&\>div\]\:\!h-28>div {
@@ -4060,6 +4123,10 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   display: flex;
 }.surecookie-styles .\[\&\>span\]\:items-center>span {
   align-items: center;
+}.surecookie-styles .\[\&\>span\]\:justify-center>span {
+  justify-content: center;
+}.surecookie-styles .\[\&\>span\]\:gap-2>span {
+  gap: 0.5rem;
 }.surecookie-styles .\[\&\>svg\]\:m-1>svg {
   margin: 0.25rem;
 }.surecookie-styles .\[\&\>svg\]\:m-1\.5>svg {
@@ -4141,6 +4208,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   line-height: 1rem;
 }.surecookie-styles .\[\&_\.pointer-events-none\]\:font-normal .pointer-events-none {
   font-weight: 400;
+}.surecookie-styles .\[\&_\.surecookie-submenu-icon\]\:text-\[\#377A00\] .surecookie-submenu-icon {
+  --tw-text-opacity: 1;
+  color: rgb(55 122 0 / var(--tw-text-opacity, 1));
 }.surecookie-styles .\[\&_div\]\:font-normal div {
   font-weight: 400;
 }.surecookie-styles .\[\&_div\]\:text-text-primary div {

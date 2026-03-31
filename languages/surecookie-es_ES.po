@@ -24,309 +24,275 @@ msgstr "SureCookie"
 msgid "https://surecookie.com"
 msgstr "https://surecookie.com"
 
-#. Description of the plugin
-#: surecookie.php
-msgid "Smarter Cookie Consent solution for WordPress."
-msgstr "Solución de consentimiento de cookies más inteligente para WordPress."
-
 #. Author URI of the plugin
 #: surecookie.php
 msgid "https://surecookie.com/"
 msgstr "https://surecookie.com/"
 
-#: admin/menu.php:86
-#: admin/onboarding.php:74
+#: admin/onboarding.php:75
 msgid "You do not have sufficient permissions to access this page."
 msgstr "No tienes permisos suficientes para acceder a esta página."
 
-#: admin/menu.php:217
+#: admin/menu.php:174
 msgid "Setup Wizard"
 msgstr "Asistente de configuración"
 
-#: admin/menu.php:222
+#: admin/menu.php:179
 #: build/admin.js:1
 msgid "Settings"
 msgstr "Configuraciones"
 
-#: admin/product-promotion.php:98
+#: admin/product-promotion.php:104
 msgid "Grow traffic of your website with SureRank — a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity."
 msgstr "Haz crecer el tráfico de tu sitio web con SureRank — un plugin ligero de herramientas SEO para usuarios de WordPress que desean mejores posiciones sin complicaciones."
 
-#: admin/product-promotion.php:104
+#: admin/product-promotion.php:110
 msgid "A simple yet powerful way to create modern forms for your website."
 msgstr "Una forma sencilla pero potente de crear formularios modernos para tu sitio web."
 
-#: admin/product-promotion.php:110
+#: admin/product-promotion.php:116
 msgid "WordPress emails often go missing or land in spam because web hosts aren’t built for reliable delivery. SureMail fixes this by connecting to trusted SMTP services, so your emails reach inboxes—no more lost messages or frustrated customers."
 msgstr "Los correos electrónicos de WordPress a menudo se pierden o terminan en spam porque los anfitriones web no están diseñados para entregas confiables. SureMail soluciona esto conectándose a servicios SMTP confiables, para que tus correos lleguen a las bandejas de entrada—ya no más mensajes perdidos o clientes frustrados."
 
-#: admin/product-promotion.php:116
+#: admin/product-promotion.php:122
 msgid "The Spectra extends the Gutenberg functionality with several unique and feature-rich blocks that help build websites faster."
 msgstr "Spectra amplía la funcionalidad de Gutenberg con varios bloques únicos y llenos de funciones que ayudan a construir sitios web más rápido."
 
-#: inc/api/base.php:59
-msgid "You do not have permission to perform this action."
-msgstr "No tienes permiso para realizar esta acción."
-
-#: inc/api/base.php:71
-msgid "Nonce is missing."
-msgstr "Falta el nonce."
-
-#: inc/api/base.php:80
-msgid "Nonce is invalid."
-msgstr "El nonce no es válido."
-
-#: inc/api/consent-logs.php:212
+#: inc/api/consent-logs.php:281
 msgid "Consent logs retrieved successfully."
 msgstr "Registros de consentimiento recuperados con éxito."
 
-#: inc/api/consent-logs.php:244
+#: inc/api/consent-logs.php:313
 msgid "Consent processed successfully (logging disabled)"
 msgstr "Consentimiento procesado con éxito (registro desactivado)"
 
-#: inc/api/consent-logs.php:260
+#: inc/api/consent-logs.php:346
 msgid "Preferences should not be empty."
 msgstr "Las preferencias no deben estar vacías."
 
-#: inc/api/consent-logs.php:286
+#: inc/api/consent-logs.php:387
 msgid "Consent saved successfully."
 msgstr "Consentimiento guardado con éxito."
 
-#: inc/api/consent-logs.php:294
+#: inc/api/consent-logs.php:398
 msgid "Failed to save consent."
 msgstr "Error al guardar el consentimiento."
 
-#: inc/api/consent-logs.php:311
-#: inc/api/consent-logs.php:427
+#: inc/api/consent-logs.php:416
+#: inc/api/consent-logs.php:548
 msgid "Invalid log ID"
 msgstr "ID de registro no válido"
 
-#: inc/api/consent-logs.php:321
+#: inc/api/consent-logs.php:428
 msgid "Log not found."
 msgstr "Registro no encontrado."
 
-#: inc/api/consent-logs.php:329
-#: inc/api/consent-logs.php:364
+#: inc/api/consent-logs.php:457
+#: inc/api/consent-logs.php:482
 msgid "Log details retrieved successfully."
 msgstr "Detalles del registro recuperados con éxito."
 
-#: inc/api/consent-logs.php:386
+#: inc/api/consent-logs.php:504
 msgid "Invalid log IDs"
 msgstr "IDs de registros no válidos"
 
 #. translators: %d: number of logs deleted
-#: inc/api/consent-logs.php:407
+#: inc/api/consent-logs.php:526
 #, php-format
 msgid "%d log(s) deleted successfully."
 msgstr "%d registro(s) eliminado(s) con éxito."
 
-#: inc/api/consent-logs.php:417
-#: inc/api/consent-logs.php:471
+#: inc/api/consent-logs.php:537
+#: inc/api/consent-logs.php:595
 msgid "Failed to delete logs."
 msgstr "Error al eliminar registros."
 
-#: inc/api/consent-logs.php:437
+#: inc/api/consent-logs.php:559
 msgid "Log deleted successfully."
 msgstr "Registro eliminado con éxito."
 
-#: inc/api/consent-logs.php:445
+#: inc/api/consent-logs.php:568
 msgid "Failed to delete log."
 msgstr "Error al eliminar el registro."
 
-#: inc/api/consent-logs.php:463
+#: inc/api/consent-logs.php:586
 msgid "All logs deleted successfully."
 msgstr "Todos los registros eliminados con éxito."
 
-#: inc/api/cookie-categories.php:158
+#: inc/services/cookie-category-service.php:45
 msgid "Cookie categories retrieved successfully."
 msgstr "Categorías de cookies recuperadas con éxito."
 
-#: inc/api/cookie-categories.php:181
+#: inc/services/cookie-category-service.php:66
 msgid "Category name is required."
 msgstr "Se requiere el nombre de la categoría."
 
-#: inc/api/cookie-categories.php:192
+#: inc/services/cookie-category-service.php:77
 msgid "A category with this name already exists."
 msgstr "Ya existe una categoría con este nombre."
 
-#: inc/api/cookie-categories.php:210
+#: inc/services/cookie-category-service.php:94
 msgid "Category created successfully."
 msgstr "Categoría creada con éxito."
 
-#: inc/api/cookie-categories.php:217
+#: inc/api/cookie-categories.php:176
 msgid "Failed to create category: "
 msgstr "Error al crear la categoría:"
 
-#: inc/api/cookie-categories.php:237
-#: inc/api/cookie-categories.php:312
+#: inc/services/cookie-category-service.php:115
+#: inc/services/cookie-category-service.php:181
 msgid "Category ID is required."
 msgstr "Se requiere el ID de la categoría."
 
-#: inc/api/cookie-categories.php:248
-#: inc/api/cookie-categories.php:333
+#: inc/services/cookie-category-service.php:125
+#: inc/services/cookie-category-service.php:200
 msgid "Category not found."
 msgstr "Categoría no encontrada."
 
-#: inc/api/cookie-categories.php:284
+#: inc/services/cookie-category-service.php:158
 msgid "Category updated successfully."
 msgstr "Categoría actualizada con éxito."
 
-#: inc/api/cookie-categories.php:291
+#: inc/api/cookie-categories.php:199
 msgid "Failed to update category: "
 msgstr "Error al actualizar la categoría:"
 
-#: inc/api/cookie-categories.php:322
+#: inc/services/cookie-category-service.php:190
 msgid "Default categories cannot be deleted."
 msgstr "Las categorías predeterminadas no se pueden eliminar."
 
-#: inc/api/cookie-categories.php:373
+#: inc/services/cookie-category-service.php:239
 msgid "Category deleted successfully."
 msgstr "Categoría eliminada con éxito."
 
-#: inc/api/cookie-categories.php:381
+#: inc/api/cookie-categories.php:224
 msgid "Failed to delete category: "
 msgstr "Error al eliminar la categoría:"
 
-#: inc/api/cookies.php:237
-#: inc/api/cookies.php:534
+#: inc/services/cookie-service.php:52
+#: inc/services/cookie-service.php:333
 msgid "No scanned cookies found."
 msgstr "No se encontraron cookies escaneadas."
 
-#: inc/api/cookies.php:262
+#: inc/services/cookie-service.php:76
 msgid "Scanned cookies retrieved successfully."
 msgstr "Cookies escaneadas recuperadas con éxito."
 
-#: inc/api/cookies.php:281
+#: inc/services/cookie-service.php:93
 msgid "Custom cookies retrieved successfully."
 msgstr "Cookies personalizadas recuperadas con éxito."
 
-#: inc/api/cookies.php:309
-#: inc/api/cookies.php:506
+#: inc/services/cookie-service.php:121
+#: inc/services/cookie-service.php:301
 msgid "Cookie name is required."
 msgstr "Se requiere el nombre de la cookie."
 
-#: inc/api/cookies.php:315
+#: inc/services/cookie-service.php:128
 msgid "Cookie category is required."
 msgstr "Se requiere la categoría de la cookie."
 
-#: inc/api/cookies.php:326
+#: inc/services/cookie-service.php:139
 msgid "A cookie with this name already exists."
 msgstr "Ya existe una cookie con este nombre."
 
-#: inc/api/cookies.php:359
+#: inc/services/cookie-service.php:171
 msgid "Custom cookie created successfully."
 msgstr "Cookie personalizada creada con éxito."
 
-#: inc/api/cookies.php:366
+#: inc/api/cookies.php:265
 msgid "Failed to create custom cookie: "
 msgstr "Error al crear la cookie personalizada:"
 
-#: inc/api/cookies.php:385
-#: inc/api/cookies.php:460
+#: inc/services/cookie-service.php:190
+#: inc/services/cookie-service.php:260
 msgid "Cookie ID is required."
 msgstr "Se requiere el ID de la cookie."
 
-#: inc/api/cookies.php:393
-#: inc/api/cookies.php:468
+#: inc/services/cookie-service.php:199
+#: inc/services/cookie-service.php:269
 msgid "Cookie not found."
 msgstr "Cookie no encontrada."
 
-#: inc/api/cookies.php:436
+#: inc/services/cookie-service.php:242
 msgid "Custom cookie updated successfully."
 msgstr "Cookie personalizada actualizada con éxito."
 
-#: inc/api/cookies.php:442
+#: inc/api/cookies.php:287
 msgid "Failed to update custom cookie: "
 msgstr "Error al actualizar la cookie personalizada:"
 
-#: inc/api/cookies.php:478
+#: inc/services/cookie-service.php:279
 msgid "Custom cookie deleted successfully."
 msgstr "Cookie personalizada eliminada con éxito."
 
-#: inc/api/cookies.php:483
+#: inc/api/cookies.php:308
 msgid "Failed to delete custom cookie: "
 msgstr "Error al eliminar la cookie personalizada:"
 
-#: inc/api/cookies.php:512
+#: inc/services/cookie-service.php:308
 msgid "Current category is required."
 msgstr "Se requiere la categoría actual."
 
-#: inc/api/cookies.php:518
+#: inc/services/cookie-service.php:315
 msgid "New category is required."
 msgstr "Se requiere la nueva categoría."
 
-#: inc/api/cookies.php:525
+#: inc/services/cookie-service.php:323
 msgid "Cookie is already in the selected category."
 msgstr "La cookie ya está en la categoría seleccionada."
 
-#: inc/api/cookies.php:541
+#: inc/services/cookie-service.php:341
 msgid "Current category not found in scanned cookies."
 msgstr "No se encontró la categoría actual en las cookies escaneadas."
 
-#: inc/api/cookies.php:559
+#: inc/services/cookie-service.php:360
 msgid "Cookie not found in the specified category."
 msgstr "No se encontró la cookie en la categoría especificada."
 
-#: inc/api/cookies.php:579
+#: inc/services/cookie-service.php:380
 msgid "Cookie category updated successfully."
 msgstr "Categoría de cookies actualizada con éxito."
 
-#: inc/api/cookies.php:587
+#: inc/api/cookies.php:334
 msgid "Failed to update cookie category: "
 msgstr "Error al actualizar la categoría de cookies:"
 
-#: inc/api/geolocation.php:101
-msgid "Invalid IP address"
-msgstr "Dirección IP inválida"
-
-#: inc/api/geolocation.php:143
-msgid "Country code not found for IP address"
-msgstr "No se encontró el código de país para la dirección IP"
-
-#: inc/api/onboarding.php:131
+#: inc/api/onboarding.php:134
 msgid "Onboarding data saved successfully."
 msgstr "Datos de incorporación guardados con éxito."
 
-#: inc/api/onboarding.php:149
+#: inc/api/onboarding.php:152
 msgid "Onboarding is already marked as complete."
 msgstr "La incorporación ya está marcada como completa."
 
-#: inc/api/onboarding.php:158
+#: inc/api/onboarding.php:162
 msgid "Onboarding marked as complete."
 msgstr "Incorporación marcada como completa."
 
-#: inc/api/plugin.php:137
-msgid "You do not have permission to deactivate plugins."
-msgstr "No tienes permiso para desactivar plugins."
-
-#: inc/api/plugin.php:141
-#: inc/api/plugin.php:188
+#: inc/api/plugin.php:158
+#: inc/api/plugin.php:191
 msgid "Plugin not found."
 msgstr "Plugin no encontrado."
 
-#: inc/api/plugin.php:151
+#: inc/api/plugin.php:201
 msgid "Plugin is already inactive."
 msgstr "El plugin ya está inactivo."
 
-#: inc/api/plugin.php:156
-#: build/admin.js:13
+#: inc/api/plugin.php:206
+#: build/admin.js:24
 msgid "Plugin deactivated successfully."
 msgstr "Plugin desactivado con éxito."
 
-#: inc/api/plugin.php:170
+#: inc/api/plugin.php:121
 msgid "Promotional plugins data retrieved."
 msgstr "Datos de plugins promocionales recuperados."
 
-#: inc/api/plugin.php:185
-msgid "You do not have permission to activate plugins."
-msgstr "No tienes permiso para activar plugins."
-
-#: inc/api/plugin.php:202
+#: inc/api/plugin.php:172
 #: build/admin.js:1
 msgid "Plugin activated successfully."
 msgstr "Plugin activado con éxito."
 
-#: inc/api/plugin.php:268
+#: inc/api/plugin.php:259
 msgid "Conflicting plugins retrieved."
 msgstr "Plugins en conflicto recuperados."
 
@@ -334,124 +300,49 @@ msgstr "Plugins en conflicto recuperados."
 msgid "Scanned history retrieved successfully."
 msgstr "Historial escaneado recuperado con éxito."
 
-#: inc/api/settings.php:111
+#: inc/api/settings.php:118
 msgid "No data found"
 msgstr "No se encontraron datos"
 
-#: inc/api/settings.php:128
+#: inc/api/settings.php:135
 msgid "Settings updated"
 msgstr "Configuraciones actualizadas"
 
-#: inc/functions/get.php:56
+#: inc/functions/get.php:66
 msgid "Essential Cookies"
 msgstr "Cookies esenciales"
 
-#: inc/functions/get.php:57
-msgid "Required for core website functionality."
-msgstr "Necesarias para la funcionalidad principal del sitio web."
-
-#: inc/functions/get.php:62
+#: inc/functions/get.php:72
 msgid "Functional Cookies"
 msgstr "Cookies funcionales"
 
-#: inc/functions/get.php:63
-msgid "Provide enhanced functionality and personalization."
-msgstr "Proporcionan funcionalidad mejorada y personalización."
-
-#: inc/functions/get.php:68
+#: inc/functions/get.php:78
 msgid "Analytics Cookies"
 msgstr "Cookies de análisis"
 
-#: inc/functions/get.php:69
-msgid "Allow us to count visits and traffic sources so we can measure."
-msgstr "Nos permiten contar visitas y fuentes de tráfico para medir."
-
-#: inc/functions/get.php:74
+#: inc/functions/get.php:84
 msgid "Marketing Cookies"
 msgstr "Cookies de marketing"
 
-#: inc/functions/get.php:75
-msgid "These cookies may be set by our advertising partners."
-msgstr "Estas cookies pueden ser establecidas por nuestros socios publicitarios."
-
-#: inc/functions/get.php:80
+#: inc/functions/get.php:90
 msgid "Uncategorized Cookies"
 msgstr "Cookies no categorizadas"
 
-#: inc/functions/get.php:81
-msgid "Cookies that do not fit into the other categories."
-msgstr "Cookies que no encajan en las otras categorías."
-
-#: inc/modules/laws/base.php:84
-msgid "GDPR Compliance"
-msgstr "Cumplimiento GDPR"
-
-#: inc/modules/laws/base.php:85
-msgid "Configure GDPR compliance settings"
-msgstr "Configurar ajustes de cumplimiento GDPR"
-
-#: inc/modules/laws/base.php:86
-#: inc/modules/laws/base.php:115
-#: inc/utils/options.php:48
-#: build/admin.js:1
-#: build/public.js:1
+#: build/public.js:4
 msgid "This website uses cookies to enhance your browsing experience, personalize content, provide social media features, and analyze our traffic. You can review and manage your cookie settings at any time, or accept all cookies to proceed."
 msgstr "Este sitio web usa cookies para mejorar su experiencia de navegación, personalizar contenido, ofrecer funciones de redes sociales y analizar nuestro tráfico. Puede revisar y gestionar sus configuraciones de cookies en cualquier momento, o aceptar todas las cookies para continuar."
 
-#: inc/modules/laws/base.php:91
-#: inc/modules/laws/base.php:120
-#: inc/utils/options.php:62
-#: build/admin.js:1
-#: build/admin.js:13
-msgid "Only Necessary"
-msgstr "Solo Necesarias"
-
-#: inc/modules/laws/base.php:92
-#: inc/modules/laws/base.php:121
 #: inc/utils/options.php:71
 #: build/admin.js:1
-#: build/admin.js:13
-#: build/public.js:1
+#: build/admin.js:18
+#: build/public.js:4
 msgid "Accept All"
 msgstr "Aceptar Todo"
 
-#: inc/modules/laws/base.php:93
-#: inc/modules/laws/base.php:122
 #: inc/utils/options.php:75
 #: build/admin.js:1
-#: build/admin.js:13
 msgid "Decline"
 msgstr "Rechazar"
-
-#: inc/modules/laws/base.php:99
-msgid "CCPA Compliance"
-msgstr "Cumplimiento CCPA"
-
-#: inc/modules/laws/base.php:100
-msgid "Configure CCPA compliance settings"
-msgstr "Configurar ajustes de cumplimiento CCPA"
-
-#: inc/modules/laws/base.php:101
-msgid "In case of sale of your personal information, you may opt out by using the link."
-msgstr "En caso de venta de su información personal, puede optar por no participar usando el enlace."
-
-#: inc/modules/laws/base.php:106
-#: build/admin.js:13
-msgid "Accept"
-msgstr "Aceptar"
-
-#: inc/modules/laws/base.php:107
-#: build/admin.js:13
-msgid "Do Not Sell My Personal Information"
-msgstr "No Vender Mi Información Personal"
-
-#: inc/modules/laws/base.php:113
-msgid "LGPD Compliance"
-msgstr "Cumplimiento LGPD"
-
-#: inc/modules/laws/base.php:114
-msgid "Configure LGPD compliance settings"
-msgstr "Configurar ajustes de cumplimiento LGPD"
 
 #: inc/modules/nudges/api.php:69
 msgid "Invalid type provided."
@@ -468,12 +359,12 @@ msgid "\"%s\" has been disabled."
 msgstr "\"%s\" ha sido desactivado."
 
 #. translators: %s: Service name (e.g., YouTube, Google Maps)
-#: inc/modules/script-blocking/blocker.php:603
+#: inc/modules/script-blocking/blocker.php:613
 #, php-format
 msgid "This content is blocked because it requires %s cookies."
 msgstr "Este contenido está bloqueado porque requiere cookies %s."
 
-#: inc/modules/script-blocking/blocker.php:608
+#: inc/modules/script-blocking/blocker.php:618
 msgid "Accept & Load"
 msgstr "Aceptar y Cargar"
 
@@ -490,16 +381,16 @@ msgstr "No hay un escaneo activo para cancelar."
 msgid "A scan is already in progress. Please wait for it to complete."
 msgstr "Ya hay un escaneo en progreso. Por favor, espere a que finalice."
 
-#: inc/modules/site-scanner/api.php:200
+#: inc/modules/site-scanner/api.php:227
 msgid "Cookie scan has been initiated."
 msgstr "El escaneo de cookies ha sido iniciado."
 
-#: inc/modules/site-scanner/api.php:201
+#: inc/modules/site-scanner/api.php:228
 msgid "The scan is running. You will be notified when it completes."
 msgstr "El escaneo está en curso. Se le notificará cuando finalice."
 
 #. translators: %s: Error message
-#: inc/modules/site-scanner/api.php:209
+#: inc/modules/site-scanner/api.php:236
 #, php-format
 msgid "Failed to start site scanner: %s"
 msgstr "No se pudo iniciar el escáner del sitio: %s"
@@ -508,6 +399,7 @@ msgstr "No se pudo iniciar el escáner del sitio: %s"
 msgid "Starting site scan (triggered by user)."
 msgstr "Iniciando escaneo del sitio (activado por el usuario)."
 
+#: inc/modules/site-scanner/api.php:201
 #: inc/modules/site-scanner/cron.php:68
 #: inc/modules/site-scanner/saas-client.php:181
 msgid "No pages selected for scanning."
@@ -551,11 +443,11 @@ msgstr "Verificando progreso del escaneo…"
 msgid "No active scan."
 msgstr "No hay escaneo activo."
 
-#: inc/modules/site-scanner/cron.php:132
+#: inc/modules/site-scanner/cron.php:136
 msgid "Scan in progress..."
 msgstr "Escaneo en progreso..."
 
-#: inc/modules/site-scanner/cron.php:152
+#: inc/modules/site-scanner/cron.php:156
 msgid "Scan cancelled by user."
 msgstr "Escaneo cancelado por el usuario."
 
@@ -567,41 +459,41 @@ msgstr "Cada 1 Minuto (Polling de SureCookie)"
 msgid "Cookie scanning is not available for localhost or development sites. Please use a live domain."
 msgstr "El escaneo de cookies no está disponible para localhost o sitios en desarrollo. Por favor, use un dominio en vivo."
 
-#: inc/modules/site-scanner/saas-client.php:200
+#: inc/modules/site-scanner/saas-client.php:208
 msgid "Failed to encode scan request."
 msgstr "Error al codificar la solicitud de escaneo."
 
 #. translators: %s: Error message
-#: inc/modules/site-scanner/saas-client.php:219
+#: inc/modules/site-scanner/saas-client.php:227
 #, php-format
 msgid "Failed to start scan: %s"
 msgstr "Error al iniciar el escaneo: %s"
 
-#: inc/modules/site-scanner/saas-client.php:231
+#: inc/modules/site-scanner/saas-client.php:239
 msgid "Unknown error occurred."
 msgstr "Ocurrió un error desconocido."
 
-#: inc/modules/site-scanner/saas-client.php:271
+#: inc/modules/site-scanner/saas-client.php:289
 msgid "Scan has been started. You will be notified when it completes."
 msgstr "El escaneo ha sido iniciado. Se le notificará cuando finalice."
 
-#: inc/modules/site-scanner/saas-client.php:308
+#: inc/modules/site-scanner/saas-client.php:326
 msgid "Failed to check scan status."
 msgstr "Error al verificar el estado del escaneo."
 
-#: inc/modules/site-scanner/saas-client.php:369
+#: inc/modules/site-scanner/saas-client.php:409
 msgid "Failed to get scan group."
 msgstr "Error al obtener el grupo de escaneo."
 
-#: inc/modules/site-scanner/saas-client.php:458
+#: inc/modules/site-scanner/saas-client.php:498
 msgid "Scan timed out. Please try again."
 msgstr "El escaneo agotó el tiempo de espera. Por favor, intente nuevamente."
 
-#: inc/modules/site-scanner/saas-client.php:485
+#: inc/modules/site-scanner/saas-client.php:588
 msgid "Scan failed on server."
 msgstr "El escaneo falló en el servidor."
 
-#: inc/modules/site-scanner/saas-client.php:573
+#: inc/modules/site-scanner/saas-client.php:700
 msgid "Failed to fetch results."
 msgstr "Error al obtener los resultados."
 
@@ -609,21 +501,25 @@ msgstr "Error al obtener los resultados."
 msgid "Cookie Settings"
 msgstr "Configuración de Cookies"
 
-#: inc/utils/options.php:144
+#: inc/utils/options.php:136
 #: build/admin.js:1
-#: build/admin.js:13
 msgid "Preferences"
 msgstr "Preferencias"
 
 #: build/admin.js:1
+#: build/admin.js:2
+#: build/onboarding.js:1
 msgid "Accepted"
 msgstr "Aceptado"
 
 #: build/admin.js:1
+#: build/onboarding.js:1
 msgid "Partially Accepted"
 msgstr "Aceptado parcialmente"
 
 #: build/admin.js:1
+#: build/admin.js:2
+#: build/onboarding.js:1
 msgid "Declined"
 msgstr "Rechazado"
 
@@ -636,6 +532,9 @@ msgid "Failed to load cookie categories"
 msgstr "Error al cargar las categorías de cookies"
 
 #: build/admin.js:1
+#: build/admin.js:12
+#: build/admin.js:15
+#: build/admin.js:24
 msgid "Failed to load settings"
 msgstr "Error al cargar la configuración"
 
@@ -644,27 +543,18 @@ msgid "Failed to save settings"
 msgstr "Error al guardar la configuración"
 
 #: build/admin.js:1
-#: build/admin.js:10
+#: build/admin.js:12
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Never"
 msgstr "Nunca"
 
 #: build/admin.js:1
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "30 days"
 msgstr "30 días"
 
 #: build/admin.js:1
 #: build/onboarding.js:1
-#: build/public.js:1
-msgid "45 days"
-msgstr "45 días"
-
-#: build/admin.js:1
-#: build/onboarding.js:1
-#: build/public.js:1
 msgid "60 days"
 msgstr "60 días"
 
@@ -681,12 +571,13 @@ msgid "Cookie Manager"
 msgstr "Administrador de cookies"
 
 #: build/admin.js:1
-#: build/admin.js:13
+#: build/admin.js:23
+#: build/admin.js:24
 msgid "Cookie Scanner"
 msgstr "Escáner de cookies"
 
 #: build/admin.js:1
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "All Cookies"
 msgstr "Todas las cookies"
 
@@ -703,17 +594,12 @@ msgid "Layout"
 msgstr "Diseño"
 
 #: build/admin.js:1
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Custom CSS"
 msgstr "CSS personalizado"
 
 #: build/admin.js:1
-msgid "Geo Location"
-msgstr "Ubicación geográfica"
-
-#: build/admin.js:1
-#: build/admin.js:10
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "General Settings"
 msgstr "Configuración general"
 
@@ -722,23 +608,23 @@ msgid "Logs"
 msgstr "Registros"
 
 #: build/admin.js:1
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Consent Logs"
 msgstr "Registros de consentimiento"
 
 #: build/admin.js:1
-#: build/admin.js:13
 msgid "Cancel"
 msgstr "Cancelar"
 
 #: build/admin.js:1
-#: build/admin.js:10
+#: build/admin.js:2
+#: build/admin.js:3
+#: build/admin.js:12
 msgid "Delete"
 msgstr "Eliminar"
 
 #: build/admin.js:1
-#: build/admin.js:10
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Save"
 msgstr "Guardar"
 
@@ -816,46 +702,20 @@ msgid "Enable Cookie Banner Switch"
 msgstr "Habilitar interruptor de banner de cookies"
 
 #: build/admin.js:1
-msgid "Show cookie consent banner on frontend to comply with privacy regulations."
-msgstr "Mostrar banner de consentimiento de cookies en el frontend para cumplir con las regulaciones de privacidad."
-
-#: build/admin.js:1
 msgid "Enable Cookie Banner"
 msgstr "Habilitar banner de cookies"
-
-#: build/admin.js:1
-msgid "Message Heading (GDPR)"
-msgstr "Título del mensaje (GDPR)"
 
 #: build/admin.js:1
 msgid "Cookie Notice (optional)"
 msgstr "Aviso de cookies (opcional)"
 
 #: build/admin.js:1
-msgid "Message Description (GDPR)"
-msgstr "Descripción del mensaje (GDPR)"
-
-#: build/admin.js:1
-msgid "Default GDPR-compliant message is provided. You can customize it as needed."
-msgstr "Se proporciona un mensaje predeterminado compatible con GDPR. Puede personalizarlo según sea necesario."
-
-#: build/admin.js:1
 msgid "Enable Accept All Button"
 msgstr "Habilitar botón de Aceptar todo"
 
 #: build/admin.js:1
-msgid "Turn on the \"Accept All\" button to streamline user consent."
-msgstr "Activar el botón \"Aceptar todo\" para agilizar el consentimiento del usuario."
-
-#: build/admin.js:1
-#: build/admin.js:13
 msgid "Button Order"
 msgstr "Orden de botones"
-
-#: build/admin.js:1
-#: build/admin.js:13
-msgid "Drag and drop to reorder buttons"
-msgstr "Arrastrar y soltar para reordenar botones"
 
 #: build/admin.js:1
 msgid "Banner Layout"
@@ -934,6 +794,7 @@ msgid "Color Palette: <span></span>"
 msgstr "Paleta de colores: <span></span>"
 
 #: build/admin.js:1
+#: build/admin.js:2
 msgid "Default"
 msgstr "Predeterminado"
 
@@ -942,7 +803,8 @@ msgid "Consent Details"
 msgstr "Detalles del consentimiento"
 
 #: build/admin.js:1
-#: build/admin.js:10
+#: build/admin.js:12
+#: build/admin.js:24
 msgid "Unknown"
 msgstr "Desconocido"
 
@@ -951,7 +813,7 @@ msgid "No data available."
 msgstr "No hay datos disponibles."
 
 #: build/admin.js:1
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Actions"
 msgstr "Acciones"
 
@@ -960,14 +822,17 @@ msgid "Date & Time"
 msgstr "Fecha y hora"
 
 #: build/admin.js:1
+#: build/admin.js:2
 msgid "IP Address"
 msgstr "Dirección IP"
 
 #: build/admin.js:1
+#: build/admin.js:2
 msgid "Country"
 msgstr "País"
 
 #: build/admin.js:1
+#: build/admin.js:2
 msgid "Status"
 msgstr "Estado"
 
@@ -975,1012 +840,801 @@ msgstr "Estado"
 msgid "Download PDF"
 msgstr "Descargar PDF"
 
-#: build/admin.js:1
+#: build/admin.js:3
 msgid "Consent log is empty"
 msgstr "El registro de consentimiento está vacío"
 
-#: build/admin.js:1
+#: build/admin.js:3
 msgid "Your consent logs will be displayed here once users interact with the banner"
 msgstr "Sus registros de consentimiento se mostrarán aquí una vez que los usuarios interactúen con el banner"
 
-#: build/admin.js:1
+#: build/admin.js:3
 msgid "<span></span> Selected"
 msgstr "<span></span> Seleccionado"
 
-#: build/admin.js:1
+#: build/admin.js:3
 msgid "Deleting…"
 msgstr "Eliminando…"
 
-#: build/admin.js:1
+#: build/admin.js:3
 msgid "View All Logs"
 msgstr "Ver todos los registros"
 
-#: build/admin.js:1
+#: build/admin.js:3
 msgid "Consent Logging Disabled"
 msgstr "Registro de consentimiento desactivado"
 
-#: build/admin.js:1
+#: build/admin.js:3
 msgid "Enable consent logging to view analytics data and recent consent logs."
 msgstr "Habilite el registro de consentimiento para ver datos analíticos y registros recientes de consentimiento."
 
-#: build/admin.js:1
-#: build/admin.js:10
+#: build/admin.js:3
+#: build/admin.js:12
 msgid "Enable Consent Logging"
 msgstr "Habilitar registro de consentimiento"
 
-#: build/admin.js:1
+#: build/admin.js:3
 msgid "Consents"
 msgstr "Consentimientos"
 
-#: build/admin.js:1
+#: build/admin.js:3
 msgid "No Consents Yet"
 msgstr "Aún no hay consentimientos"
 
-#: build/admin.js:1
+#: build/admin.js:3
 msgid "Data will appear here once visitors interact with the cookie banner."
 msgstr "Los datos aparecerán aquí una vez que los visitantes interactúen con la barra de cookies."
 
 #. translators: %s: log/logs
-#: build/admin.js:4
+#: build/admin.js:6
 #, js-format
 msgid "Failed to delete consent %s"
 msgstr "Error al eliminar el consentimiento %s"
 
-#: build/admin.js:4
-#: build/admin.js:7
-#: build/admin.js:10
+#: build/admin.js:6
+#: build/admin.js:9
+#: build/admin.js:12
 msgid "log"
 msgid_plural "logs"
 msgstr[0] "registro"
 msgstr[1] ""
 
 #. translators: %s: log/logs
-#: build/admin.js:7
+#: build/admin.js:9
 #, js-format
 msgid "Successfully deleted consent %s"
 msgstr "Consentimiento eliminado con éxito %s"
 
-#: build/admin.js:7
+#: build/admin.js:9
 msgid "Failed to delete consent log"
 msgstr "Error al eliminar el registro de consentimiento"
 
-#: build/admin.js:7
-#: build/admin.js:10
+#: build/admin.js:9
+#: build/admin.js:12
 msgid "Delete Consent Log"
 msgstr "Eliminar registro de consentimiento"
 
-#: build/admin.js:7
-#: build/admin.js:10
+#: build/admin.js:9
+#: build/admin.js:12
 msgid "Are you sure you want to delete this consent log? This action cannot be undone."
 msgstr "¿Está seguro de que desea eliminar este registro de consentimiento? Esta acción no se puede deshacer."
 
-#: build/admin.js:7
+#: build/admin.js:9
 msgid "Delete Selected Consent Logs"
 msgstr "Eliminar registros de consentimiento seleccionados"
 
 #. translators: %s: the log string pluralized.
-#: build/admin.js:10
+#: build/admin.js:12
 #, js-format
 msgid "Are you sure you want to delete the selected consent %s? This action cannot be undone."
 msgstr "¿Está seguro de que desea eliminar el consentimiento %s seleccionado? Esta acción no se puede deshacer."
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Page"
 msgstr "Página"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "of"
 msgstr "de"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Consent Logs Pagination"
 msgstr "Paginación de registros de consentimiento"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Manage cookie and consent preferences for your website"
 msgstr "Gestiona las preferencias de cookies y consentimiento para tu sitio web"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Consent Duration (in days)"
 msgstr "Duración del consentimiento (en días)"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "How long user consent remains valid before requiring renewal (1–365 days)."
 msgstr "Cuánto tiempo el consentimiento del usuario sigue siendo válido antes de requerir renovación (1–365 días)."
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Enable Consent Logging Switch"
 msgstr "Habilitar interruptor de registro de consentimiento"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Store consent records in database for compliance reporting and analytics."
 msgstr "Almacenar registros de consentimiento en la base de datos para informes de cumplimiento y análisis."
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Clear Logs After"
 msgstr "Borrar registros después de"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Select retention period"
 msgstr "Seleccionar período de retención"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Automatically delete consent logs older than the selected period."
 msgstr "Eliminar automáticamente los registros de consentimiento anteriores al período seleccionado."
 
-#: build/admin.js:10
-msgid "Enable Script Blocking Switch"
-msgstr "Habilitar interruptor de bloqueo de scripts"
-
-#: build/admin.js:10
-msgid "Scripts blocking until user consents, supported blocking scripts enlisted <a>here</a>."
-msgstr "Bloqueo de scripts hasta que el usuario dé su consentimiento, scripts soportados enlistados <a>aquí</a>."
-
-#: build/admin.js:10
+#: build/admin.js:24
 msgid "here"
 msgstr "aquí"
 
-#: build/admin.js:10
-#: build/admin.js:13
-msgid "Enable Script Blocking"
-msgstr "Habilitar bloqueo de scripts"
-
-#: build/admin.js:10
-#: build/admin.js:13
-msgid "Enable cookie banner to configure this setting"
-msgstr "Habilitar banner de cookies para configurar esta opción"
-
-#: build/admin.js:10
-msgid "Enable Content Blocking Switch"
-msgstr "Habilitar bloqueo de contenido"
-
-#: build/admin.js:10
-#: build/admin.js:13
-msgid "Enable Content Blocking"
-msgstr "Habilitar bloqueo de contenido"
-
-#: build/admin.js:10
-msgid "Content blocking until user consents, supported services enlisted <a>here</a>."
-msgstr "Bloqueo de contenido hasta que el usuario dé su consentimiento, servicios soportados enlistados <a>aquí</a>."
-
-#: build/admin.js:10
-msgid "Plugin in top level menu switch"
-msgstr "Interruptor de plugin en el menú principal"
-
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Admin Menu"
 msgstr "Menú de administración"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Toggle to show"
 msgstr "Alternar para mostrar"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "in the main menu or under Settings →"
 msgstr "en el menú principal o en Configuración →"
 
-#: build/admin.js:10
+#: build/admin.js:12
+#: build/admin.js:18
+#: build/public.js:4
 msgid "Name"
 msgstr "Nombre"
 
-#: build/admin.js:10
+#: build/admin.js:2
+#: build/admin.js:12
+#: build/admin.js:24
 msgid "Category"
 msgstr "Categoría"
 
-#: build/admin.js:10
+#: build/admin.js:12
+#: build/admin.js:18
+#: build/public.js:4
 msgid "Provider"
 msgstr "Proveedor"
 
-#: build/admin.js:10
+#: inc/modules/cookie-policy/shortcode.php:191
+#: build/admin.js:12
 msgid "Domain"
 msgstr "Dominio"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Duration (Days)"
 msgstr "Duración (días)"
 
-#: build/admin.js:10
+#: build/admin.js:12
+#: build/admin.js:24
 msgid "Type"
 msgstr "Tipo"
 
-#: build/admin.js:10
+#: build/admin.js:12
+#: build/admin.js:24
 msgid "Uncategorized"
 msgstr "Sin categoría"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Change Category"
 msgstr "Cambiar categoría"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Edit"
 msgstr "Editar"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Scanned"
 msgstr "Escaneado"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Custom"
 msgstr "Personalizado"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Are you sure you want to delete the cookie \"<strong></strong>\"? This action cannot be undone."
 msgstr "¿Está seguro de que desea eliminar la cookie \"<strong></strong>\"? Esta acción no se puede deshacer."
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Are you sure you want to delete this cookie? This action cannot be undone."
 msgstr "¿Está seguro de que desea eliminar esta cookie? Esta acción no se puede deshacer."
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Delete Custom Cookie"
 msgstr "Eliminar cookie personalizada"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Change Cookie Category"
 msgstr "Cambiar categoría de cookie"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Update Category"
 msgstr "Actualizar categoría"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Edit Cookie"
 msgstr "Editar cookie"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Update Cookie"
 msgstr "Actualizar Cookie"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Add New Cookie"
 msgstr "Agregar Nueva Cookie"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Save Cookie"
 msgstr "Guardar Cookie"
 
-#: build/admin.js:10
+#: inc/modules/cookie-policy/shortcode.php:188
+#: build/admin.js:12
 msgid "Cookie Name"
 msgstr "Nombre de la Cookie"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "e.g., my_custom_cookie"
 msgstr "p.ej., mi_cookie_personalizada"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Select a category"
 msgstr "Selecciona una categoría"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "No categories available. Please create a category first."
 msgstr "No hay categorías disponibles. Por favor, crea una categoría primero."
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "e.g., 30"
 msgstr "p.ej., 30"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "e.g., Your Company Name"
 msgstr "p.ej., El nombre de tu empresa"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "e.g., .example.com"
 msgstr "p.ej., .ejemplo.com"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Description"
 msgstr "Descripción"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Enter a description for this cookie…"
 msgstr "Ingresa una descripción para esta cookie…"
 
-#: build/admin.js:10
+#: inc/modules/cookie-policy/shortcode.php:189
+#: build/admin.js:12
 msgid "Purpose"
 msgstr "Propósito"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Describe the purpose of this cookie…"
 msgstr "Describe el propósito de esta cookie…"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "No cookie categories found. Click \"Add New Category\" to create one."
 msgstr "No se encontraron categorías de cookies. Haz clic en \"Agregar Nueva Categoría\" para crear una."
 
-#: build/admin.js:10
-#: build/admin.js:13
+#: build/admin.js:12
+#: build/admin.js:15
 msgid "Manage Categories"
 msgstr "Gestionar Categorías"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Manage cookie categories that appear in the privacy preferences modal"
 msgstr "Gestiona las categorías de cookies que aparecen en el modal de preferencias de privacidad"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Add New Category"
 msgstr "Agregar Nueva Categoría"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Edit Category"
 msgstr "Editar Categoría"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Add Category"
 msgstr "Agregar Categoría"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Category Name"
 msgstr "Nombre de la Categoría"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "e.g., Performance Cookies"
 msgstr "p.ej., Cookies de Rendimiento"
 
-#: build/admin.js:10
+#: build/admin.js:12
 msgid "Enter a description for this cookie category…"
 msgstr "Ingresa una descripción para esta categoría de cookies…"
 
 #. translators: %1$s is the category name, %2$s is the number of cookies
-#: build/admin.js:13
+#: build/admin.js:15
 #, js-format
 msgid "Are you sure you want to delete this cookie category? <br/> The category \"%1$s\" has %2$s assigned to it:"
 msgstr "¿Estás seguro de que deseas eliminar esta categoría de cookies? <br/> La categoría \"%1$s\" tiene %2$s asignados:"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "cookie"
 msgid_plural "cookies"
 msgstr[0] "cookie"
 msgstr[1] ""
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Are you sure you want to delete this cookie category? This action cannot be undone."
 msgstr "¿Estás seguro de que deseas eliminar esta categoría de cookies? Esta acción no se puede deshacer."
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Delete Cookie Category"
 msgstr "Eliminar Categoría de Cookies"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Keep cookies"
 msgstr "Mantener cookies"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Assigned cookies will be moved to \"Uncategorized\"."
 msgstr "Las cookies asignadas se moverán a \"No categorizadas\"."
 
-#: build/admin.js:13
+#: build/admin.js:15
 #: build/onboarding.js:1
 msgid "Please enter a cookie name"
 msgstr "Por favor, ingresa un nombre para la cookie"
 
-#: build/admin.js:13
+#: build/admin.js:15
 #: build/onboarding.js:1
 msgid "Please select a category"
 msgstr "Por favor, selecciona una categoría"
 
-#: build/admin.js:13
+#: build/admin.js:15
 #: build/onboarding.js:1
 msgid "Please enter a category name"
 msgstr "Por favor, ingresa un nombre para la categoría"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Failed to load custom cookies"
 msgstr "Error al cargar cookies personalizadas"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Failed to create custom cookie"
 msgstr "Error al crear cookie personalizada"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Custom cookie created successfully"
 msgstr "Cookie personalizada creada con éxito"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Failed to update custom cookie"
 msgstr "Error al actualizar cookie personalizada"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Custom cookie updated successfully"
 msgstr "Cookie personalizada actualizada con éxito"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Failed to delete custom cookie"
 msgstr "Error al eliminar cookie personalizada"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Custom cookie deleted successfully"
 msgstr "Cookie personalizada eliminada con éxito"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Failed to update cookie category"
 msgstr "Error al actualizar categoría de cookies"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Cookie category updated successfully"
 msgstr "Categoría de cookies actualizada con éxito"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Failed to create category"
 msgstr "Error al crear categoría"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Category created successfully"
 msgstr "Categoría creada con éxito"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Failed to update category"
 msgstr "Error al actualizar categoría"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Category updated successfully"
 msgstr "Categoría actualizada con éxito"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Failed to delete category"
 msgstr "Error al eliminar categoría"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Category deleted successfully"
 msgstr "Categoría eliminada con éxito"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Manage All Cookies"
 msgstr "Gestionar Todas las Cookies"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Create and manage all cookies for your website. These cookies will appear in the selected privacy preference categories."
 msgstr "Crea y gestiona todas las cookies de tu sitio web. Estas cookies aparecerán en las categorías de preferencias de privacidad seleccionadas."
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Manage Cookies"
 msgstr "Gestionar Cookies"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "New Cookie"
 msgstr "Nueva Cookie"
 
-#: build/admin.js:13
-msgid "Your all cookies will be displayed here"
-msgstr "Todas tus cookies se mostrarán aquí"
-
-#: build/admin.js:13
-msgid "Click the button bellow to create your first custom cookie"
-msgstr "Haz clic en el botón de abajo para crear tu primera cookie personalizada"
-
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Add custom CSS to style your cookie banner. Changes will be reflected in both preview and frontend after saving."
 msgstr "Agrega CSS personalizado para estilizar tu banner de cookies. Los cambios se reflejarán en la vista previa y en el frontend después de guardar."
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "CSS Code Editor"
 msgstr "Editor de Código CSS"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Reset Custom CSS"
 msgstr "Restablecer CSS Personalizado"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Are you sure you want to reset custom CSS? This will remove all your custom styles."
 msgstr "¿Estás seguro de que deseas restablecer el CSS personalizado? Esto eliminará todos tus estilos personalizados."
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Custom CSS has been reset. The banner will now use default styles."
 msgstr "El CSS personalizado ha sido restablecido. El banner usará los estilos predeterminados."
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Write your custom CSS below. Use <strong>!important</strong> to override inline styles.<br />You can target banner elements using classes like <strong>.surecookie-banner</strong>, <strong>.surecookie-accept-btn</strong>, etc."
 msgstr "Escribe tu CSS personalizado abajo. Usa <strong>!important</strong> para sobrescribir estilos en línea.<br />Puedes dirigirte a elementos del banner usando clases como <strong>.surecookie-banner</strong>, <strong>.surecookie-accept-btn</strong>, etc."
 
-#: build/admin.js:13
+#: build/admin.js:15
+#: build/admin.js:23
 msgid "<span></span> Quick Tips:"
 msgstr "<span></span> Consejos rápidos:"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Use <b>.surecookie-banner</b> to target the cookie banner (works in both preview and frontend)"
 msgstr "Utilice <b>.surecookie-banner</b> para dirigirse a la banner de cookies (funciona en vista previa y en el frontend)"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Use <b>.surecookie-accept-btn</b>, <b>.surecookie-decline-btn</b> for buttons"
 msgstr "Utilice <b>.surecookie-accept-btn</b>, <b>.surecookie-decline-btn</b> para los botones"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Important: Use <b>!important</b> to override inline styles"
 msgstr "Importante: utilice <b>!important</b> para anular estilos en línea"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Changes take effect after clicking \"Save Changes\" below"
 msgstr "Los cambios se aplican después de hacer clic en \"Guardar cambios\" a continuación"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Your CSS is saved and will persist after page refresh"
 msgstr "Su CSS está guardado y persistirá después de actualizar la página"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Overview"
 msgstr "Resumen"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Active"
 msgstr "Activo"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Inactive"
 msgstr "Inactivo"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Cookie Banner"
 msgstr "Banner de cookies"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Your website is compliant with cookie consent regulations"
 msgstr "Su sitio web cumple con las regulaciones de consentimiento de cookies"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Your website is not compliant with cookie consent regulations"
 msgstr "Su sitio web no cumple con las regulaciones de consentimiento de cookies"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Configure"
 msgstr "Configurar"
 
-#: build/admin.js:13
+#: build/admin.js:15
 #: build/onboarding.js:1
 msgid "Open Support Ticket"
 msgstr "Abrir ticket de soporte"
 
-#: build/admin.js:13
+#: build/admin.js:15
 #: build/onboarding.js:1
 msgid "Help Center"
 msgstr "Centro de ayuda"
 
-#: build/admin.js:13
+#: build/admin.js:15
 #: build/onboarding.js:1
 msgid "Join our Community"
 msgstr "Únase a nuestra comunidad"
 
-#: build/admin.js:13
+#: build/admin.js:15
 #: build/onboarding.js:1
 msgid "Leave Us a Review"
 msgstr "Déjenos una reseña"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Quick Access"
 msgstr "Acceso rápido"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Recent Consent Logs"
 msgstr "Registros recientes de consentimiento"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Toggle Preview"
 msgstr "Alternar vista previa"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Click this button to show or hide the cookie consent banner preview."
 msgstr "Haga clic en este botón para mostrar u ocultar la vista previa del banner de consentimiento de cookies."
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Click here to start"
 msgstr "Haz clic aquí para comenzar"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "design your banner"
 msgstr "diseña tu banner"
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "Here's a preview of the cookie consent banner."
 msgstr "Aquí tienes una vista previa del banner de consentimiento de cookies."
 
-#: build/admin.js:13
+#: build/admin.js:15
 msgid "You can adjust the content and design settings."
 msgstr "Puedes ajustar el contenido y la configuración de diseño."
 
-#: build/admin.js:13
+#: build/admin.js:3
 msgid "All Countries"
 msgstr "Todos los países"
 
-#: build/admin.js:13
-msgid "Accept Button Text"
-msgstr "Texto del botón Aceptar"
-
-#: build/admin.js:13
-msgid "Opt-out Button Text"
-msgstr "Texto del botón Opt-out"
-
-#: build/admin.js:13
-msgid "Accept All Button Text"
-msgstr "Texto del botón Aceptar todo"
-
-#: build/admin.js:13
-msgid "Decline Button Text"
-msgstr "Texto del botón Rechazar"
-
-#: build/admin.js:13
-msgid "Preferences Button Text"
-msgstr "Texto del botón Preferencias"
-
-#: build/admin.js:13
-msgid "Countries"
-msgstr "Países"
-
-#: build/admin.js:13
-msgid "Configuration"
-msgstr "Configuración"
-
-#: build/admin.js:13
-msgid "Search countries"
-msgstr "Buscar países"
-
-#: build/admin.js:13
-msgid "Country is already selected"
-msgstr "El país ya está seleccionado"
-
-#: build/admin.js:13
-msgid "Used"
-msgstr "Usado"
-
-#: build/admin.js:13
-msgid "No countries found"
-msgstr "No se encontraron países"
-
-#: build/admin.js:13
-msgid "No results found with your search. Try refining your search keywords"
-msgstr "No se encontraron resultados con su búsqueda. Intente refinar sus palabras clave de búsqueda"
-
-#: build/admin.js:13
-msgid "Toggle general settings"
-msgstr "Alternar configuraciones generales"
-
-#: build/admin.js:13
-msgid "Show Consent Banner"
-msgstr "Mostrar banner de consentimiento"
-
-#: build/admin.js:13
-msgid "Display the cookie banner for this location group."
-msgstr "Mostrar el banner de cookies para este grupo de ubicaciones."
-
-#: build/admin.js:13
-msgid "Block scripts after consent is given."
-msgstr "Bloquear scripts después de que se otorgue el consentimiento."
-
-#: build/admin.js:13
-msgid "Block scripts until consent is given."
-msgstr "Bloquear scripts hasta que se otorgue el consentimiento."
-
-#: build/admin.js:13
-msgid "Block content after consent is given."
-msgstr "Bloquear contenido después de que se otorgue el consentimiento."
-
-#: build/admin.js:13
-msgid "Block content until consent is given."
-msgstr "Bloquear contenido hasta que se otorgue el consentimiento."
-
-#: build/admin.js:13
-msgid "Enable script blocking to configure content blocking"
-msgstr "Habilitar bloqueo de scripts para configurar el bloqueo de contenido"
-
-#: build/admin.js:13
-msgid "Show Settings Button"
-msgstr "Mostrar botón de configuración"
-
-#: build/admin.js:13
-msgid "Show a floating button to re-open consent settings."
-msgstr "Mostrar un botón flotante para volver a abrir la configuración de consentimiento."
-
-#: build/admin.js:13
-msgid "Toggle button configuration settings"
-msgstr "Alternar configuración del botón"
-
-#: build/admin.js:13
-msgid "Custom Configuration"
-msgstr "Configuración personalizada"
-
-#: build/admin.js:13
-msgid "Enable Custom Configuration"
-msgstr "Habilitar configuración personalizada"
-
-#: build/admin.js:13
-msgid "Override default button and message settings for this law."
-msgstr "Sobrescribir la configuración predeterminada de botones y mensajes para esta ley."
-
-#: build/admin.js:13
-msgid "Banner Description"
-msgstr "Descripción del banner"
-
-#: build/admin.js:13
-msgid "Enter custom banner description"
-msgstr "Ingrese una descripción personalizada del banner"
-
-#: build/admin.js:13
-msgid "Configuration applied."
-msgstr "Configuración aplicada."
-
-#: build/admin.js:13
-msgid "Please save settings to persist changes."
-msgstr "Por favor, guarde la configuración para mantener los cambios."
-
-#: build/admin.js:13
+#: build/admin.js:1
+#: build/admin.js:24
 msgid "Geographic Targeting"
 msgstr "Segmentación geográfica"
 
-#: build/admin.js:13
-msgid "Configure where to display the cookie consent banner based on user location"
-msgstr "Configurar dónde mostrar el banner de consentimiento de cookies según la ubicación del usuario"
-
-#: build/admin.js:13
-msgid "Location-based Rules"
-msgstr "Reglas basadas en la ubicación"
-
-#: build/admin.js:13
-msgid "Default: Worldwide. Choose where to display the cookie consent banner."
-msgstr "Predeterminado: en todo el mundo. Elija dónde mostrar el banner de consentimiento de cookies."
-
-#: build/admin.js:13
-msgid "Geolocation feature uses GeoLite2 data by MaxMind, available from <link>https://www.maxmind.com</link>."
-msgstr "La función de geolocalización utiliza datos GeoLite2 de MaxMind, disponibles en <link>https://www.maxmind.com</link>."
-
-#: build/admin.js:13
+#: build/admin.js:15
 #: build/public.js:1
 msgid "Privacy Preference"
 msgstr "Preferencia de Privacidad"
 
-#: build/admin.js:13
-#: build/public.js:1
-msgid "We use cookies and similar technologies to help personalize content, tailor and measure ads, and provide a better experience. By clicking accept, you agree to this, as outlined in our Cookie Policy."
-msgstr "Usamos cookies y tecnologías similares para ayudar a personalizar contenido, adaptar y medir anuncios, y ofrecer una mejor experiencia. Al hacer clic en aceptar, aceptas esto, como se describe en nuestra Política de Cookies."
-
-#: build/admin.js:13
-#: build/public.js:1
+#: build/admin.js:16
+#: build/public.js:2
 msgid "Always Active"
 msgstr "Siempre Activo"
 
-#: build/admin.js:13
-#: build/public.js:1
-msgid "Cookies"
-msgstr "Cookies"
-
-#: build/admin.js:13
-#: build/public.js:1
+#: build/admin.js:18
+#: build/public.js:4
 msgid "Reject All"
 msgstr "Rechazar Todo"
 
-#: build/admin.js:13
-#: build/public.js:1
+#: build/admin.js:18
+#: build/public.js:4
 msgid "Confirm My Choices"
 msgstr "Confirmar Mis Opciones"
 
-#: build/admin.js:13
-#: build/public.js:1
+#: build/admin.js:18
+#: build/public.js:4
 msgid "Powered by"
 msgstr "Impulsado por"
 
-#: build/admin.js:13
+#: build/admin.js:21
 msgid "Scan Completed!"
 msgstr "¡Escaneo Completado!"
 
-#: build/admin.js:13
+#: build/admin.js:21
 msgid "Cookie scan has been completed successfully."
 msgstr "El escaneo de cookies se ha completado con éxito."
 
-#: build/admin.js:13
+#: build/admin.js:21
 msgid "Latest Scanning Logs"
 msgstr "Últimos Registros de Escaneo"
 
-#: build/admin.js:13
+#: build/admin.js:21
 msgid "View logs from the most recent cookie scanning process."
 msgstr "Ver registros del proceso de escaneo de cookies más reciente."
 
-#: build/admin.js:13
+#: build/admin.js:21
 msgid "Could not copy logs automatically."
 msgstr "No se pudo copiar los registros automáticamente."
 
-#: build/admin.js:13
+#: build/admin.js:21
 msgid "Logs copied to clipboard!"
 msgstr "¡Registros copiados al portapapeles!"
 
-#: build/admin.js:13
+#: build/admin.js:21
 msgid "Copied"
 msgstr "Copiado"
 
-#: build/admin.js:13
+#: build/admin.js:21
 msgid "Copy"
 msgstr "Copiar"
 
-#: build/admin.js:13
+#: build/admin.js:21
 msgid "This field contains the scanning status results only."
 msgstr "Este campo contiene solo los resultados del estado del escaneo."
 
-#: build/admin.js:13
-msgid "The scan runs in the background, so you can safely navigate away or perform other tasks."
-msgstr "El proceso de escaneo se ejecuta en segundo plano, por lo que puedes navegar o realizar otras tareas de forma segura."
-
-#: build/admin.js:13
-msgid "The scanning process may take a few minutes depending on your website and server response."
-msgstr "El proceso de escaneo puede tardar unos minutos dependiendo de tu sitio web y la respuesta del servidor."
-
-#: build/admin.js:13
-msgid "If you encounter a persistent failure, please try again later or <a>contact our support team.</a>"
-msgstr "Si encuentras una falla persistente, intenta nuevamente más tarde o <a>contacta a nuestro equipo de soporte.</a>"
-
-#: build/admin.js:13
+#: build/admin.js:23
 msgid "contact our support team"
 msgstr "contacta a nuestro equipo de soporte"
 
-#: build/admin.js:13
-msgid "Copy logs and share them with us for better assistance."
-msgstr "Copie los registros y compártalos con nosotros para una mejor asistencia."
-
-#: build/admin.js:13
+#: build/admin.js:23
 #: build/onboarding.js:1
 msgid "Failed to initiate scan"
 msgstr "Error al iniciar el escaneo"
 
-#: build/admin.js:13
+#: build/admin.js:23
+#: build/admin.js:24
 msgid "Scan your website to detect all cookies being used."
 msgstr "Escanea tu sitio web para detectar todas las cookies que se están usando."
 
-#: build/admin.js:13
+#: build/admin.js:23
+#: build/admin.js:24
 #: build/onboarding.js:1
 msgid "(no title)"
 msgstr "(sin título)"
 
-#: build/admin.js:13
+#: build/admin.js:23
 #: build/onboarding.js:1
 msgid "Select 5 pages to scan…"
 msgstr "Selecciona 5 páginas para escanear…"
 
-#: build/admin.js:13
+#: build/admin.js:23
 #: build/onboarding.js:1
 msgid "Select Pages"
 msgstr "Seleccionar Páginas"
 
-#: build/admin.js:13
+#: build/admin.js:23
 #: build/onboarding.js:1
 msgid "You have selected more than 5 pages"
 msgstr "Has seleccionado más de 5 páginas"
 
-#: build/admin.js:13
+#: build/admin.js:23
 #: build/onboarding.js:1
 msgid "Select the pages you want to scan."
 msgstr "Selecciona las páginas que deseas escanear."
 
-#: build/admin.js:13
-#: build/onboarding.js:1
-msgid "The free plan supports scanning up to 5 pages. To scan additional pages and keep your cookie list updated automatically, upgrade to Pro."
-msgstr "El plan gratuito soporta escanear hasta 5 páginas. Para escanear páginas adicionales y mantener tu lista de cookies actualizada automáticamente, actualiza a Pro."
-
-#: build/admin.js:13
 #: build/onboarding.js:1
 msgid "SureCookie platform will visit them like real users to detect all cookies in use. Allowed 5 pages per scan due to resource constraints."
 msgstr "La plataforma SureCookie las visitará como usuarios reales para detectar todas las cookies en uso. Se permiten 5 páginas por escaneo debido a limitaciones de recursos."
 
-#: build/admin.js:13
+#: build/admin.js:24
 #: build/onboarding.js:1
 msgid "Scan Started!"
 msgstr "¡Escaneo Iniciado!"
 
-#: build/admin.js:13
 #: build/onboarding.js:1
 msgid "SureCookie is scanning your pages for cookies. This may take a few minutes."
 msgstr "SureCookie está escaneando tus páginas en busca de cookies. Esto puede tardar unos minutos."
 
-#: build/admin.js:13
+#: build/admin.js:24
 #: build/onboarding.js:1
 msgid "Scanning…"
 msgstr "Escaneando…"
 
-#: build/admin.js:13
+#: build/admin.js:24
 #: build/onboarding.js:1
 msgid "Start Scan"
 msgstr "Iniciar Escaneo"
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "View Scanning Logs"
 msgstr "Ver Registros de Escaneo"
 
-#: build/admin.js:13
 #: build/onboarding.js:1
 msgid "<p>By scanning you accept our <a>terms conditions & policy</a>.</p>"
 msgstr "<p>Al escanear aceptas nuestros <a>términos, condiciones y política</a>.</p>"
 
-#: build/admin.js:13
+#: build/admin.js:24
 #: build/onboarding.js:1
 msgid "Privacy Policy"
 msgstr "Política de Privacidad"
 
-#: build/admin.js:13
+#: build/admin.js:24
 #: build/onboarding.js:1
 msgid "WordPress Cron is Disabled"
 msgstr "Cron de WordPress está Desactivado"
 
-#: build/admin.js:13
-#: build/onboarding.js:1
-msgid "The WordPress cron system is disabled on your site. Cookie scanning may not work as expected. Please enable WP-Cron or set up a server cron job to ensure proper functionality."
-msgstr "El sistema de cron de WordPress está desactivado en tu sitio. El escaneo de cookies puede no funcionar como se espera. Por favor, habilita WP-Cron o configura un trabajo cron en el servidor para asegurar el funcionamiento correcto."
-
-#: build/admin.js:13
+#: build/admin.js:1
 msgid "Failed to load conflicting plugins"
 msgstr "No se pudo cargar plugins en conflicto"
 
-#: build/admin.js:13
-msgid "Failed to deactivate plugin"
-msgstr "No se pudo desactivar el plugin"
-
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "Conflicting Plugins Detected."
 msgstr "Se Detectaron Plugins en Conflicto."
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "It's recommended to deactivate them to avoid issues."
 msgstr "Se recomienda desactivarlos para evitar problemas."
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "Deactivate Plugin"
 msgstr "Desactivar Plugin"
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "Conflicting Plugins Detected"
 msgstr "Plugins en Conflicto Detectados"
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "The following plugins may conflict with SureCookie. It's recommended to deactivate them to avoid issues."
 msgstr "Los siguientes plugins pueden entrar en conflicto con SureCookie. Se recomienda desactivarlos para evitar problemas."
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "Version:"
 msgstr "Versión:"
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "Deactivation successful. Reloading the page in 3 seconds."
 msgstr "Desactivación exitosa. Recargando la página en 3 segundos."
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "Failed to deactivate plugin."
 msgstr "Error al desactivar el plugin."
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "The plugin could not be deactivated. Please try again."
 msgstr "No se pudo desactivar el plugin. Por favor, inténtelo de nuevo."
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "Deactivating…"
 msgstr "Desactivando…"
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "Deactivate"
 msgstr "Desactivar"
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "Close"
 msgstr "Cerrar"
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "Preview:"
 msgstr "Vista previa:"
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "ON"
 msgstr "ENCENDIDO"
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "OFF"
 msgstr "APAGADO"
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "What's New?"
 msgstr "¿Qué hay de nuevo?"
 
-#: build/admin.js:13
+#: build/admin.js:24
 msgid "Knowledge Base"
 msgstr "Base de conocimientos"
 
 #: build/onboarding.js:1
 msgid "First name is required"
 msgstr "El nombre es obligatorio"
-
-#: build/onboarding.js:1
-msgid "Last name is required"
-msgstr "El apellido es obligatorio"
 
 #: build/onboarding.js:1
 msgid "Please enter a valid email address"
@@ -1998,6 +1652,7 @@ msgstr "Cumplimiento de privacidad sin esfuerzo 🍪"
 msgid "Let's make your website transparent, trustworthy, and fully compliant in minutes. SureCookie automatically detects, categorizes, and configures cookies - so you can focus on your business."
 msgstr "Hagamos que su sitio web sea transparente, confiable y completamente compatible en minutos. SureCookie detecta, categoriza y configura las cookies automáticamente, para que pueda centrarse en su negocio."
 
+#: build/admin.js:1
 #: build/onboarding.js:1
 msgid "Let's Get Started"
 msgstr "Comencemos"
@@ -2093,3 +1748,1297 @@ msgstr "Ir al Panel"
 #: build/onboarding.js:1
 msgid "Exit Setup"
 msgstr "Salir de la configuración"
+
+#. Description of the plugin
+#: surecookie.php
+msgid "Smarter Cookie Consent solution."
+msgstr ""
+
+#: admin/menu.php:80
+msgid "You don't have access to this page."
+msgstr ""
+
+#: admin/onboarding.php:59
+#: build/onboarding.js:1
+msgid "Onboarding"
+msgstr ""
+
+#: inc/api/base.php:59
+msgid "You don't have access to do this."
+msgstr ""
+
+#: inc/api/base.php:71
+msgid "Security check failed. Please refresh the page and try again."
+msgstr ""
+
+#: inc/api/base.php:80
+msgid "Your session expired. Please refresh the page and try again."
+msgstr ""
+
+#: inc/api/consent-logs.php:92
+msgid "Search by IP address or Session ID"
+msgstr ""
+
+#: inc/api/consent-logs.php:214
+msgid "Request origin is not allowed."
+msgstr ""
+
+#: inc/api/consent-logs.php:355
+msgid "Session ID is required."
+msgstr ""
+
+#: inc/api/plugin.php:154
+msgid "You don't have permission to activate plugins."
+msgstr ""
+
+#: inc/api/plugin.php:187
+msgid "You don't have permission to deactivate plugins."
+msgstr ""
+
+#: inc/api/scanned-resources.php:67
+msgid "Scanned resources retrieved successfully."
+msgstr ""
+
+#: inc/functions/get.php:67
+msgid "Required for basic website functionality."
+msgstr ""
+
+#: inc/functions/get.php:73
+msgid "Enable features like saved preferences and personalized content."
+msgstr ""
+
+#: inc/functions/get.php:79
+msgid "Help us understand how visitors use our site so we can improve it."
+msgstr ""
+
+#: inc/functions/get.php:85
+msgid "Used to show you relevant ads based on your interests."
+msgstr ""
+
+#: inc/functions/get.php:91
+msgid "Cookies that haven't been categorized yet."
+msgstr ""
+
+#: inc/modules/auth/api.php:82
+msgid "No access key provided."
+msgstr ""
+
+#: inc/modules/auth/api.php:93
+msgid "Failed to save authentication data."
+msgstr ""
+
+#: inc/modules/auth/api.php:96
+msgid "Authentication data saved."
+msgstr ""
+
+#: inc/modules/auth/api.php:114
+msgid "Authentication is already completed."
+msgstr ""
+
+#: inc/modules/auth/controller.php:80
+msgid "Failed to encode the token data."
+msgstr ""
+
+#: inc/modules/auth/controller.php:140
+msgid "Failed to decode the access key."
+msgstr ""
+
+#: inc/modules/auth/controller.php:146
+msgid "Invalid data format."
+msgstr ""
+
+#: inc/modules/auth/controller.php:162
+msgid "Failed to decrypt the access key."
+msgstr ""
+
+#: inc/modules/auth/controller.php:169
+msgid "Failed to json decode the decrypted data."
+msgstr ""
+
+#: inc/modules/auth/controller.php:175
+msgid "Nonce verification failed."
+msgstr ""
+
+#: inc/modules/auth/controller.php:184
+msgid "No user email found in the decrypted data."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:76
+#: build/admin.js:24
+msgid "Cookie Policy page already exists."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:90
+#: build/admin.js:1
+#: build/admin.js:15
+#: build/admin.js:24
+#: build/public.js:1
+msgid "Cookie Policy"
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:112
+msgid "Cookie Policy page created successfully."
+msgstr ""
+
+#. translators: %s: site name.
+#: inc/modules/cookie-policy/api.php:182
+msgid "This Cookie Policy explains how %s uses cookies and similar tracking technologies when you visit our website. It describes what these technologies are, why we use them, and your rights to control our use of them."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:191
+msgid "What Are Cookies"
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:195
+msgid "Cookies are small text files that are stored on your computer or mobile device when you visit a website. They are widely used to make websites work more efficiently, provide a better browsing experience, and supply information to the owners of the site. Cookies can be \"persistent\" or \"session\" cookies. Persistent cookies remain on your device for a set period or until you delete them, while session cookies are deleted as soon as you close your web browser."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:199
+msgid "In addition to cookies, we may also use similar technologies such as pixel tags, web beacons, and local storage to collect and store information. These technologies work in a similar way to cookies and allow us to monitor and improve our website and your experience of it."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:206
+msgid "Types of Cookies We Use"
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:210
+msgid "We use different types of cookies for various reasons. The table below provides detailed information about the cookies we use, organized by category, including the name of each cookie, its purpose, duration, and the domain it belongs to. Some cookies are essential for the website to function properly, while others help us understand how visitors interact with our site, remember your preferences, or deliver relevant advertising."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:220
+msgid "How to Manage Your Cookie Preferences"
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:224
+msgid "When you first visit our website, you will be shown a cookie consent banner that allows you to accept or decline non-essential cookies. You can change your preferences at any time by clicking the cookie preferences option available on our website. Essential cookies cannot be disabled as they are necessary for the basic functioning of the website."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:228
+msgid "Please note that restricting cookies may impact your experience of the website, as some features and services may not function properly without certain cookies enabled."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:235
+msgid "How to Control Cookies in Your Browser"
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:239
+msgid "Most web browsers allow you to manage your cookie preferences through their settings. You can set your browser to refuse cookies, delete existing cookies, or alert you when a cookie is being set. The steps to manage cookies vary by browser. Below are general instructions for the most common browsers."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:243
+msgid "Google Chrome: Open Settings, go to Privacy and Security, then click on Cookies and other site data. From there, you can block third-party cookies, clear cookies when you close the browser, or block all cookies."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:247
+msgid "Mozilla Firefox: Open Settings, go to Privacy and Security, and under Cookies and Site Data you can manage how Firefox handles cookies including clearing data and managing exceptions."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:251
+msgid "Safari: Open Preferences, go to the Privacy tab, and configure your cookie blocking preferences. Safari also offers an option to prevent cross-site tracking."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:255
+msgid "Microsoft Edge: Open Settings, go to Privacy, Search, and Services. Under the Cookies section, you can choose to block third-party cookies or all cookies and manage cookie exceptions."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:262
+msgid "Consequences of Disabling Cookies"
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:266
+msgid "If you choose to disable or decline cookies, some parts of this website may not function as intended. For example, you may not be able to log in, your preferences may not be saved between visits, and certain interactive features may be limited. Disabling essential cookies may make it impossible to use some or all of the services provided through this website."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:270
+msgid "Disabling analytics or marketing cookies will not affect the core functionality of the website, but it may limit our ability to improve the website based on user behavior or to provide you with personalized content and advertisements."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:277
+msgid "Changes to This Cookie Policy"
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:281
+msgid "We may update this Cookie Policy from time to time to reflect changes in technology, legislation, our business operations, or any other reason we determine is necessary or appropriate. Any changes will be posted on this page with an updated revision date. We encourage you to review this Cookie Policy periodically to stay informed about how we are using cookies."
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:288
+msgid "Contact Us"
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:292
+msgid "If you have any questions or concerns about this Cookie Policy or our use of cookies, please contact us at:"
+msgstr ""
+
+#: inc/modules/cookie-policy/api.php:296
+msgid "[Your Company Name], [Your Address], [your-email@example.com]"
+msgstr ""
+
+#: inc/modules/cookie-policy/shortcode.php:128
+#: inc/modules/cookie-policy/shortcode.php:129
+msgid "Table of Contents"
+msgstr ""
+
+#: inc/modules/cookie-policy/shortcode.php:190
+#: build/admin.js:18
+#: build/public.js:4
+msgid "Duration"
+msgstr ""
+
+#. translators: %s: formatted date string.
+#: inc/modules/cookie-policy/shortcode.php:248
+msgid "Last updated: %s"
+msgstr ""
+
+#: inc/modules/cookie-policy/shortcode.php:279
+msgid "This website"
+msgstr ""
+
+#: inc/modules/google-consent-mode/consent-handler.php:119
+msgid "SureCookie:"
+msgstr ""
+
+#: inc/modules/google-consent-mode/consent-handler.php:121
+msgid "Google Site Kit's Consent Mode is active. Please disable it in Site Kit settings to use SureCookie's implementation."
+msgstr ""
+
+#: inc/modules/site-scanner/api.php:216
+msgid "Failed to start scan."
+msgstr ""
+
+#. translators: 1: completed pages count, 2: total pages count
+#: inc/modules/site-scanner/saas-client.php:536
+msgid "Progress: %1$d of %2$d pages scanned."
+msgstr ""
+
+#. translators: %d: number of failed pages
+#: inc/modules/site-scanner/saas-client.php:546
+msgid "%d page(s) failed to scan."
+msgstr ""
+
+#: inc/modules/site-scanner/saas-client.php:569
+msgid "Scan completed!"
+msgstr ""
+
+#. translators: 1: page URL, 2: error message
+#: inc/modules/site-scanner/saas-client.php:581
+msgid "Page failed: %1$s — %2$s"
+msgstr ""
+
+#: inc/modules/site-scanner/saas-client.php:594
+msgid "Scan is in progress. Checking again…"
+msgstr ""
+
+#: inc/utils/options.php:48
+#: build/admin.js:1
+msgid "We use cookies to improve your experience and understand how you use our site. You can review your choices at any time."
+msgstr ""
+
+#: inc/utils/options.php:62
+#: build/admin.js:1
+msgid "Only Essential"
+msgstr ""
+
+#: inc/utils/options.php:156
+#: build/admin.js:2
+#: build/admin.js:24
+msgid "Cookie Preferences"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Scan cancelled."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Failed to cancel scan."
+msgstr ""
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+msgid "90 days"
+msgstr ""
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+msgid "365 days"
+msgstr ""
+
+#: build/admin.js:1
+#: build/admin.js:24
+msgid "Re-Consent"
+msgstr ""
+
+#: build/admin.js:1
+#: build/admin.js:24
+msgid "Resource Blocking"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Google Consent Mode"
+msgstr ""
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+msgid "Authentication timeout. Please try again."
+msgstr ""
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+msgid "Authentication successful!"
+msgstr ""
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+msgid "An error occurred during authentication"
+msgstr ""
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+msgid "Authentication cancelled. Please try again."
+msgstr ""
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+msgid "Popup blocked. Redirecting to authentication…"
+msgstr ""
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+msgid "Authentication successful"
+msgstr ""
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+msgid "Authentication completed successfully. Closing tab in 3 seconds…"
+msgstr ""
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+msgid "Authentication failed"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Automatic Cookie Detection"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Smart Categorization"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Compliance Recommendations"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Connect to scan your website"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Connect your SureCookie account to automatically detect cookies on your website, categorize them, and get compliance recommendations."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Learn more"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Free Plan Limit Reached"
+msgstr ""
+
+#: build/admin.js:1
+msgid "You've used all available AI requests in your Free Plan. Upgrade to SureCookie Pro to keep using AI features."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Upgrade Now"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Unlock this feature"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Upgrade to SureCookie Pro to access this feature."
+msgstr ""
+
+#: build/admin.js:1
+#: build/admin.js:12
+#: build/admin.js:23
+#: build/admin.js:24
+#: build/onboarding.js:1
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/admin.js:1
+#: build/admin.js:12
+#: build/admin.js:15
+#: build/admin.js:24
+msgid "An error occurred while loading settings. Please refresh the page to try again."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Show cookie consent banner to comply with privacy regulations."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Banner Heading"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Banner Message"
+msgstr ""
+
+#: build/admin.js:1
+msgid "A default message is provided. You can customize it as needed."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Allow visitors to accept all cookies at once."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Banner message cannot be empty."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Drag and drop to reorder buttons. This order can be overridden per Geographic Targeting Rule."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Drag and drop to reorder buttons."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Banner Animation"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Fade"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Slide"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Consent logs"
+msgstr ""
+
+#. translators: %s: consent log timestamp
+#: build/admin.js:2
+msgid "Download PDF for consent log from %s"
+msgstr ""
+
+#: build/admin.js:2
+msgid "PROOF OF CONSENT"
+msgstr ""
+
+#: build/admin.js:2
+msgid "This document serves as legal proof of consent given by the user in accordance with GDPR and other applicable privacy regulations."
+msgstr ""
+
+#: build/admin.js:2
+msgid "Session Summary"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Field"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Value"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Session ID"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Total Records"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Date Range"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Consent Record"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Log ID"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Timestamp"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Consent Status"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Consent Preset"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Legal Information"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Date of Generation"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Website"
+msgstr ""
+
+#: build/admin.js:2
+msgid "This document is automatically generated by the surecookie plugin and serves as proof of user consent for cookie usage and data processing in accordance with GDPR and other applicable privacy regulations. The information contained in this document is accurate and complete to the best of our knowledge at the time of generation."
+msgstr ""
+
+#. translators: %s: consent log timestamp
+#: build/admin.js:3
+msgid "Delete consent log from %s"
+msgstr ""
+
+#: build/admin.js:3
+msgid "All Actions"
+msgstr ""
+
+#: build/admin.js:3
+msgid "IP address or Session ID…"
+msgstr ""
+
+#: build/admin.js:3
+msgid "Clear Filters"
+msgstr ""
+
+#: build/admin.js:12
+msgid "Failed to load countries"
+msgstr ""
+
+#: build/admin.js:12
+msgid "Please enter a value between 1 and 365 days."
+msgstr ""
+
+#: build/admin.js:12
+msgid "SureCookie admin menu location toggle"
+msgstr ""
+
+#: build/admin.js:12
+msgid "Delete data on uninstall toggle"
+msgstr ""
+
+#: build/admin.js:12
+msgid "Delete Data on Uninstall"
+msgstr ""
+
+#: build/admin.js:12
+msgid "When enabled, all plugin data including consent logs, settings, and scan results will be permanently deleted when you uninstall SureCookie. Leave disabled to preserve data for compliance records or future reinstallation."
+msgstr ""
+
+#: build/admin.js:12
+msgid "Compliance Notice"
+msgstr ""
+
+#: build/admin.js:12
+msgid "Consent logs may be required to demonstrate proof of consent under GDPR Article 7(1). Consider exporting consent records before uninstalling."
+msgstr ""
+
+#: build/admin.js:12
+msgid "Hide SureCookie branding toggle"
+msgstr ""
+
+#: build/admin.js:12
+msgid "Hide SureCookie Branding"
+msgstr ""
+
+#: build/admin.js:12
+msgid "Remove the \"Powered by SureCookie\" text from the consent banner and preferences modal."
+msgstr ""
+
+#: build/admin.js:12
+msgid "to remove the \"Powered by SureCookie\" text from the consent banner and preferences modal."
+msgstr ""
+
+#: build/admin.js:15
+msgid "Keep cookies when deleting category"
+msgstr ""
+
+#: build/admin.js:15
+msgid "All your cookies will be displayed here"
+msgstr ""
+
+#: build/admin.js:15
+msgid "Click the button below to create your first custom cookie"
+msgstr ""
+
+#: build/admin.js:15
+msgid "Disabled"
+msgstr ""
+
+#: build/admin.js:15
+msgid "Consent Logging"
+msgstr ""
+
+#: build/admin.js:15
+msgid "Enable consent logging to view consent analytics"
+msgstr ""
+
+#: build/admin.js:15
+msgid "Enable"
+msgstr ""
+
+#: build/admin.js:15
+#: build/public.js:1
+msgid "All cookies accepted."
+msgstr ""
+
+#: build/admin.js:15
+#: build/public.js:1
+msgid "Non-essential cookies rejected."
+msgstr ""
+
+#: build/admin.js:15
+#: build/public.js:1
+msgid "Preferences saved successfully."
+msgstr ""
+
+#. translators: %s: Cookie Policy page link or text
+#: build/admin.js:16
+#: build/public.js:2
+msgid "We use cookies and similar technologies to help personalize content, tailor and measure ads, and provide a better experience. By clicking accept, you agree to this, as outlined in our %s."
+msgstr ""
+
+#: build/admin.js:16
+#: build/public.js:2
+msgid "Close privacy preferences dialog"
+msgstr ""
+
+#. translators: %s: cookie category name
+#: build/admin.js:17
+#: build/public.js:3
+msgid "%s: always active, cannot be disabled"
+msgstr ""
+
+#: build/admin.js:17
+#: build/public.js:3
+msgid "View Cookies"
+msgstr ""
+
+#. translators: %s: cookie category name
+#: build/admin.js:18
+#: build/public.js:4
+msgid "%s cookies details"
+msgstr ""
+
+#: build/admin.js:18
+#: build/public.js:4
+msgid "Expiry"
+msgstr ""
+
+#: build/admin.js:18
+#: build/public.js:4
+msgid "Powered by SureCookie (opens in new tab)"
+msgstr ""
+
+#: build/admin.js:18
+msgid "Buttons are for reference only in preview."
+msgstr ""
+
+#: build/admin.js:18
+msgid "This is a preview"
+msgstr ""
+
+#: build/admin.js:18
+msgid "Close preview"
+msgstr ""
+
+#: build/admin.js:18
+msgid "Complete"
+msgstr ""
+
+#: build/admin.js:18
+msgid "Queued…"
+msgstr ""
+
+#: build/admin.js:18
+msgid "Scanning pages…"
+msgstr ""
+
+#: build/admin.js:18
+msgid "Starting scan…"
+msgstr ""
+
+#: build/admin.js:18
+msgid "In progress…"
+msgstr ""
+
+#. translators: 1: completed pages, 2: total pages
+#: build/admin.js:19
+msgid "%1$d of %2$d pages scanned"
+msgstr ""
+
+#. translators: %s: estimated time remaining
+#: build/admin.js:20
+msgid "· ~%s left"
+msgstr ""
+
+#: build/admin.js:20
+msgid "Scan Completed with Errors"
+msgstr ""
+
+#. translators: %d: number of failed pages
+#: build/admin.js:21
+msgid "%d page(s) could not be scanned. Check the logs for details."
+msgstr ""
+
+#: build/admin.js:21
+msgid "Scan appears stuck"
+msgstr ""
+
+#. translators: 1: completed pages, 2: total pages, 3: elapsed time
+#: build/admin.js:22
+msgid "%1$d of %2$d pages scanned after %3$s with no recent progress."
+msgstr ""
+
+#. translators: %s: elapsed time
+#: build/admin.js:23
+msgid "No progress detected after %s."
+msgstr ""
+
+#: build/admin.js:23
+msgid "Possible causes: scan server under heavy load, your site is unreachable from our scanner, or a page caused a browser timeout."
+msgstr ""
+
+#: build/admin.js:23
+#: build/admin.js:24
+msgid "Cancelling…"
+msgstr ""
+
+#: build/admin.js:23
+msgid "Cancel Scan"
+msgstr ""
+
+#: build/admin.js:23
+msgid "Copy Logs for Support"
+msgstr ""
+
+#: build/admin.js:23
+msgid "The scan runs in the background - you can safely navigate away."
+msgstr ""
+
+#: build/admin.js:23
+msgid "Make sure your site is publicly accessible (not behind basic auth or maintenance mode)."
+msgstr ""
+
+#: build/admin.js:23
+msgid "Check if a firewall or security plugin is blocking external requests to your site."
+msgstr ""
+
+#: build/admin.js:23
+msgid "Pages with heavy JavaScript may take longer to scan. If scanning fails repeatedly, try fewer pages."
+msgstr ""
+
+#: build/admin.js:23
+msgid "If issues persist, copy the logs and <a>contact our support team.</a>"
+msgstr ""
+
+#: build/admin.js:23
+#: build/onboarding.js:1
+msgid "The free plan supports scanning up to 5 pages. To scan additional pages and keep your cookie list updated automatically, join the waitlist."
+msgstr ""
+
+#: build/admin.js:23
+msgid "We'll visit these pages to detect all cookies in use. Allowed 5 pages per scan due to resource constraints."
+msgstr ""
+
+#: build/admin.js:23
+msgid "Daily Limit Reached"
+msgstr ""
+
+#. translators: 1: scans used, 2: scan limit
+#: build/admin.js:24
+msgid "You've used %1$d of %2$d daily scans. Your credits will refresh automatically tomorrow."
+msgstr ""
+
+#: build/admin.js:24
+msgid "You've used all your scan credits for today. Your credits will refresh automatically tomorrow."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Scanning your pages for cookies. This may take a few minutes."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Network error occurred"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Cancel Stuck Scan"
+msgstr ""
+
+#: build/admin.js:24
+msgid "<p>By scanning you accept our <a>terms, conditions, and policy</a>.</p>"
+msgstr ""
+
+#: build/admin.js:24
+#: build/onboarding.js:1
+msgid "The WordPress cron system is not working on your site. Cookie scanning may not work as expected. Please enable WP-Cron or set up a server cron job to ensure proper functionality."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Select"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Configure how the \"Cookie Preferences\" button appears on your site, allowing users to update their consent at any time."
+msgstr ""
+
+#: build/admin.js:24
+msgid "No re-consent method active"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Visitors won't be able to update their cookie preferences unless you add a menu item or place the shortcode on a page. You can safely ignore this if the shortcode is already added."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Button Label"
+msgstr ""
+
+#: build/admin.js:24
+msgid "The label shown on the Cookie Preferences link."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Menu Level"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Shortcode"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Floating Widget"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Select a WordPress menu to automatically add the Cookie Preferences link to it. When clicked, it opens the consent preferences modal directly."
+msgstr ""
+
+#: build/admin.js:24
+msgid "No WordPress menus found."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Create a menu in Appearance > Menus."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Select Menu"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Use this shortcode to display the Cookie Preferences link anywhere on your site. When clicked, it opens the consent preferences modal directly."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Shortcode Copied!"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Could not copy to clipboard. Please copy the shortcode manually."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Copied!"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Copy shortcode"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Enable Floating Widget"
+msgstr ""
+
+#: build/admin.js:24
+msgid "to show a floating cookie preferences button on every page."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Upgrade to Pro to unlock advanced features like Geo Rules, Advanced Scanning, and more."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Free version"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Pro version"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Analytics"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Marketing"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Functional"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Essential"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Detected Resources"
+msgstr ""
+
+#: build/admin.js:24
+msgid "No scan data available. Run a scan to detect third-party resources."
+msgstr ""
+
+#: build/admin.js:24
+msgid "detected by scanner"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Replace data on next scan"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Resource"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Block"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Script"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Iframe"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Block non-essential resources until user consent is given"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Enable Script and Content Blocking Switch"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Enable Script and Content Blocking"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Prevent non-essential scripts and embedded content from loading until user consent is given. Supported services are listed <a>here</a>."
+msgstr ""
+
+#: build/admin.js:24
+msgid "The selected page is not published and will not appear to visitors."
+msgstr ""
+
+#: build/admin.js:24
+msgid "The previously selected page no longer exists or could not be loaded."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Generate a cookie policy page or use a shortcode to display your cookie policy anywhere on your site."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Cookie Policy Page"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Select a page…"
+msgstr ""
+
+#: build/admin.js:24
+msgid "A link to this page will appear in the consent preferences modal footer."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Auto Generate"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Automatically create a published Cookie Policy page containing a dynamically generated cookie table that always stays up to date."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Cookie Policy page created successfully!"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Failed to generate page. Please try again."
+msgstr ""
+
+#: build/admin.js:24
+msgid "An error occurred while generating the page. Please try again."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Page Already Linked"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Generate Cookie Policy Page"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Edit Page"
+msgstr ""
+
+#: build/admin.js:24
+msgid "View Page"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Use this shortcode to display the cookie policy with a dynamically generated cookie table on any page or post. The table always reflects the latest scanned and custom cookies."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Google Consent Mode v2"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Integrate with Google Analytics, Google Ads, and Google Tag Manager while respecting user privacy"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Mandatory for EU/EEA as of March 2024"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Google now requires Consent Mode v2 for all websites using Google services in the European Economic Area."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Learn more about Google Consent Mode v2 →"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Enable Google Consent Mode Switch"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Enable Google Consent Mode"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Automatically communicate user consent preferences to Google services (Analytics, Ads, Tag Manager)."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Developer ID (Optional)"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Used by Google for tracking consent solution implementations. Leave blank unless instructed by Google."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Wait Time (milliseconds)"
+msgstr ""
+
+#: build/admin.js:24
+msgid "How long Google services wait for consent before making requests. Default: 500ms. Range: 0–2000ms."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Ads Data Redaction Switch"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Ads Data Redaction"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Remove ads-related URL parameters if consent is denied. Recommended for privacy compliance."
+msgstr ""
+
+#: build/admin.js:24
+msgid "URL Passthrough Switch"
+msgstr ""
+
+#: build/admin.js:24
+msgid "URL Passthrough"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Pass advertising click information through URLs when consent is denied. May reduce attribution accuracy but enables cookieless measurement."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Need Help?"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Google Consent Mode automatically informs Google services about user cookie preferences. This maintains measurement capabilities while respecting privacy choices."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Google Consent Mode Setup Guide"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Consent Mode v2 Requirements"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Show the cookie banner only where you want, based on visitor location."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Where should the banner appear?"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Choose where the banner is shown. Visitors outside selected regions will not see it."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Show to all visitors worldwide"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Use the same experience for everyone, regardless of location."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Pro"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Show only where required by law"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Target specific regions with tailored consent experiences."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Mode: Show to all visitors worldwide"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Your existing banner settings apply to all visitors. No geographic targeting is active."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Unlock Regional Targeting"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Show banner only in selected regions, create custom regional rules, and control fallback behavior."
+msgstr ""
+
+#: build/admin.js:24
+msgid "Location detection uses GeoLite2 data by MaxMind, available from <link>https://www.maxmind.com</link>."
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Failed to get authentication URL"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "An error occurred while connecting"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Email address is required"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "This is required"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Classify cookies automatically"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Get smart compliance recommendations"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Generate privacy-compliant descriptions"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Connect Your Account"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Connect your SureCookie account to automatically classify cookies, generate compliant descriptions, and get smart recommendations for your privacy needs."
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Here's what you can do:"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "List of capabilities"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Connected to SureCookie"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Connecting…"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Connect"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Account not connected"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Please go back and connect your SureCookie account to enable cookie scanning."
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Connect Required"
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Please connect your account to get free scanning credits."
+msgstr ""
+
+#: build/onboarding.js:1
+msgid "Finish"
+msgstr ""
+
+#: build/public.js:4
+msgid "Banner logo"
+msgstr ""
+
+#: build/public.js:4
+msgid "Decline all non-essential cookies"
+msgstr ""
+
+#: build/public.js:4
+msgid "Manage cookie preferences"
+msgstr ""
+
+#: build/public.js:4
+msgid "Accept only essential cookies"
+msgstr ""
+
+#: build/public.js:4
+msgid "Accept all cookies"
+msgstr ""

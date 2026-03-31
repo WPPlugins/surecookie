@@ -33,6 +33,16 @@ class Plugin extends Base {
 	protected const CONFLICTING_PLUGINS = '/plugin/get-conflicts';
 
 	/**
+	 * Route activate plugin.
+	 */
+	protected const ACTIVATE_PLUGIN = '/plugin/activate';
+
+	/**
+	 * Route deactivate plugin.
+	 */
+	protected const DEACTIVATE_PLUGIN = '/plugin/deactivate';
+
+	/**
 	 * Route get promotional plugins data.
 	 */
 	protected const GET_PROMOTIONS = '/plugin/get-promotions';
@@ -56,11 +66,43 @@ class Plugin extends Base {
 
 		register_rest_route(
 			$this->get_api_namespace(),
+			self::DEACTIVATE_PLUGIN,
+			[
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => [ $this, 'deactivate_plugin' ],
+				'permission_callback' => [ $this, 'validate_permission' ],
+				'args'                => [
+					'plugin_path' => [
+						'type'     => 'string',
+						'required' => true,
+					],
+				],
+			]
+		);
+
+		register_rest_route(
+			$this->get_api_namespace(),
 			self::GET_PROMOTIONS,
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_promotional_plugins_data' ],
 				'permission_callback' => [ $this, 'validate_permission' ],
+			]
+		);
+
+		register_rest_route(
+			$this->get_api_namespace(),
+			self::ACTIVATE_PLUGIN,
+			[
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => [ $this, 'get_plugin_activate' ],
+				'permission_callback' => [ $this, 'validate_permission' ],
+				'args'                => [
+					'plugin_path' => [
+						'type'     => 'string',
+						'required' => true,
+					],
+				],
 			]
 		);
 	}
@@ -80,6 +122,88 @@ class Plugin extends Base {
 				'plugins' => $promoting_plugins,
 			]
 		);
+	}
+
+	/**
+	 * Activate plugin helper.
+	 *
+	 * @param string $plugin_path Plugin path.
+	 * @return \WP_Error|null
+	 * @since 0.0.1
+	 */
+	public function activate_plugin( $plugin_path ) {
+		if ( ! function_exists( 'activate_plugin' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		// Disable redirection to plugin page after activation.
+		add_filter( 'wp_redirect', '__return_false' );
+
+		return activate_plugin( $plugin_path );
+	}
+
+	/**
+	 * Activate plugin via REST.
+	 *
+	 * @param \WP_REST_Request<array<string, mixed>> $request Full data about the request.
+	 * @since 0.0.1
+	 */
+	public function get_plugin_activate( $request ): void {
+		$plugin_path = $request->get_param( 'plugin_path' );
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			SendJson::error( [ 'message' => __( 'You don\'t have permission to activate plugins.', 'surecookie' ) ] );
+		}
+
+		if ( ! $plugin_path ) {
+			SendJson::error( [ 'message' => __( 'Plugin not found.', 'surecookie' ) ] );
+		}
+
+		$activate_result = $this->activate_plugin( $plugin_path );
+		if ( is_wp_error( $activate_result ) ) {
+			SendJson::error(
+				[
+					'message' => $activate_result->get_error_message(),
+				]
+			);
+		}
+
+		SendJson::success(
+			[
+				'message'          => __( 'Plugin activated successfully.', 'surecookie' ),
+				'activated_plugin' => $plugin_path,
+			]
+		);
+	}
+
+	/**
+	 * Deactivate plugin.
+	 *
+	 * @param \WP_REST_Request<array<string, mixed>> $request Full data about the request.
+	 */
+	public function deactivate_plugin( $request ): void {
+		$plugin_path = $request->get_param( 'plugin_path' );
+
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			SendJson::error( [ 'message' => __( 'You don\'t have permission to deactivate plugins.', 'surecookie' ) ] );
+		}
+
+		if ( ! $plugin_path ) {
+			SendJson::error( [ 'message' => __( 'Plugin not found.', 'surecookie' ) ] );
+		}
+
+		// Load plugin.php if not already loaded.
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		// Check if plugin is already inactive.
+		if ( ! is_plugin_active( (string) $plugin_path ) ) {
+			SendJson::success( [ 'message' => __( 'Plugin is already inactive.', 'surecookie' ) ] );
+		}
+
+		deactivate_plugins( (array) $plugin_path );
+
+		SendJson::success( [ 'message' => __( 'Plugin deactivated successfully.', 'surecookie' ) ] );
 	}
 
 	/**
@@ -104,23 +228,12 @@ class Plugin extends Base {
 					continue;
 				}
 
-				// Check if plugin name or description matches our criteria based on the keywords.
+				// Check if plugin matches conflicting keywords.
 				$plugin_name        = strtolower( $plugin_data['Name'] );
 				$plugin_description = strtolower( $plugin_data['Description'] );
 				$text_domain        = isset( $plugin_data['TextDomain'] ) ? strtolower( $plugin_data['TextDomain'] ) : '';
-				$keywords           = $this->get_plugins_keywords();
 
-				$is_conflicting = false;
-				foreach ( $keywords as $keyword ) {
-					if (
-						strpos( $plugin_name, $keyword ) !== false ||
-						strpos( $plugin_description, $keyword ) !== false ||
-						strpos( $text_domain, $keyword ) !== false
-					) {
-						$is_conflicting = true;
-						break;
-					}
-				}
+				$is_conflicting = $this->is_plugin_conflicting( $plugin_name, $plugin_description, $text_domain );
 
 				if ( $is_conflicting ) {
 					// Extract plugin slug from path for icon URL.
@@ -171,27 +284,18 @@ class Plugin extends Base {
 	}
 
 	/**
-	 * Get keywords of plugins that might be conflicting with the main plugin.
+	 * Get brand-name keywords that always indicate a conflicting consent plugin.
 	 *
-	 * @return array<string> List of associated plugin keywords to check.
+	 * @return array<string> List of known consent tool brand keywords.
 	 * @since 0.0.1
 	 */
-	private function get_plugins_keywords() {
+	private function get_brand_keywords(): array {
 		return [
-			'gdpr',
-			'ccpa',
-			'eu-law',
-			'compliance',
-			'cookie-law',
-			'data-protection',
 			'trustarc',
 			'iubenda',
 			'onetrust',
 			'cookiebot',
 			'cookieyes',
-			'cookie-notice',
-			'cookie-manager',
-			'cookie-control',
 			'cookiehub',
 			'webtoffee',
 			'wpgdpr',
@@ -200,23 +304,84 @@ class Plugin extends Base {
 			'real-cookie-banner',
 			'complianz',
 			'optanon',
-			'cookie consent',
-			'privacy policy',
-			'eprivacy',
-			'cookie banner',
-			'consent management',
-			'cookie preference',
-			'cookie popup',
-			'cookie widget',
-			'eu cookie law',
-			'california consumer privacy',
-			'personal data protection',
-			'cookie regulation',
-			'privacy compliance',
-			'data privacy',
-			'user consent',
-			'cookie tracking',
-			'cookie solution',
 		];
+	}
+
+	/**
+	 * Get generic keywords that indicate a conflict only when combined with a cookie/consent signal.
+	 *
+	 * @return array<string> List of generic consent-related keywords.
+	 * @since 0.0.0-alpha.2
+	 */
+	private function get_generic_keywords(): array {
+		return [
+			'cookie consent',
+			'cookie-consent',
+			'cookie banner',
+			'cookie-banner',
+			'cookie notice',
+			'cookie-notice',
+			'cookie popup',
+			'cookie-popup',
+			'cookie widget',
+			'cookie-widget',
+			'cookie preference',
+			'cookie-preference',
+			'cookie manager',
+			'cookie-manager',
+			'cookie control',
+			'cookie-control',
+			'cookie solution',
+			'cookie-solution',
+			'cookie tracking',
+			'cookie-tracking',
+			'cookie regulation',
+			'cookie-regulation',
+			'cookie law',
+			'cookie-law',
+			'eu cookie law',
+			'consent management',
+			'consent-management',
+			'user consent',
+			'user-consent',
+			'gdpr cookie',
+			'ccpa cookie',
+			'eprivacy',
+			'privacy compliance',
+			'privacy-compliance',
+		];
+	}
+
+	/**
+	 * Check if a plugin matches conflicting keywords.
+	 *
+	 * Brand keywords match immediately. Generic keywords require the combined
+	 * plugin name + description to contain a cookie/consent signal, preventing
+	 * false positives from plugins that merely mention GDPR or privacy.
+	 *
+	 * @param string $plugin_name        Lowercased plugin name.
+	 * @param string $plugin_description Lowercased plugin description.
+	 * @param string $text_domain        Lowercased text domain.
+	 * @return bool
+	 * @since 0.0.0-alpha.2
+	 */
+	private function is_plugin_conflicting( string $plugin_name, string $plugin_description, string $text_domain ): bool {
+		$searchable = $plugin_name . ' ' . $plugin_description . ' ' . $text_domain;
+
+		// Brand keywords — always a conflict.
+		foreach ( $this->get_brand_keywords() as $keyword ) {
+			if ( strpos( $searchable, $keyword ) !== false ) {
+				return true;
+			}
+		}
+
+		// Generic keywords — match only if present.
+		foreach ( $this->get_generic_keywords() as $keyword ) {
+			if ( strpos( $searchable, $keyword ) !== false ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 }

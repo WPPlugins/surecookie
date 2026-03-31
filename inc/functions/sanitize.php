@@ -66,7 +66,13 @@ class Sanitize {
 			},
 			(string) $stylesheet
 		);
-		$stylesheet = str_ireplace( [ 'expression(', 'javascript:', '@import', 'behavior:' ], '', (string) $stylesheet );
+		// Loop until no blocked keywords remain — a single pass can be bypassed
+		// via recursive nesting, e.g. "@imp@importort" → "@import".
+		$blocked = [ 'expression(', 'javascript:', '@import', 'behavior:', '-moz-binding', 'url(data:' ];
+		do {
+			$prev       = $stylesheet;
+			$stylesheet = str_ireplace( $blocked, '', (string) $stylesheet );
+		} while ( $stylesheet !== $prev );
 
 		return trim( (string) $stylesheet );
 	}

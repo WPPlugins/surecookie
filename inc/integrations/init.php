@@ -8,7 +8,7 @@
  *
  * @package    SureCookie
  * @subpackage SureCookie/Inc/Integrations
- * @since      1.0.0-alpha.1
+ * @since      0.0.0-alpha.1
  */
 
 namespace SureCookie\Inc\Integrations;
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Conditionally initializes available integrations.
  *
- * @since 1.0.0-alpha.1
+ * @since 0.0.0-alpha.1
  */
 class Init {
 	use GetInstance;
@@ -35,7 +35,7 @@ class Init {
 	 *
 	 * Feature-gates each integration behind its own availability check.
 	 *
-	 * @since 1.0.0-alpha.1
+	 * @since 0.0.0-alpha.1
 	 */
 	public function __construct() {
 		// WordPress Abilities API (WP 6.9+).

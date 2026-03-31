@@ -61,32 +61,38 @@ class Helper {
 	/**
 	 * Check if crons are available and working.
 	 *
+	 * Returns 'wp_cron' when WP-Cron works normally,
+	 * 'server_cron' when DISABLE_WP_CRON is true (hosting panel / server-level cron),
+	 * or false when cron is genuinely broken.
+	 *
 	 * @since 0.0.1
-	 * @return bool True if cron is available, false if not.
+	 * @return string|false 'wp_cron', 'server_cron', or false.
 	 */
 	public static function are_crons_available() {
 		global $wp_version;
 
 		// If we're currently running within a cron, it's obviously working.
 		if ( wp_doing_cron() ) {
-			return true;
+			return 'wp_cron';
 		}
 
-		// Check if DISABLE_WP_CRON is defined and true.
+		// DISABLE_WP_CRON is commonly set by hosting panels (Plesk, cPanel, etc.)
+		// that replace WP-Cron with a real server cron job — this is actually a
+		// better setup than default WP-Cron. Treat it as available.
 		if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
-			return false;
+			return 'server_cron';
 		}
 
-		// Check if ALTERNATE_WP_CRON is defined and true.
+		// ALTERNATE_WP_CRON uses a redirect-based approach — still functional.
 		if ( defined( 'ALTERNATE_WP_CRON' ) && ALTERNATE_WP_CRON ) {
-			return false;
+			return 'wp_cron';
 		}
 
 		// Check cached status.
 		$cached_status = get_option( 'surecookie_cron_test_ok' );
 
 		if ( $cached_status === 'yes' ) {
-			return true;
+			return 'wp_cron';
 		}
 		if ( $cached_status === 'no' ) {
 			return false;
@@ -115,7 +121,7 @@ class Helper {
 		// Test cron spawn by sending a request to wp-cron.php.
 		$result = wp_safe_remote_post( $cron_request['url'], $cron_request['args'] );
 
-		// Handle errors - cache failures for 5 minutes to prevent performance issues.
+		// Handle errors - cache failures to prevent performance issues.
 		if ( is_wp_error( $result ) ) {
 			update_option( 'surecookie_cron_test_ok', 'no' );
 			return false;
@@ -131,7 +137,7 @@ class Helper {
 
 		// Success - cache the result.
 		update_option( 'surecookie_cron_test_ok', 'yes' );
-		return true;
+		return 'wp_cron';
 	}
 
 	/**
