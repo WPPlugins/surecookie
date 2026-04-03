@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, privacy, cookie banner
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.0.0-alpha.2
+Stable tag: 0.0.0-alpha.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://www.paypal.me/BrainstormForce
@@ -162,8 +162,8 @@ No usage-based pricing tiers.
 
 SureCookie works with:
 
-* WooCommerce
 * SureCart
+* WooCommerce
 * Easy Digital Downloads
 * Page builders
 * Analytics tools
@@ -216,27 +216,7 @@ All consent data is stored inside your WordPress database:
 4. Activate
 5. Complete onboarding
 
-== Development ==
-
-The plugin's JavaScript and CSS are compiled from source using npm and webpack (via @wordpress/scripts).
-
-Source code is available in the `src/` directory of the [GitHub repository](https://github.com/brainstormforce/surecookie).
-
-To build from source:
-
-1. Clone the repository: `git clone https://github.com/brainstormforce/surecookie.git`
-2. Install dependencies: `npm install`
-3. Build assets: `npm run build`
-
-For development with live reloading: `npm run start`
-
-Build tools used: Node.js, npm, @wordpress/scripts (webpack), PostCSS, TailwindCSS.
-
 == Frequently Asked Questions ==
-
-= Does this guarantee compliance? =
-
-No plugin can guarantee compliance on its own. SureCookie enforces consent technically. Legal documentation and jurisdiction-specific requirements are the responsibility of the website owner.
 
 = Will this slow down my website? =
 
@@ -254,6 +234,10 @@ When running a cookie scan, page URLs are sent to library.surecookie.com for rea
 
 Yes. SureCookie provides a preferences panel that visitors can access at any time to review and modify their consent choices.
 
+= Does this guarantee compliance? =
+
+No plugin can guarantee compliance on its own. SureCookie enforces consent technically. Legal documentation and jurisdiction-specific requirements are the responsibility of the website owner.
+
 = Can I export consent logs? =
 
 Yes. Consent logs can be exported for compliance documentation purposes.
@@ -264,13 +248,23 @@ No. SureCookie works the same whether a site receives 1,000 or 1,000,000 visitor
 
 == Screenshots ==
 
-1. SureCookie Dashboard: Overview of cookie consent management
-2. Cookie Banner Customization: Design your consent banner
-3. Automatic Cookie Scanner: Detect cookies and services on your site
-4. Consent Management: View and manage user consent logs
-5. Onboarding Wizard: Step-by-step setup
+1. SureCookie Dashboard: Overview of consent activity and recent logs
+2. Cookie Scanner: Scan selected pages to detect cookies and services in use
+3. All Cookies: Review detected cookies and organize them by category
+4. Cookie Policy: Generate or link a policy page for your website
+5. Banner Content: Customize the cookie banner text and actions
+6. Banner Layout: Control the banner type, position, and animation
+7. Consent Logs: View and manage recorded user consent choices
 
 == Changelog ==
+
+= 0.0.0-alpha.3 =
+- Fix: Removed unnecessary files from the plugin package.
+
+= 0.0.0-alpha.2 =
+- New: Geographic Targeting introduced.
+- New: Auth system to connect plugin to surecookie agent app for scanning and geolocation.
+- Improvements in alpha.1 release.
 
 = 0.0.0-alpha.1 =
 Alpha public release of SureCookie.
@@ -282,7 +276,7 @@ Alpha public release of SureCookie.
 
 == Privacy Policy ==
 
-SureCookie processes data through its API service at library.surecookie.com to power cookie scanning and region-aware consent. Here is exactly what happens and why.
+SureCookie processes data through its API service at library.surecookie.com to empower cookie scanning and region-aware consent. Here is exactly what happens and why.
 
 **What Is Processed and Why:**
 
