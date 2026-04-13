@@ -451,6 +451,11 @@
 	opacity: 0.8;
 }
 
+/* Add border to preferences button only when banner background is dark */
+#surecookie-public-root .surecookie-banner[data-dark-mode="true"] .surecookie-preferences-btn {
+	border: 1px solid var( --surecookie-banner-primary-color, #2563eb );
+}
+
 /* Public Banner Specific Styles */
 .surecookie-public-banner {
 	position: fixed;

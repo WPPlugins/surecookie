@@ -30,10 +30,8 @@ class Actions {
 	 */
 	private const GCM_SETTING_KEYS = [
 		'gcm_enabled',
-		'gcm_developer_id',
 		'gcm_wait_for_update',
-		'gcm_ads_data_redaction',
-		'gcm_url_passthrough',
+		'gcm_region_defaults',
 	];
 
 	/**
@@ -62,25 +60,24 @@ class Actions {
 	 */
 	public function add_gcm_settings_to_dataset( $settings ) {
 		$gcm_settings = [
-			'gcm_enabled'            => [
+			'gcm_enabled'         => [
 				'type'    => 'bool',
 				'default' => false,
 			],
-			'gcm_developer_id'       => [
-				'type'    => 'string',
-				'default' => '',
-			],
-			'gcm_wait_for_update'    => [
+			'gcm_wait_for_update' => [
 				'type'    => 'int',
 				'default' => 500,
 			],
-			'gcm_ads_data_redaction' => [
-				'type'    => 'bool',
-				'default' => true,
-			],
-			'gcm_url_passthrough'    => [
-				'type'    => 'bool',
-				'default' => false,
+			'gcm_region_defaults' => [
+				'type'    => 'array',
+				'default' => [
+					[
+						'region'     => [ 'EU' ],
+						'analytics'  => false,
+						'marketing'  => false,
+						'functional' => false,
+					],
+				],
 			],
 		];
 
@@ -136,6 +133,21 @@ class Actions {
 	}
 
 	/**
+	 * Clear service detection cache when scanner results are updated.
+	 *
+	 * Called when Playwright scanner completes and stores new results.
+	 *
+	 * @return void
+	 * @since 0.0.0-alpha.1
+	 */
+	public function on_scanner_results_updated(): void {
+		if ( ! Settings::get( 'gcm_enabled' ) ) {
+			return;
+		}
+		Service_Detector::get_instance()->clear_cache();
+	}
+
+	/**
 	 * Initialize hooks.
 	 *
 	 * @return void
@@ -153,5 +165,9 @@ class Actions {
 
 		// Clear service detection cache only when GCM settings actually change.
 		add_action( 'surecookie_admin_settings_after_processing', [ $this, 'clear_gcm_service_cache' ] );
+
+		// Clear service detection cache when scanner results are updated.
+		// This ensures GCM detects newly found Google services.
+		add_action( 'surecookie_scanner_results_updated', [ $this, 'on_scanner_results_updated' ] );
 	}
 }

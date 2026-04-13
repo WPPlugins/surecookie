@@ -153,6 +153,35 @@ class ConsentLog extends Base {
 	}
 
 	/**
+	 * Delete multiple log entries by an array of log IDs in a single query.
+	 *
+	 * @param array<int> $log_ids Array of log IDs to delete.
+	 * @since 0.0.1-beta.1
+	 * @return int|false The number of rows deleted, or false on error.
+	 */
+	public static function delete_by_log_ids( array $log_ids ) {
+		$ids = array_filter( array_map( 'absint', $log_ids ) );
+
+		if ( empty( $ids ) ) {
+			return false;
+		}
+
+		global $wpdb;
+
+		$table_name   = self::get_instance()->get_tablename();
+		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Bulk delete with dynamic %d placeholders on custom table.
+		$result = $wpdb->query( $wpdb->prepare( "DELETE FROM `{$table_name}` WHERE id IN ({$placeholders})", $ids ) );
+
+		if ( $result !== false ) {
+			self::invalidate_query_cache();
+		}
+
+		return $result;
+	}
+
+	/**
 	 * Retrieve log data by log ID.
 	 *
 	 * @param int $log_id The log ID of the consent log.
@@ -344,7 +373,7 @@ class ConsentLog extends Base {
 	 */
 	public static function upsert( $ip_address, $user_id, $session_id, $preferences, $action, $country, $timestamp = null, $geo_preset_id = null ) {
 		if ( Validate::is_null( $timestamp ) ) {
-			$timestamp = current_time( 'mysql' );
+			$timestamp = current_time( 'mysql', true );
 		}
 
 		if ( empty( $ip_address ) || empty( $preferences ) || empty( $action ) || empty( $country ) ) {

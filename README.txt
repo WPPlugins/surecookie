@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, privacy, cookie banner
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.0.0-alpha.3
+Stable tag: 0.0.1-beta.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://www.paypal.me/BrainstormForce
@@ -257,6 +257,14 @@ No. SureCookie works the same whether a site receives 1,000 or 1,000,000 visitor
 7. Consent Logs: View and manage recorded user consent choices
 
 == Changelog ==
+
+= 0.0.1-beta.1 =
+- New: WP Consent API integration for standardized consent management across plugins.
+- New: Multilingual compatibility for admin texts with WPML and Polylang for global reach.
+- New: Introduced geo-based rules specification for Google Consent Mode.
+- Improvement: Admin dashboard translations added for multiple languages: Spanish (es_ES), Portuguese (pt_BR), French (fr_FR), German (de_DE), Dutch (nl_NL), Italian (it_IT), Polish (pl_PL), Indonesian (id_ID), and Russian (ru_RU).
+- Improvement: Admin dashboard UI enhancements for better user experience and accessibility.
+- Improvement: Dashboard UI/UX refinements to improve better user experience.
 
 = 0.0.0-alpha.3 =
 - Fix: Removed unnecessary files from the plugin package.

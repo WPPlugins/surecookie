@@ -92,6 +92,12 @@ class Sync {
 		// Store cookies (merges with existing).
 		$this->store_all_cookies_from_agent_app( $cookies_by_category );
 
+		// Analytics: flag first scan completed for state detection on next admin load.
+		if ( ! get_option( 'surecookie_first_scan_completed_flag', false ) ) {
+			update_option( 'surecookie_first_scan_completed_flag', true, false );
+			update_option( 'surecookie_first_scan_pages_scanned', count( $pages ), false );
+		}
+
 		// Process and store scan-detected scripts and iframes (graceful fallback for older SaaS).
 		$this->process_scanned_resources( $pages );
 	}
@@ -198,6 +204,9 @@ class Sync {
 
 		// Clear the Scan_Scripts static cache.
 		\SureCookie\Inc\Modules\ScriptBlocking\Scan_Scripts::clear_cache();
+
+		// Fire action so GCM service detector clears its cache and re-detects Google services.
+		do_action( 'surecookie_scanner_results_updated' );
 
 		Logger::get_instance()->save_log(
 			sprintf( 'Stored %d scripts and %d iframes from scan results.', count( $scripts ), count( $iframes ) )

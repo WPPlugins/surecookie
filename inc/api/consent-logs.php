@@ -173,10 +173,11 @@ class ConsentLogs extends Base {
 								'type' => 'integer',
 							],
 							[
-								'type'  => 'array',
-								'items' => [
+								'type'     => 'array',
+								'items'    => [
 									'type' => 'integer',
 								],
+								'maxItems' => 500,
 							],
 						],
 					],
@@ -381,6 +382,11 @@ class ConsentLogs extends Base {
 
 		$result = DBConsentLog::upsert( $ip_address, $user_id, $session_id, $preferences, $action_type, $country );
 
+		// Gather consent log counts for analytics.
+		$existing_count = Settings::get( 'total_logs' );
+		$new_count      = $existing_count + 1;
+		Settings::update( 'total_logs', $new_count );
+
 		if ( $result ) {
 			SendJson::success(
 				[
@@ -507,34 +513,25 @@ class ConsentLogs extends Base {
 				return;
 			}
 
-			$deleted_count = 0;
-			foreach ( $log_id as $id ) {
-				$id = absint( $id );
-				if ( $id ) {
-					$result = DBConsentLog::delete_by_log_id( $id );
-					if ( $result ) {
-						$deleted_count++;
-					}
-				}
-			}
+			$result = DBConsentLog::delete_by_log_ids( $log_id );
 
-			if ( $deleted_count > 0 ) {
-				SendJson::success(
+			if ( $result === false ) {
+				SendJson::error(
 					[
-						'message' => sprintf(
-							/* translators: %d: number of logs deleted */
-							__( '%d log(s) deleted successfully.', 'surecookie' ),
-							$deleted_count
-						),
-						'deleted' => $deleted_count,
+						'message' => __( 'Failed to delete logs.', 'surecookie' ),
 					]
 				);
 				return;
 			}
 
-			SendJson::error(
+			SendJson::success(
 				[
-					'message' => __( 'Failed to delete logs.', 'surecookie' ),
+					'message' => sprintf(
+						/* translators: %d: number of logs deleted */
+						__( '%d log(s) deleted successfully.', 'surecookie' ),
+						$result
+					),
+					'deleted' => $result,
 				]
 			);
 			return;

@@ -57,6 +57,37 @@ class Menu {
 				'none',
 				58
 			);
+
+			$submenus = [
+				[
+					'id'         => SURECOOKIE_PREFIX,
+					'page_title' => __( 'Dashboard', 'surecookie' ),
+				],
+				[
+					'id'         => SURECOOKIE_PREFIX . '#/cookie-manager/scan',
+					'page_title' => __( 'Cookie Manager', 'surecookie' ),
+				],
+				[
+					'id'         => SURECOOKIE_PREFIX . '#/banner/content',
+					'page_title' => __( 'Settings', 'surecookie' ),
+				],
+				[
+					'id'         => SURECOOKIE_PREFIX . '#/analytics',
+					'page_title' => __( 'Logs', 'surecookie' ),
+				],
+			];
+
+			foreach ( $submenus as $submenu ) {
+				add_submenu_page(
+					SURECOOKIE_PREFIX,
+					$submenu['page_title'],
+					$submenu['page_title'],
+					SURECOOKIE_CAPABILITY,
+					$submenu['id'],
+					[ $this, 'render_admin_page' ]
+				);
+			}
+
 			return;
 		}
 
@@ -168,12 +199,7 @@ class Menu {
 		$admin_url = admin_url( 'admin.php' );
 
 		$new_links = [
-			'onboarding-wizard' => sprintf(
-				'<a href="%s">%s</a>',
-				esc_url( add_query_arg( 'page', 'surecookie-onboarding', $admin_url ) ),
-				esc_html__( 'Setup Wizard', 'surecookie' )
-			),
-			'settings'          => sprintf(
+			'settings' => sprintf(
 				'<a href="%s">%s</a>',
 				esc_url( add_query_arg( 'page', SURECOOKIE_PREFIX, $admin_url ) . '#/banner/content' ),
 				esc_html__( 'Settings', 'surecookie' )
@@ -218,16 +244,18 @@ class Menu {
 			[
 				'#toplevel_page_surecookie .wp-menu-image:before {',
 				"\tcontent: '';",
-				"\tbackground-image: url(" . wp_json_encode( $icon_svg ) . ');',
-				"\tbackground-position: center center;",
-				"\tbackground-repeat: no-repeat;",
-				"\tbackground-size: contain;",
+				"\tmask-image: url(" . wp_json_encode( $icon_svg ) . ');',
+				"\tmask-size: contain;",
+				"\tmask-repeat: no-repeat;",
+				"\tmask-position: center;",
+				"\tbackground-color: currentColor;",
 				'}',
 				'#toplevel_page_surecookie .wp-menu-image {',
 				"\talign-content: center;",
 				'}',
-				'#toplevel_page_surecookie.current .wp-menu-image:before {',
-				"\tbackground-image: url(" . wp_json_encode( $active_icon_svg ) . ');',
+				'#toplevel_page_surecookie.current .wp-menu-image:before,',
+				'#toplevel_page_surecookie.wp-has-current-submenu .wp-menu-image:before {',
+				"\tmask-image: url(" . wp_json_encode( $active_icon_svg ) . ');',
 				'}',
 			]
 		);

@@ -64,6 +64,14 @@ function surecookie_get_option_keys() {
 		'surecookie_cron_test_ok',
 		'surecookie_active_scan',
 		'surecookie_saved_version',
+		// BSF Analytics options.
+		'surecookie_usage_optin',
+		'surecookie_usage_installed_time',
+		'surecookie_tracked_version',
+		'surecookie_first_scan_started_flag',
+		'surecookie_first_scan_pages_count',
+		'surecookie_first_scan_completed_flag',
+		'surecookie_first_scan_pages_scanned',
 	];
 }
 
@@ -86,6 +94,7 @@ function surecookie_delete_options(): void {
 function surecookie_delete_transients(): void {
 	delete_transient( 'surecookie_known_scripts' );
 	delete_transient( 'surecookie_geo_cache' );
+	delete_transient( 'surecookie_state_events_checked' );
 }
 
 /**

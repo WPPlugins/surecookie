@@ -2,7 +2,8 @@
 /**
  * Google Consent Mode - Service Detector
  *
- * Detects if the site uses Google services (GTM, GA, Ads) with transient caching.
+ * Detects if the site uses Google services (GTM, GA, Ads) with multiple detection methods.
+ * Checks: Playwright scanner results, enqueued scripts, and inline scripts.
  *
  * @package SureCookie
  * @since 0.0.0-alpha.1
@@ -10,6 +11,7 @@
 
 namespace SureCookie\Inc\Modules\GoogleConsentMode;
 
+use SureCookie\Inc\Functions\Get;
 use SureCookie\Inc\Traits\GetInstance;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -19,7 +21,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Service_Detector class.
  *
- * Detects Google services on the site and caches the result for 24 hours.
+ * Detects Google services on the site using multiple methods with transient caching.
+ * Detection order:
+ * 1. Playwright scanner results (most accurate - detects hardcoded, injected, etc.)
+ * 2. WordPress enqueued scripts ($wp_scripts registry)
+ * 3. Inline gtag() calls in page source
  *
  * @since 0.0.0-alpha.1
  */
@@ -41,8 +47,23 @@ class Service_Detector {
 	private const CACHE_DURATION = DAY_IN_SECONDS;
 
 	/**
+	 * Google service URL patterns to detect.
+	 *
+	 * @since 0.0.0-alpha.1
+	 */
+	private const GOOGLE_PATTERNS = [
+		'googletagmanager.com/gtm.js',      // GTM container.
+		'googletagmanager.com/gtag/js',     // GA4 via gtag.
+		'google-analytics.com/analytics.js', // Legacy GA.
+		'google-analytics.com/collect',      // GA tracking endpoint.
+		'googleadservices.com',              // Google Ads conversion tracking.
+		'googlesyndication.com',             // Google AdSense / Publisher ads.
+	];
+
+	/**
 	 * Check if site has Google services.
 	 *
+	 * Uses multiple detection methods with caching.
 	 * Returns cached result if available, otherwise detects and caches.
 	 *
 	 * @return bool True if Google services detected, false otherwise.
@@ -64,7 +85,7 @@ class Service_Detector {
 	/**
 	 * Clear cached detection results.
 	 *
-	 * Call this when settings change to force re-detection.
+	 * Call this when settings change or scanner results update.
 	 *
 	 * @return bool True if cache cleared successfully.
 	 * @since 0.0.0-alpha.1
@@ -76,24 +97,22 @@ class Service_Detector {
 	/**
 	 * Detect Google services on the site.
 	 *
-	 * Checks for GTM, GA4, and Google Ads in enqueued scripts.
+	 * Uses multiple detection methods:
+	 * 1. Playwright scanner results (if available)
+	 * 2. WordPress enqueued scripts
+	 * 3. Inline Google scripts
 	 *
 	 * @return bool True if any Google service detected.
 	 * @since 0.0.0-alpha.1
 	 */
 	private function detect_services() {
-		// Check for GTM.
-		if ( $this->has_gtm() ) {
+		// Method 1: Check Playwright scanner results (most comprehensive).
+		if ( $this->detect_from_scanner() ) {
 			return true;
 		}
 
-		// Check for Google Analytics.
-		if ( $this->has_google_analytics() ) {
-			return true;
-		}
-
-		// Check for Google Ads.
-		if ( $this->has_google_ads() ) {
+		// Method 2: Check WordPress enqueued scripts (fallback for sites without scanner).
+		if ( $this->detect_from_enqueued_scripts() ) {
 			return true;
 		}
 
@@ -101,27 +120,45 @@ class Service_Detector {
 	}
 
 	/**
-	 * Check if Google Tag Manager is present.
+	 * Detect Google services from Playwright scanner results.
 	 *
-	 * @return bool True if GTM detected.
+	 * Scanner detects scripts that are:
+	 * - Hardcoded in theme/template files
+	 * - Injected by page builders (Elementor, Divi, etc.)
+	 * - Dynamically loaded via JavaScript
+	 * - Embedded in custom code blocks
+	 *
+	 * @return bool True if Google services found in scanner data.
 	 * @since 0.0.0-alpha.1
 	 */
-	private function has_gtm() {
-		global $wp_scripts;
+	private function detect_from_scanner() {
+		// Get scan results if available.
+		$scanned_resources = Get::option( SURECOOKIE_SCANNED_RESOURCES_OPTION, [], 'array' );
 
-		if ( ! $wp_scripts instanceof \WP_Scripts ) {
+		if ( empty( $scanned_resources ) ) {
 			return false;
 		}
 
-		// Check enqueued scripts for GTM.
-		foreach ( $wp_scripts->queue as $handle ) {
-			$dep = $wp_scripts->registered[ $handle ] ?? null;
-			if ( $dep === null || ! is_string( $dep->src ) ) {
+		// Check scanned scripts for Google patterns.
+		foreach ( (array) ( $scanned_resources['scripts'] ?? [] ) as $script ) {
+			if ( ! is_array( $script ) ) {
 				continue;
 			}
-			$src = $dep->src;
 
-			if ( strpos( $src, 'googletagmanager.com/gtm.js' ) !== false ) {
+			$src = $script['src'] ?? $script['url'] ?? '';
+			if ( $this->matches_google_pattern( $src ) ) {
+				return true;
+			}
+		}
+
+		// Check scanned iframes for Google patterns.
+		foreach ( (array) ( $scanned_resources['iframes'] ?? [] ) as $iframe ) {
+			if ( ! is_array( $iframe ) ) {
+				continue;
+			}
+
+			$src = $iframe['src'] ?? $iframe['url'] ?? '';
+			if ( $this->matches_google_pattern( $src ) ) {
 				return true;
 			}
 		}
@@ -130,28 +167,28 @@ class Service_Detector {
 	}
 
 	/**
-	 * Check if Google Analytics is present.
+	 * Detect Google services from WordPress enqueued scripts.
 	 *
-	 * @return bool True if GA detected.
+	 * Fallback method for sites that don't use the scanner yet.
+	 *
+	 * @return bool True if Google services found in $wp_scripts.
 	 * @since 0.0.0-alpha.1
 	 */
-	private function has_google_analytics() {
+	private function detect_from_enqueued_scripts() {
 		global $wp_scripts;
 
 		if ( ! $wp_scripts instanceof \WP_Scripts ) {
 			return false;
 		}
 
-		// Check enqueued scripts for GA (gtag.js or analytics.js).
+		// Check enqueued scripts for Google patterns.
 		foreach ( $wp_scripts->queue as $handle ) {
 			$dep = $wp_scripts->registered[ $handle ] ?? null;
 			if ( $dep === null || ! is_string( $dep->src ) ) {
 				continue;
 			}
-			$src = $dep->src;
 
-			if ( strpos( $src, 'google-analytics.com' ) !== false ||
-				strpos( $src, 'googletagmanager.com/gtag/js' ) !== false ) {
+			if ( $this->matches_google_pattern( $dep->src ) ) {
 				return true;
 			}
 		}
@@ -160,28 +197,19 @@ class Service_Detector {
 	}
 
 	/**
-	 * Check if Google Ads is present.
+	 * Check if a URL matches any Google service pattern.
 	 *
-	 * @return bool True if Google Ads detected.
+	 * @param string $url URL to check.
+	 * @return bool True if URL matches a Google pattern.
 	 * @since 0.0.0-alpha.1
 	 */
-	private function has_google_ads() {
-		global $wp_scripts;
-
-		if ( ! $wp_scripts instanceof \WP_Scripts ) {
+	private function matches_google_pattern( $url ) {
+		if ( empty( $url ) || ! is_string( $url ) ) {
 			return false;
 		}
 
-		// Check enqueued scripts for Google Ads.
-		foreach ( $wp_scripts->queue as $handle ) {
-			$dep = $wp_scripts->registered[ $handle ] ?? null;
-			if ( $dep === null || ! is_string( $dep->src ) ) {
-				continue;
-			}
-			$src = $dep->src;
-
-			if ( strpos( $src, 'googleadservices.com' ) !== false ||
-				strpos( $src, 'googlesyndication.com' ) !== false ) {
+		foreach ( self::GOOGLE_PATTERNS as $pattern ) {
+			if ( stripos( $url, $pattern ) !== false ) {
 				return true;
 			}
 		}

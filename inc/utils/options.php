@@ -179,6 +179,14 @@ class Options {
 					'type'    => 'bool',
 					'default' => true,
 				],
+				'consent_model'                  => [
+					'type'    => 'string',
+					'default' => 'opt-in',
+				],
+				'total_logs'                     => [
+					'type'    => 'int',
+					'default' => 0,
+				],
 			]
 		);
 	}
@@ -212,6 +220,7 @@ class Options {
 				'consent_duration_days',
 				'banner_animation',
 				'reconsent_button_label',
+				'consent_model',
 			]
 		);
 	}

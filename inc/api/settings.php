@@ -92,7 +92,9 @@ class Settings extends Base {
 	 * @return void
 	 */
 	public function get_admin_settings( $request ): void {
-		$data        = FunctionsSettings::get();
+		$data                           = FunctionsSettings::get();
+		$data['surecookie_usage_optin'] = Get::option( 'surecookie_usage_optin' ) === 'yes' ? true : false;
+
 		$data        = apply_filters( 'surecookie_get_admin_settings_data', $data );
 		$decode_data = Helper::decode_html_entities_recursive( $data ) ?? $data;
 
@@ -126,6 +128,8 @@ class Settings extends Base {
 		$data = apply_filters( 'surecookie_update_admin_settings_data', $data );
 
 		$sanitized_settings = Sanitize::settings( $data );
+		$sanitized_settings = $this->update_usage_tracking( $sanitized_settings );
+
 		Update::option( SURECOOKIE_SETTINGS_OPTION, $sanitized_settings );
 
 		// After processing plugin settings data compatibility.
@@ -141,6 +145,25 @@ class Settings extends Base {
 		}
 
 		SendJson::success( $response );
+	}
+
+	/**
+	 * Update usage tracking setting based on opt-in status.
+	 *
+	 * @param array<string, mixed> $data The current settings dataset.
+	 * @since 0.0.1-beta.1
+	 * @return array<string, mixed> The modified settings dataset.
+	 */
+	public function update_usage_tracking( $data ): array {
+		if ( ! isset( $data['surecookie_usage_optin'] ) ) {
+			return $data;
+		}
+
+		$enable_contribution = $data['surecookie_usage_optin'] ? 'yes' : 'no';
+		update_option( 'surecookie_usage_optin', $enable_contribution );
+		unset( $data['surecookie_usage_optin'] );
+
+		return $data;
 	}
 
 	/**

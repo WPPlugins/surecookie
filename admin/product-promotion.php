@@ -113,7 +113,7 @@ class Product_Promotion {
 			],
 			'suremails/suremails.php' => [
 				'name'        => 'SureMail',
-				'description' => __( 'WordPress emails often go missing or land in spam because web hosts aren’t built for reliable delivery. SureMail fixes this by connecting to trusted SMTP services, so your emails reach inboxes—no more lost messages or frustrated customers.', 'surecookie' ),
+				'description' => __( 'WordPress emails often go missing or land in spam because web hosts aren’t built for reliable delivery. SureMail fixes this by connecting to trusted SMTP services, so your emails reach inboxes, no more lost messages or frustrated customers.', 'surecookie' ),
 				'priority'    => 3,
 				'bannerImage' => 'https://ps.w.org/suremails/assets/banner-1544x500.jpg',
 			],

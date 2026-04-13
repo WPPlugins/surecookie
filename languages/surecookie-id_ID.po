@@ -2408,7 +2408,7 @@ msgstr ""
 #: build/admin.js:16
 #: build/public.js:2
 msgid "We use cookies and similar technologies to help personalize content, tailor and measure ads, and provide a better experience. By clicking accept, you agree to this, as outlined in our %s."
-msgstr ""
+msgstr "Kami menggunakan cookie dan teknologi serupa untuk membantu mempersonalisasi konten, menyesuaikan dan mengukur iklan, serta memberikan pengalaman yang lebih baik. Dengan mengklik terima, Anda menyetujui hal ini, seperti yang dijelaskan dalam %s kami."
 
 #: build/admin.js:16
 #: build/public.js:2

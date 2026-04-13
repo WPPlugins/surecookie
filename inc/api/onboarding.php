@@ -176,12 +176,17 @@ class Onboarding extends Base {
 			return;
 		}
 
+		$domain = wp_parse_url( home_url(), PHP_URL_HOST );
+		if ( ! is_string( $domain ) ) {
+			$domain = '';
+		}
+
 		$payload = [
 			'email'      => $data['email'],
 			'first_name' => $data['firstName'] ?? '',
 			'last_name'  => $data['lastName'] ?? '',
+			'domain'     => $domain,
 			'source'     => 'surecookie',
-			'domain'     => get_site_url(),
 		];
 		$body    = wp_json_encode( $payload );
 

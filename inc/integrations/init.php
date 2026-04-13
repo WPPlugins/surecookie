@@ -13,7 +13,9 @@
 
 namespace SureCookie\Inc\Integrations;
 
+use SureCookie\Inc\Integrations\Multilingual\Init as Multilingual;
 use SureCookie\Inc\Integrations\Wordpress\Init as Wordpress_Abilities;
+use SureCookie\Inc\Integrations\WpConsentApi\Init as Wp_Consent_Api;
 use SureCookie\Inc\Traits\GetInstance;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -42,5 +44,13 @@ class Init {
 		if ( function_exists( 'wp_register_ability' ) ) {
 			Wordpress_Abilities::get_instance();
 		}
+
+		// Multilingual compatibility (WPML, Polylang).
+		if ( Multilingual::is_multilingual_plugin_active() ) {
+			Multilingual::get_instance();
+		}
+
+		// WP Consent API integration.
+		Wp_Consent_Api::get_instance();
 	}
 }

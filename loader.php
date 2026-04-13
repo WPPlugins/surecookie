@@ -8,6 +8,7 @@
 
 namespace SureCookie;
 
+use SureCookie\Admin\Analytics;
 use SureCookie\Admin\Menu;
 use SureCookie\Admin\Onboarding;
 use SureCookie\Admin\Sync;
@@ -51,7 +52,7 @@ class SureCookie_Loader {
 		// Register autoloader.
 		spl_autoload_register( [ $this, 'autoload' ] );
 
-		add_action( 'plugins_loaded', [ $this, 'load_routes' ], 10 );
+		add_action( 'plugins_loaded', [ $this, 'load_routes' ] );
 
 		// Initialize plugin hooks.
 		add_action( 'init', [ $this, 'load_plugin' ], 999 );
@@ -134,8 +135,12 @@ class SureCookie_Loader {
 	public function load_routes(): void {
 		do_action( 'surecookie_before_load_routes' );
 
+		/* Maintenance & API Initializer tasks */
 		Maintenance::get_instance();
 		API_Initializer::get_instance();
+
+		/* BSF Analytics */
+		Analytics::get_instance();
 
 		do_action( 'surecookie_after_load_routes' );
 	}

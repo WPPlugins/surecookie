@@ -97,6 +97,12 @@ class Cron {
 			Logger::get_instance()->save_log( sprintf( /* translators: %s: Group ID */ __( 'Group ID: %s', 'surecookie' ), $result['group_id'] ?? '' ) );
 			Logger::get_instance()->save_log( '' ); // Blank line.
 			Logger::get_instance()->save_log( __( 'Checking scan progress…', 'surecookie' ) );
+
+			// Analytics: flag first scan started for state detection on next admin load.
+			if ( ! get_option( 'surecookie_first_scan_started_flag', false ) ) {
+				update_option( 'surecookie_first_scan_started_flag', true, false );
+				update_option( 'surecookie_first_scan_pages_count', $pages_count, false );
+			}
 		} else {
 			Logger::get_instance()->save_log( 'Scanning status: ' . $result['message'] );
 		}

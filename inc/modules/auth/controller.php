@@ -195,7 +195,7 @@ class Controller {
 			}
 
 			// Update the analytics option based on the preference.
-			$enable_contribution = $is_subscribed ? 'yes' : '';
+			$enable_contribution = $is_subscribed ? 'yes' : 'no';
 			update_option( 'surecookie_usage_optin', $enable_contribution );
 
 			unset( $decrypted_data_array['is_subscribed'] );
