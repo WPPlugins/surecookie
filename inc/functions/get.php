@@ -492,7 +492,7 @@ class Get {
 
 		if ( $policy_page_id > 0 ) {
 			$page = get_post( $policy_page_id );
-			if ( $page instanceof \WP_Post && $page->post_type === 'page' && $page->post_status === 'publish' ) {
+			if ( $page instanceof \WP_Post && $page->post_status === 'publish' ) {
 				$permalink = get_permalink( $page );
 				if ( ! $permalink ) {
 					return $data;

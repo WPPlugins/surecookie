@@ -8,7 +8,6 @@
 
 namespace SureCookie\Inc\Database;
 
-use SureCookie\Inc\Functions\Validate;
 use SureCookie\Inc\Traits\GetInstance;
 
 // Exit if accessed directly.
@@ -94,8 +93,13 @@ class ConsentLog extends Base {
 			'timestamp datetime NOT NULL DEFAULT CURRENT_TIMESTAMP',
 			// Index for geo preset filtering and audit queries.
 			'KEY geo_preset_id (geo_preset_id)',
-			// Composite index for user consent history queries (most common).
-			// Also covers session_id-only lookups via leftmost prefix rule.
+			// Deduplicate concurrent identical requests (same session + same second).
+			// Using (session_id, timestamp) instead of session_id alone preserves consent
+			// history: re-consents arrive at a later second and always create a new row.
+			// Concurrent duplicate requests within the same second are collapsed to one row
+			// via ON DUPLICATE KEY UPDATE in upsert().
+			'UNIQUE KEY session_unique (session_id, timestamp)',
+			// Composite index for ordered session-history queries.
 			'KEY session_timestamp (session_id, timestamp DESC)',
 			// Index for date-based queries and cleanup operations.
 			'KEY timestamp (timestamp)',
@@ -253,8 +257,8 @@ class ConsentLog extends Base {
 			return $cached;
 		}
 
-		$query  = 'SELECT * FROM %i' . $where_sql['sql'] . ' ORDER BY %i DESC LIMIT %d OFFSET %d';
-		$values = array_merge( [ $table_name ], $where_sql['values'], [ 'timestamp', $limit, $offset ] );
+		$query  = 'SELECT * FROM %i' . $where_sql['sql'] . ' ORDER BY %i DESC, %i DESC LIMIT %d OFFSET %d';
+		$values = array_merge( [ $table_name ], $where_sql['values'], [ 'timestamp', 'id', $limit, $offset ] );
 		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 		$query = $wpdb->prepare( $query, ...$values );
 		// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
@@ -358,21 +362,31 @@ class ConsentLog extends Base {
 	}
 
 	/**
-	 * Insert or update logs for a post.
+	 * Insert or update the consent record for a session.
 	 *
-	 * @param string $ip_address    The IP address of the consent log.
-	 * @param int    $user_id       The user ID of the consent log.
-	 * @param string $session_id    The session ID of the consent log (UUID).
-	 * @param string $preferences   The preferences of the consent log.
-	 * @param string $action        The action of the consent log.
-	 * @param string $country       The country of the consent log.
-	 * @param string $timestamp     The timestamp of the consent log.
-	 * @param string $geo_preset_id The geo preset ID active when consent was recorded.
+	 * Uses INSERT … ON DUPLICATE KEY UPDATE so that concurrent requests carrying
+	 * the same session_id are collapsed into a single row atomically at the
+	 * database level, preventing the race condition where two simultaneous
+	 * requests both pass the "does this session exist?" check and both insert.
+	 *
+	 * The LAST_INSERT_ID(id) trick in the UPDATE clause ensures that
+	 * $wpdb->insert_id is populated with the existing row's id on update, not 0.
+	 *
+	 * @param string      $ip_address    Anonymized IP address.
+	 * @param int         $user_id       WordPress user ID (0 for guests).
+	 * @param string      $session_id    Session UUID — must be unique per visitor session.
+	 * @param string      $preferences   JSON-encoded consent preferences.
+	 * @param string      $action        Consent action (accepted|declined|partially_accepted).
+	 * @param string      $country       Country name derived from IP.
+	 * @param string|null $timestamp     UTC datetime string; defaults to current UTC time.
+	 * @param string|null $geo_preset_id Geo preset ID active when consent was recorded.
 	 * @since 0.0.1
-	 * @return int|false The ID of the inserted/updated entry, or false on error.
+	 * @return int|false Row ID of the inserted or updated entry, or false on error.
 	 */
 	public static function upsert( $ip_address, $user_id, $session_id, $preferences, $action, $country, $timestamp = null, $geo_preset_id = null ) {
-		if ( Validate::is_null( $timestamp ) ) {
+		global $wpdb;
+
+		if ( $timestamp === null ) {
 			$timestamp = current_time( 'mysql', true );
 		}
 
@@ -380,22 +394,58 @@ class ConsentLog extends Base {
 			return false;
 		}
 
-		$data = [
-			'ip_address'  => $ip_address,
-			'user_id'     => $user_id,
-			'session_id'  => $session_id,
-			'preferences' => $preferences,
-			'action'      => $action,
-			'country'     => $country,
-			'timestamp'   => $timestamp,
-		];
+		$table_name = self::get_instance()->get_tablename();
 
-		if ( ! empty( $geo_preset_id ) ) {
-			$data['geo_preset_id'] = sanitize_text_field( $geo_preset_id );
+		// Security: on collision we DO NOT overwrite stored fields. The
+		// ON DUPLICATE KEY UPDATE touches only `id = LAST_INSERT_ID(id)` so
+		// `$wpdb->insert_id` returns the existing row's id to the caller.
+		// This keeps issue #457's dedup intent (concurrent identical requests
+		// collapse to one row) while closing the hijack primitive where a
+		// forged `session_id` could silently overwrite another visitor's
+		// preferences / action / ip_address. First write for a
+		// (session_id, timestamp) pair is the authoritative one.
+		//
+		// `geo_preset_id` is bound with an explicit NULL when empty so the
+		// column's `DEFAULT NULL` semantics are preserved for downstream
+		// `WHERE geo_preset_id IS NULL` readers; a literal empty string
+		// would inflate the `KEY geo_preset_id` index and break those
+		// queries.
+		$preset         = ! empty( $geo_preset_id ) ? sanitize_text_field( (string) $geo_preset_id ) : null;
+		$preset_sql     = $preset === null ? 'NULL' : '%s';
+		$preset_binding = $preset === null ? [] : [ $preset ];
+
+		$values = array_merge(
+			[ $table_name, $ip_address, (int) $user_id, $session_id, $preferences, $action, $country, $timestamp ],
+			$preset_binding
+		);
+
+		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $preset_sql is a hardcoded switch between 'NULL' (literal) and '%s' (placeholder); not user-controlled.
+		$query = $wpdb->prepare(
+			'INSERT INTO %i (ip_address, user_id, session_id, preferences, action, country, timestamp, geo_preset_id)
+			 VALUES (%s, %d, %s, %s, %s, %s, %s, ' . $preset_sql . ')
+			 ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)',
+			$values
+		);
+		// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+
+		if ( ! is_string( $query ) ) {
+			return false;
 		}
 
-		// Insert new record.
-		return self::add( $data );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared -- Prepared above; INSERT ON DUPLICATE KEY UPDATE requires a direct query for the atomic upsert guarantee.
+		$result = $wpdb->query( $query );
+
+		if ( $result === false ) {
+			return false;
+		}
+
+		self::invalidate_query_cache();
+
+		// On INSERT: insert_id = new auto-increment id.
+		// On UPDATE (collision): insert_id = existing row id via LAST_INSERT_ID(id).
+		// MySQL 5.7+/8.0 fires the LAST_INSERT_ID expression even when
+		// affected_rows = 0 (no-op update), so the returned id is correct.
+		return $wpdb->insert_id > 0 ? $wpdb->insert_id : false;
 	}
 
 	/**
@@ -458,7 +508,13 @@ class ConsentLog extends Base {
 	 * @return void
 	 */
 	private static function invalidate_query_cache(): void {
-		wp_cache_set( 'query-version', self::get_query_cache_version() + 1, self::QUERY_CACHE_GROUP );
+		// wp_cache_incr() is atomic on Memcached/Redis, avoiding the read-modify-write race
+		// where two concurrent writes both read version N and both write N+1 (net: only one
+		// invalidation instead of two). If the key is absent, initialize it so future reads
+		// compute a fresh cache key and always miss the stale entry.
+		if ( wp_cache_incr( 'query-version', 1, self::QUERY_CACHE_GROUP ) === false ) {
+			wp_cache_set( 'query-version', 1, self::QUERY_CACHE_GROUP );
+		}
 	}
 
 	/**

@@ -122,6 +122,11 @@ class Settings extends Base {
 
 		$previous_top_level = FunctionsSettings::get( 'top_level_menu_enabled' );
 
+		// Defense-in-depth: custom CSS is inlined to every frontend page, so treat it like WP Core treats Customizer Additional CSS — require unfiltered_html. On multisite, sub-admins without the cap keep the previously saved value; the sanitizer is the fallback line.
+		if ( is_array( $data ) && array_key_exists( 'custom_css', $data ) && ! current_user_can( 'unfiltered_html' ) ) {
+			unset( $data['custom_css'] );
+		}
+
 		// Before processing plugin settings data compatibility.
 		do_action( 'surecookie_admin_settings_before_processing', $data );
 

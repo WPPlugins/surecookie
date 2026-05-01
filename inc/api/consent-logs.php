@@ -16,6 +16,7 @@ use SureCookie\Inc\Functions\Settings;
 use SureCookie\Inc\Functions\Validate;
 use SureCookie\Inc\Traits\GetInstance;
 use SureCookie\Inc\Traits\IpManager;
+use SureCookie\Inc\Utils\LocalizeData;
 use WP_Error;
 use WP_REST_Server;
 
@@ -76,28 +77,28 @@ class ConsentLogs extends Base {
 				'callback'            => [ $this, 'get_consent_logs' ],
 				'permission_callback' => [ $this, 'validate_permission' ],
 				'args'                => [
-					'page'    => [
+					'page'       => [
 						'required'          => false,
 						'type'              => 'integer',
 						'sanitize_callback' => 'absint',
 					],
-					'limit'   => [
+					'limit'      => [
 						'required'          => false,
 						'type'              => 'integer',
 						'sanitize_callback' => 'absint',
 					],
-					'search'  => [
+					'search'     => [
 						'required'          => false,
 						'type'              => 'string',
 						'description'       => __( 'Search by IP address or Session ID', 'surecookie' ),
 						'sanitize_callback' => 'sanitize_text_field',
 					],
-					'action'  => [
+					'log_action' => [
 						'required'          => false,
 						'type'              => 'string',
 						'sanitize_callback' => 'sanitize_text_field',
 					],
-					'country' => [
+					'country'    => [
 						'required'          => false,
 						'type'              => 'string',
 						'sanitize_callback' => 'sanitize_text_field',
@@ -114,16 +115,21 @@ class ConsentLogs extends Base {
 				'callback'            => [ $this, 'update_consent_log' ],
 				'permission_callback' => [ $this, 'validate_origin' ],
 				'args'                => [
-					'preferences' => [
+					'preferences'       => [
 						'required' => true,
 						'type'     => 'string',
 					],
-					'action_type' => [
+					'action_type'       => [
 						'required' => true,
 						'type'     => 'string',
 					],
-					'session_id'  => [
+					'session_id'        => [
 						'required'          => true,
+						'type'              => 'string',
+						'sanitize_callback' => 'sanitize_text_field',
+					],
+					'consent_log_token' => [
+						'required'          => false,
 						'type'              => 'string',
 						'sanitize_callback' => 'sanitize_text_field',
 					],
@@ -199,15 +205,24 @@ class ConsentLogs extends Base {
 	/**
 	 * Validate request origin for public consent logging endpoint.
 	 *
-	 * Allows empty referer values for privacy-focused browsers/extensions.
+	 * Requires a valid consent_log_token on every request, and additionally
+	 * enforces same-origin when Referer or Origin is present. The token gate
+	 * defends against spoofed-header forgery; the host check defends against
+	 * any token leaked via cached HTML being replayed cross-origin.
 	 *
 	 * @param \WP_REST_Request<array<string, mixed>> $request Request object.
 	 * @since 0.0.0-alpha.1
 	 * @return bool|WP_Error True when valid, error on invalid origin.
 	 */
 	public function validate_origin( $request ) {
-		$referer = $request->get_header( 'referer' );
-		$origin  = $request->get_header( 'origin' );
+		$token = sanitize_text_field( (string) $request->get_param( 'consent_log_token' ) );
+		if ( ! LocalizeData::is_valid_consent_log_token( $token ) ) {
+			return new WP_Error(
+				'surecookie_invalid_token',
+				__( 'Request origin could not be verified.', 'surecookie' ),
+				[ 'status' => 403 ]
+			);
+		}
 
 		$invalid_origin_error = static function () {
 			return new WP_Error(
@@ -217,13 +232,18 @@ class ConsentLogs extends Base {
 			);
 		};
 
+		$referer = $request->get_header( 'referer' );
+		$origin  = $request->get_header( 'origin' );
+
 		$request_url = '';
 		if ( ! empty( $referer ) && is_string( $referer ) ) {
 			$request_url = $referer;
 		} elseif ( ! empty( $origin ) && is_string( $origin ) ) {
 			$request_url = $origin;
-		} else {
-			// Allow missing headers to support strict privacy tools.
+		}
+
+		// No headers — token already validated above is sufficient.
+		if ( $request_url === '' ) {
 			return true;
 		}
 
@@ -270,9 +290,16 @@ class ConsentLogs extends Base {
 		$limit   = max( 1, (int) ( $request->get_param( 'limit' ) ?? 10 ) );
 		$page    = max( 1, (int) ( $request->get_param( 'page' ) ?? 1 ) );
 		$search  = $request->get_param( 'search' ) ?? '';
-		$action  = $request->get_param( 'action' ) ?? '';
+		$action  = $request->get_param( 'log_action' ) ?? '';
 		$country = $request->get_param( 'country' ) ?? '';
-		$offset  = ( $page - 1 ) * $limit;
+
+		// IP addresses are anonymized before storage (last octet zeroed for IPv4).
+		// If the search term is a valid IP, anonymize it so it matches the stored value.
+		if ( ! empty( $search ) && filter_var( $search, FILTER_VALIDATE_IP ) ) {
+			$search = self::anonymize_ip( $search );
+		}
+
+		$offset = ( $page - 1 ) * $limit;
 
 		$logs   = DBConsentLog::get_filtered( $search, $action, $country, $limit, $offset );
 		$counts = DBConsentLog::count_all_actions( $search, $country, $action );
@@ -362,18 +389,43 @@ class ConsentLogs extends Base {
 		// Get current user ID (if logged in).
 		$user_id = get_current_user_id();
 
-		// Normalize action types to match ENUM values.
-		if ( $action_type === 'accept_all' ) {
-			$action_type = 'accepted';
-		} elseif ( $action_type === 'decline_all' ) {
-			$action_type = 'declined';
-		}
-
 		// Validate action type against ENUM values.
 		$allowed_actions = [ 'accepted', 'declined', 'partially_accepted' ];
 		if ( ! in_array( $action_type, $allowed_actions, true ) ) {
 			// Default to partially_accepted for invalid values.
 			$action_type = 'partially_accepted';
+		}
+
+		// Reject an 'accepted' log when Accept All is disabled for this site or region.
+		// The filter lets Pro apply per-region stricter-wins (global AND region); the
+		// default value is the global setting alone.
+		if ( $action_type === 'accepted' ) {
+			$accept_all_allowed = (bool) Settings::get( 'accept_all_enabled' );
+			/**
+			 * Filter whether the Accept All action is permitted for the current request.
+			 *
+			 * Pro (Geographic Targeting) narrows this per region. Free plugin defaults
+			 * to the global toggle. Never broaden the value — only narrow.
+			 *
+			 * @param bool             $accept_all_allowed Effective Accept All state.
+			 * @param \WP_REST_Request $request            The inbound REST request.
+			 */
+			$accept_all_allowed = (bool) apply_filters(
+				'surecookie_accept_all_effective_enabled',
+				$accept_all_allowed,
+				$request
+			);
+
+			if ( ! $accept_all_allowed ) {
+				SendJson::error(
+					[
+						'message' => __( 'Accept All is not enabled for this site.', 'surecookie' ),
+						'code'    => 'surecookie_accept_all_disabled',
+					],
+					422
+				);
+				return;
+			}
 		}
 
 		// Get country name from raw IP for geolocation accuracy, then anonymize before storage.
@@ -382,16 +434,14 @@ class ConsentLogs extends Base {
 
 		$result = DBConsentLog::upsert( $ip_address, $user_id, $session_id, $preferences, $action_type, $country );
 
-		// Gather consent log counts for analytics.
-		$existing_count = Settings::get( 'total_logs' );
-		$new_count      = $existing_count + 1;
-		Settings::update( 'total_logs', $new_count );
-
 		if ( $result ) {
+			// Gather consent log counts for analytics.
+			$existing_count = Settings::get( 'total_logs' );
+			$new_count      = $existing_count + 1;
+			Settings::update( 'total_logs', $new_count );
 			SendJson::success(
 				[
 					'message'    => __( 'Consent saved successfully.', 'surecookie' ),
-					'id'         => $result,
 					'session_id' => $session_id,
 					'action'     => $action_type,
 				]

@@ -1,10 +1,10 @@
-=== SureCookie - Smarter Cookie Consent solution (Alpha) ===
+=== SureCookie - Smarter Cookie Consent solution (Beta) ===
 Contributors: brainstormforce
 Tags: cookie consent, gdpr, ccpa, privacy, cookie banner
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.0.1-beta.1
+Stable tag: 0.0.1-beta.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://www.paypal.me/BrainstormForce
@@ -257,6 +257,35 @@ No. SureCookie works the same whether a site receives 1,000 or 1,000,000 visitor
 7. Consent Logs: View and manage recorded user consent choices
 
 == Changelog ==
+
+= 0.0.1-beta.2 - 1-May-2026 =
+- New: Cookie Policy custom post type for managing policy pages within the plugin.
+- New: Type-module script blocking until user grants consent.
+- New: Dynamic script detection and blocking when consent is previously given or denied.
+- New: Block and manage `<embed>` and `<object>` tags via the resource blocking system.
+- New: Scan quota API, client, and UI support for the cookie scanner.
+- New: 1-hour page visitor token to maintain blocking state before consent is given.
+- New: Editable preference modal text with translation support and live preview in the banner.
+- Improvement: UTM-tagged upgrade links across the plugin via helper functions for better attribution.
+- Improvement: Internal libraries updated for better maintainability.
+- Improvement: Added a clear action for the selected Cookie Policy page.
+- Improvement: Routed dashboard support ticket link based on free/pro plan.
+- Improvement: Added scroll support for the preference modal on larger screen sizes.
+- Improvement: Added accessibility (a11y) support for cookie consent text.
+- Improvement: Moved Resource Blocking under Advanced settings for better organization.
+- Improvement: Refetch scanned cookies with a success notice after a scan completes.
+- Improvement: Enforced Accept All button visibility and ordering across banner layouts.
+- Improvement: "Copy Logs" button now only shows while scanning is in progress.
+- Improvement: Hardened the security of the plugin.
+- Fix: Consent log action filter not working due to a reserved REST parameter.
+- Fix: Button rendering delay on the consent banner.
+- Fix: Prevent early textdomain load notice on WordPress 6.7.
+- Fix: Script type preservation issue when blocking and unblocking scripts.
+- Fix: WPML improvements for multilingual sites.
+- Fix: Banner reappear issue and consent log filter issue with naming.
+- Fix: Brand casing in the consent PDF legal text.
+- Fix: URL stripped issue for custom CSS.
+- Fix: Null template handling in the script blocking interceptor.
 
 = 0.0.1-beta.1 =
 - New: WP Consent API integration for standardized consent management across plugins.

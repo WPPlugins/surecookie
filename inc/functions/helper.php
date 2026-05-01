@@ -163,4 +163,82 @@ class Helper {
 	public static function is_pro_active() {
 		return defined( 'SURECOOKIE_PRO_VERSION' );
 	}
+
+	/**
+	 * Build a UTM-ready surecookie.com URL.
+	 *
+	 * `utm_source` is injected automatically by BSF_UTM_Analytics based on the recorded
+	 * plugin install referer; callers only need to supply `utm_medium` (and optionally
+	 * `utm_campaign`) in `$utm_args`.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string                $trail    Path appended to SURECOOKIE_WEBSITE (e.g. 'pricing/'). Leading slash is stripped.
+	 * @param array<string, string> $utm_args Extra utm_* query arguments.
+	 * @return string Escaped URL.
+	 */
+	public static function get_website_url( string $trail = '', array $utm_args = [] ): string {
+		$url = defined( 'SURECOOKIE_WEBSITE' ) ? SURECOOKIE_WEBSITE : 'https://surecookie.com/';
+
+		if ( $trail !== '' ) {
+			$url .= ltrim( $trail, '/' );
+		}
+
+		if ( class_exists( 'BSF_UTM_Analytics' ) ) {
+			$url = \BSF_UTM_Analytics::get_utm_ready_link( $url, 'surecookie', $utm_args );
+		}
+
+		// BSF_UTM_Analytics returns the URL unchanged when no referer has been recorded for the product slug yet — which would drop the caller's utm_medium/utm_campaign.
+		// Fall back to appending them directly so attribution works from day one.
+		if ( ! empty( $utm_args ) && strpos( $url, 'utm_' ) === false ) {
+			$url = add_query_arg( $utm_args, $url );
+		}
+
+		return esc_url( $url );
+	}
+
+	/**
+	 * Build a UTM-tagged marketing link with fixed defaults for outbound CTAs.
+	 *
+	 * Enforces the plugin-wide attribution convention across all outbound
+	 * surecookie.com links: `utm_source=surecookie_plugin`,
+	 * `utm_medium=wordpress_plugin`, `utm_campaign=core_plugin`. Callers only
+	 * supply the path and an edge identifier for `utm_content`.
+	 *
+	 * Unlike {@see Helper::get_website_url()}, this does NOT route through
+	 * BSF_UTM_Analytics — we need a deterministic `utm_source` even when the
+	 * install referer is recorded, since marketing reports key off
+	 * `utm_source=surecookie_plugin`.
+	 *
+	 * Uses `esc_url_raw()` instead of `esc_url()`: values returned here are exposed
+	 * to JS via wp_localize_script and set as `href` attributes by React — which
+	 * doesn't HTML-decode, so `esc_url()`'s `&#038;` entities would break query
+	 * strings carrying multiple utm params.
+	 *
+	 * @since 0.0.1-beta.2
+	 *
+	 * @param string                $path        Path appended to SURECOOKIE_WEBSITE (e.g. 'docs/', 'contact/'). Empty for the homepage.
+	 * @param string                $utm_content Edge identifier, e.g. 'help_center', 'banner_branding'.
+	 * @param array<string, string> $extra       Overrides merged last (rarely needed).
+	 * @return string Sanitized URL with UTM query string.
+	 */
+	public static function get_marketing_link( string $path, string $utm_content, array $extra = [] ): string {
+		$base = defined( 'SURECOOKIE_WEBSITE' ) ? SURECOOKIE_WEBSITE : 'https://surecookie.com/';
+
+		if ( $path !== '' ) {
+			$base .= ltrim( $path, '/' );
+		}
+
+		$utm_args = array_merge(
+			[
+				'utm_source'   => 'surecookie_plugin',
+				'utm_medium'   => 'wordpress_plugin',
+				'utm_campaign' => 'core_plugin',
+				'utm_content'  => $utm_content,
+			],
+			$extra
+		);
+
+		return esc_url_raw( add_query_arg( $utm_args, $base ) );
+	}
 }

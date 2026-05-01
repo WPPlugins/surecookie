@@ -134,15 +134,94 @@ class Whitelist_Handler {
 	}
 
 	/**
+	 * Maybe whitelist an <embed> from being blocked.
+	 *
+	 * Parity with maybe_whitelist_iframe() — <embed> uses the same src URL
+	 * semantics, so the whitelist logic delegates to the same helper.
+	 *
+	 * @param bool   $skip     Whether to skip blocking (default false).
+	 * @param string $src      <embed> source URL.
+	 * @param string $name     Service name from known scripts.
+	 * @param string $category Category name from known scripts.
+	 * @return bool True to skip blocking, false to block.
+	 * @since 0.0.1-beta.2
+	 */
+	public function maybe_whitelist_embed( $skip, $src, $name, $category ) {
+		if ( $skip ) {
+			return $skip;
+		}
+
+		if ( ! $this->should_whitelist() ) {
+			return $skip;
+		}
+
+		if ( $this->is_google_service( $src, $name ) ) {
+			/**
+			 * Filter: Allow developers to override Google <embed> whitelisting.
+			 *
+			 * @param bool   $whitelist True to whitelist (skip blocking).
+			 * @param string $src       <embed> source URL.
+			 * @param string $name      Service name.
+			 * @param string $category  Category name.
+			 * @since 0.0.1-beta.2
+			 */
+			return apply_filters( 'surecookie_gcm_whitelist_embed', true, $src, $name, $category );
+		}
+
+		return $skip;
+	}
+
+	/**
+	 * Maybe whitelist an <object> from being blocked.
+	 *
+	 * Parity with maybe_whitelist_iframe() — for <object>, the resource URL
+	 * arrives via the `data=` attribute but the matching logic against
+	 * gcm_compatible patterns is identical.
+	 *
+	 * @param bool   $skip     Whether to skip blocking (default false).
+	 * @param string $data     <object> resource URL.
+	 * @param string $name     Service name from known scripts.
+	 * @param string $category Category name from known scripts.
+	 * @return bool True to skip blocking, false to block.
+	 * @since 0.0.1-beta.2
+	 */
+	public function maybe_whitelist_object( $skip, $data, $name, $category ) {
+		if ( $skip ) {
+			return $skip;
+		}
+
+		if ( ! $this->should_whitelist() ) {
+			return $skip;
+		}
+
+		if ( $this->is_google_service( $data, $name ) ) {
+			/**
+			 * Filter: Allow developers to override Google <object> whitelisting.
+			 *
+			 * @param bool   $whitelist True to whitelist (skip blocking).
+			 * @param string $data      <object> resource URL.
+			 * @param string $name      Service name.
+			 * @param string $category  Category name.
+			 * @since 0.0.1-beta.2
+			 */
+			return apply_filters( 'surecookie_gcm_whitelist_object', true, $data, $name, $category );
+		}
+
+		return $skip;
+	}
+
+	/**
 	 * Register WordPress hooks.
 	 *
 	 * @return void
 	 * @since 0.0.0-alpha.1
 	 */
 	private function register_hooks(): void {
-		// Hook into script blocking filters.
+		// Hook into script and embedded-content blocking filters.
 		add_filter( 'surecookie_skip_script', [ $this, 'maybe_whitelist_script' ], 10, 4 );
 		add_filter( 'surecookie_skip_iframe', [ $this, 'maybe_whitelist_iframe' ], 10, 4 );
+		add_filter( 'surecookie_skip_embed', [ $this, 'maybe_whitelist_embed' ], 10, 4 );
+		add_filter( 'surecookie_skip_object', [ $this, 'maybe_whitelist_object' ], 10, 4 );
 	}
 
 	/**
@@ -244,7 +323,7 @@ class Whitelist_Handler {
 		$known_scripts = Known_Scripts::get_instance();
 		$all_scripts   = $known_scripts->get_all_scripts();
 
-		if ( empty( $all_scripts ) || ! is_array( $all_scripts ) ) {
+		if ( empty( $all_scripts ) ) {
 			return;
 		}
 

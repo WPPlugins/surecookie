@@ -8,6 +8,7 @@
 
 namespace SureCookie\Admin;
 
+use SureCookie\Inc\Functions\Helper;
 use SureCookie\Inc\Functions\Settings;
 use SureCookie\Inc\Traits\GetInstance;
 
@@ -36,14 +37,17 @@ class Analytics {
 	 * @since 0.0.1-beta.1
 	 */
 	public function __construct() {
+		// Stats payload filter.
+		add_filter( 'bsf_core_stats', [ $this, 'add_analytics_data' ] );
+
 		// Only run analytics in admin context.
 		if ( ! is_admin() ) {
 			return;
 		}
 
 		// Load Astra Notices for opt-in UI.
-		if ( ! class_exists( 'Astra_Notices' ) ) {
-			require_once SURECOOKIE_DIR . 'inc/lib/astra-notices/class-astra-notices.php';
+		if ( ! class_exists( 'BSF_Admin_Notices' ) ) {
+			require_once SURECOOKIE_DIR . 'inc/lib/astra-notices/class-bsf-admin-notices.php';
 		}
 
 		add_filter(
@@ -62,8 +66,11 @@ class Analytics {
 			return;
 		}
 
-		\BSF_Analytics_Loader::get_instance()->set_entity(
-			[
+		/** @var \BSF_Analytics_Loader $loader */
+		$loader = \BSF_Analytics_Loader::get_instance();
+		// Upstream docblock types $data as string, but the implementation pushes it onto an array of entity configs — see class-bsf-analytics-loader.php::set_entity().
+		$loader->set_entity(
+			[ // @phpstan-ignore argument.type
 				'surecookie' => [
 					'product_name'        => 'SureCookie',
 					'path'                => SURECOOKIE_DIR . 'inc/lib/bsf-analytics',
@@ -76,7 +83,7 @@ class Analytics {
 							'popup_logo'        => SURECOOKIE_URL . 'assets/images/surecookie--brand-colored.svg',
 							'plugin_slug'       => 'surecookie',
 							'popup_title'       => 'Quick Feedback',
-							'support_url'       => 'https://surecookie.com/contact/',
+							'support_url'       => Helper::get_marketing_link( 'contact/', 'deactivation_survey_support' ),
 							'popup_description' => 'If you have a moment, please share why you are deactivating SureCookie:',
 							'show_on_screens'   => [ 'plugins' ],
 							'plugin_version'    => SURECOOKIE_VERSION,
@@ -86,8 +93,14 @@ class Analytics {
 			]
 		);
 
-		// Stats payload filter.
-		add_filter( 'bsf_core_stats', [ $this, 'add_analytics_data' ] );
+		// Detect version change vs `surecookie_saved_version` (owned by Maintenance).
+		// Runs before the daily throttle gate so an update is never missed between checks.
+		// Note: on frontend-first upgrades or BSF_Analytics_Events load failure, the
+		// `plugin_updated` event may be skipped — accepted tradeoff for key consolidation.
+		$saved_version = get_option( 'surecookie_saved_version', '' );
+		if ( ! empty( $saved_version ) && $saved_version !== SURECOOKIE_VERSION ) {
+			delete_transient( 'surecookie_state_events_checked' );
+		}
 
 		// State-based events — throttled to once per day.
 		// IMPORTANT: Transient is set INSIDE detect_state_events() after confirming
@@ -189,17 +202,17 @@ class Analytics {
 		$events->track( 'plugin_activated', SURECOOKIE_VERSION, [ 'source' => $source ] );
 
 		// ── 2. plugin_updated ────────────────────────────────────────────
-		$tracked_version = get_option( 'surecookie_tracked_version', '' );
-		if ( $tracked_version !== SURECOOKIE_VERSION ) {
-			if ( ! empty( $tracked_version ) ) {
-				$events->flush_pushed( [ 'plugin_updated' ] );
-				$events->track(
-					'plugin_updated',
-					SURECOOKIE_VERSION,
-					[ 'from_version' => $tracked_version ]
-				);
-			}
-			update_option( 'surecookie_tracked_version', SURECOOKIE_VERSION, false );
+		// Read `surecookie_saved_version` (owned by Maintenance::init). On an admin
+		// request, Analytics runs on `plugins_loaded` p10 and Maintenance on
+		// `admin_init`, so the value read here is the pre-upgrade version.
+		$saved_version = get_option( 'surecookie_saved_version', '' );
+		if ( $saved_version !== SURECOOKIE_VERSION && ! empty( $saved_version ) ) {
+			$events->flush_pushed( [ 'plugin_updated' ] );
+			$events->track(
+				'plugin_updated',
+				SURECOOKIE_VERSION,
+				[ 'from_version' => $saved_version ]
+			);
 		}
 
 		// ── 3. onboarding_completed ──────────────────────────────────────

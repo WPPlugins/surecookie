@@ -864,6 +864,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.surecookie-styles .size-8 {
   width: 2rem;
   height: 2rem;
+}.surecookie-styles .\!h-4 {
+  height: 1rem !important;
 }.surecookie-styles .\!h-full {
   height: 100% !important;
 }.surecookie-styles .h-1 {
@@ -900,6 +902,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   height: 1.75rem;
 }.surecookie-styles .h-8 {
   height: 2rem;
+}.surecookie-styles .h-9 {
+  height: 2.25rem;
 }.surecookie-styles .h-96 {
   height: 24rem;
 }.surecookie-styles .h-\[34px\] {
@@ -952,6 +956,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   min-height: 100%;
 }.surecookie-styles .min-h-screen {
   min-height: 100vh;
+}.surecookie-styles .\!w-4 {
+  width: 1rem !important;
 }.surecookie-styles .w-0 {
   width: 0px;
 }.surecookie-styles .w-1 {

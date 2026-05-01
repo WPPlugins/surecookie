@@ -27,11 +27,25 @@ class Blocker {
 	use GetInstance;
 
 	/**
+	 * Script `type` values the browser executes. Mirrors the allowlist in
+	 * `src/utils/consentManager.js` so blocker output round-trips correctly.
+	 */
+	private const EXECUTABLE_SCRIPT_TYPES = [ 'text/javascript', 'module', 'application/javascript', 'application/ecmascript', 'text/ecmascript', 'importmap', 'speculationrules' ];
+
+	/**
 	 * Known scripts instance.
 	 *
 	 * @var Known_Scripts
 	 */
 	private Known_Scripts $known_scripts;
+
+	/**
+	 * Per-request cache of iframe-pattern lookup map (shared across
+	 * block_iframes / block_embeds / block_objects).
+	 *
+	 * @var array<string, array{name: string, category: string, label: string}>|null
+	 */
+	private ?array $iframe_patterns_cache = null;
 
 	/**
 	 * Constructor.
@@ -46,13 +60,13 @@ class Blocker {
 	/**
 	 * Capture the resolved template, process it, and return a blank template.
 	 *
-	 * @param string $template Resolved template path.
+	 * @param string|null $template Resolved template path.
 	 * @since 0.0.1
 	 * @return string
 	 */
-	public function intercept_template( string $template ): string {
-		if ( ! $this->should_process() || $template === '' || ! file_exists( $template ) ) {
-			return $template;
+	public function intercept_template( ?string $template ): string {
+		if ( ! $this->should_process() || $template === null || $template === '' || ! file_exists( $template ) ) {
+			return $template ?? '';
 		}
 
 		$buffer = $this->capture_template_output( $template );
@@ -81,10 +95,12 @@ class Blocker {
 			return $buffer;
 		}
 
-		// Block scripts and iframes/content if blocking is enabled.
+		// Block scripts and embedded content (iframe/embed/object) if blocking is enabled.
 		if ( Utils::is_blocking_enabled() ) {
 			$buffer = $this->block_scripts( $buffer );
 			$buffer = $this->block_iframes( $buffer );
+			$buffer = $this->block_embeds( $buffer );
+			$buffer = $this->block_objects( $buffer );
 		}
 
 		return $buffer;
@@ -261,6 +277,33 @@ class Blocker {
 	}
 
 	/**
+	 * Get the iframe-pattern lookup map, computed once per request.
+	 *
+	 * Shared by block_iframes / block_embeds / block_objects so the known-scripts
+	 * payload is iterated only once per HTTP response. Cache is kept on the
+	 * Blocker singleton, which is instantiated fresh per PHP request.
+	 *
+	 * @since 0.0.1-beta.2
+	 * @return array<string, array{name: string, category: string, label: string}>
+	 */
+	private function get_iframe_patterns(): array {
+		if ( $this->iframe_patterns_cache !== null ) {
+			return $this->iframe_patterns_cache;
+		}
+
+		$all_scripts = $this->known_scripts->get_all_scripts();
+
+		if ( empty( $all_scripts ) ) {
+			$this->iframe_patterns_cache = [];
+			return $this->iframe_patterns_cache;
+		}
+
+		$this->iframe_patterns_cache = $this->build_iframe_patterns( $all_scripts );
+
+		return $this->iframe_patterns_cache;
+	}
+
+	/**
 	 * Find and block matching iframes in HTML.
 	 *
 	 * @param string $html HTML content.
@@ -268,14 +311,7 @@ class Blocker {
 	 * @return string Modified HTML.
 	 */
 	private function block_iframes( string $html ): string {
-		$all_scripts = $this->known_scripts->get_all_scripts();
-
-		if ( empty( $all_scripts ) ) {
-			return $html;
-		}
-
-		// Build patterns for iframe matching.
-		$patterns = $this->build_iframe_patterns( $all_scripts );
+		$patterns = $this->get_iframe_patterns();
 
 		if ( empty( $patterns ) ) {
 			return $html;
@@ -286,6 +322,66 @@ class Blocker {
 			'/<iframe\b([^>]*)(?:>(.*?)<\/iframe>|\s*\/>)/is',
 			function ( $matches ) use ( $patterns ) {
 				return $this->process_iframe_tag( $matches, $patterns );
+			},
+			$html
+		);
+
+		return $result ?? $html;
+	}
+
+	/**
+	 * Find and block matching <embed> tags in HTML.
+	 *
+	 * Reuses the `iframes[]` pattern array from blocking-scripts.json since
+	 * <iframe>, <embed>, and <object> share URL semantics.
+	 *
+	 * @param string $html HTML content.
+	 * @since 0.0.1-beta.2
+	 * @return string Modified HTML.
+	 */
+	private function block_embeds( string $html ): string {
+		$patterns = $this->get_iframe_patterns();
+
+		if ( empty( $patterns ) ) {
+			return $html;
+		}
+
+		// <embed> is always self-closing in practice.
+		$result = preg_replace_callback(
+			'/<embed\b([^>]*)\/?>/is',
+			function ( $matches ) use ( $patterns ) {
+				return $this->process_embed_tag( $matches, $patterns );
+			},
+			$html
+		);
+
+		return $result ?? $html;
+	}
+
+	/**
+	 * Find and block matching <object> tags in HTML.
+	 *
+	 * Handles both `<object data="…">…</object>`, legacy
+	 * `<object><param name="movie|src|url" value="…"></object>` (Flash-style),
+	 * AND self-closed XHTML-style `<object … />`.
+	 *
+	 * @param string $html HTML content.
+	 * @since 0.0.1-beta.2
+	 * @return string Modified HTML.
+	 */
+	private function block_objects( string $html ): string {
+		$patterns = $this->get_iframe_patterns();
+
+		if ( empty( $patterns ) ) {
+			return $html;
+		}
+
+		// Covers both self-closed `<object … />` and full `<object …>…</object>` forms,
+		// mirroring how block_iframes() handles its two shapes.
+		$result = preg_replace_callback(
+			'/<object\b([^>]*?)(?:\s*\/>|>(.*?)<\/object>)/is',
+			function ( $matches ) use ( $patterns ) {
+				return $this->process_object_tag( $matches, $patterns );
 			},
 			$html
 		);
@@ -377,12 +473,12 @@ class Blocker {
 			return $full_tag;
 		}
 
-		// Skip if type is not javascript (already blocked or template).
-		if ( preg_match( '/type\s*=\s*["\'](?!text\/javascript)[^"\']+["\']/i', $attributes ) ) {
-			// Check if it's text/plain (might be our own blocking).
-			if ( strpos( $attributes, 'text/plain' ) === false ) {
-				return $full_tag;
-			}
+		$type = $this->extract_script_type( $attributes );
+		if ( $type === 'text/plain' ) {
+			return $full_tag;
+		}
+		if ( $type !== null && ! in_array( $type, self::EXECUTABLE_SCRIPT_TYPES, true ) ) {
+			return $full_tag;
 		}
 
 		// Extract src attribute.
@@ -479,13 +575,254 @@ class Blocker {
 		}
 
 		// Build blocked iframe with placeholder.
-		return $this->build_iframe_placeholder(
+		return $this->build_embedded_placeholder(
+			'iframe',
 			$attributes,
 			$src,
 			$match_result['name'],
 			$match_result['category'],
 			$match_result['label']
 		);
+	}
+
+	/**
+	 * Process a single <embed> tag.
+	 *
+	 * @param array<int, string>                                                  $matches  Regex matches.
+	 * @param array<string, array{name: string, category: string, label: string}> $patterns Pattern mappings.
+	 * @since 0.0.1-beta.2
+	 * @return string Modified embed tag with placeholder, or original tag if not blocked.
+	 */
+	private function process_embed_tag( array $matches, array $patterns ): string {
+		$full_tag   = $matches[0];
+		$attributes = $matches[1];
+
+		// Skip if already blocked.
+		if ( strpos( $attributes, 'data-surecookie-src' ) !== false ) {
+			return $full_tag;
+		}
+
+		// Extract src attribute.
+		$src = '';
+		if ( preg_match( '/src\s*=\s*["\']([^"\']+)["\']/i', $attributes, $src_match ) ) {
+			$src = $src_match[1];
+		}
+
+		if ( empty( $src ) ) {
+			return $full_tag;
+		}
+
+		// Same-origin skip — don't wrap legitimate in-house PDFs/SVGs.
+		if ( $this->is_same_origin_url( $src ) ) {
+			return $full_tag;
+		}
+
+		$match_result = $this->match_pattern( $src, '', $patterns );
+
+		if ( $match_result === null ) {
+			return $full_tag;
+		}
+
+		/**
+		 * Filter: Allow bypassing <embed> blocking for a specific URL/service.
+		 *
+		 * @param bool   $skip     Whether to skip blocking (default false).
+		 * @param string $src      <embed> src URL.
+		 * @param string $name     Matched service key.
+		 * @param string $category Matched service category.
+		 * @since 0.0.1-beta.2
+		 */
+		$skip = apply_filters(
+			'surecookie_skip_embed',
+			false,
+			$src,
+			$match_result['name'],
+			$match_result['category']
+		);
+
+		if ( $skip ) {
+			return $full_tag;
+		}
+
+		if ( $this->can_category_skip( $match_result['category'] ) ) {
+			return $full_tag;
+		}
+
+		return $this->build_embedded_placeholder(
+			'embed',
+			$attributes,
+			$src,
+			$match_result['name'],
+			$match_result['category'],
+			$match_result['label']
+		);
+	}
+
+	/**
+	 * Process a single <object> tag.
+	 *
+	 * @param array<int, string>                                                  $matches  Regex matches.
+	 * @param array<string, array{name: string, category: string, label: string}> $patterns Pattern mappings.
+	 * @since 0.0.1-beta.2
+	 * @return string Modified object tag with placeholder, or original tag if not blocked.
+	 */
+	private function process_object_tag( array $matches, array $patterns ): string {
+		$full_tag   = $matches[0];
+		$attributes = $matches[1];
+		$inner      = $matches[2] ?? '';
+
+		// Skip if already blocked.
+		if ( strpos( $attributes, 'data-surecookie-data' ) !== false ) {
+			return $full_tag;
+		}
+
+		// Extract data attribute (primary URL source).
+		$data = '';
+		if ( preg_match( '/(?<![-\w])data\s*=\s*["\']([^"\']+)["\']/i', $attributes, $data_match ) ) {
+			$data = $data_match[1];
+		}
+
+		// If no data= attribute, look for <param name="movie|src|url" value="..."> child.
+		if ( empty( $data ) && ! empty( $inner ) ) {
+			if ( preg_match( '/<param\b[^>]*\bname\s*=\s*["\'](?:movie|src|url)["\'][^>]*\bvalue\s*=\s*["\']([^"\']+)["\']/is', $inner, $param_match ) ) {
+				$data = $param_match[1];
+			} elseif ( preg_match( '/<param\b[^>]*\bvalue\s*=\s*["\']([^"\']+)["\'][^>]*\bname\s*=\s*["\'](?:movie|src|url)["\']/is', $inner, $param_match ) ) {
+				$data = $param_match[1];
+			}
+		}
+
+		if ( empty( $data ) ) {
+			return $full_tag;
+		}
+
+		// Same-origin skip.
+		if ( $this->is_same_origin_url( $data ) ) {
+			return $full_tag;
+		}
+
+		$match_result = $this->match_pattern( $data, '', $patterns );
+
+		if ( $match_result === null ) {
+			return $full_tag;
+		}
+
+		/**
+		 * Filter: Allow bypassing <object> blocking for a specific URL/service.
+		 *
+		 * @param bool   $skip     Whether to skip blocking (default false).
+		 * @param string $data     <object> resource URL.
+		 * @param string $name     Matched service key.
+		 * @param string $category Matched service category.
+		 * @since 0.0.1-beta.2
+		 */
+		$skip = apply_filters(
+			'surecookie_skip_object',
+			false,
+			$data,
+			$match_result['name'],
+			$match_result['category']
+		);
+
+		if ( $skip ) {
+			return $full_tag;
+		}
+
+		if ( $this->can_category_skip( $match_result['category'] ) ) {
+			return $full_tag;
+		}
+
+		// Neutralize any <param> child that carries the URL so the browser
+		// doesn't refetch Flash/legacy media while the object is hidden.
+		$neutralized_inner = $this->neutralize_object_params( $inner );
+
+		return $this->build_embedded_placeholder(
+			'object',
+			$attributes,
+			$data,
+			$match_result['name'],
+			$match_result['category'],
+			$match_result['label'],
+			$neutralized_inner
+		);
+	}
+
+	/**
+	 * Rename `name` attribute on <param> elements carrying Flash-style URLs so
+	 * the hidden <object> placeholder doesn't still fetch them. Restoration in
+	 * consentManager.js renames the attribute back when consent is given.
+	 *
+	 * @param string $inner Inner HTML of the <object> tag.
+	 * @since 0.0.1-beta.2
+	 * @return string Neutralized inner HTML.
+	 */
+	private function neutralize_object_params( string $inner ): string {
+		if ( trim( $inner ) === '' ) {
+			return $inner;
+		}
+
+		$result = preg_replace_callback(
+			'/<param\b([^>]*)(\/?>)/is',
+			static function ( $matches ) {
+				$attrs   = $matches[1];
+				$closing = $matches[2];
+
+				if ( preg_match( '/name\s*=\s*["\'](?:movie|src|url)["\']/i', $attrs ) !== 1 ) {
+					return $matches[0];
+				}
+
+				// phpcs:ignore Generic.PHP.ForbiddenFunctions.FoundWithAlternative -- No /e modifier used, safe replacement.
+				$new_attrs = preg_replace(
+					'/(^|\s)name(\s*=)/i',
+					'$1data-surecookie-param-name$2',
+					$attrs
+				) ?? $attrs;
+
+				return '<param' . $new_attrs . $closing;
+			},
+			$inner
+		);
+
+		return $result ?? $inner;
+	}
+
+	/**
+	 * Check whether a URL has the same host as the current site.
+	 *
+	 * Used to avoid wrapping first-party PDFs/SVGs embedded via <embed>/<object>.
+	 * Uses exact-host match (no eTLD+1 / Public Suffix List lookup).
+	 *
+	 * @param string $url Resource URL.
+	 * @since 0.0.1-beta.2
+	 * @return bool True if URL is same-origin (exact host), relative, or a data: URI.
+	 */
+	private function is_same_origin_url( string $url ): bool {
+		if ( $url === '' ) {
+			return false;
+		}
+
+		// Non-HTTP schemes and relative URLs — not third-party tracking.
+		if ( preg_match( '/^(?:about|blob|data|file|javascript|mailto|tel):/i', $url ) === 1 ) {
+			return true;
+		}
+
+		// Protocol-relative URL — normalize so wp_parse_url resolves host.
+		if ( strpos( $url, '//' ) === 0 ) {
+			$url = 'http:' . $url;
+		}
+
+		// Relative URLs (no scheme) are inherently same-origin.
+		if ( preg_match( '/^https?:/i', $url ) !== 1 ) {
+			return true;
+		}
+
+		$embed_host = wp_parse_url( $url, PHP_URL_HOST );
+		$site_host  = wp_parse_url( home_url(), PHP_URL_HOST );
+
+		if ( empty( $embed_host ) || empty( $site_host ) ) {
+			return false;
+		}
+
+		return strcasecmp( (string) $embed_host, (string) $site_host ) === 0;
 	}
 
 	/**
@@ -543,19 +880,11 @@ class Blocker {
 		// Map API category names to SureCookie category names.
 		$mapped_category = $this->map_category( $category );
 
-		// Preserve the original type attribute for correct restoration on unblock.
-		// Only allow known safe type values to prevent attribute injection.
-		$original_type = 'none';
-		if ( preg_match( '/type\s*=\s*["\']([^"\']+)["\']/i', $attributes, $type_match ) ) {
-			$allowed_types  = [ 'text/javascript', 'module', 'application/javascript', 'application/ecmascript', 'text/ecmascript', 'importmap', 'speculationrules' ];
-			$extracted_type = strtolower( trim( $type_match[1] ) );
-			if ( in_array( $extracted_type, $allowed_types, true ) ) {
-				$original_type = $extracted_type;
-			}
-		}
+		$type          = $this->extract_script_type( $attributes );
+		$original_type = $type !== null && in_array( $type, self::EXECUTABLE_SCRIPT_TYPES, true ) ? $type : 'none';
 
-		// Remove existing type attribute.
-		$new_attributes = preg_replace( '/\s*type\s*=\s*["\'][^"\']*["\']/i', '', $attributes ) ?? $attributes; // phpcs:ignore Generic.PHP.ForbiddenFunctions.FoundWithAlternative -- No /e modifier used, safe replacement.
+		// Strip any type attribute (quoted or unquoted HTML5 form).
+		$new_attributes = preg_replace( '/\s*type\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $attributes ) ?? $attributes; // phpcs:ignore Generic.PHP.ForbiddenFunctions.FoundWithAlternative -- No /e modifier used, safe replacement.
 
 		// Remove src attribute (will be stored in data attribute).
 		if ( ! empty( $src ) ) {
@@ -584,28 +913,104 @@ class Blocker {
 	}
 
 	/**
-	 * Build iframe placeholder HTML.
+	 * Extract the normalized script `type` from a tag's attribute string.
 	 *
-	 * @param string $attributes Original iframe attributes.
-	 * @param string $src        Original src attribute.
-	 * @param string $name       Service name.
-	 * @param string $category   Category name.
-	 * @param string $label      Service label.
-	 * @since 0.0.1
-	 * @return string Placeholder HTML with blocked iframe.
+	 * Handles quoted (`type="module"`, `type='module'`) and unquoted HTML5
+	 * (`type=module`) forms, lowercases, trims whitespace, and strips MIME
+	 * parameters (`text/javascript; charset=utf-8` → `text/javascript`).
+	 *
+	 * @param string $attributes Raw attributes string from the opening tag.
+	 * @since 0.0.1-beta.2
+	 * @return string|null Normalized type, or null when no (or empty) type attribute.
 	 */
-	private function build_iframe_placeholder( string $attributes, string $src, string $name, string $category, string $label ): string {
+	private function extract_script_type( string $attributes ): ?string {
+		if ( ! preg_match( '/type\s*=(?|\s*"([^"]*)"|\s*\'([^\']*)\'|([^\s>]+))/i', $attributes, $match ) ) {
+			return null;
+		}
+		if ( $match[1] === '' ) {
+			return null;
+		}
+		return strtolower( trim( explode( ';', $match[1], 2 )[0] ) );
+	}
+
+	/**
+	 * Build an embedded-content placeholder for a blocked iframe/embed/object tag.
+	 *
+	 * Renders the same overlay UX ("This content is blocked… Accept & Load")
+	 * for all three tag types; only the hidden inner element differs. The URL
+	 * is stored in `data-surecookie-src` for iframe/embed (both use `src=`) and
+	 * `data-surecookie-data` for object (uses `data=` attribute). consentManager.js
+	 * restores the URL when the user consents.
+	 *
+	 * @param string $tag        One of 'iframe', 'embed', 'object'.
+	 * @param string $attributes Original tag attributes string.
+	 * @param string $url        Original resource URL (src for iframe/embed, data for object).
+	 * @param string $name       Matched service key.
+	 * @param string $category   Matched category.
+	 * @param string $label      Human-readable vendor label.
+	 * @param string $inner      For <object>, the neutralized inner HTML. Ignored otherwise.
+	 * @since 0.0.1-beta.2
+	 * @return string Placeholder HTML.
+	 */
+	private function build_embedded_placeholder(
+		string $tag,
+		string $attributes,
+		string $url,
+		string $name,
+		string $category,
+		string $label,
+		string $inner = ''
+	): string {
 		$mapped_category = $this->map_category( $category );
 
-		// Remove src from original attributes.
-		$new_attributes = preg_replace( '/\s*src\s*=\s*["\'][^"\']*["\']/i', '', $attributes ) ?? $attributes; // phpcs:ignore Generic.PHP.ForbiddenFunctions.FoundWithAlternative -- No /e modifier used, safe replacement.
+		// Normalize tag.
+		$tag = in_array( $tag, [ 'iframe', 'embed', 'object' ], true ) ? $tag : 'iframe';
 
-		// Build placeholder.
+		// Strip the URL attribute from the original attributes. <iframe>/<embed>
+		// use src=; <object> uses data=.
+		$url_attr       = $tag === 'object' ? 'data' : 'src';
+		$new_attributes = preg_replace( '/\s*(?<![-\w])' . $url_attr . '\s*=\s*["\'][^"\']*["\']/i', '', $attributes ) ?? $attributes; // phpcs:ignore Generic.PHP.ForbiddenFunctions.FoundWithAlternative -- No /e modifier used, safe replacement.
+
+		// Extract any existing `style` attribute from the original tag and strip it
+		// so we can merge its value with our `display:none;` declaration. Emitting
+		// two `style` attributes is invalid HTML — the HTML parser keeps only the
+		// first, which would silently discard our `display:none;` and leave the
+		// blocked element visible.
+		$existing_style = '';
+		if ( preg_match( '/style\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i', (string) $new_attributes, $style_match ) === 1 ) {
+			$existing_style = trim( $style_match[1] !== '' ? $style_match[1] : ( $style_match[2] ?? '' ) );
+			$new_attributes = preg_replace( '/\s*style\s*=\s*(?:"[^"]*"|\'[^\']*\')/i', '', (string) $new_attributes ) ?? $new_attributes; // phpcs:ignore Generic.PHP.ForbiddenFunctions.FoundWithAlternative -- No /e modifier used, safe replacement.
+		}
+
+		// Append `display:none;` so it always wins the cascade for inline styles
+		// (later declarations override earlier ones for the same property).
+		$combined_style = $existing_style;
+		if ( $combined_style !== '' && substr( $combined_style, -1 ) !== ';' ) {
+			$combined_style .= ';';
+		}
+		$combined_style .= 'display:none;';
+
+		// Attribute used to stash the URL on the hidden element for later restore.
+		$data_url_attr = $tag === 'object' ? 'data-surecookie-data' : 'data-surecookie-src';
+
+		// Stash numeric width/height on the wrapper so consentManager can
+		// size placeholders whose parent block collapses to 0 height.
+		$original_width  = preg_match( '/(?:^|\s)width\s*=\s*["\']?(\d+)/i', $attributes, $w_match ) === 1 ? (int) $w_match[1] : 0;
+		$original_height = preg_match( '/(?:^|\s)height\s*=\s*["\']?(\d+)/i', $attributes, $h_match ) === 1 ? (int) $h_match[1] : 0;
+
+		// Outer placeholder wrapper.
 		$placeholder  = '<div class="surecookie-placeholder surecookie-placeholder-' . esc_attr( $name ) . '"';
 		$placeholder .= ' data-surecookie-name="' . esc_attr( $name ) . '"';
-		$placeholder .= ' data-surecookie-category="' . esc_attr( $mapped_category ) . '">';
+		$placeholder .= ' data-surecookie-category="' . esc_attr( $mapped_category ) . '"';
+		if ( $original_width > 0 ) {
+			$placeholder .= ' data-surecookie-width="' . esc_attr( (string) $original_width ) . '"';
+		}
+		if ( $original_height > 0 ) {
+			$placeholder .= ' data-surecookie-height="' . esc_attr( (string) $original_height ) . '"';
+		}
+		$placeholder .= '>';
 
-		// Placeholder content.
+		// Placeholder overlay (text + Accept & Load button).
 		$placeholder .= '<div class="surecookie-placeholder-content">';
 		$placeholder .= '<p class="surecookie-placeholder-text">';
 		$placeholder .= sprintf(
@@ -619,12 +1024,25 @@ class Blocker {
 		$placeholder .= '</button>';
 		$placeholder .= '</div>';
 
-		// Blocked iframe (hidden until consent).
-		$placeholder .= '<iframe data-surecookie-src="' . esc_url( $src ) . '"';
+		// Hidden element (restored on consent).
+		$placeholder .= '<' . $tag;
+		$placeholder .= ' ' . $data_url_attr . '="' . esc_url( $url ) . '"';
 		$placeholder .= ' data-surecookie-name="' . esc_attr( $name ) . '"';
 		$placeholder .= ' data-surecookie-category="' . esc_attr( $mapped_category ) . '"';
-		$placeholder .= ' ' . trim( (string) $new_attributes );
-		$placeholder .= ' style="display:none;"></iframe>';
+
+		$trimmed_attrs = trim( (string) $new_attributes );
+		if ( $trimmed_attrs !== '' ) {
+			$placeholder .= ' ' . $trimmed_attrs;
+		}
+
+		$placeholder .= ' style="' . esc_attr( $combined_style ) . '"';
+
+		if ( $tag === 'embed' ) {
+			// <embed> is void / self-closing.
+			$placeholder .= ' />';
+		} else {
+			$placeholder .= '>' . $inner . '</' . $tag . '>';
+		}
 
 		$placeholder .= '</div>';
 
@@ -646,22 +1064,24 @@ class Blocker {
 	 * Check if this request is from the SaaS scanner with a valid bypass token.
 	 *
 	 * @since 0.0.0-alpha.2
+	 * @since 0.0.1-beta.2 Strict 64-char hex validation; replaces sanitize_text_field().
 	 * @return bool
 	 */
 	private function is_scan_bypass_request(): bool {
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Comparing against stored hash, not used for output.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Strict regex below rejects anything but [0-9a-f]{64}.
 		$header_value = $_SERVER['HTTP_X_SURECOOKIE_SCAN'] ?? '';
 
-		if ( empty( $header_value ) ) {
+		if ( ! is_string( $header_value ) || ! preg_match( '/^[0-9a-f]{64}$/i', $header_value ) ) {
 			return false;
 		}
 
 		$stored_token = get_transient( 'surecookie_scan_bypass_token' );
 
-		if ( empty( $stored_token ) ) {
+		// Fail closed if transient is corrupted or returns a non-string (object cache edge cases).
+		if ( ! is_string( $stored_token ) || ! preg_match( '/^[0-9a-f]{64}$/i', $stored_token ) ) {
 			return false;
 		}
 
-		return hash_equals( $stored_token, sanitize_text_field( wp_unslash( $header_value ) ) );
+		return hash_equals( $stored_token, $header_value );
 	}
 }

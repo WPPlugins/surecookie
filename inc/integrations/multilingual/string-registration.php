@@ -5,8 +5,10 @@
  * Registers translatable banner strings with the active
  * translation plugin so they appear in its admin UI.
  *
- * Currently supports Polylang (pll_register_string).
- * WPML uses wpml-config.xml and does not need PHP registration.
+ * Supports both Polylang (pll_register_string) and WPML
+ * (wpml_register_single_string). Uses merged settings
+ * (DB + defaults) so default strings not yet saved to DB
+ * are still registered and translatable.
  *
  * @package SureCookie\Inc\Integrations\Multilingual
  * @since 0.0.1-beta.1
@@ -30,11 +32,16 @@ class String_Registration {
 	use GetInstance;
 
 	/**
+	 * WPML/Polylang string context.
+	 */
+	private const STRING_CONTEXT = 'SureCookie';
+
+	/**
 	 * Constructor.
 	 *
 	 * Registers strings immediately since this integration is loaded
 	 * on init priority 999 (via Integrations_Initializer), which is
-	 * late enough for Polylang to be fully available.
+	 * late enough for both Polylang and WPML to be fully available.
 	 *
 	 * @since 0.0.1-beta.1
 	 */
@@ -43,20 +50,16 @@ class String_Registration {
 	}
 
 	/**
-	 * Register all banner strings with the translation plugin.
+	 * Register all banner strings with the active translation plugin.
 	 *
 	 * Uses merged settings (DB values + defaults) so that both
 	 * admin-customized and default strings appear in the
-	 * Strings Translations UI for translation.
+	 * String Translations UI for translation.
 	 *
 	 * @return void
 	 * @since 0.0.1-beta.1
 	 */
 	public function register_strings(): void {
-		if ( ! function_exists( 'pll_register_string' ) ) {
-			return;
-		}
-
 		$settings = Settings::get();
 
 		if ( ! is_array( $settings ) ) {
@@ -68,7 +71,7 @@ class String_Registration {
 	}
 
 	/**
-	 * Register translatable setting strings.
+	 * Register translatable setting strings with Polylang and/or WPML.
 	 *
 	 * @param array<string, mixed> $settings Merged settings.
 	 * @return void
@@ -80,12 +83,16 @@ class String_Registration {
 				continue;
 			}
 
-			pll_register_string(
-				'surecookie_' . $key,
-				$settings[ $key ],
-				'SureCookie',
-				$key === 'message_description'
-			);
+			$is_multiline = $key === 'message_description';
+			$string_name  = 'surecookie_' . $key;
+
+			if ( Init::is_polylang_active() ) {
+				pll_register_string( $string_name, $settings[ $key ], self::STRING_CONTEXT, $is_multiline );
+			}
+
+			if ( Init::is_wpml_active() ) {
+				do_action( 'wpml_register_single_string', self::STRING_CONTEXT, $string_name, $settings[ $key ] );
+			}
 		}
 	}
 
@@ -113,20 +120,27 @@ class String_Registration {
 			}
 
 			if ( ! empty( $category['name'] ) && is_string( $category['name'] ) ) {
-				pll_register_string(
-					'surecookie_cat_' . $cat_id . '_name',
-					$category['name'],
-					'SureCookie'
-				);
+				$name_key = 'surecookie_cat_' . $cat_id . '_name';
+
+				if ( Init::is_polylang_active() ) {
+					pll_register_string( $name_key, $category['name'], self::STRING_CONTEXT );
+				}
+
+				if ( Init::is_wpml_active() ) {
+					do_action( 'wpml_register_single_string', self::STRING_CONTEXT, $name_key, $category['name'] );
+				}
 			}
 
 			if ( ! empty( $category['description'] ) && is_string( $category['description'] ) ) {
-				pll_register_string(
-					'surecookie_cat_' . $cat_id . '_description',
-					$category['description'],
-					'SureCookie',
-					true
-				);
+				$desc_key = 'surecookie_cat_' . $cat_id . '_description';
+
+				if ( Init::is_polylang_active() ) {
+					pll_register_string( $desc_key, $category['description'], self::STRING_CONTEXT, true );
+				}
+
+				if ( Init::is_wpml_active() ) {
+					do_action( 'wpml_register_single_string', self::STRING_CONTEXT, $desc_key, $category['description'] );
+				}
 			}
 		}
 	}

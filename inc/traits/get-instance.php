@@ -23,7 +23,7 @@ trait GetInstance {
 	 *
 	 * @var self|null Class Instance.
 	 */
-	private static $instance = null;
+	private static ?self $instance = null;
 
 	/**
 	 * Initiator
@@ -31,7 +31,7 @@ trait GetInstance {
 	 * @since 0.0.1
 	 * @return self initialized object of class.
 	 */
-	public static function get_instance() {
+	public static function get_instance(): self {
 		if ( self::$instance === null ) {
 			self::$instance = new self();
 		}

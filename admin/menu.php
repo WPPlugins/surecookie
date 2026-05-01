@@ -10,6 +10,7 @@
 namespace SureCookie\Admin;
 
 use SureCookie\Inc\Functions\Get;
+use SureCookie\Inc\Functions\Helper;
 use SureCookie\Inc\Functions\Sanitize;
 use SureCookie\Inc\Functions\Settings;
 use SureCookie\Inc\Traits\GetInstance;
@@ -36,6 +37,10 @@ class Menu {
 		add_action( 'admin_menu', [ $this, 'register_admin_menu' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_assets' ] );
 		add_filter( 'plugin_action_links_' . SURECOOKIE_BASE, [ $this, 'plugin_action_links' ] );
+
+		if ( ! Helper::is_pro_active() && Settings::get( 'top_level_menu_enabled' ) ) {
+			add_action( 'admin_footer', [ $this, 'print_upgrade_submenu_assets' ] );
+		}
 	}
 
 	/**
@@ -86,6 +91,10 @@ class Menu {
 					$submenu['id'],
 					[ $this, 'render_admin_page' ]
 				);
+			}
+
+			if ( ! Helper::is_pro_active() ) {
+				$this->register_upgrade_submenu();
 			}
 
 			return;
@@ -189,6 +198,49 @@ class Menu {
 	}
 
 	/**
+	 * Print styles and a click handler that open the Upgrade submenu in a new tab.
+	 *
+	 * Runs on every admin page because the submenu appears in the sidebar site-wide.
+	 * The CSS/JS selectors are scoped to `#toplevel_page_surecookie` so there is no
+	 * side effect on other admin screens.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
+	public function print_upgrade_submenu_assets(): void {
+		?>
+		<style>
+			#adminmenu #toplevel_page_surecookie .wp-submenu a[href*="surecookie.com/pricing"] {
+				background-color: #377A00 !important;
+				color: #ffffff !important;
+				font-weight: 500;
+				font-size: 13px;
+				line-height: 20px;
+				padding-right: 12px !important;
+				padding-left: 12px !important;
+			}
+			#adminmenu #toplevel_page_surecookie .wp-submenu a[href*="surecookie.com/pricing"]:hover,
+			#adminmenu #toplevel_page_surecookie .wp-submenu a[href*="surecookie.com/pricing"]:focus {
+				background-color: #2F6A00 !important;
+				color: #ffffff !important;
+			}
+		</style>
+		<script type="text/javascript">
+			document.addEventListener( 'DOMContentLoaded', function () {
+				var link = document.querySelector( '#adminmenu #toplevel_page_surecookie .wp-submenu a[href*="surecookie.com/pricing"]' );
+				if ( ! link ) {
+					return;
+				}
+				link.addEventListener( 'click', function ( e ) {
+					e.preventDefault();
+					window.open( link.href, '_blank', 'noopener,noreferrer' );
+				} );
+			} );
+		</script>
+		<?php
+	}
+
+	/**
 	 * Add action links to the plugin list page.
 	 *
 	 * @since 0.0.1
@@ -207,6 +259,55 @@ class Menu {
 		];
 
 		return array_merge( $new_links, $links );
+	}
+
+	/**
+	 * Register the "Upgrade" submenu under SureCookie.
+	 *
+	 * Uses a stable internal slug so that WordPress-generated hook names
+	 * (`load-{$slug}`, `admin_page_{$slug}`, etc.) stay clean. The external
+	 * pricing URL is then swapped into the `$submenu` global so WordPress
+	 * renders the item as an external link. The JS click handler printed in
+	 * `print_upgrade_submenu_assets()` intercepts the click and opens it in a
+	 * new tab, so the page is never actually navigated to — `'__return_null'`
+	 * is therefore a safe no-op callback.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
+	private function register_upgrade_submenu(): void {
+		$upgrade_slug = SURECOOKIE_PREFIX . '_upgrade';
+
+		add_submenu_page(
+			SURECOOKIE_PREFIX,
+			__( 'Upgrade', 'surecookie' ),
+			__( 'Upgrade', 'surecookie' ),
+			SURECOOKIE_CAPABILITY,
+			$upgrade_slug,
+			'__return_null'
+		);
+
+		$upgrade_url = Helper::get_marketing_link(
+			'pricing/',
+			'pricing_submenu_link_upgrade'
+		);
+
+		// Swap the internal slug with the external pricing URL. Writing to the
+		// $submenu global is the canonical WP pattern for linking a submenu item
+		// to an external URL without polluting hook names with query strings.
+		global $submenu;
+
+		if ( ! isset( $submenu[ SURECOOKIE_PREFIX ] ) || ! is_array( $submenu[ SURECOOKIE_PREFIX ] ) ) {
+			return;
+		}
+
+		foreach ( $submenu[ SURECOOKIE_PREFIX ] as $key => $item ) {
+			if ( isset( $item[2] ) && $upgrade_slug === $item[2] ) {
+				// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional: swap internal slug for external upgrade URL.
+				$submenu[ SURECOOKIE_PREFIX ][ $key ][2] = $upgrade_url;
+				break;
+			}
+		}
 	}
 
 	/**

@@ -123,11 +123,10 @@ class Controller {
 	 *
 	 * @since 0.0.2
 	 * @param string $data   Base64-encoded encrypted data.
-	 * @param string $key    Unused (kept for backward compatibility). Key is retrieved from transient.
 	 * @param string $method Encryption method. Default is AES-256-CBC.
 	 * @return bool|WP_Error
 	 */
-	public function save_auth( $data, $key = '', $method = 'AES-256-CBC' ) {
+	public function save_auth( $data, $method = 'AES-256-CBC' ) {
 
 		// Convert URL-safe base64 (RFC 4648 §5) back to standard base64.
 		// The auth-provider uses '-' and '_' instead of '+' and '/' to survive URL query parameter transmission without corruption.
@@ -149,18 +148,21 @@ class Controller {
 		$iv        = substr( $decoded_data, 0, $iv_length );
 		$encrypted = substr( $decoded_data, $iv_length );
 
-		// First attempt: try decrypting with the transient key (new format).
-		// We need to try all active auth nonces to find the matching transient.
+		// Decrypt with the transient key (secure format only).
+		// The legacy key::ciphertext format has been removed — it accepted an
+		// attacker-controlled key embedded in the payload, which provided no
+		// cryptographic protection. All billing portal tokens now use the
+		// transient-based format (IV prepended to ciphertext).
 		$decrypted = $this->attempt_transient_decrypt( $encrypted, $iv, $method );
-
-		// Fallback: try legacy format (key::ciphertext) for backward compatibility.
-		if ( $decrypted === false ) {
-			$decrypted = $this->attempt_legacy_decrypt( $data, $method );
-		}
 
 		if ( empty( $decrypted ) ) {
 			return new WP_Error( 'failed_to_decrypt', __( 'Failed to decrypt the access key.', 'surecookie' ) );
 		}
+
+		// One-time use: consume the transient as soon as decryption succeeds.
+		// Running this BEFORE JSON / nonce validation ensures that even a
+		// structurally malformed or replay request cannot re-use the key.
+		delete_transient( 'scap_auth_key_' . get_current_user_id() );
 
 		// JSON decode the decrypted data.
 		$decrypted_data_array = json_decode( $decrypted, true );
@@ -169,15 +171,12 @@ class Controller {
 			return new WP_Error( 'failed_to_json_decode', __( 'Failed to json decode the decrypted data.', 'surecookie' ) );
 		}
 
-		// Verify the nonce.
+		// Verify the nonce — must always be present and valid.
+		// An absent nonce is treated as a failure, never as a pass-through.
 		$nonce = $decrypted_data_array['nonce'] ?? '';
-		if ( ! empty( $nonce ) && ! wp_verify_nonce( $nonce, 'surecookie_auth_nonce' ) ) {
+		if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'surecookie_auth_nonce' ) ) {
 			return new WP_Error( 'nonce_verification_failed', __( 'Nonce verification failed.', 'surecookie' ) );
 		}
-
-		// One-time use: delete the key transient to prevent replay.
-		$user_id = get_current_user_id();
-		delete_transient( 'scap_auth_key_' . $user_id );
 
 		// Check if the user email is present in the decrypted data.
 		if ( empty( $decrypted_data_array['user_email'] ) ) {
@@ -221,9 +220,12 @@ class Controller {
 	}
 
 	/**
-	 * Attempt decryption using key stored in transient (new format).
+	 * Attempt decryption using the key stored in a user-scoped transient.
 	 *
-	 * Retrieves the encryption key from a user-keyed transient.
+	 * The transient is seeded by {@see self::get_auth_url()} on a prior
+	 * HTTP request, so `save_auth()` — which runs in a separate request —
+	 * must retrieve it from the transient store rather than any instance
+	 * state.
 	 *
 	 * @since 0.0.2
 	 * @param string $encrypted Raw encrypted data (without IV).
@@ -232,52 +234,13 @@ class Controller {
 	 * @return string|false Decrypted string or false on failure.
 	 */
 	private function attempt_transient_decrypt( string $encrypted, string $iv, string $method ) {
-		// Use the key stored in the instance if available (same-request scenario).
-		if ( ! empty( $this->key ) ) {
-			$result = openssl_decrypt( $encrypted, $method, $this->key, OPENSSL_RAW_DATA, $iv );
-			if ( $result !== false ) {
-				return $result;
-			}
-		}
+		$transient_key = get_transient( 'scap_auth_key_' . get_current_user_id() );
 
-		// Retrieve the key from the user-keyed transient.
-		$user_id       = get_current_user_id();
-		$transient_key = get_transient( 'scap_auth_key_' . $user_id );
-
-		if ( ! empty( $transient_key ) ) {
-			$result = openssl_decrypt( $encrypted, $method, $transient_key, OPENSSL_RAW_DATA, $iv );
-			if ( $result !== false ) {
-				return $result;
-			}
-		}
-
-		return false;
-	}
-
-	/**
-	 * Attempt decryption using legacy format (key::ciphertext).
-	 *
-	 * Provides backward compatibility with the old encryption format where
-	 * the key was embedded in the payload.
-	 *
-	 * @since 0.0.2
-	 * @param string $data   Base64-encoded data in legacy format.
-	 * @param string $method Encryption method.
-	 * @return string|false Decrypted string or false on failure.
-	 */
-	private function attempt_legacy_decrypt( string $data, string $method ) {
-		$decoded = base64_decode( $data ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
-		if ( empty( $decoded ) || strpos( $decoded, '::' ) === false ) {
+		if ( empty( $transient_key ) ) {
 			return false;
 		}
 
-		$parts = explode( '::', $decoded, 2 );
-		if ( count( $parts ) !== 2 ) {
-			return false;
-		}
-
-		[ $legacy_key, $legacy_encrypted ] = $parts;
-
-		return openssl_decrypt( $legacy_encrypted, $method, $legacy_key, 0, $legacy_key );
+		return openssl_decrypt( $encrypted, $method, $transient_key, OPENSSL_RAW_DATA, $iv );
 	}
+
 }

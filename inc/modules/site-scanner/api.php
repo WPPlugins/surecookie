@@ -54,6 +54,13 @@ class Api extends Base {
 	protected const CANCEL_SCAN = '/site-scanner/cancel';
 
 	/**
+	 * Route for fetching the daily scan quota.
+	 *
+	 * @since 0.0.1-beta.2
+	 */
+	protected const QUOTA = '/site-scanner/quota';
+
+	/**
 	 * Register API routes.
 	 *
 	 * @since 0.0.1
@@ -103,6 +110,24 @@ class Api extends Base {
 				'permission_callback' => [ $this, 'validate_permission' ],
 			]
 		);
+
+		// Quota endpoint — returns the cached daily scan quota; ?refresh=1 forces a SaaS round-trip.
+		register_rest_route(
+			$this->get_api_namespace(),
+			self::QUOTA,
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_quota' ],
+				'permission_callback' => [ $this, 'validate_permission' ],
+				'args'                => [
+					'refresh' => [
+						'type'              => 'boolean',
+						'default'           => false,
+						'sanitize_callback' => 'rest_sanitize_boolean',
+					],
+				],
+			]
+		);
 	}
 
 	/**
@@ -129,6 +154,53 @@ class Api extends Base {
 	public function get_scan_progress_logs( $request ): void {
 		$logs = Logger::get_instance()->get_log();
 		SendJson::success( [ 'data' => $logs ] );
+	}
+
+	/**
+	 * Get the daily scan quota — cache-first, with `?refresh=1` busting the cache.
+	 *
+	 * @param \WP_REST_Request<array<string, mixed>> $request REST API request object.
+	 * @since 0.0.1-beta.2
+	 * @return void
+	 */
+	public function get_quota( $request ): void {
+		$saas_client = SaasClient::get_instance();
+		$refresh     = (bool) $request->get_param( 'refresh' );
+
+		if ( ! $refresh ) {
+			$cached = $saas_client->get_cached_quota();
+			if ( ! empty( $cached ) ) {
+				// Strip the `_plan` sentinel before returning the quota payload —
+				// SaaS-reported plan goes back as a sibling, not nested in quota.
+				$cached_plan = $saas_client->get_cached_plan();
+				unset( $cached['_plan'] );
+				SendJson::success(
+					[
+						'data' => [
+							'quota' => $cached,
+							'plan'  => $cached_plan !== '' ? $cached_plan : Utils::get_plan(),
+							'fresh' => false,
+						],
+					]
+				);
+				return;
+			}
+		}
+
+		// Refresh requested OR cold start: hit SaaS and surface error_code/message
+		// so the frontend can distinguish auth failure from a transient outage.
+		$result = $saas_client->get_quota();
+		SendJson::success(
+			[
+				'data' => [
+					'quota'      => $result['quota'] ?? [],
+					'plan'       => $result['plan'] ?? Utils::get_plan(),
+					'fresh'      => ! empty( $result['success'] ),
+					'error_code' => $result['error_code'] ?? null,
+					'message'    => empty( $result['success'] ) ? ( $result['message'] ?? null ) : null,
+				],
+			]
+		);
 	}
 
 	/**

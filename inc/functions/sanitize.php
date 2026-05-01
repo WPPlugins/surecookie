@@ -49,6 +49,12 @@ class Sanitize {
 	/**
 	 * Sanitize a CSS stylesheet string before it is inlined.
 	 *
+	 * Blocklist-based. All neutralizing passes run inside a single stabilize
+	 * loop so that stripping one class of token (comment, escape, url(...))
+	 * cannot reveal another. The loop is required — CSS permits comments and
+	 * unicode escapes between any two chars of a keyword (e.g. u/**\/rl(,
+	 * \75rl(), so a single pass is always bypassable.
+	 *
 	 * @param string $value Stylesheet content.
 	 * @since 0.0.1
 	 * @return string
@@ -59,22 +65,47 @@ class Sanitize {
 		}
 
 		$stylesheet = wp_strip_all_tags( wp_unslash( $value ), false );
-		$stylesheet = preg_replace_callback(
+
+		$strip_to_empty = static function (): string {
+			return '';
+		};
+
+		// Strip control characters once — not part of the stabilize loop.
+		$stylesheet = (string) preg_replace_callback(
 			'/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u',
-			static function (): string {
-				return '';
-			},
+			$strip_to_empty,
 			(string) $stylesheet
 		);
-		// Loop until no blocked keywords remain — a single pass can be bypassed
-		// via recursive nesting, e.g. "@imp@importort" → "@import".
-		$blocked = [ 'expression(', 'javascript:', '@import', 'behavior:', '-moz-binding', 'url(data:' ];
+
+		$blocked = [ 'expression(', 'javascript:', '@import', '@charset', 'behavior:', '-moz-binding', '@namespace', '@document', 'url(', 'image-set(', 'cross-fade(' ];
+
 		do {
-			$prev       = $stylesheet;
-			$stylesheet = str_ireplace( $blocked, '', (string) $stylesheet );
+			$prev = $stylesheet;
+
+			// Strip CSS block comments — parsers drop them during tokenization,
+			// so "u/**/rl(" reads as "url(" to the browser. Match unterminated
+			// trailing comments too; truncating at an unclosed /* is safer than
+			// leaving content the browser might still parse.
+			$stylesheet = (string) preg_replace_callback( '#/\*.*?(?:\*/|\z)#s', $strip_to_empty, $stylesheet );
+
+			// Strip CSS unicode escapes (\HEX with optional single trailing
+			// whitespace terminator per CSS spec) to prevent \75rl( bypasses.
+			$stylesheet = (string) preg_replace_callback( '/\\\\[0-9a-fA-F]{1,6}\s?/u', $strip_to_empty, $stylesheet );
+
+			// Strip whole url()/image-set()/image() expressions — including
+			// args and closing paren — so no orphaned data: / //host / string
+			// leaks through. These are the CSS URL sinks that can trigger
+			// network fetches or XSS. Uses [^()]* (no nested parens) which
+			// matches CSS spec: url() args cannot contain unescaped parens.
+			$stylesheet = (string) preg_replace_callback( '/(?:url|image-set|image|cross-fade|-webkit-image-set)\s*\([^()]*\)/i', $strip_to_empty, $stylesheet );
+
+			// Literal keyword blocklist (case-insensitive). Acts as a fallback
+			// for surviving "url(" / "image-set(" literals where nested parens
+			// broke the balanced-paren regex above.
+			$stylesheet = str_ireplace( $blocked, '', $stylesheet );
 		} while ( $stylesheet !== $prev );
 
-		return trim( (string) $stylesheet );
+		return trim( $stylesheet );
 	}
 
 	/**

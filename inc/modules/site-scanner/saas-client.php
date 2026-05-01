@@ -35,6 +35,27 @@ class SaasClient {
 	public const SCAN_OPTION_KEY = 'surecookie_active_scan';
 
 	/**
+	 * Transient key for the live quota snapshot returned by SaaS.
+	 *
+	 * @since 0.0.1-beta.2
+	 */
+	public const QUOTA_TRANSIENT_KEY = 'surecookie_scan_quota';
+
+	/**
+	 * Long-lived option holding the last successfully-fetched quota (offline fallback).
+	 *
+	 * @since 0.0.1-beta.2
+	 */
+	public const LAST_KNOWN_QUOTA_OPTION = 'surecookie_last_known_quota';
+
+	/**
+	 * Quota transient TTL in seconds (10 minutes).
+	 *
+	 * @since 0.0.1-beta.2
+	 */
+	public const QUOTA_TRANSIENT_TTL = 600;
+
+	/**
 	 * Cron hook name for polling scan status.
 	 */
 	public const POLL_SCAN_HOOK = 'surecookie_poll_scan_status';
@@ -185,8 +206,8 @@ class SaasClient {
 		$site_id  = Utils::generate_site_id();
 		$base_url = Utils::get_site_url();
 
-		// Generate a cryptographically random bypass token so the SaaS scanner can see the full unblocked page.
-		$scan_bypass_token = wp_generate_password( 64, false );
+		// 256-bit hex token; matches the strict format the blocker validates.
+		$scan_bypass_token = bin2hex( random_bytes( 32 ) );
 		// TTL must cover the full scan window: max polling duration + stale buffer.
 		// 30 attempts × 60s = 1800s + 600s buffer = 2400s (40 min).
 		$bypass_ttl = ( self::MAX_POLL_ATTEMPTS * self::POLL_INTERVAL ) + 600;
@@ -267,6 +288,13 @@ class SaasClient {
 			];
 		}
 
+		// Persist the live quota snapshot returned with the start response so the
+		// scanner banner can show the just-decremented remaining-count without a
+		// second round-trip.
+		if ( ! empty( $data['quota'] ) && is_array( $data['quota'] ) ) {
+			$this->persist_quota( $data['quota'] );
+		}
+
 		// Store active scan data using group_id.
 		$scan_data = [
 			'group_id'      => $data['group_id'],
@@ -296,7 +324,7 @@ class SaasClient {
 	 *
 	 * @param string $group_id The scan group ID to check.
 	 * @since 0.0.1
-	 * @return array{status: string, progress?: array<string, int>, error?: string, error_details?: array<int, array{url: string, error: string}>, estimated_remaining_seconds?: int}
+	 * @return array{status: string, progress?: array{total_pages: int, completed_pages: int, failed_pages: int, pending_pages: int, percent?: int, pages_processed?: int, current_phase?: string}, error?: string, error_details?: array<int, array{url: string, error: string}>, estimated_remaining_seconds?: int}
 	 */
 	public function check_scan_status( string $group_id ): array {
 		$response = wp_remote_get(
@@ -331,8 +359,15 @@ class SaasClient {
 		$status  = (string) ( $data['status'] ?? 'unknown' );
 		$summary = $data['summary'] ?? [];
 
+		// Persist quota snapshot if the SaaS included one (PR 4 — quota cache stays warm during polling).
+		if ( ! empty( $data['quota'] ) && is_array( $data['quota'] ) ) {
+			$this->persist_quota( $data['quota'] );
+		}
+
 		// Build progress from summary.
 		$result = [ 'status' => $status ];
+
+		$scans = $data['scans'] ?? [];
 
 		if ( ! empty( $summary ) ) {
 			$result['progress'] = [
@@ -342,6 +377,52 @@ class SaasClient {
 				'pending_pages'   => (int) ( ( $summary['queued'] ?? 0 ) + ( $summary['running'] ?? 0 ) ),
 			];
 
+			/**
+			 * Derive phase-aware progress from the SaaS per-scan payload (PR 1 Phase A addition).
+			 * The SaaS now returns current_phase + progress_percent + pages_processed on each scan entry. Aggregate across scans so a multi-URL group bar behaves sensibly:
+			 * - percent  = average of per-scan percents.
+			 * - phase    = most-active phase among still-running scans (capturing > analyzing …).
+			 *
+			 * @since 0.0.1-beta.2
+			 */
+			if ( ! empty( $scans ) ) {
+				$percents        = [];
+				$pages_processed = 0;
+				$phase_priority  = [
+					'capturing'    => 5,
+					'analyzing'    => 4,
+					'initializing' => 3,
+					'finalizing'   => 2,
+					'queued'       => 1,
+					'completed'    => 0,
+					'failed'       => 0,
+				];
+				$active_phase    = null;
+				$active_priority = -1;
+
+				foreach ( $scans as $scan_entry ) {
+					if ( isset( $scan_entry['progress_percent'] ) ) {
+						$percents[] = (int) $scan_entry['progress_percent'];
+					}
+					if ( isset( $scan_entry['pages_processed'] ) ) {
+						$pages_processed += (int) $scan_entry['pages_processed'];
+					}
+					$phase = isset( $scan_entry['current_phase'] ) ? (string) $scan_entry['current_phase'] : '';
+					if ( $phase !== '' && isset( $phase_priority[ $phase ] ) && $phase_priority[ $phase ] > $active_priority ) {
+						$active_priority = $phase_priority[ $phase ];
+						$active_phase    = $phase;
+					}
+				}
+
+				if ( ! empty( $percents ) ) {
+					$result['progress']['percent'] = (int) round( array_sum( $percents ) / count( $percents ) );
+				}
+				$result['progress']['pages_processed'] = $pages_processed;
+				if ( $active_phase !== null ) {
+					$result['progress']['current_phase'] = $active_phase;
+				}
+			}
+
 			// Extract estimated remaining time from SaaS response.
 			if ( ! empty( $summary['estimated_remaining_seconds'] ) ) {
 				$result['estimated_remaining_seconds'] = (int) $summary['estimated_remaining_seconds'];
@@ -349,14 +430,13 @@ class SaasClient {
 		}
 
 		// Extract per-scan error details for failed pages.
-		$scans = $data['scans'] ?? [];
 		if ( ! empty( $scans ) ) {
 			$error_details = [];
 			foreach ( $scans as $scan ) {
 				if ( ! empty( $scan['error'] ) ) {
 					$error_details[] = [
-						'url'   => $scan['url'] ?? '',
-						'error' => $scan['error'],
+						'url'   => (string) ( $scan['url'] ?? '' ),
+						'error' => (string) $scan['error'],
 					];
 				}
 			}
@@ -610,6 +690,212 @@ class SaasClient {
 	public function cleanup_active_scan(): void {
 		delete_option( self::SCAN_OPTION_KEY );
 		$this->unschedule_polling();
+	}
+
+	/**
+	 * Fetch the daily quota from SaaS (GET /api/scan/quota).
+	 *
+	 * Network errors keep the cached value (offline fallback). Auth errors
+	 * (401/403/auth_*) invalidate the cache. Other HTTP errors keep the cache
+	 * and surface an `error_code` so the UI can react.
+	 *
+	 * @since 0.0.1-beta.2
+	 * @return array{success: bool, quota: array<string, mixed>, plan?: string, message?: string, error_code?: string}
+	 */
+	public function get_quota(): array {
+		$site_url = Utils::get_site_url();
+
+		// Localhost / dev sites can't authenticate with the SaaS (no API key is generated — see get_api_key()), so the request would 404 on every poll and spam the log.
+		// Mirror start_scan()'s early-return and surface a dedicated error_code so the UI can show an appropriate message.
+		if ( self::is_local_url( $site_url ) ) {
+			Logger::get_instance()->save_log( 'Quota fetch blocked: localhost sites are not supported.' );
+			return [
+				'success'    => false,
+				'message'    => __( 'Quota is not available on localhost or development sites.', 'surecookie' ),
+				'error_code' => 'local_site',
+				'quota'      => $this->get_cached_quota(),
+			];
+		}
+
+		// SaaS middleware needs `base_url` + `site_id` to activate; POST /scan/start sends them in the body.
+		$url = add_query_arg(
+			[
+				'base_url' => $site_url,
+				'site_id'  => Utils::generate_site_id(),
+			],
+			$this->get_api_base_url() . 'scan/quota'
+		);
+
+		$response = wp_remote_get(
+			$url,
+			[
+				'headers' => $this->get_request_headers(),
+				'timeout' => 10,
+			]
+		);
+
+		// Genuine network error — keep the cached value so the user can keep working.
+		if ( is_wp_error( $response ) ) {
+			Logger::get_instance()->log( 'Quota fetch failed (network): ' . $response->get_error_message(), 'error' );
+			return [
+				'success' => false,
+				'message' => $response->get_error_message(),
+				'quota'   => $this->get_cached_quota(),
+			];
+		}
+
+		$response_code = (int) wp_remote_retrieve_response_code( $response );
+		$response_body = wp_remote_retrieve_body( $response );
+		$data          = json_decode( $response_body, true );
+
+		// Treat malformed/empty JSON as a transient hiccup (keep cache, distinct error code).
+		if ( ! is_array( $data ) ) {
+			Logger::get_instance()->log(
+				sprintf( 'Quota fetch returned HTTP %d with non-JSON body', $response_code ),
+				'error'
+			);
+			return [
+				'success'    => false,
+				'message'    => __( 'Unexpected response from server.', 'surecookie' ),
+				'error_code' => 'invalid_json',
+				'quota'      => $this->get_cached_quota(),
+			];
+		}
+
+		if ( $response_code !== 200 || empty( $data['success'] ) ) {
+			$saas_error_code = isset( $data['error'] ) ? (string) $data['error'] : '';
+			$saas_message    = isset( $data['message'] ) ? (string) $data['message'] : '';
+
+			// Build a useful detail string for the dev log: error code → message → first 120 chars of body.
+			if ( $saas_error_code !== '' ) {
+				$log_detail = $saas_error_code;
+			} elseif ( $saas_message !== '' ) {
+				$log_detail = $saas_message;
+			} else {
+				$body_snippet = trim( wp_strip_all_tags( (string) $response_body ) );
+				$log_detail   = $body_snippet !== ''
+					? 'no_error_code (body: ' . mb_substr( $body_snippet, 0, 120 ) . ')'
+					: 'no_error_code';
+			}
+
+			// Dev-only: route to error_log via Logger::log() instead of the user-facing scan progress log.
+			Logger::get_instance()->log(
+				sprintf( 'Quota fetch returned HTTP %d: %s', $response_code, $log_detail ),
+				'error'
+			);
+
+			// Distinguish auth failures (the user's plan / connection actually changed
+			// — bust cache so we don't keep showing stale tier numbers) from transient
+			// HTTP errors like 5xx / 429 / JSON parse failures (cache stays so the
+			// banner doesn't flicker during a backend hiccup).
+			$is_auth_error = in_array( $response_code, [ 401, 403 ], true )
+				|| in_array(
+					$saas_error_code,
+					[
+						'auth_required',
+						'auth_token_invalid',
+						'license_verification_failed',
+						'user_verification_failed',
+					],
+					true
+				);
+
+			if ( $is_auth_error ) {
+				$this->invalidate_quota_cache();
+				return [
+					'success'    => false,
+					'message'    => $data['message'] ?? __( 'Authentication required.', 'surecookie' ),
+					'error_code' => $saas_error_code !== '' ? $saas_error_code : 'http_' . $response_code,
+					'quota'      => [],
+				];
+			}
+
+			// Non-auth HTTP error: keep the cache, surface the failure but let the
+			// banner stay at its prior reading via the cached value.
+			return [
+				'success'    => false,
+				'message'    => $data['message'] ?? __( 'Failed to fetch quota.', 'surecookie' ),
+				'error_code' => $saas_error_code !== '' ? $saas_error_code : 'http_' . $response_code,
+				'quota'      => $this->get_cached_quota(),
+			];
+		}
+
+		$quota = is_array( $data['quota'] ?? null ) ? $data['quota'] : [];
+		$plan  = (string) ( $data['plan'] ?? '' );
+		// Persist plan alongside quota so cache-hit reads return the SaaS-reported
+		// plan instead of falling back to the local `surecookie_plan_type` filter
+		// default ("free"), which would mislabel paid tiers.
+		$this->persist_quota( $quota, $plan );
+
+		return [
+			'success' => true,
+			'quota'   => $quota,
+			'plan'    => $plan,
+		];
+	}
+
+	/**
+	 * Wipe the cached quota (transient + option) on auth failures so stale tier numbers don't survive a license/auth change.
+	 *
+	 * @since 0.0.1-beta.2
+	 * @return void
+	 */
+	public function invalidate_quota_cache(): void {
+		delete_transient( self::QUOTA_TRANSIENT_KEY );
+		delete_option( self::LAST_KNOWN_QUOTA_OPTION );
+	}
+
+	/**
+	 * Persist a quota snapshot to the 10-min transient and the long-lived offline-fallback option.
+	 * Optionally caches the SaaS-reported plan tier alongside (under the `_plan` key)
+	 * so cache-hit reads can return the actual plan instead of falling back to the
+	 * local `surecookie_plan_type` filter default.
+	 *
+	 * @param array<string, mixed> $quota Quota snapshot from SaaS.
+	 * @param string|null          $plan  Plan tier reported by SaaS (e.g. 'free', 'pro').
+	 * @since 0.0.1-beta.2
+	 * @return void
+	 */
+	public function persist_quota( array $quota, ?string $plan = null ): void {
+		if ( empty( $quota ) ) {
+			return;
+		}
+		if ( $plan !== null && $plan !== '' ) {
+			$quota['_plan'] = $plan;
+		}
+		set_transient( self::QUOTA_TRANSIENT_KEY, $quota, self::QUOTA_TRANSIENT_TTL );
+		// Non-autoloaded so the quota array doesn't bloat the alloptions cache on every request.
+		if ( get_option( self::LAST_KNOWN_QUOTA_OPTION, false ) === false ) {
+			add_option( self::LAST_KNOWN_QUOTA_OPTION, $quota, '', false );
+		} else {
+			update_option( self::LAST_KNOWN_QUOTA_OPTION, $quota );
+		}
+	}
+
+	/**
+	 * Read cached quota: transient first, last-known option as fallback.
+	 *
+	 * @since 0.0.1-beta.2
+	 * @return array<string, mixed>
+	 */
+	public function get_cached_quota(): array {
+		$transient = get_transient( self::QUOTA_TRANSIENT_KEY );
+		if ( is_array( $transient ) && ! empty( $transient ) ) {
+			return $transient;
+		}
+		$option = get_option( self::LAST_KNOWN_QUOTA_OPTION, [] );
+		return is_array( $option ) ? $option : [];
+	}
+
+	/**
+	 * Return the SaaS-reported plan stored in the cached quota, or empty string if absent.
+	 *
+	 * @since 0.0.1-beta.2
+	 * @return string
+	 */
+	public function get_cached_plan(): string {
+		$cached = $this->get_cached_quota();
+		return isset( $cached['_plan'] ) ? (string) $cached['_plan'] : '';
 	}
 
 	/**

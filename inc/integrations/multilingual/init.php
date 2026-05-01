@@ -41,6 +41,8 @@ class Init {
 		'decline_btn_text',
 		'preferences_btn_text',
 		'reconsent_button_label',
+		'preferences_modal_heading',
+		'preferences_modal_description',
 	];
 
 	/**
@@ -53,12 +55,11 @@ class Init {
 			return;
 		}
 
-		// Polylang: register strings and apply runtime translations.
-		// WPML does not need these — it translates at get_option() level via wpml-config.xml.
-		if ( self::is_polylang_active() ) {
-			String_Registration::get_instance();
-			Translation_Filter::get_instance();
-		}
+		// Both WPML and Polylang use explicit registration + filter-based translation.
+		// WPML admin-text (wpml-config.xml) only translates values saved in DB.
+		// Explicit registration via wpml_register_single_string also covers defaults.
+		String_Registration::get_instance();
+		Translation_Filter::get_instance();
 
 		/**
 		 * Action: Fires after the multilingual integration is initialized.

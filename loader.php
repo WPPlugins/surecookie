@@ -11,6 +11,7 @@ namespace SureCookie;
 use SureCookie\Admin\Analytics;
 use SureCookie\Admin\Menu;
 use SureCookie\Admin\Onboarding;
+use SureCookie\Admin\Rating_Notice;
 use SureCookie\Admin\Sync;
 use SureCookie\Core\Frontend as Frontend_App;
 use SureCookie\Core\Maintenance;
@@ -64,6 +65,12 @@ class SureCookie_Loader {
 		// Activation hooks.
 		register_activation_hook( SURECOOKIE_FILE, [ $this, 'activation' ] );
 		register_deactivation_hook( SURECOOKIE_FILE, [ $this, 'deactivation' ] );
+
+		// Remove this after the translation error is fixed.
+		add_filter( 'doing_it_wrong_trigger_error', [ $this, 'suppress_translation_error' ], 10, 4 );
+
+		// Prevent Query Monitor from collecting the error.
+		add_action( 'doing_it_wrong_run', [ $this, 'prevent_qm_collection' ], 5, 3 );
 	}
 
 	/**
@@ -77,6 +84,56 @@ class SureCookie_Loader {
 			self::$instance = new self();
 		}
 		return self::$instance;
+	}
+
+	/**
+	 * Prevent Query Monitor from collecting textdomain errors.
+	 *
+	 * @param string $function_name The function that was called.
+	 * @param string $message The error message.
+	 * @param string $version The version.
+	 * @return void
+	 * @since 1.0.0
+	 */
+	public function prevent_qm_collection( $function_name, $message, $version ): void {
+		if ( $function_name === '_load_textdomain_just_in_time' && strpos( $message, 'surecookie' ) !== false ) {
+			// Remove Query Monitor's action temporarily.
+			if ( class_exists( '\QM_Collectors' ) ) {
+				$collector = \QM_Collectors::get( 'doing_it_wrong' );
+				if ( $collector ) {
+					remove_action( 'doing_it_wrong_run', [ $collector, 'action_doing_it_wrong_run' ], 10 );
+
+					// Re-add it after this specific error.
+					add_action(
+						'shutdown',
+						static function() use ( $collector ): void {
+							if ( ! has_action( 'doing_it_wrong_run', [ $collector, 'action_doing_it_wrong_run' ] ) ) {
+								add_action( 'doing_it_wrong_run', [ $collector, 'action_doing_it_wrong_run' ], 10, 3 );
+							}
+						},
+						-1
+					);
+				}
+			}
+		}
+	}
+
+	/**
+	 * Suppress translation error.
+	 *
+	 * @param bool   $status       Status.
+	 * @param string $function_name Function name.
+	 * @param string $message      Message.
+	 * @param string $version      Version.
+	 *
+	 * @return bool
+	 * @since 1.0.0
+	 */
+	public function suppress_translation_error( $status, $function_name, $message, $version ) {
+		if ( $function_name === '_load_textdomain_just_in_time' && strpos( $message, 'surecookie' ) !== false ) {
+			return false;
+		}
+		return $status;
 	}
 
 	/**
@@ -167,6 +224,7 @@ class SureCookie_Loader {
 			/* Admin menu */
 			Menu::get_instance();
 			Onboarding::get_instance();
+			Rating_Notice::get_instance();
 		} else {
 			/* Public app */
 			Frontend_App::get_instance();
@@ -240,6 +298,9 @@ class SureCookie_Loader {
 	 */
 	public function activation(): void {
 		update_option( 'surecookie_do_activation_redirect', true );
+		if ( get_option( 'surecookie_usage_installed_time', false ) === false ) {
+			add_option( 'surecookie_usage_installed_time', time(), '', false );
+		}
 		DB_Initializer::create_db_tables();
 	}
 

@@ -135,6 +135,14 @@ class Options {
 					'type'    => 'string',
 					'default' => __( 'Preferences', 'surecookie' ),
 				],
+				'preferences_modal_heading'      => [
+					'type'    => 'string',
+					'default' => __( 'Privacy Preference', 'surecookie' ),
+				],
+				'preferences_modal_description'  => [
+					'type'    => 'string',
+					'default' => __( 'We use cookies and similar technologies to help personalize content, tailor and measure ads, and provide a better experience.', 'surecookie' ),
+				],
 				'scan_pages'                     => [
 					'type'    => 'array',
 					'default' => [],
@@ -214,6 +222,8 @@ class Options {
 				'decline_btn_text',
 				'button_order',
 				'preferences_btn_text',
+				'preferences_modal_heading',
+				'preferences_modal_description',
 				'cookie_categories',
 				'custom_cookies',
 				'consent_logging_enabled',

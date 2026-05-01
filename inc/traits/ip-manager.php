@@ -25,7 +25,7 @@ trait IpManager {
 	 *
 	 * @var array<string, array{code: string, name: string}>|null
 	 */
-	private static $country_cache = null;
+	private static ?array $country_cache = null;
 
 	/**
 	 * Get country from IP address using Laravel MaxMind API
@@ -34,7 +34,7 @@ trait IpManager {
 	 * @return string The country name (like 'India', 'United States', 'France').
 	 * @since 0.0.1
 	 */
-	public static function get_country_from_ip( $ip ) {
+	public static function get_country_from_ip( string $ip ): string {
 		$data = self::get_country_data( $ip );
 		return $data['code'];
 	}
@@ -46,7 +46,7 @@ trait IpManager {
 	 * @return string The country name (like 'India', 'United States', 'France').
 	 * @since 0.0.1
 	 */
-	public static function get_country_name_from_ip( $ip ) {
+	public static function get_country_name_from_ip( string $ip ): string {
 		$data = self::get_country_data( $ip );
 		return $data['name'];
 	}
@@ -73,7 +73,7 @@ trait IpManager {
 	 * @return array{code: string, name: string} Country data array with code and name.
 	 * @since 0.0.1
 	 */
-	private static function get_country_data( $ip ) {
+	private static function get_country_data( string $ip ): array {
 		// Return in-memory cache if available (same PHP request only).
 		if ( isset( self::$country_cache[ $ip ] ) ) {
 			return self::$country_cache[ $ip ];
@@ -188,7 +188,7 @@ trait IpManager {
 	 * @return bool True if private/localhost.
 	 * @since 0.0.1
 	 */
-	private static function is_local_ip( $ip ) {
+	private static function is_local_ip( string $ip ): bool {
 		if ( $ip === '127.0.0.1' || $ip === '::1' ) {
 			return true;
 		}
@@ -203,10 +203,10 @@ trait IpManager {
 	 * @return bool True if private/localhost.
 	 * @since 0.0.1
 	 */
-	private static function is_private_ip( $ip ) {
+	private static function is_private_ip( string $ip ): bool {
 		return strpos( $ip, '192.168.' ) === 0
 			|| strpos( $ip, '10.' ) === 0
-			|| ( strpos( $ip, '172.' ) === 0 && preg_match( '/^172\.(1[6-9]|2[0-9]|3[01])\./', $ip ) );
+			|| ( strpos( $ip, '172.' ) === 0 && (bool) preg_match( '/^172\.(1[6-9]|2[0-9]|3[01])\./', $ip ) );
 	}
 
 	/**

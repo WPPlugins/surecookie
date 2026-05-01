@@ -8,6 +8,8 @@
 			<key name="decline_btn_text" />
 			<key name="preferences_btn_text" />
 			<key name="reconsent_button_label" />
+			<key name="preferences_modal_heading" />
+			<key name="preferences_modal_description" />
 			<key name="cookie_categories">
 				<key name="*">
 					<key name="name" />

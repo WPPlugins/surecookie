@@ -70,7 +70,7 @@ class Api extends Base {
 		if ( $existing_id > 0 ) {
 			$page = get_post( $existing_id );
 
-			if ( $page instanceof \WP_Post && $page->post_status === 'publish' && $page->post_type === 'page' ) {
+			if ( $page instanceof \WP_Post && $page->post_status === 'publish' ) {
 				SendJson::success(
 					[
 						'message'        => __( 'Cookie Policy page already exists.', 'surecookie' ),

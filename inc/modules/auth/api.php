@@ -83,14 +83,10 @@ class Api extends Base {
 		}
 
 		$controller = Controller::get_instance();
-		$saved      = $controller->save_auth( $access_key, $controller->key );
+		$saved      = $controller->save_auth( $access_key );
 
 		if ( is_wp_error( $saved ) ) {
 			SendJson::error( [ 'message' => $saved->get_error_message() ] );
-		}
-
-		if ( $saved === false ) {
-			SendJson::error( [ 'message' => __( 'Failed to save authentication data.', 'surecookie' ) ] );
 		}
 
 		SendJson::success( [ 'message' => __( 'Authentication data saved.', 'surecookie' ) ] );

@@ -51,12 +51,17 @@ class Utils {
 	}
 
 	/**
-	 * Get the maximum number of pages allowed for scanning based on plan.
+	 * Max pages per scan: SaaS quota cache (transient → option) → `surecookie_max_scan_pages` filter (default 5).
 	 *
-	 * @since 0.0.1
+	 * @since 0.0.1-beta.2
 	 * @return int
 	 */
 	public static function get_max_scan_pages(): int {
-		return apply_filters( 'surecookie_max_scan_pages', 5 );
+		$cached = SaasClient::get_instance()->get_cached_quota();
+		if ( ! empty( $cached['pages_per_scan_limit'] ) ) {
+			return (int) $cached['pages_per_scan_limit'];
+		}
+
+		return (int) apply_filters( 'surecookie_max_scan_pages', 5 );
 	}
 }
