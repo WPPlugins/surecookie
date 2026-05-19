@@ -104,7 +104,7 @@ class Cron {
 				update_option( 'surecookie_first_scan_pages_count', $pages_count, false );
 			}
 		} else {
-			Logger::get_instance()->save_log( 'Scanning status: ' . $result['message'] );
+			Logger::get_instance()->save_log( 'Scanning status: ' . ( $result['message'] ?? __( 'Scan failed.', 'surecookie' ) ) );
 		}
 	}
 

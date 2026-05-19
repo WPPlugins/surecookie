@@ -63,6 +63,34 @@ class ConsentLogs extends Base {
 	protected const DELETE_ALL_LOG = '/consent-logs/delete-all-logs';
 
 	/**
+	 * Maximum allowed size for the JSON-encoded preferences payload.
+	 */
+	private const MAX_PREFERENCES_LENGTH = 4096;
+
+	/**
+	 * Maximum consent log submissions allowed per IP in one window.
+	 */
+	private const RATE_LIMIT_MAX_ATTEMPTS = 10;
+
+	/**
+	 * Fixed window length (in seconds) for consent log rate limiting.
+	 */
+	private const RATE_LIMIT_WINDOW_SECONDS = 300;
+
+	/**
+	 * Number of transient shards used for rate limit counters.
+	 *
+	 * Using shard buckets keeps transient row count bounded (constant) instead of
+	 * creating one transient key per IP address.
+	 */
+	private const RATE_LIMIT_SHARDS = 64;
+
+	/**
+	 * Transient key prefix for fixed-window consent log rate limiting.
+	 */
+	private const RATE_LIMIT_TRANSIENT_PREFIX = 'surecookie_consent_rate_';
+
+	/**
 	 * Register API routes.
 	 *
 	 * @since 0.0.1
@@ -358,10 +386,20 @@ class ConsentLogs extends Base {
 		}
 
 		$raw_ip = self::get_client_ip();
+		if ( $this->is_rate_limited( $raw_ip ) ) {
+			SendJson::error(
+				[
+					'message' => __( 'Too many requests. Please try again later.', 'surecookie' ),
+					'code'    => 'too_many_requests',
+				],
+				429
+			);
+			return;
+		}
 
 		// Get preferences and action type.
 		$preferences = $request->get_param( 'preferences' );
-		$preferences = ! empty( $preferences ) ? sanitize_textarea_field( wp_unslash( $preferences ) ) : '';
+		$preferences = is_string( $preferences ) ? wp_unslash( $preferences ) : '';
 		$action_type = $request->get_param( 'action_type' );
 		$action_type = ! empty( $action_type ) ? sanitize_text_field( wp_unslash( $action_type ) ) : 'partially_accepted';
 
@@ -372,6 +410,37 @@ class ConsentLogs extends Base {
 			SendJson::error(
 				[
 					'message' => __( 'Preferences should not be empty.', 'surecookie' ),
+				]
+			);
+			return;
+		}
+
+		if ( strlen( $preferences ) > self::MAX_PREFERENCES_LENGTH ) {
+			SendJson::error(
+				[
+					'message' => __( 'Preferences data is too large.', 'surecookie' ),
+				]
+			);
+			return;
+		}
+
+		$preferences = json_decode( $preferences, true );
+
+		if ( json_last_error() !== JSON_ERROR_NONE || ! is_array( $preferences ) ) {
+			SendJson::error(
+				[
+					'message' => __( 'Invalid preferences format.', 'surecookie' ),
+				]
+			);
+			return;
+		}
+
+		$preferences = wp_json_encode( $preferences );
+
+		if ( ! is_string( $preferences ) || $preferences === '' ) {
+			SendJson::error(
+				[
+					'message' => __( 'Invalid preferences format.', 'surecookie' ),
 				]
 			);
 			return;
@@ -457,6 +526,41 @@ class ConsentLogs extends Base {
 	}
 
 	/**
+	 * Check and increment per-IP consent log submission counters.
+	 *
+	 * Fixed-window + 64-shard transient strategy: bounds wp_options row count
+	 * (≤128 active rows across two overlapping windows) regardless of IP cardinality.
+	 * Race note: get/set is non-atomic so concurrent bursts may exceed the limit
+	 * by a handful of requests — acceptable for an abuse-prevention control.
+	 *
+	 * @param string $raw_ip Client IP address.
+	 * @return bool True when the request should be blocked.
+	 * @since 0.0.1-beta.3
+	 */
+	private function is_rate_limited( string $raw_ip ): bool {
+		$ip_hash      = wp_hash( $raw_ip );
+		$window_index = (int) floor( time() / self::RATE_LIMIT_WINDOW_SECONDS );
+		// crc32() can return signed ints; cast via unsigned string for stable,
+		// non-negative shard assignment across 32-bit/64-bit PHP runtimes.
+		$shard       = (int) ( sprintf( '%u', crc32( $ip_hash ) ) % self::RATE_LIMIT_SHARDS );
+		$transient   = self::RATE_LIMIT_TRANSIENT_PREFIX . $window_index . '_' . $shard;
+		$window_data = get_transient( $transient );
+		$window_data = is_array( $window_data ) ? $window_data : [];
+
+		$attempts = isset( $window_data[ $ip_hash ] ) ? (int) $window_data[ $ip_hash ] : 0;
+		if ( $attempts >= self::RATE_LIMIT_MAX_ATTEMPTS ) {
+			return true;
+		}
+
+		$window_data[ $ip_hash ] = $attempts + 1;
+		// Keep bucket briefly past the window edge to avoid boundary races between
+		// near-simultaneous requests that straddle expiration.
+		set_transient( $transient, $window_data, self::RATE_LIMIT_WINDOW_SECONDS + MINUTE_IN_SECONDS );
+
+		return false;
+	}
+
+	/**
 	 * Get PDF prerequisites - returns all logs for the session of the given log ID.
 	 *
 	 * @param \WP_REST_Request<array<string, mixed>> $request Request object.
@@ -494,13 +598,15 @@ class ConsentLogs extends Base {
 
 		$sanitized_logs = array_map(
 			static function ( $entry ) {
+				$preferences = json_decode( $entry['preferences'] ?? '', true );
+
 				return [
 					'id'            => Sanitize::integer( $entry['id'] ?? '' ),
 					'ip_address'    => Sanitize::text( $entry['ip_address'] ?? '' ),
 					'timestamp'     => Sanitize::text( $entry['timestamp'] ?? '' ),
 					'country'       => Sanitize::text( $entry['country'] ?? '' ),
 					'action'        => Sanitize::text( $entry['action'] ?? '' ),
-					'preferences'   => json_decode( $entry['preferences'] ?? '', true ),
+					'preferences'   => is_array( $preferences ) ? $preferences : [],
 					'session_id'    => Sanitize::text( $entry['session_id'] ?? '' ),
 					'geo_preset_id' => Sanitize::text( $entry['geo_preset_id'] ?? '' ),
 				];

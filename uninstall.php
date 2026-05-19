@@ -72,6 +72,9 @@ function surecookie_get_option_keys() {
 		'surecookie_first_scan_pages_count',
 		'surecookie_first_scan_completed_flag',
 		'surecookie_first_scan_pages_scanned',
+		// Issue #473 — scanner SaaS credentials.
+		'surecookie_site_credentials',
+		'surecookie_last_known_quota',
 	];
 }
 
@@ -95,6 +98,12 @@ function surecookie_delete_transients(): void {
 	delete_transient( 'surecookie_known_scripts' );
 	delete_transient( 'surecookie_geo_cache' );
 	delete_transient( 'surecookie_state_events_checked' );
+	// Issue #473 — scanner registration / verification transients.
+	delete_transient( 'surecookie_registering_site' );
+	delete_transient( 'surecookie_pending_verification' );
+	// Mirror of SaasClient::SCAN_BYPASS_TRANSIENT_KEY (no autoloader here).
+	delete_transient( 'surecookie_scan_bypass_token' );
+	delete_transient( 'surecookie_scan_quota' );
 }
 
 /**

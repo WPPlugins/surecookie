@@ -110,6 +110,11 @@
 	outline: 2px solid #377a00 !important;
 	box-shadow: none !important;
 }
+.surecookie-styles .flex input:focus-visible,
+#surecookie-admin-root .flex input:focus-visible {
+	outline: none !important;
+	box-shadow: none !important;
+}
 .surecookie-styles a:focus-visible {
 	color: #377a00;
 }
@@ -963,19 +968,30 @@
 
 /* Responsive styles */
 @media ( max-width: 768px ) {
+	/* Small horizontal gutter so the rounded modal isn't flush with the screen edge. */
+	#surecookie-public-root .surecookie-modal-wrapper {
+		padding: 16px 8px;
+	}
 	.surecookie-preferences-modal {
-		width: 100vw;
-		border-radius: 0;
+		width: 100%;
+		max-width: 100%;
+		border-radius: 16px;
 	}
 	.surecookie-preferences-modal .surecookie-modal-footer {
 		padding: 10px;
 		justify-content: space-between;
 	}
+
+	/* Box / popup banners keep their rounded corners on mobile. */
+	.surecookie-banner-container-box,
+	.surecookie-banner-container-box-with-logo {
+		border-radius: 12px;
+	}
 }
 
 @media ( max-width: 767px ) {
 	.surecookie-container-mobile {
-		padding: 20px 16px;
+		padding: 20px 18px;
 	}
 	.surecookie-content-mobile {
 		flex-direction: column;
@@ -995,6 +1011,20 @@
 		justify-content: center;
 		margin-right: 0;
 		margin-top: 8px;
+	}
+}
+
+/* Stack preference-modal footer buttons vertically on very small screens. */
+@media ( max-width: 320px ) {
+	.surecookie-preferences-modal .surecookie-modal-footer,
+	.surecookie-preferences-modal .surecookie-footer-actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.surecookie-preferences-modal .surecookie-btn-outline,
+	.surecookie-preferences-modal .surecookie-btn-primary {
+		width: 100%;
+		min-width: 0;
 	}
 }
 

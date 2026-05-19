@@ -36,7 +36,7 @@ msgid "You do not have sufficient permissions to access this page."
 msgstr "Anda tidak memiliki izin yang cukup untuk mengakses halaman ini."
 
 #: admin/menu.php:77
-#: admin/menu.php:257
+#: admin/menu.php:261
 #: build/admin.js:1
 msgid "Settings"
 msgstr "Pengaturan"
@@ -53,64 +53,64 @@ msgstr "Cara sederhana namun kuat untuk membuat formulir modern untuk situs web 
 msgid "The Spectra extends the Gutenberg functionality with several unique and feature-rich blocks that help build websites faster."
 msgstr "Spectra memperluas fungsi Gutenberg dengan beberapa blok unik dan kaya fitur yang membantu membangun situs web lebih cepat."
 
-#: inc/api/consent-logs.php:309
+#: inc/api/consent-logs.php:337
 msgid "Consent logs retrieved successfully."
 msgstr "Log persetujuan berhasil diambil."
 
-#: inc/api/consent-logs.php:341
+#: inc/api/consent-logs.php:369
 msgid "Consent processed successfully (logging disabled)"
 msgstr "Persetujuan diproses dengan sukses (pencatatan dinonaktifkan)"
 
-#: inc/api/consent-logs.php:374
+#: inc/api/consent-logs.php:412
 msgid "Preferences should not be empty."
 msgstr "Preferensi tidak boleh kosong."
 
-#: inc/api/consent-logs.php:444
+#: inc/api/consent-logs.php:513
 msgid "Consent saved successfully."
 msgstr "Persetujuan berhasil disimpan."
 
-#: inc/api/consent-logs.php:454
+#: inc/api/consent-logs.php:523
 msgid "Failed to save consent."
 msgstr "Gagal menyimpan persetujuan."
 
-#: inc/api/consent-logs.php:472
-#: inc/api/consent-logs.php:595
+#: inc/api/consent-logs.php:576
+#: inc/api/consent-logs.php:701
 msgid "Invalid log ID"
 msgstr "ID log tidak valid"
 
-#: inc/api/consent-logs.php:484
+#: inc/api/consent-logs.php:588
 msgid "Log not found."
 msgstr "Log tidak ditemukan."
 
-#: inc/api/consent-logs.php:513
-#: inc/api/consent-logs.php:538
+#: inc/api/consent-logs.php:619
+#: inc/api/consent-logs.php:644
 msgid "Log details retrieved successfully."
 msgstr "Detail log berhasil diambil."
 
-#: inc/api/consent-logs.php:560
+#: inc/api/consent-logs.php:666
 msgid "Invalid log IDs"
 msgstr "ID log tidak valid"
 
 #. translators: %d: number of logs deleted
-#: inc/api/consent-logs.php:581
+#: inc/api/consent-logs.php:687
 #, php-format
 msgid "%d log(s) deleted successfully."
 msgstr "%d log berhasil dihapus."
 
-#: inc/api/consent-logs.php:571
-#: inc/api/consent-logs.php:642
+#: inc/api/consent-logs.php:677
+#: inc/api/consent-logs.php:748
 msgid "Failed to delete logs."
 msgstr "Gagal menghapus log."
 
-#: inc/api/consent-logs.php:606
+#: inc/api/consent-logs.php:712
 msgid "Log deleted successfully."
 msgstr "Log berhasil dihapus."
 
-#: inc/api/consent-logs.php:615
+#: inc/api/consent-logs.php:721
 msgid "Failed to delete log."
 msgstr "Gagal menghapus log."
 
-#: inc/api/consent-logs.php:633
+#: inc/api/consent-logs.php:739
 msgid "All logs deleted successfully."
 msgstr "Semua log berhasil dihapus."
 
@@ -274,7 +274,7 @@ msgid "Plugin is already inactive."
 msgstr "Plugin sudah tidak aktif."
 
 #: inc/api/plugin.php:206
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Plugin deactivated successfully."
 msgstr "Plugin berhasil dinonaktifkan."
 
@@ -329,7 +329,7 @@ msgstr "Situs web ini menggunakan cookies untuk meningkatkan pengalaman browsing
 
 #: inc/utils/options.php:71
 #: build/admin.js:1
-#: build/admin.js:17
+#: build/admin.js:23
 #: build/public.js:3
 msgid "Accept All"
 msgstr "Terima Semua"
@@ -354,12 +354,12 @@ msgid "\"%s\" has been disabled."
 msgstr "\"%s\" telah dinonaktifkan."
 
 #. translators: %s: Service name (e.g., YouTube, Google Maps)
-#: inc/modules/script-blocking/blocker.php:1018
+#: inc/modules/script-blocking/blocker.php:1019
 #, php-format
 msgid "This content is blocked because it requires %s cookies."
 msgstr "Konten ini diblokir karena memerlukan %s cookies."
 
-#: inc/modules/script-blocking/blocker.php:1023
+#: inc/modules/script-blocking/blocker.php:1024
 msgid "Accept & Load"
 msgstr "Terima & Muat"
 
@@ -372,7 +372,7 @@ msgid "No active scan to cancel."
 msgstr "Tidak ada pemindaian aktif untuk dibatalkan."
 
 #: inc/modules/site-scanner/api.php:257
-#: inc/modules/site-scanner/saas-client.php:195
+#: inc/modules/site-scanner/saas-client.php:240
 msgid "A scan is already in progress. Please wait for it to complete."
 msgstr "Pemindaian sudah berlangsung. Harap tunggu hingga selesai."
 
@@ -396,7 +396,7 @@ msgstr "Memulai pemindaian situs (dipicu oleh pengguna)."
 
 #: inc/modules/site-scanner/api.php:273
 #: inc/modules/site-scanner/cron.php:68
-#: inc/modules/site-scanner/saas-client.php:202
+#: inc/modules/site-scanner/saas-client.php:247
 msgid "No pages selected for scanning."
 msgstr "Tidak ada halaman yang dipilih untuk dipindai."
 
@@ -446,49 +446,49 @@ msgstr "Sedang dalam proses pemindaian..."
 msgid "Scan cancelled by user."
 msgstr "Pemindaian dibatalkan oleh pengguna."
 
-#: inc/modules/site-scanner/saas-client.php:94
+#: inc/modules/site-scanner/saas-client.php:132
 msgid "Every 1 Minute (SureCookie Polling)"
 msgstr "Setiap 1 Menit (Polling SureCookie)"
 
-#: inc/modules/site-scanner/saas-client.php:186
+#: inc/modules/site-scanner/saas-client.php:231
 msgid "Cookie scanning is not available for localhost or development sites. Please use a live domain."
 msgstr "Pemindaian cookie tidak tersedia untuk localhost atau situs pengembangan. Silakan gunakan domain langsung."
 
-#: inc/modules/site-scanner/saas-client.php:229
+#: inc/modules/site-scanner/saas-client.php:284
 msgid "Failed to encode scan request."
 msgstr "Gagal mengkodekan permintaan pemindaian."
 
 #. translators: %s: Error message
-#: inc/modules/site-scanner/saas-client.php:248
+#: inc/modules/site-scanner/saas-client.php:331
 #, php-format
 msgid "Failed to start scan: %s"
 msgstr "Gagal memulai pemindaian: %s"
 
-#: inc/modules/site-scanner/saas-client.php:260
+#: inc/modules/site-scanner/saas-client.php:343
 msgid "Unknown error occurred."
 msgstr "Terjadi kesalahan yang tidak diketahui."
 
-#: inc/modules/site-scanner/saas-client.php:317
+#: inc/modules/site-scanner/saas-client.php:402
 msgid "Scan has been started. You will be notified when it completes."
 msgstr "Pemindaian telah dimulai. Anda akan diberitahu saat selesai."
 
-#: inc/modules/site-scanner/saas-client.php:354
+#: inc/modules/site-scanner/saas-client.php:440
 msgid "Failed to check scan status."
 msgstr "Gagal memeriksa status pemindaian."
 
-#: inc/modules/site-scanner/saas-client.php:489
+#: inc/modules/site-scanner/saas-client.php:576
 msgid "Failed to get scan group."
 msgstr "Gagal mendapatkan grup pemindaian."
 
-#: inc/modules/site-scanner/saas-client.php:578
+#: inc/modules/site-scanner/saas-client.php:666
 msgid "Scan timed out. Please try again."
 msgstr "Pemindaian waktu habis. Silakan coba lagi."
 
-#: inc/modules/site-scanner/saas-client.php:668
+#: inc/modules/site-scanner/saas-client.php:756
 msgid "Scan failed on server."
 msgstr "Pemindaian gagal di server."
 
-#: inc/modules/site-scanner/saas-client.php:986
+#: inc/modules/site-scanner/saas-client.php:1612
 msgid "Failed to fetch results."
 msgstr "Gagal mengambil hasil."
 
@@ -504,17 +504,20 @@ msgstr "Preferensi"
 #: build/admin.js:1
 #: build/admin.js:2
 #: build/onboarding.js:1
+#: build/public.js:1
 msgid "Accepted"
 msgstr "Diterima"
 
 #: build/admin.js:1
 #: build/onboarding.js:1
+#: build/public.js:1
 msgid "Partially Accepted"
 msgstr "Diterima Sebagian"
 
 #: build/admin.js:1
 #: build/admin.js:2
 #: build/onboarding.js:1
+#: build/public.js:1
 msgid "Declined"
 msgstr "Ditolak"
 
@@ -529,7 +532,7 @@ msgstr "Gagal memuat kategori cookie"
 #: build/admin.js:1
 #: build/admin.js:12
 #: build/admin.js:15
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Failed to load settings"
 msgstr "Gagal memuat pengaturan"
 
@@ -567,8 +570,8 @@ msgid "Cookie Manager"
 msgstr "Pengelola Cookie"
 
 #: build/admin.js:1
-#: build/admin.js:23
-#: build/admin.js:31
+#: build/admin.js:29
+#: build/admin.js:37
 msgid "Cookie Scanner"
 msgstr "Pemindai Cookie"
 
@@ -624,7 +627,7 @@ msgstr "Hapus"
 
 #: build/admin.js:1
 #: build/admin.js:15
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Save"
 msgstr "Simpan"
 
@@ -801,7 +804,7 @@ msgstr "Detail Persetujuan"
 
 #: build/admin.js:1
 #: build/admin.js:12
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Unknown"
 msgstr "Tidak Diketahui"
 
@@ -970,7 +973,7 @@ msgstr "Pilih periode retensi"
 msgid "Automatically delete consent logs older than the selected period."
 msgstr "Hapus otomatis log persetujuan yang lebih lama dari periode yang dipilih."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "here"
 msgstr "di sini"
 
@@ -987,19 +990,19 @@ msgid "in the main menu or under Settings →"
 msgstr "di menu utama atau di bawah Pengaturan →"
 
 #: build/admin.js:12
-#: build/admin.js:17
+#: build/admin.js:23
 #: build/public.js:3
 msgid "Name"
 msgstr "Nama"
 
 #: build/admin.js:2
 #: build/admin.js:12
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Category"
 msgstr "Kategori"
 
 #: build/admin.js:12
-#: build/admin.js:17
+#: build/admin.js:23
 #: build/public.js:3
 msgid "Provider"
 msgstr "Penyedia"
@@ -1014,12 +1017,12 @@ msgid "Duration (Days)"
 msgstr "Durasi (Hari)"
 
 #: build/admin.js:12
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Type"
 msgstr "Jenis"
 
 #: build/admin.js:12
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Uncategorized"
 msgstr "Tidak dikategorikan"
 
@@ -1188,16 +1191,19 @@ msgstr "Cookie yang ditugaskan akan dipindahkan ke \"Tidak Dikategorikan\"."
 
 #: build/admin.js:15
 #: build/onboarding.js:1
+#: build/public.js:1
 msgid "Please enter a cookie name"
 msgstr "Silakan masukkan nama cookie"
 
 #: build/admin.js:15
 #: build/onboarding.js:1
+#: build/public.js:1
 msgid "Please select a category"
 msgstr "Silakan pilih kategori"
 
 #: build/admin.js:15
 #: build/onboarding.js:1
+#: build/public.js:1
 msgid "Please enter a category name"
 msgstr "Silakan masukkan nama kategori"
 
@@ -1302,7 +1308,7 @@ msgid "Write your custom CSS below. Use <strong>!important</strong> to override 
 msgstr "Tulis CSS kustom Anda di bawah. Gunakan <strong>!important</strong> untuk menimpa gaya inline.<br />Anda dapat menargetkan elemen banner menggunakan kelas seperti <strong>.surecookie-banner</strong>, <strong>.surecookie-accept-btn</strong>, dll."
 
 #: build/admin.js:15
-#: build/admin.js:23
+#: build/admin.js:29
 msgid "<span></span> Quick Tips:"
 msgstr "<span></span> Tips Cepat:"
 
@@ -1351,6 +1357,7 @@ msgid "Your website is not compliant with cookie consent regulations"
 msgstr "Situs web Anda tidak sesuai dengan regulasi persetujuan cookie"
 
 #: build/admin.js:15
+#: build/admin.js:18
 msgid "Configure"
 msgstr "Konfigurasi"
 
@@ -1407,7 +1414,7 @@ msgid "All Countries"
 msgstr "Semua Negara"
 
 #: build/admin.js:1
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Geographic Targeting"
 msgstr "Penargetan Geografis"
 
@@ -1415,93 +1422,93 @@ msgstr "Penargetan Geografis"
 msgid "Privacy Preference"
 msgstr "Preferensi Privasi"
 
-#: build/admin.js:15
+#: build/admin.js:21
 #: build/public.js:1
 msgid "Always Active"
 msgstr "Selalu Aktif"
 
-#: build/admin.js:17
+#: build/admin.js:23
 #: build/public.js:3
 msgid "Reject All"
 msgstr "Tolak Semua"
 
-#: build/admin.js:17
+#: build/admin.js:23
 #: build/public.js:3
 msgid "Confirm My Choices"
 msgstr "Konfirmasi Pilihan Saya"
 
-#: build/admin.js:17
+#: build/admin.js:23
 #: build/public.js:3
 msgid "Powered by"
 msgstr "Didukung oleh"
 
-#: build/admin.js:21
+#: build/admin.js:27
 msgid "Scan Completed!"
 msgstr "Pemindaian Selesai!"
 
-#: build/admin.js:21
+#: build/admin.js:27
 msgid "Cookie scan has been completed successfully."
 msgstr "Pemindaian cookie telah berhasil diselesaikan."
 
-#: build/admin.js:21
+#: build/admin.js:27
 msgid "Latest Scanning Logs"
 msgstr "Log Pemindaian Terbaru"
 
-#: build/admin.js:21
+#: build/admin.js:27
 msgid "View logs from the most recent cookie scanning process."
 msgstr "Lihat log dari proses pemindaian cookie terbaru."
 
-#: build/admin.js:21
+#: build/admin.js:27
 msgid "Could not copy logs automatically."
 msgstr "Gagal menyalin log secara otomatis."
 
-#: build/admin.js:21
+#: build/admin.js:27
 msgid "Logs copied to clipboard!"
 msgstr "Log disalin ke clipboard!"
 
-#: build/admin.js:21
+#: build/admin.js:27
 msgid "Copied"
 msgstr "Disalin"
 
-#: build/admin.js:21
+#: build/admin.js:27
 msgid "Copy"
 msgstr "Salin"
 
-#: build/admin.js:21
+#: build/admin.js:27
 msgid "This field contains the scanning status results only."
 msgstr "Bidang ini hanya berisi hasil status pemindaian."
 
-#: build/admin.js:23
+#: build/admin.js:29
 msgid "contact our support team"
 msgstr "hubungi tim dukungan kami"
 
-#: build/admin.js:23
+#: build/admin.js:29
 #: build/onboarding.js:1
 msgid "Failed to initiate scan"
 msgstr "Gagal memulai pemindaian"
 
-#: build/admin.js:23
-#: build/admin.js:31
+#: build/admin.js:29
+#: build/admin.js:37
 msgid "Scan your website to detect all cookies being used."
 msgstr "Pindai situs web Anda untuk mendeteksi semua cookie yang digunakan."
 
-#: build/admin.js:23
-#: build/admin.js:31
+#: build/admin.js:29
+#: build/admin.js:37
 #: build/onboarding.js:1
 msgid "(no title)"
 msgstr "(tanpa judul)"
 
-#: build/admin.js:26
+#: build/admin.js:32
 #: build/onboarding.js:3
 msgid "Select Pages"
 msgstr "Pilih Halaman"
 
-#: build/admin.js:27
+#: build/admin.js:33
 #: build/onboarding.js:4
 msgid "Select the pages you want to scan."
 msgstr "Pilih halaman yang ingin Anda pindai."
 
-#: build/admin.js:31
+#: build/admin.js:37
 #: build/onboarding.js:7
 msgid "Scan Started!"
 msgstr "Pemindaian Dimulai!"
@@ -1510,17 +1517,17 @@ msgstr "Pemindaian Dimulai!"
 msgid "SureCookie is scanning your pages for cookies. This may take a few minutes."
 msgstr "SureCookie sedang memindai halaman Anda untuk cookie. Ini mungkin memakan waktu beberapa menit."
 
-#: build/admin.js:31
+#: build/admin.js:37
 #: build/onboarding.js:7
 msgid "Scanning…"
 msgstr "Memindai…"
 
-#: build/admin.js:31
+#: build/admin.js:37
 #: build/onboarding.js:7
 msgid "Start Scan"
 msgstr "Mulai Pindai"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "View Scanning Logs"
 msgstr "Lihat Log Pemindaian"
 
@@ -1528,12 +1535,12 @@ msgstr "Lihat Log Pemindaian"
 msgid "<p>By scanning you accept our <a>terms conditions & policy</a>.</p>"
 msgstr "<p>Dengan memindai Anda menerima <a>syarat ketentuan & kebijakan</a>.</p>"
 
-#: build/admin.js:31
+#: build/admin.js:37
 #: build/onboarding.js:7
 msgid "Privacy Policy"
 msgstr "Kebijakan Privasi"
 
-#: build/admin.js:31
+#: build/admin.js:37
 #: build/onboarding.js:7
 msgid "WordPress Cron is Disabled"
 msgstr "Cron WordPress Dinonaktifkan"
@@ -1542,71 +1549,71 @@ msgstr "Cron WordPress Dinonaktifkan"
 msgid "Failed to load conflicting plugins"
 msgstr "Gagal memuat plugin yang bertentangan"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Conflicting Plugins Detected."
 msgstr "Plugin yang bertentangan terdeteksi."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "It's recommended to deactivate them to avoid issues."
 msgstr "Disarankan untuk menonaktifkan mereka untuk menghindari masalah."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Deactivate Plugin"
 msgstr "Nonaktifkan Plugin"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Conflicting Plugins Detected"
 msgstr "Plugin yang bertentangan terdeteksi"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "The following plugins may conflict with SureCookie. It's recommended to deactivate them to avoid issues."
 msgstr "Plugin berikut mungkin bertentangan dengan SureCookie. Disarankan untuk menonaktifkan mereka untuk menghindari masalah."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Version:"
 msgstr "Versi:"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Deactivation successful. Reloading the page in 3 seconds."
 msgstr "Deaktivasi berhasil. Memuat ulang halaman dalam 3 detik."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Failed to deactivate plugin."
 msgstr "Gagal menonaktifkan plugin."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "The plugin could not be deactivated. Please try again."
 msgstr "Plugin tidak dapat dinonaktifkan. Silakan coba lagi."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Deactivating…"
 msgstr "Menonaktifkan…"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Deactivate"
 msgstr "Nonaktifkan"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Close"
 msgstr "Tutup"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Preview:"
 msgstr "Pratinjau:"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "ON"
 msgstr "NYALA"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "OFF"
 msgstr "MATI"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "What's New?"
 msgstr "Apa yang Baru?"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Knowledge Base"
 msgstr "Basis Pengetahuan"
 
@@ -1705,6 +1712,7 @@ msgstr "Inilah yang akan dilakukan SureCookie untuk Anda sekarang:"
 msgid "SureCookie Features"
 msgstr "Fitur SureCookie"
 
+#: build/admin.js:18
 #: build/onboarding.js:7
 msgid "Go to Dashboard"
 msgstr "Pergi ke Dashboard"
@@ -1713,7 +1721,7 @@ msgstr "Pergi ke Dashboard"
 msgid "Exit Setup"
 msgstr "Keluar Pengaturan"
 
-#: admin/menu.php:120
+#: admin/menu.php:124
 msgid "You don't have access to this page."
 msgstr "Anda tidak memiliki akses ke halaman ini."
 
@@ -1734,15 +1742,15 @@ msgstr "Pemeriksaan keamanan gagal. Silakan segarkan halaman dan coba lagi."
 msgid "Your session expired. Please refresh the page and try again."
 msgstr "Sesi Anda telah berakhir. Silakan segarkan halaman dan coba lagi."
 
-#: inc/api/consent-logs.php:93
+#: inc/api/consent-logs.php:121
 msgid "Search by IP address or Session ID"
 msgstr "Cari berdasarkan alamat IP atau ID Sesi"
 
-#: inc/api/consent-logs.php:230
+#: inc/api/consent-logs.php:258
 msgid "Request origin is not allowed."
 msgstr "Asal permintaan tidak diizinkan."
 
-#: inc/api/consent-logs.php:383
+#: inc/api/consent-logs.php:452
 msgid "Session ID is required."
 msgstr "ID Sesi diperlukan."
 
@@ -1778,55 +1786,43 @@ msgstr "Digunakan untuk menampilkan iklan yang relevan berdasarkan minat Anda."
 msgid "Cookies that haven't been categorized yet."
 msgstr "Cookie yang belum dikategorikan."
 
-#: inc/modules/auth/api.php:82
-msgid "No access key provided."
-msgstr "Kunci akses tidak disediakan."
-
-#: inc/modules/auth/api.php:92
-msgid "Authentication data saved."
-msgstr "Data autentikasi disimpan."
-
-#: inc/modules/auth/api.php:110
+#: inc/modules/auth/api.php:71
 msgid "Authentication is already completed."
 msgstr "Autentikasi sudah selesai."
 
-#: inc/modules/auth/controller.php:80
+#: inc/modules/auth/controller.php:87
 msgid "Failed to encode the token data."
 msgstr "Gagal mengkodekan data token."
 
-#: inc/modules/auth/controller.php:139
+#: inc/modules/auth/controller.php:188
 msgid "Failed to decode the access key."
 msgstr "Gagal mendekode kunci akses."
 
-#: inc/modules/auth/controller.php:145
+#: inc/modules/auth/controller.php:193
 msgid "Invalid data format."
 msgstr "Format data tidak valid."
 
-#: inc/modules/auth/controller.php:159
+#: inc/modules/auth/controller.php:207
 msgid "Failed to decrypt the access key."
 msgstr "Gagal mendekripsi kunci akses."
 
-#: inc/modules/auth/controller.php:171
+#: inc/modules/auth/controller.php:213
 msgid "Failed to json decode the decrypted data."
 msgstr "Gagal melakukan decode json pada data yang didekripsi."
 
-#: inc/modules/auth/controller.php:178
-msgid "Nonce verification failed."
-msgstr "Verifikasi nonce gagal."
-
-#: inc/modules/auth/controller.php:183
+#: inc/modules/auth/controller.php:217
 msgid "No user email found in the decrypted data."
 msgstr "Tidak ditemukan email pengguna dalam data yang didekripsi."
 
 #: inc/modules/cookie-policy/api.php:76
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Cookie Policy page already exists."
 msgstr "Halaman Kebijakan Cookie sudah ada."
 
 #: inc/modules/cookie-policy/api.php:90
 #: build/admin.js:1
-#: build/admin.js:15
-#: build/admin.js:31
+#: build/admin.js:21
+#: build/admin.js:37
 #: build/public.js:1
 msgid "Cookie Policy"
 msgstr "Kebijakan Cookie"
@@ -1934,7 +1930,7 @@ msgid "Table of Contents"
 msgstr "Daftar Isi"
 
 #: inc/modules/cookie-policy/shortcode.php:190
-#: build/admin.js:17
+#: build/admin.js:23
 #: build/public.js:3
 msgid "Duration"
 msgstr "Durasi"
@@ -1961,25 +1957,25 @@ msgid "Failed to start scan."
 msgstr "Gagal memulai pemindaian."
 
 #. translators: 1: completed pages count, 2: total pages count
-#: inc/modules/site-scanner/saas-client.php:616
+#: inc/modules/site-scanner/saas-client.php:704
 msgid "Progress: %1$d of %2$d pages scanned."
 msgstr "Progres: %1$d dari %2$d halaman dipindai."
 
 #. translators: %d: number of failed pages
-#: inc/modules/site-scanner/saas-client.php:626
+#: inc/modules/site-scanner/saas-client.php:714
 msgid "%d page(s) failed to scan."
 msgstr "%d halaman gagal dipindai."
 
-#: inc/modules/site-scanner/saas-client.php:649
+#: inc/modules/site-scanner/saas-client.php:737
 msgid "Scan completed!"
 msgstr "Pemindaian selesai!"
 
 #. translators: 1: page URL, 2: error message
-#: inc/modules/site-scanner/saas-client.php:661
+#: inc/modules/site-scanner/saas-client.php:749
 msgid "Page failed: %1$s — %2$s"
 msgstr "Halaman gagal: %1$s — %2$s"
 
-#: inc/modules/site-scanner/saas-client.php:674
+#: inc/modules/site-scanner/saas-client.php:762
 msgid "Scan is in progress. Checking again…"
 msgstr "Pemindaian sedang berlangsung. Memeriksa lagi…"
 
@@ -1994,7 +1990,7 @@ msgstr "Hanya Esensial"
 
 #: inc/utils/options.php:164
 #: build/admin.js:2
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Cookie Preferences"
 msgstr "Preferensi Cookie"
 
@@ -2019,12 +2015,12 @@ msgid "365 days"
 msgstr "365 hari"
 
 #: build/admin.js:1
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Re-Consent"
 msgstr "Persetujuan Ulang"
 
 #: build/admin.js:1
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Resource Blocking"
 msgstr "Pemblokiran Sumber Daya"
 
@@ -2051,11 +2047,6 @@ msgstr "Terjadi kesalahan selama autentikasi"
 #: build/onboarding.js:1
 msgid "Authentication cancelled. Please try again."
 msgstr "Autentikasi dibatalkan. Silakan coba lagi."
-
-#: build/admin.js:1
-#: build/onboarding.js:1
-msgid "Popup blocked. Redirecting to authentication…"
-msgstr "Popup diblokir. Mengalihkan ke autentikasi…"
 
 #: build/admin.js:1
 #: build/onboarding.js:1
@@ -2108,7 +2099,7 @@ msgid "You've used all available AI requests in your Free Plan. Upgrade to SureC
 msgstr "Anda telah menggunakan semua permintaan AI yang tersedia dalam Paket Gratis Anda. Tingkatkan ke SureCookie Pro untuk terus menggunakan fitur AI."
 
 #: build/admin.js:1
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Upgrade Now"
 msgstr "Tingkatkan Sekarang"
 
@@ -2122,8 +2113,8 @@ msgstr "Tingkatkan ke SureCookie Pro untuk mengakses fitur ini."
 
 #: build/admin.js:1
 #: build/admin.js:12
-#: build/admin.js:30
-#: build/admin.js:31
+#: build/admin.js:36
+#: build/admin.js:37
 #: build/onboarding.js:7
 msgid "Upgrade to Pro"
 msgstr "Tingkatkan ke Pro"
@@ -2131,7 +2122,7 @@ msgstr "Tingkatkan ke Pro"
 #: build/admin.js:1
 #: build/admin.js:12
 #: build/admin.js:15
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "An error occurred while loading settings. Please refresh the page to try again."
 msgstr "Terjadi kesalahan saat memuat pengaturan. Silakan segarkan halaman untuk mencoba lagi."
 
@@ -2341,495 +2332,491 @@ msgstr "Aktifkan pencatatan persetujuan untuk melihat analitik persetujuan"
 msgid "Enable"
 msgstr "Aktifkan"
 
-#: build/admin.js:15
+#: build/admin.js:21
 #: build/public.js:1
 msgid "All cookies accepted."
 msgstr "Semua cookie diterima."
 
-#: build/admin.js:15
+#: build/admin.js:21
 #: build/public.js:1
 msgid "Non-essential cookies rejected."
 msgstr "Cookie non-esensial ditolak."
 
-#: build/admin.js:15
+#: build/admin.js:21
 #: build/public.js:1
 msgid "Preferences saved successfully."
 msgstr "Preferensi berhasil disimpan."
 
-#: build/admin.js:15
+#: build/admin.js:21
 #: build/public.js:1
 msgid "Close privacy preferences dialog"
 msgstr "Tutup dialog preferensi privasi"
 
 #. translators: %s: cookie category name
-#: build/admin.js:16
+#: build/admin.js:22
 #: build/public.js:2
 msgid "%s: always active, cannot be disabled"
 msgstr "%s: selalu aktif, tidak dapat dinonaktifkan"
 
-#: build/admin.js:16
+#: build/admin.js:22
 #: build/public.js:2
 msgid "View Cookies"
 msgstr "Lihat Cookie"
 
 #. translators: %s: cookie category name
-#: build/admin.js:17
+#: build/admin.js:23
 #: build/public.js:3
 msgid "%s cookies details"
 msgstr "Detail cookie %s"
 
-#: build/admin.js:17
+#: build/admin.js:23
 #: build/public.js:3
 msgid "Expiry"
 msgstr "Kadaluarsa"
 
-#: build/admin.js:17
+#: build/admin.js:23
 #: build/public.js:3
 msgid "Powered by SureCookie (opens in new tab)"
 msgstr "Powered by SureCookie (buka di tab baru)"
 
-#: build/admin.js:17
+#: build/admin.js:23
 msgid "Buttons are for reference only in preview."
 msgstr "Tombol hanya untuk referensi dalam pratinjau."
 
-#: build/admin.js:17
+#: build/admin.js:23
 msgid "This is a preview"
 msgstr "Ini adalah pratinjau"
 
-#: build/admin.js:17
+#: build/admin.js:23
 msgid "Close preview"
 msgstr "Tutup pratinjau"
 
-#: build/admin.js:17
-#: build/admin.js:18
+#: build/admin.js:23
+#: build/admin.js:24
 msgid "Complete"
 msgstr "Selesai"
 
-#: build/admin.js:17
-#: build/admin.js:18
+#: build/admin.js:23
+#: build/admin.js:24
 msgid "Queued…"
 msgstr "Dalam antrean…"
 
-#: build/admin.js:18
+#: build/admin.js:24
 msgid "Scanning pages…"
 msgstr "Memindai halaman…"
 
-#: build/admin.js:17
-#: build/admin.js:18
+#: build/admin.js:23
+#: build/admin.js:24
 msgid "Starting scan…"
 msgstr "Memulai pemindaian…"
 
-#: build/admin.js:18
+#: build/admin.js:24
 msgid "In progress…"
 msgstr "Sedang berlangsung…"
 
 #. translators: 1: completed pages, 2: total pages
-#: build/admin.js:19
+#: build/admin.js:25
 msgid "%1$d of %2$d pages scanned"
 msgstr "%1$d dari %2$d halaman dipindai"
 
 #. translators: %s: estimated time remaining
-#: build/admin.js:20
+#: build/admin.js:26
 msgid "· ~%s left"
 msgstr "· ~%s tersisa"
 
-#: build/admin.js:20
+#: build/admin.js:26
 msgid "Scan Completed with Errors"
 msgstr "Pemindaian Selesai dengan Kesalahan"
 
 #. translators: %d: number of failed pages
-#: build/admin.js:21
+#: build/admin.js:27
 msgid "%d page(s) could not be scanned. Check the logs for details."
 msgstr "%d halaman tidak dapat dipindai. Periksa log untuk detail."
 
-#: build/admin.js:21
+#: build/admin.js:27
 msgid "Scan appears stuck"
 msgstr "Pemindaian tampak macet"
 
 #. translators: 1: completed pages, 2: total pages, 3: elapsed time
-#: build/admin.js:22
+#: build/admin.js:28
 msgid "%1$d of %2$d pages scanned after %3$s with no recent progress."
 msgstr "%1$d dari %2$d halaman dipindai setelah %3$s tanpa kemajuan terbaru."
 
 #. translators: %s: elapsed time
-#: build/admin.js:23
+#: build/admin.js:29
 msgid "No progress detected after %s."
 msgstr "Tidak ada kemajuan terdeteksi setelah %s."
 
-#: build/admin.js:23
+#: build/admin.js:29
 msgid "Possible causes: scan server under heavy load, your site is unreachable from our scanner, or a page caused a browser timeout."
 msgstr "Kemungkinan penyebab: server pemindaian dalam beban berat, situs Anda tidak dapat dijangkau dari pemindai kami, atau sebuah halaman menyebabkan waktu habis browser."
 
-#: build/admin.js:23
-#: build/admin.js:31
+#: build/admin.js:29
+#: build/admin.js:37
 msgid "Cancelling…"
 msgstr "Membatalkan…"
 
-#: build/admin.js:23
+#: build/admin.js:29
 msgid "Cancel Scan"
 msgstr "Batalkan Pemindaian"
 
-#: build/admin.js:23
+#: build/admin.js:29
 msgid "Copy Logs for Support"
 msgstr "Salin Log untuk Dukungan"
 
-#: build/admin.js:23
+#: build/admin.js:29
 msgid "The scan runs in the background - you can safely navigate away."
 msgstr "Pemindaian berjalan di latar belakang - Anda dapat dengan aman menavigasi pergi."
 
-#: build/admin.js:23
+#: build/admin.js:29
 msgid "Make sure your site is publicly accessible (not behind basic auth or maintenance mode)."
 msgstr "Pastikan situs Anda dapat diakses secara publik (tidak di balik otentikasi dasar atau mode pemeliharaan)."
 
-#: build/admin.js:23
+#: build/admin.js:29
 msgid "Check if a firewall or security plugin is blocking external requests to your site."
 msgstr "Periksa apakah firewall atau plugin keamanan memblokir permintaan eksternal ke situs Anda."
 
-#: build/admin.js:23
+#: build/admin.js:29
 msgid "Pages with heavy JavaScript may take longer to scan. If scanning fails repeatedly, try fewer pages."
 msgstr "Halaman dengan JavaScript berat mungkin memerlukan waktu lebih lama untuk dipindai. Jika pemindaian gagal berulang kali, coba kurangi jumlah halaman."
 
-#: build/admin.js:23
+#: build/admin.js:29
 msgid "If issues persist, copy the logs and <a>contact our support team.</a>"
 msgstr "Jika masalah berlanjut, salin log dan <a>hubungi tim dukungan kami.</a>"
 
-#: build/admin.js:30
+#: build/admin.js:36
 msgid "Daily Limit Reached"
 msgstr "Batas Harian Tercapai"
 
 #. translators: 1: scans used, 2: scan limit
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "You've used %1$d of %2$d daily scans. Your credits will refresh automatically tomorrow."
 msgstr "Anda telah menggunakan %1$d dari %2$d pemindaian harian. Kredit Anda akan diperbarui secara otomatis besok."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "You've used all your scan credits for today. Your credits will refresh automatically tomorrow."
 msgstr "Anda telah menggunakan semua kredit pemindaian untuk hari ini. Kredit Anda akan diperbarui secara otomatis besok."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Scanning your pages for cookies. This may take a few minutes."
 msgstr "Memindai halaman Anda untuk cookie. Ini mungkin memakan waktu beberapa menit."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Network error occurred"
 msgstr "Terjadi kesalahan jaringan"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Cancel Stuck Scan"
 msgstr "Batalkan Pemindaian Macet"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "<p>By scanning you accept our <a>terms, conditions, and policy</a>.</p>"
 msgstr "<p>Dengan memindai Anda menerima <a>syarat, ketentuan, dan kebijakan</a> kami.</p>"
 
-#: build/admin.js:31
+#: build/admin.js:37
 #: build/onboarding.js:7
 msgid "The WordPress cron system is not working on your site. Cookie scanning may not work as expected. Please enable WP-Cron or set up a server cron job to ensure proper functionality."
 msgstr "Sistem cron WordPress tidak berfungsi di situs Anda. Pemindaian cookie mungkin tidak berjalan sesuai harapan. Harap aktifkan WP-Cron atau atur pekerjaan cron server untuk memastikan fungsi yang tepat."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Select"
 msgstr "Pilih"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Configure how the \"Cookie Preferences\" button appears on your site, allowing users to update their consent at any time."
 msgstr "Konfigurasikan bagaimana tombol \"Preferensi Cookie\" muncul di situs Anda, memungkinkan pengguna untuk memperbarui persetujuan mereka kapan saja."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "No re-consent method active"
 msgstr "Tidak ada metode persetujuan ulang yang aktif"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Visitors won't be able to update their cookie preferences unless you add a menu item or place the shortcode on a page. You can safely ignore this if the shortcode is already added."
 msgstr "Pengunjung tidak akan dapat memperbarui preferensi cookie mereka kecuali Anda menambahkan item menu atau menempatkan shortcode di halaman. Anda dapat mengabaikan ini jika shortcode sudah ditambahkan."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Button Label"
 msgstr "Label Tombol"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "The label shown on the Cookie Preferences link."
 msgstr "Label yang ditampilkan pada tautan Preferensi Cookie."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Menu Level"
 msgstr "Tingkat Menu"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Shortcode"
 msgstr "Shortcode"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Floating Widget"
 msgstr "Widget Mengambang"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Select a WordPress menu to automatically add the Cookie Preferences link to it. When clicked, it opens the consent preferences modal directly."
 msgstr "Pilih menu WordPress untuk secara otomatis menambahkan tautan Preferensi Cookie ke dalamnya. Saat diklik, akan membuka modal preferensi persetujuan secara langsung."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "No WordPress menus found."
 msgstr "Tidak ditemukan menu WordPress."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Create a menu in Appearance > Menus."
 msgstr "Buat menu di Tampilan > Menu."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Select Menu"
 msgstr "Pilih Menu"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Use this shortcode to display the Cookie Preferences link anywhere on your site. When clicked, it opens the consent preferences modal directly."
 msgstr "Gunakan shortcode ini untuk menampilkan tautan Preferensi Cookie di mana saja di situs Anda. Saat diklik, akan membuka modal preferensi persetujuan secara langsung."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Shortcode Copied!"
 msgstr "Shortcode Disalin!"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Could not copy to clipboard. Please copy the shortcode manually."
 msgstr "Tidak dapat menyalin ke clipboard. Silakan salin shortcode secara manual."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Copied!"
 msgstr "Disalin!"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Copy shortcode"
 msgstr "Salin shortcode"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Enable Floating Widget"
 msgstr "Aktifkan Widget Mengambang"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "to show a floating cookie preferences button on every page."
 msgstr "untuk menampilkan tombol preferensi cookie mengambang di setiap halaman."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Upgrade to Pro to unlock advanced features like Geo Rules, Advanced Scanning, and more."
 msgstr "Tingkatkan ke Pro untuk membuka fitur lanjutan seperti Aturan Geo, Pemindaian Lanjutan, dan lainnya."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Free version"
 msgstr "Versi gratis"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Pro version"
 msgstr "Versi Pro"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Analytics"
 msgstr "Analitik"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Marketing"
 msgstr "Pemasaran"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Functional"
 msgstr "Fungsional"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Essential"
 msgstr "Esensial"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Detected Resources"
 msgstr "Sumber Daya Terdeteksi"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "No scan data available. Run a scan to detect third-party resources."
 msgstr "Tidak ada data pemindaian tersedia. Jalankan pemindaian untuk mendeteksi sumber daya pihak ketiga."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "detected by scanner"
 msgstr "terdeteksi oleh pemindai"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Replace data on next scan"
 msgstr "Ganti data pada pemindaian berikutnya"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Resource"
 msgstr "Sumber Daya"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Block"
 msgstr "Blokir"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Script"
 msgstr "Skrip"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Iframe"
 msgstr "Iframe"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Block non-essential resources until user consent is given"
 msgstr "Blokir sumber daya non-esensial sampai persetujuan pengguna diberikan"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Enable Script and Content Blocking Switch"
 msgstr "Aktifkan Saklar Pemblokiran Skrip dan Konten"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Enable Script and Content Blocking"
 msgstr "Aktifkan Pemblokiran Skrip dan Konten"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Prevent non-essential scripts and embedded content from loading until user consent is given. Supported services are listed <a>here</a>."
 msgstr "Cegah skrip dan konten tertanam non-esensial dimuat sampai persetujuan pengguna diberikan. Layanan yang didukung tercantum <a>di sini</a>."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "The selected page is not published and will not appear to visitors."
 msgstr "Halaman yang dipilih tidak dipublikasikan dan tidak akan muncul untuk pengunjung."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "The previously selected page no longer exists or could not be loaded."
 msgstr "Halaman yang sebelumnya dipilih tidak lagi ada atau tidak dapat dimuat."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Generate a cookie policy page or use a shortcode to display your cookie policy anywhere on your site."
 msgstr "Buat halaman kebijakan cookie secara otomatis atau gunakan shortcode untuk menampilkan kebijakan cookie Anda di mana saja di situs Anda."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Cookie Policy Page"
 msgstr "Halaman Kebijakan Cookie"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "A link to this page will appear in the consent preferences modal footer."
 msgstr "Tautan ke halaman ini akan muncul di footer modal preferensi persetujuan."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Auto Generate"
 msgstr "Buat Otomatis"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Automatically create a published Cookie Policy page containing a dynamically generated cookie table that always stays up to date."
 msgstr "Secara otomatis buat halaman Kebijakan Cookie yang dipublikasikan berisi tabel cookie yang dihasilkan secara dinamis yang selalu diperbarui."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Cookie Policy page created successfully!"
 msgstr "Halaman Kebijakan Cookie berhasil dibuat!"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Failed to generate page. Please try again."
 msgstr "Gagal membuat halaman. Silakan coba lagi."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "An error occurred while generating the page. Please try again."
 msgstr "Terjadi kesalahan saat membuat halaman. Silakan coba lagi."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Page Already Linked"
 msgstr "Halaman Sudah Terhubung"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Generate Cookie Policy Page"
 msgstr "Buat Halaman Kebijakan Cookie"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Edit Page"
 msgstr "Sunting Halaman"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "View Page"
 msgstr "Lihat Halaman"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Use this shortcode to display the cookie policy with a dynamically generated cookie table on any page or post. The table always reflects the latest scanned and custom cookies."
 msgstr "Gunakan shortcode ini untuk menampilkan kebijakan cookie dengan tabel cookie yang dibuat secara dinamis di halaman atau postingan mana pun. Tabel selalu mencerminkan cookie yang dipindai dan kustom terbaru."
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Google Consent Mode v2"
 msgstr "Mode Persetujuan Google v2"
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Mandatory for EU/EEA as of March 2024"
 msgstr "Wajib untuk EU/EEA mulai Maret 2024"
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Google now requires Consent Mode v2 for all websites using Google services in the European Economic Area."
 msgstr "Google sekarang mengharuskan Mode Persetujuan v2 untuk semua situs web yang menggunakan layanan Google di Wilayah Ekonomi Eropa."
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Learn more about Google Consent Mode v2 →"
 msgstr "Pelajari lebih lanjut tentang Mode Persetujuan Google v2 →"
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Enable Google Consent Mode Switch"
 msgstr "Aktifkan Saklar Mode Persetujuan Google"
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Enable Google Consent Mode"
 msgstr "Aktifkan Mode Persetujuan Google"
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Wait Time (milliseconds)"
 msgstr "Waktu Tunggu (milidetik)"
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "How long Google services wait for consent before making requests. Default: 500ms. Range: 0–2000ms."
 msgstr "Berapa lama layanan Google menunggu persetujuan sebelum melakukan permintaan. Default: 500ms. Rentang: 0–2000ms."
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Show the cookie banner only where you want, based on visitor location."
 msgstr "Tampilkan banner cookie hanya di tempat yang Anda inginkan, berdasarkan lokasi pengunjung."
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Where should the banner appear?"
 msgstr "Di mana banner harus muncul?"
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Choose where the banner is shown. Visitors outside selected regions will not see it."
 msgstr "Pilih di mana banner ditampilkan. Pengunjung di luar wilayah yang dipilih tidak akan melihatnya."
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Show to all visitors worldwide"
 msgstr "Tampilkan ke semua pengunjung di seluruh dunia"
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Use the same experience for everyone, regardless of location."
 msgstr "Gunakan pengalaman yang sama untuk semua orang, tanpa memandang lokasi."
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Pro"
 msgstr "Pro"
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Show only where required by law"
 msgstr "Tampilkan hanya di tempat yang diwajibkan oleh hukum"
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Target specific regions with tailored consent experiences."
 msgstr "Targetkan wilayah tertentu dengan pengalaman persetujuan yang disesuaikan."
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Mode: Show to all visitors worldwide"
 msgstr "Mode: Tampilkan ke semua pengunjung di seluruh dunia"
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Your existing banner settings apply to all visitors. No geographic targeting is active."
 msgstr "Pengaturan banner Anda yang ada berlaku untuk semua pengunjung. Tidak ada penargetan geografis yang aktif."
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Unlock Regional Targeting"
 msgstr "Buka Kunci Penargetan Regional"
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Show banner only in selected regions, create custom regional rules, and control fallback behavior."
 msgstr "Tampilkan banner hanya di wilayah yang dipilih, buat aturan regional khusus, dan kendalikan perilaku fallback."
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Location detection uses GeoLite2 data by MaxMind, available from <link>https://www.maxmind.com</link>."
 msgstr "Deteksi lokasi menggunakan data GeoLite2 oleh MaxMind, tersedia dari <link>https://www.maxmind.com</link>."
-
-#: build/onboarding.js:1
-msgid "Failed to get authentication URL"
-msgstr "Gagal mendapatkan URL otentikasi"
 
 #: build/onboarding.js:1
 msgid "An error occurred while connecting"
@@ -2920,8 +2907,8 @@ msgstr "Terima semua cookie"
 msgid "Real cookie consent for WordPress. Browser-based scanning, smart categorization, strict script blocking, and consent logs stored in your database."
 msgstr "Persetujuan cookie nyata untuk WordPress. Pemindaian berbasis browser, kategorisasi cerdas, pemblokiran skrip ketat, dan log persetujuan disimpan di database Anda."
 
-#: admin/menu.php:283
-#: admin/menu.php:284
+#: admin/menu.php:287
+#: admin/menu.php:288
 msgid "Upgrade"
 msgstr "Tingkatkan"
 
@@ -2979,188 +2966,189 @@ msgstr "Pelajari Lebih Lanjut"
 
 #: build/admin.js:15
 #: build/onboarding.js:1
+#: build/public.js:1
 msgid "Launch Setup Wizard"
 msgstr "Luncurkan Wizard Pengaturan"
 
 #. translators: %d: maximum pages
-#: build/admin.js:26
+#: build/admin.js:32
 #: build/onboarding.js:3
 msgid "Select up to %d pages to scan…"
 msgstr "Pilih hingga %d halaman untuk dipindai…"
 
 #. translators: %d: maximum pages
-#: build/admin.js:27
+#: build/admin.js:33
 #: build/onboarding.js:4
 msgid "You have selected more than %d pages"
 msgstr "Anda telah memilih lebih dari %d halaman"
 
 #. translators: %d: maximum pages
-#: build/admin.js:28
+#: build/admin.js:34
 #: build/onboarding.js:5
 msgid "Your plan supports scanning up to %d pages. Please remove extra pages to continue."
 msgstr "Paket Anda mendukung pemindaian hingga %d halaman. Harap hapus halaman tambahan untuk melanjutkan."
 
 #. translators: %d: maximum pages
-#: build/admin.js:29
+#: build/admin.js:35
 #: build/onboarding.js:6
 msgid "The free plan supports scanning up to %d pages. To scan additional pages and keep your cookie list updated automatically, join the waitlist."
 msgstr "Paket gratis mendukung pemindaian hingga %d halaman. Untuk memindai halaman tambahan dan menjaga daftar cookie Anda tetap diperbarui secara otomatis, bergabunglah dengan daftar tunggu."
 
 #. translators: %d: maximum pages
-#: build/admin.js:30
+#: build/admin.js:36
 msgid "We'll visit these pages to detect all cookies in use. Allowed %d pages per scan due to resource constraints."
 msgstr "Kami akan mengunjungi halaman-halaman ini untuk mendeteksi semua cookie yang digunakan. Diperbolehkan %d halaman per pemindaian karena keterbatasan sumber daya."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Please enter at least one region code"
 msgstr "Harap masukkan setidaknya satu kode wilayah"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Invalid region code format. Use ISO 3166 codes like EU, US, US-CA, or GB."
 msgstr "Format kode wilayah tidak valid. Gunakan kode ISO 3166 seperti EU, US, US-CA, atau GB."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "EU/EEA (GDPR)"
 msgstr "EU/EEA (GDPR)"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "California (CCPA)"
 msgstr "California (CCPA)"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "United Kingdom"
 msgstr "Inggris Raya"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Brazil (LGPD)"
 msgstr "Brasil (LGPD)"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Edit Regional Rule"
 msgstr "Edit Aturan Regional"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Add Regional Rule"
 msgstr "Tambah Aturan Regional"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Set default consent state for visitors from this region. Google uses the most specific match."
 msgstr "Tetapkan status persetujuan default untuk pengunjung dari wilayah ini. Google menggunakan kecocokan paling spesifik."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Add Rule"
 msgstr "Tambah Aturan"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Quick Presets"
 msgstr "Preset Cepat"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Apply preset:"
 msgstr "Terapkan preset:"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Region Codes"
 msgstr "Kode Wilayah"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Comma-separated ISO 3166 codes: EU, US, US-CA, GB, BR, etc."
 msgstr "Kode ISO 3166 yang dipisahkan koma: EU, US, US-CA, GB, BR, dll."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Default Consent State"
 msgstr "Status Persetujuan Default"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Choose which categories are granted by default for visitors from this region before they interact with the banner."
 msgstr "Pilih kategori mana yang diberikan secara default untuk pengunjung dari wilayah ini sebelum mereka berinteraksi dengan spanduk."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Functional Storage"
 msgstr "Penyimpanan Fungsional"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Enables storage for site functionality like preferences and language."
 msgstr "Mengaktifkan penyimpanan untuk fungsi situs seperti preferensi dan bahasa."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Functional storage default"
 msgstr "Penyimpanan fungsional default"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Analytics Storage"
 msgstr "Penyimpanan Analitik"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Enables storage for analytics purposes like visit duration and page views."
 msgstr "Mengaktifkan penyimpanan untuk tujuan analitik seperti durasi kunjungan dan tampilan halaman."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Analytics storage default"
 msgstr "Penyimpanan analitik default"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Marketing / Ads Storage"
 msgstr "Penyimpanan Pemasaran / Iklan"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Enables storage for advertising purposes including ad personalization and user data."
 msgstr "Mengaktifkan penyimpanan untuk tujuan periklanan termasuk personalisasi iklan dan data pengguna."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Marketing storage default"
 msgstr "Penyimpanan pemasaran default"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Essential cookies (security_storage) are always granted. These defaults apply before the visitor interacts with the consent banner."
 msgstr "Cookie penting (security_storage) selalu diberikan. Default ini berlaku sebelum pengunjung berinteraksi dengan banner persetujuan."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Granted"
 msgstr "Diberikan"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Denied"
 msgstr "Ditolak"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Active Regional Rules"
 msgstr "Aturan Regional Aktif"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Set different default consent states per region. Google uses the most specific match (e.g., US-CA overrides US)."
 msgstr "Tetapkan status persetujuan default yang berbeda per wilayah. Google menggunakan kecocokan paling spesifik (misalnya, US-CA menggantikan US)."
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Edit rule for"
 msgstr "Edit aturan untuk"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Delete rule for"
 msgstr "Hapus aturan untuk"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "No regional rules configured. The global default (deny all except essential) applies to all visitors."
 msgstr "Tidak ada aturan regional yang dikonfigurasi. Default global (tolak semua kecuali yang penting) berlaku untuk semua pengunjung."
 
 #. translators: %s: comma-separated duplicate region codes
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "These region codes already exist in another rule: %s"
 msgstr "Kode wilayah ini sudah ada di aturan lain: %s"
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Delete Regional Rule"
 msgstr "Hapus Aturan Regional"
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Are you sure you want to delete this regional consent rule? Visitors from this region will use the global default."
 msgstr "Apakah Anda yakin ingin menghapus aturan persetujuan regional ini? Pengunjung dari wilayah ini akan menggunakan default global."
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Automatically communicate user consent preferences to Google services."
 msgstr "Secara otomatis mengkomunikasikan preferensi persetujuan pengguna ke layanan Google."
 
-#: build/admin.js:32
+#: build/admin.js:38
 msgid "Supported services: Analytics 4, Google Ads, Tag Manager, Campaign Manager 360, Ad Manager, Floodlight, and DV360"
 msgstr "Layanan yang didukung: Analytics 4, Google Ads, Tag Manager, Campaign Manager 360, Ad Manager, Floodlight, dan DV360"
 
@@ -3177,11 +3165,11 @@ msgstr "Tetap terhubung dan bantu bentuk SureCookie! Dapatkan pembaruan fitur, d
 msgid "Cookie Consent"
 msgstr "Persetujuan Cookie"
 
-#: inc/api/consent-logs.php:222
+#: inc/api/consent-logs.php:250
 msgid "Request origin could not be verified."
 msgstr "Asal permintaan tidak dapat diverifikasi."
 
-#: inc/api/consent-logs.php:422
+#: inc/api/consent-logs.php:491
 msgid "Accept All is not enabled for this site."
 msgstr "Terima Semua tidak diaktifkan untuk situs ini."
 
@@ -3189,19 +3177,19 @@ msgstr "Terima Semua tidak diaktifkan untuk situs ini."
 msgid "Post not found."
 msgstr "Posting tidak ditemukan."
 
-#: inc/modules/site-scanner/saas-client.php:714
+#: inc/modules/site-scanner/saas-client.php:829
 msgid "Quota is not available on localhost or development sites."
 msgstr "Kuota tidak tersedia di localhost atau situs pengembangan."
 
-#: inc/modules/site-scanner/saas-client.php:759
+#: inc/modules/site-scanner/saas-client.php:889
 msgid "Unexpected response from server."
 msgstr "Respons tak terduga dari server."
 
-#: inc/modules/site-scanner/saas-client.php:807
+#: inc/modules/site-scanner/saas-client.php:937
 msgid "Authentication required."
 msgstr "Diperlukan autentikasi."
 
-#: inc/modules/site-scanner/saas-client.php:817
+#: inc/modules/site-scanner/saas-client.php:947
 msgid "Failed to fetch quota."
 msgstr "Gagal mengambil kuota."
 
@@ -3254,89 +3242,89 @@ msgid "Help shape the future of SureCookie. Share how you use the plugin so we c
 msgstr "Bantu bentuk masa depan SureCookie. Bagikan bagaimana Anda menggunakan plugin ini agar kami dapat membangun fitur yang penting, memperbaiki masalah lebih cepat, dan membuat keputusan yang lebih cerdas."
 
 #. translators: 1: current page index, 2: total pages
-#: build/admin.js:18
+#: build/admin.js:24
 msgid "Scanning page %1$d of %2$d…"
 msgstr "Memindai halaman %1$d dari %2$d…"
 
-#: build/admin.js:18
+#: build/admin.js:24
 msgid "Analyzing cookies…"
 msgstr "Menganalisis cookie…"
 
-#: build/admin.js:18
+#: build/admin.js:24
 msgid "Finalizing…"
 msgstr "Menyelesaikan…"
 
-#: build/admin.js:18
+#: build/admin.js:24
 msgid "Scan failed"
 msgstr "Pemindaian gagal"
 
-#: build/admin.js:18
+#: build/admin.js:24
 msgid "Scan progress"
 msgstr "Progres pemindaian"
 
-#: build/admin.js:19
+#: build/admin.js:25
 msgid "Preparing scan…"
 msgstr "Mempersiapkan pemindaian…"
 
-#: build/admin.js:23
+#: build/admin.js:29
 msgid "Once the scan is complete, your cookies will appear under <a>All Cookies</a>."
 msgstr "Setelah pemindaian selesai, cookie Anda akan muncul di bawah <a>Semua Cookie</a>."
 
-#: build/admin.js:23
+#: build/admin.js:29
 msgid "Your scan limit will reset tomorrow."
 msgstr "Batas pemindaian Anda akan direset besok."
 
 #. translators: 1: remaining scans, 2: total daily scans
-#: build/admin.js:24
+#: build/admin.js:30
 #: build/onboarding.js:2
 msgid "You have %1$d of %2$d daily scans remaining"
 msgstr "Anda memiliki %1$d dari %2$d pemindaian harian tersisa"
 
 #. translators: %s: time until reset (e.g. "4h 22m")
-#: build/admin.js:25
+#: build/admin.js:31
 msgid "Resets in %s"
 msgstr "Reset dalam %s"
 
-#: build/admin.js:25
+#: build/admin.js:31
 #: build/onboarding.js:2
 msgid "Limits refreshed."
 msgstr "Batas telah diperbarui."
 
-#: build/admin.js:25
+#: build/admin.js:31
 #: build/onboarding.js:2
 msgid "Failed to refresh limits."
 msgstr "Gagal memperbarui batas."
 
-#: build/admin.js:25
+#: build/admin.js:31
 msgid "Your session expired. Please reload to reconnect."
 msgstr "Sesi Anda telah berakhir. Silakan muat ulang untuk menyambung kembali."
 
-#: build/admin.js:25
+#: build/admin.js:31
 #: build/onboarding.js:2
 msgid "We couldn't fetch your limits right now. Please try again in a moment."
 msgstr "Kami tidak dapat mengambil batas Anda saat ini. Silakan coba lagi sebentar lagi."
 
-#: build/admin.js:25
+#: build/admin.js:31
 #: build/onboarding.js:2
 msgid "Refreshing…"
 msgstr "Menyegarkan…"
 
-#: build/admin.js:25
+#: build/admin.js:31
 #: build/onboarding.js:2
 msgid "Refresh limits"
 msgstr "Segarkan batas"
 
-#: build/admin.js:30
-#: build/admin.js:31
+#: build/admin.js:36
+#: build/admin.js:37
 #: build/onboarding.js:7
 msgid "Get the Scan Booster add-on"
 msgstr "Dapatkan add-on Scan Booster"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Clear selected page"
 msgstr "Bersihkan halaman yang dipilih"
 
-#: build/admin.js:31
+#: build/admin.js:37
 msgid "Select a Page"
 msgstr "Pilih Halaman"
 
@@ -3359,3 +3347,243 @@ msgstr "Anda sudah siap. Mari mulai siaran langsung 🚀"
 #: build/onboarding.js:7
 msgid "From consent logs to region-based preferences, SureCookie helps you stay compliant while building visitor trust."
 msgstr "Dari log persetujuan hingga preferensi berbasis wilayah, SureCookie membantu Anda tetap patuh sambil membangun kepercayaan pengunjung."
+
+#: admin/credentials-reset-notice.php:156
+msgid "SureCookie scanner credentials reset"
+msgstr "Reset kredensial pemindai SureCookie"
+
+#: admin/credentials-reset-notice.php:159
+msgid "For improved security, your SureCookie scanner credentials have been reset. The next time you run a cookie scan, the plugin will automatically re-register with the SureCookie service — no action is required from you."
+msgstr "Untuk keamanan yang lebih baik, kredensial pemindai SureCookie Anda telah direset. Saat Anda menjalankan pemindaian cookie berikutnya, plugin akan secara otomatis mendaftar ulang dengan layanan SureCookie — tidak diperlukan tindakan dari Anda."
+
+#: admin/credentials-reset-notice.php:167
+msgid "Got it"
+msgstr "Mengerti"
+
+#: admin/menu.php:85
+#: build/admin.js:1
+msgid "Learn"
+msgstr "Pelajari"
+
+#: inc/api/consent-logs.php:392
+msgid "Too many requests. Please try again later."
+msgstr "Terlalu banyak permintaan. Silakan coba lagi nanti."
+
+#: inc/api/consent-logs.php:421
+msgid "Preferences data is too large."
+msgstr "Data preferensi terlalu besar."
+
+#: inc/api/consent-logs.php:432
+#: inc/api/consent-logs.php:443
+msgid "Invalid preferences format."
+msgstr "Format preferensi tidak valid."
+
+#: inc/modules/auth/controller.php:70
+msgid "Could not generate secure auth key."
+msgstr "Tidak dapat menghasilkan kunci otentikasi yang aman."
+
+#: inc/modules/auth/controller.php:179
+msgid "Invalid flow identifier."
+msgstr "Pengidentifikasi alur tidak valid."
+
+#: inc/modules/site-scanner/cron.php:107
+msgid "Scan failed."
+msgstr "Pemindaian gagal."
+
+#: inc/modules/site-scanner/saas-client.php:262
+msgid "Could not generate a secure scan token. Please retry."
+msgstr "Tidak dapat menghasilkan token pemindaian yang aman. Silakan coba lagi."
+
+#: inc/modules/site-scanner/saas-client.php:843
+msgid "Scanner credentials are not yet issued. Run your first scan to register."
+msgstr "Kredensial pemindai belum diterbitkan. Jalankan pemindaian pertama Anda untuk mendaftar."
+
+#: inc/modules/site-scanner/saas-client.php:1201
+msgid "Another registration is already in progress. Please try again in a moment."
+msgstr "Pendaftaran lain sudah dalam proses. Silakan coba lagi sebentar lagi."
+
+#: inc/modules/site-scanner/saas-client.php:1231
+msgid "Could not determine site domain."
+msgstr "Tidak dapat menentukan domain situs."
+
+#: inc/modules/site-scanner/saas-client.php:1243
+msgid "Could not generate a secure registration nonce. Please retry."
+msgstr "Tidak dapat menghasilkan nonce pendaftaran yang aman. Silakan coba lagi."
+
+#: inc/modules/site-scanner/saas-client.php:1271
+msgid "Failed to encode registration request."
+msgstr "Gagal mengkodekan permintaan pendaftaran."
+
+#. translators: %s: error message from the network call
+#: inc/modules/site-scanner/saas-client.php:1293
+msgid "Could not reach the SureCookie service: %s"
+msgstr "Tidak dapat menghubungi layanan SureCookie: %s"
+
+#: inc/modules/site-scanner/saas-client.php:1307
+msgid "Registration could not be initiated."
+msgstr "Pendaftaran tidak dapat dimulai."
+
+#: inc/modules/site-scanner/saas-client.php:1323
+msgid "Received an invalid verification token. Please retry."
+msgstr "Menerima token verifikasi tidak valid. Silakan coba lagi."
+
+#: inc/modules/site-scanner/saas-client.php:1341
+msgid "Failed to encode verification completion."
+msgstr "Gagal mengkodekan penyelesaian verifikasi."
+
+#: inc/modules/site-scanner/saas-client.php:1376
+msgid "Domain verification failed — please retry the scan."
+msgstr "Verifikasi domain gagal — silakan coba ulang pemindaian."
+
+#: build/admin.js:1
+#: build/admin.js:37
+msgid "Visibility"
+msgstr "Visibilitas"
+
+#: build/admin.js:1
+msgid "Additional Consent"
+msgstr "Persetujuan Tambahan"
+
+#: build/admin.js:1
+msgid "IAB-TCF Compliance"
+msgstr "Kepatuhan IAB-TCF"
+
+#: build/admin.js:1
+#: build/onboarding.js:1
+#: build/public.js:1
+msgid "Please return to the SureCookie dashboard and try again."
+msgstr "Silakan kembali ke dasbor SureCookie dan coba lagi."
+
+#. translators: 1: number of completed steps, 2: total number of steps
+#: build/admin.js:18
+msgid "%1$d of %2$d steps complete"
+msgstr "%1$d dari %2$d langkah selesai"
+
+#: build/admin.js:18
+msgid "You're all set! SureCookie is ready to protect your site."
+msgstr "Semua sudah siap! SureCookie siap melindungi situs Anda."
+
+#: build/admin.js:18
+msgid "Scan Your Site for Cookies"
+msgstr "Pindai Situs Anda untuk Cookie"
+
+#: build/admin.js:18
+msgid "Run the cookie scanner to discover and categorize cookies your site uses."
+msgstr "Jalankan pemindai cookie untuk menemukan dan mengkategorikan cookie yang digunakan situs Anda."
+
+#: build/admin.js:18
+msgid "Scan Now"
+msgstr "Pindai Sekarang"
+
+#: build/admin.js:18
+msgid "Set up the Consent Banner"
+msgstr "Atur Banner Persetujuan"
+
+#: build/admin.js:18
+msgid "Customize your cookie consent banner - content, layout, and visibility."
+msgstr "Sesuaikan banner persetujuan cookie Anda - konten, tata letak, dan visibilitas."
+
+#: build/admin.js:18
+msgid "Review Consent Logs"
+msgstr "Tinjau Log Persetujuan"
+
+#: build/admin.js:18
+msgid "See who has consented and when - useful for compliance audits."
+msgstr "Lihat siapa yang telah memberikan persetujuan dan kapan - berguna untuk audit kepatuhan."
+
+#: build/admin.js:18
+msgid "View Logs"
+msgstr "Lihat Log"
+
+#: build/admin.js:18
+msgid "Publish Your Cookie Policy"
+msgstr "Terbitkan Kebijakan Cookie Anda"
+
+#: build/admin.js:18
+msgid "Review and publish the cookie policy page on your site."
+msgstr "Tinjau dan terbitkan halaman kebijakan cookie di situs Anda."
+
+#: build/admin.js:18
+msgid "Review Page"
+msgstr "Tinjau Halaman"
+
+#: build/admin.js:18
+msgid "Generate a cookie policy page so visitors know how you handle their data."
+msgstr "Buat halaman kebijakan cookie agar pengunjung tahu bagaimana Anda menangani data mereka."
+
+#: build/admin.js:18
+msgid "Create Page"
+msgstr "Buat Halaman"
+
+#: build/admin.js:18
+msgid "Get Started with SureCookie"
+msgstr "Mulai dengan SureCookie"
+
+#: build/admin.js:18
+msgid "Follow these steps to set up cookie consent on your site in minutes."
+msgstr "Ikuti langkah-langkah ini untuk mengatur persetujuan cookie di situs Anda dalam beberapa menit."
+
+#: build/admin.js:18
+msgid "See full documentation →"
+msgstr "Lihat dokumentasi lengkap →"
+
+#: build/admin.js:18
+msgid "Continue Learning"
+msgstr "Lanjutkan Belajar"
+
+#. translators: 1: number of completed steps, 2: total number of steps
+#: build/admin.js:21
+msgid "%1$d of %2$d setup steps complete."
+msgstr "%1$d dari %2$d langkah pengaturan selesai."
+
+#: build/admin.js:21
+msgid "Open Learn"
+msgstr "Buka Pelajari"
+
+#: build/admin.js:37
+msgid "Control where your cookie banner appears on your site."
+msgstr "Kontrol di mana banner cookie Anda muncul di situs Anda."
+
+#: build/admin.js:37
+msgid "Want More Control over Your Cookie Banner?"
+msgstr "Ingin Kontrol Lebih atas Banner Cookie Anda?"
+
+#: build/admin.js:37
+msgid "Upgrade to hide it on selected pages, posts, archives, or on specific user roles."
+msgstr "Tingkatkan untuk menyembunyikannya di halaman, posting, arsip tertentu, atau pada peran pengguna tertentu."
+
+#: build/admin.js:38
+msgid "IAB Transparency & Consent Framework"
+msgstr "Kerangka Transparansi & Persetujuan IAB"
+
+#: build/admin.js:38
+msgid "Make your consent banner compliant with IAB TCF 2.3 and integrate with the Global Vendor List."
+msgstr "Buat banner persetujuan Anda sesuai dengan IAB TCF 2.3 dan integrasikan dengan Daftar Vendor Global."
+
+#: build/admin.js:38
+msgid "Unlock IAB TCF 2.3 Compliance - Coming Soon"
+msgstr "Buka Kepatuhan IAB TCF 2.3 - Segera Hadir"
+
+#: build/admin.js:38
+msgid "Enable full TCF mode, generate TC strings, and display the IAB vendor list to your visitors."
+msgstr "Aktifkan mode TCF penuh, buat string TC, dan tampilkan daftar vendor IAB kepada pengunjung Anda."
+
+#: build/admin.js:38
+msgid "Google Additional Consent (AC)"
+msgstr "Persetujuan Tambahan Google (AC)"
+
+#: build/admin.js:38
+msgid "Add Google Additional Consent alongside IAB TCF to handle ad-tech vendors not on the IAB Global Vendor List."
+msgstr "Tambahkan Persetujuan Tambahan Google bersama IAB TCF untuk menangani vendor ad-tech yang tidak ada di Daftar Vendor Global IAB."
+
+#: build/admin.js:38
+msgid "Unlock Google Additional Consent - Coming Soon"
+msgstr "Buka Persetujuan Tambahan Google - Segera Hadir"
+
+#: build/admin.js:38
+msgid "Generate the AC string, mirror the addtl_consent cookie, and display Google's Additional Consent provider list to your visitors - required for full Google Ads / GAM monetization."
+msgstr "Buat string AC, cerminkan cookie addtl_consent, dan tampilkan daftar penyedia Persetujuan Tambahan Google kepada pengunjung Anda - diperlukan untuk monetisasi penuh Google Ads / GAM."
+
+#: build/onboarding.js:1
+msgid "Failed to get authentication payload"
+msgstr "Gagal mendapatkan payload autentikasi"

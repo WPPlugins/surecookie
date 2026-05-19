@@ -10,6 +10,7 @@
 
 namespace SureCookie\Inc\Modules\ScriptBlocking;
 
+use SureCookie\Inc\Modules\SiteScanner\SaasClient;
 use SureCookie\Inc\Traits\GetInstance;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -1075,7 +1076,7 @@ class Blocker {
 			return false;
 		}
 
-		$stored_token = get_transient( 'surecookie_scan_bypass_token' );
+		$stored_token = get_transient( SaasClient::SCAN_BYPASS_TRANSIENT_KEY );
 
 		// Fail closed if transient is corrupted or returns a non-string (object cache edge cases).
 		if ( ! is_string( $stored_token ) || ! preg_match( '/^[0-9a-f]{64}$/i', $stored_token ) ) {

@@ -5,7 +5,7 @@
  * Handles the initialization and hooks for SureCookie Auth functionality.
  *
  * @package SureCookie\Inc\Modules\Auth
- * @since 0.0.2
+ * @since 0.0.1-beta.3
  */
 
 namespace SureCookie\Inc\Modules\Auth;
@@ -27,7 +27,7 @@ class Init {
 	/**
 	 * Constructor
 	 *
-	 * @since 0.0.2
+	 * @since 0.0.1-beta.3
 	 */
 	private function __construct() {
 		if ( ! defined( 'SURECOOKIE_BILLING_PORTAL' ) ) {
@@ -43,14 +43,33 @@ class Init {
 		add_filter( 'surecookie_localized_admin_data', [ $this, 'add_admin_localization_vars' ] );
 		add_filter( 'surecookie_onboarding_localize_data', [ $this, 'add_onboarding_localization_vars' ] );
 
-		// Add auth token to scanning request headers for free users.
-		add_filter( 'surecookie_scanning_request_header', [ $this, 'add_auth_token_header' ] );
+		// One-time silent migration for existing free users authed under the
+		// pre-#469 protocol (email-only, no account_ref). Throttled by a
+		// transient so we never make the upstream call more than hourly.
+		add_action( 'admin_init', [ $this, 'maybe_migrate_legacy_auth' ] );
+
+		// Inbound POST callback from billing portal popup (issue #466).
+		// Registered here (not in Api class) because admin-post.php requests
+		// don't trigger rest_api_init. nopriv is required because SameSite=Lax
+		// auth cookies aren't sent on cross-origin POST.
+		add_action( 'admin_post_' . Api::CALLBACK_ACTION, [ $this, 'handle_inbound_callback' ] );
+		add_action( 'admin_post_nopriv_' . Api::CALLBACK_ACTION, [ $this, 'handle_inbound_callback' ] );
+	}
+
+	/**
+	 * Delegate to Api::handle_inbound_callback() — kept here so the hook
+	 * registers on every request, not just rest_api_init.
+	 *
+	 * @since 0.0.1-beta.3
+	 */
+	public function handle_inbound_callback(): void {
+		Api::get_instance()->handle_inbound_callback();
 	}
 
 	/**
 	 * Add admin localization variables.
 	 *
-	 * @since 0.0.2
+	 * @since 0.0.1-beta.3
 	 * @param array<string, mixed> $variables Localization variables.
 	 * @return array<string, mixed> Localization variables.
 	 */
@@ -68,7 +87,7 @@ class Init {
 	/**
 	 * Add onboarding localization variables.
 	 *
-	 * @since 0.0.2
+	 * @since 0.0.1-beta.3
 	 * @param array<string, mixed> $variables Localization variables.
 	 * @return array<string, mixed> Localization variables.
 	 */
@@ -82,34 +101,42 @@ class Init {
 	}
 
 	/**
-	 * Add auth token header for free user authentication with the scanner.
+	 * Run the legacy-auth migration if the install needs it (issue #469).
 	 *
-	 * Sends the authenticated user's email as a base64-encoded X-Auth-Token header.
-	 * This allows the SaaS scanner to verify the user via the billing portal.
+	 * Gated on the admin capability so that any logged-in user with access to
+	 * wp-admin (e.g. a Subscriber visiting profile.php) cannot trigger this.
+	 * Throttle is only burned when there's actual work to attempt.
 	 *
-	 * @since 0.0.2
-	 * @param array<string, string> $headers Request headers.
-	 * @return array<string, string> Updated headers.
+	 * @since 0.0.1-beta.3
 	 */
-	public function add_auth_token_header( $headers ) {
+	public function maybe_migrate_legacy_auth(): void {
+		if ( ! current_user_can( SURECOOKIE_CAPABILITY ) ) {
+			return;
+		}
+
 		$controller = Controller::get_instance();
+		$auth_data  = get_option( $controller::SETTINGS_KEY, [] );
 
-		if ( ! $controller->get_auth_status() ) {
-			return $headers;
+		if ( ! is_array( $auth_data ) || empty( $auth_data['user_email'] ) ) {
+			return;
 		}
 
-		$email = $controller->get_auth_email();
-		if ( ! empty( $email ) ) {
-			$headers['X-Auth-Token'] = base64_encode( $email ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+		if ( ! empty( $auth_data['account_ref'] ) ) {
+			return;
 		}
 
-		return $headers;
+		if ( get_transient( 'surecookie_legacy_migration_attempted' ) ) {
+			return;
+		}
+		set_transient( 'surecookie_legacy_migration_attempted', 1, HOUR_IN_SECONDS );
+
+		$controller->migrate_legacy_auth();
 	}
 
 	/**
 	 * Register API controller for this module.
 	 *
-	 * @since 0.0.2
+	 * @since 0.0.1-beta.3
 	 * @param array<string> $controllers Existing controllers.
 	 * @return array<string> Updated controllers.
 	 */

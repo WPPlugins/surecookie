@@ -9,6 +9,7 @@
 namespace SureCookie;
 
 use SureCookie\Admin\Analytics;
+use SureCookie\Admin\Credentials_Reset_Notice;
 use SureCookie\Admin\Menu;
 use SureCookie\Admin\Onboarding;
 use SureCookie\Admin\Rating_Notice;
@@ -225,6 +226,7 @@ class SureCookie_Loader {
 			Menu::get_instance();
 			Onboarding::get_instance();
 			Rating_Notice::get_instance();
+			Credentials_Reset_Notice::get_instance();
 		} else {
 			/* Public app */
 			Frontend_App::get_instance();

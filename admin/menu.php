@@ -80,6 +80,10 @@ class Menu {
 					'id'         => SURECOOKIE_PREFIX . '#/analytics',
 					'page_title' => __( 'Logs', 'surecookie' ),
 				],
+				[
+					'id'         => SURECOOKIE_PREFIX . '#/learn',
+					'page_title' => __( 'Learn', 'surecookie' ),
+				],
 			];
 
 			foreach ( $submenus as $submenu ) {

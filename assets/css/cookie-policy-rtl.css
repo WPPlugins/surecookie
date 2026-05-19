@@ -118,13 +118,17 @@
 /* ── Mobile card layout ────────────────────────── */
 
 @media ( max-width: 600px ) {
+	.surecookie-cookie-policy-category {
+		padding: 0 0.5em;
+	}
+
 	.surecookie-cookie-policy-table thead {
 		display: none;
 	}
 
 	.surecookie-cookie-policy-table tbody tr {
 		display: block;
-		padding-bottom: 0.5em;
+		padding: 0.75em 1em;
 		border-bottom: 2px solid rgba( 0, 0, 0, 0.1 );
 	}
 

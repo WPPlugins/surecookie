@@ -31,6 +31,9 @@ class Init {
 		// Initialize cron (which also initializes SaasClient).
 		Cron::get_instance();
 
+		// Issue #473: register the public site-verify REST route that the SaaS hits during registration to prove the plugin controls the domain.
+		VerificationHandler::get_instance();
+
 		// Register API controller.
 		add_filter( 'surecookie_api_controllers', [ $this, 'register_api_controller' ], 20 );
 	}

@@ -35,23 +35,33 @@ class SaasClient {
 	public const SCAN_OPTION_KEY = 'surecookie_active_scan';
 
 	/**
+	 * Transient key storing the temporary scan bypass token.
+	 *
+	 * Referenced by Blocker::is_scan_bypass_request(). Mirrored verbatim in
+	 * uninstall.php (no autoloader there — keep the literal in sync).
+	 *
+	 * @since 0.0.1-beta.3
+	 */
+	public const SCAN_BYPASS_TRANSIENT_KEY = 'surecookie_scan_bypass_token';
+
+	/**
 	 * Transient key for the live quota snapshot returned by SaaS.
 	 *
-	 * @since 0.0.1-beta.2
+	 * @since 0.0.1-beta.3
 	 */
 	public const QUOTA_TRANSIENT_KEY = 'surecookie_scan_quota';
 
 	/**
 	 * Long-lived option holding the last successfully-fetched quota (offline fallback).
 	 *
-	 * @since 0.0.1-beta.2
+	 * @since 0.0.1-beta.3
 	 */
 	public const LAST_KNOWN_QUOTA_OPTION = 'surecookie_last_known_quota';
 
 	/**
 	 * Quota transient TTL in seconds (10 minutes).
 	 *
-	 * @since 0.0.1-beta.2
+	 * @since 0.0.1-beta.3
 	 */
 	public const QUOTA_TRANSIENT_TTL = 600;
 
@@ -71,6 +81,34 @@ class SaasClient {
 	 * Maximum polling attempts (30 minutes = 30 attempts at 60 second intervals).
 	 */
 	public const MAX_POLL_ATTEMPTS = 30;
+
+	/**
+	 * Transient that locks concurrent registration calls.
+	 *
+	 * @since 0.0.1-beta.3
+	 */
+	public const REGISTERING_LOCK_TRANSIENT = 'surecookie_registering_site';
+
+	/**
+	 * Transient holding the pending verification token (consumed by VerificationHandler).
+	 *
+	 * @since 0.0.1-beta.3
+	 */
+	public const PENDING_VERIFICATION_TRANSIENT = 'surecookie_pending_verification';
+
+	/**
+	 * Lock TTL — long enough for the round-trip register → verify → complete.
+	 *
+	 * @since 0.0.1-beta.3
+	 */
+	public const REGISTERING_LOCK_TTL = 30;
+
+	/**
+	 * Verification transient TTL — short, single-use after the SaaS hits the REST endpoint.
+	 *
+	 * @since 0.0.1-beta.3
+	 */
+	public const PENDING_VERIFICATION_TTL = 60;
 
 	/**
 	 * Constructor
@@ -107,27 +145,34 @@ class SaasClient {
 	}
 
 	/**
-	 * Get the API key for authentication.
+	 * Get the plaintext API key for HMAC signing.
 	 *
-	 * Generates a domain-based hash to identify the site.
-	 * Blocks localhost sites from generating an API key.
+	 * Issue #473: replaced the deterministic `md5(base64_encode($domain))` with
+	 * a per-site `sk_*` key issued by the SaaS register flow. Credentials are
+	 * stored in a dedicated non-autoloaded option and bound to the registered
+	 * domain — a clone/migration to a new domain invalidates them automatically.
 	 *
-	 * @since 0.0.1
-	 * @return string MD5 hash of base64-encoded domain, or empty string for localhost.
+	 * @since 0.0.1-beta.3
+	 * @return string The plaintext sk_* key, or empty string when not registered.
 	 */
 	public function get_api_key(): string {
-		$site_url = Utils::get_site_url();
-		if ( self::is_local_url( $site_url ) ) {
+		$creds = $this->get_credentials();
+		if ( empty( $creds['api_key'] ) ) {
 			return '';
 		}
 
-		// Generate domain-based identifier.
-		$domain = wp_parse_url( $site_url, PHP_URL_HOST );
-		if ( empty( $domain ) ) {
-			return '';
-		}
+		return (string) $creds['api_key'];
+	}
 
-		return md5( base64_encode( $domain ) );
+	/**
+	 * Public key prefix (e.g. `sk_a1b2c3de`) used by the SaaS for indexed lookup.
+	 *
+	 * @since 0.0.1-beta.3
+	 * @return string
+	 */
+	public function get_key_prefix(): string {
+		$creds = $this->get_credentials();
+		return (string) ( $creds['key_prefix'] ?? '' );
 	}
 
 	/**
@@ -175,7 +220,7 @@ class SaasClient {
 	 *
 	 * @param array<int, string> $pages Array of page URLs to scan.
 	 * @since 0.0.1
-	 * @return array{success: bool, message: string, group_id?: string}
+	 * @return array{success: bool, message?: string, group_id?: string}
 	 */
 	public function start_scan( array $pages ): array {
 		$site_url = Utils::get_site_url();
@@ -206,12 +251,21 @@ class SaasClient {
 		$site_id  = Utils::generate_site_id();
 		$base_url = Utils::get_site_url();
 
-		// 256-bit hex token; matches the strict format the blocker validates.
-		$scan_bypass_token = bin2hex( random_bytes( 32 ) );
+		// 64-char hex token; site-context-bound while staying compatible with
+		// Blocker::is_scan_bypass_request() strict token format validation.
+		try {
+			$scan_bypass_token = $this->generate_scan_bypass_token( $base_url );
+		} catch ( \Throwable $e ) {
+			Logger::get_instance()->save_log( 'Could not generate scan bypass token: ' . $e->getMessage() );
+			return [
+				'success' => false,
+				'message' => __( 'Could not generate a secure scan token. Please retry.', 'surecookie' ),
+			];
+		}
 		// TTL must cover the full scan window: max polling duration + stale buffer.
 		// 30 attempts × 60s = 1800s + 600s buffer = 2400s (40 min).
 		$bypass_ttl = ( self::MAX_POLL_ATTEMPTS * self::POLL_INTERVAL ) + 600;
-		set_transient( 'surecookie_scan_bypass_token', $scan_bypass_token, $bypass_ttl );
+		set_transient( self::SCAN_BYPASS_TRANSIENT_KEY, $scan_bypass_token, $bypass_ttl );
 
 		$request_body = [
 			'site_id'           => $site_id,
@@ -224,23 +278,52 @@ class SaasClient {
 
 		if ( $body === false ) {
 			Logger::get_instance()->save_log( 'Failed to encode request body.' );
+			$this->clear_scan_bypass_token();
 			return [
 				'success' => false,
 				'message' => __( 'Failed to encode scan request.', 'surecookie' ),
 			];
 		}
 
-		$response = wp_remote_post(
-			$this->get_api_base_url() . 'scan/start',
+		// Issue #473: lazily register with the SaaS on first scan. The registration
+		// completes a domain-control verification challenge before issuing the key,
+		// so this is the only place where the network handshake happens.
+		$registration = $this->ensure_registered();
+		if ( ! $registration['success'] ) {
+			$this->clear_scan_bypass_token();
+			return $registration;
+		}
+
+		$start_url = $this->get_api_base_url() . 'scan/start';
+		$response  = wp_remote_post(
+			$start_url,
 			[
-				'headers' => $this->get_request_headers(),
+				'headers' => $this->get_request_headers( 'POST', $start_url, (string) $body ),
 				'body'    => $body,
 				'timeout' => 30,
 			]
 		);
 
+		// One-shot retry if the SaaS reports an authentication problem (e.g. our
+		// stored key was invalidated by the MD5-key-cleanup migration on the
+		// server). clear_credentials() + ensure_registered() rebuilds.
+		if ( $this->handle_unauthorized_response( $response ) ) {
+			$retry = $this->ensure_registered();
+			if ( $retry['success'] ) {
+				$response = wp_remote_post(
+					$start_url,
+					[
+						'headers' => $this->get_request_headers( 'POST', $start_url, (string) $body ),
+						'body'    => $body,
+						'timeout' => 30,
+					]
+				);
+			}
+		}
+
 		if ( is_wp_error( $response ) ) {
 			Logger::get_instance()->save_log( 'Scan API request failed: ' . $response->get_error_message() );
+			$this->clear_scan_bypass_token();
 			return [
 				'success' => false,
 				'message' => sprintf(
@@ -276,6 +359,8 @@ class SaasClient {
 					}
 				}
 			}
+
+			$this->clear_scan_bypass_token();
 
 			return [
 				'success'   => false,
@@ -327,10 +412,11 @@ class SaasClient {
 	 * @return array{status: string, progress?: array{total_pages: int, completed_pages: int, failed_pages: int, pending_pages: int, percent?: int, pages_processed?: int, current_phase?: string}, error?: string, error_details?: array<int, array{url: string, error: string}>, estimated_remaining_seconds?: int}
 	 */
 	public function check_scan_status( string $group_id ): array {
-		$response = wp_remote_get(
-			$this->get_api_base_url() . 'scan/group/' . $this->sanitize_api_id( $group_id ),
+		$status_url = $this->get_api_base_url() . 'scan/group/' . $this->sanitize_api_id( $group_id );
+		$response   = wp_remote_get(
+			$status_url,
 			[
-				'headers' => $this->get_request_headers(),
+				'headers' => $this->get_request_headers( 'GET', $status_url ),
 				'timeout' => 15,
 			]
 		);
@@ -383,7 +469,7 @@ class SaasClient {
 			 * - percent  = average of per-scan percents.
 			 * - phase    = most-active phase among still-running scans (capturing > analyzing …).
 			 *
-			 * @since 0.0.1-beta.2
+			 * @since 0.0.1-beta.3
 			 */
 			if ( ! empty( $scans ) ) {
 				$percents        = [];
@@ -462,10 +548,11 @@ class SaasClient {
 		Logger::get_instance()->save_log( 'Fetching scan results for group: ' . $group_id );
 
 		// First, get the group data to find individual scan IDs.
-		$response = wp_remote_get(
-			$this->get_api_base_url() . 'scan/group/' . $this->sanitize_api_id( $group_id ),
+		$group_url = $this->get_api_base_url() . 'scan/group/' . $this->sanitize_api_id( $group_id );
+		$response  = wp_remote_get(
+			$group_url,
 			[
-				'headers' => $this->get_request_headers(),
+				'headers' => $this->get_request_headers( 'GET', $group_url ),
 				'timeout' => 30,
 			]
 		);
@@ -513,10 +600,11 @@ class SaasClient {
 
 			Logger::get_instance()->save_log( sprintf( 'Fetching detailed results for scan #%d', $scan_id ) );
 
+			$scan_url      = $this->get_api_base_url() . 'scan/results/' . $this->sanitize_api_id( $scan_id );
 			$scan_response = wp_remote_get(
-				$this->get_api_base_url() . 'scan/results/' . $this->sanitize_api_id( $scan_id ),
+				$scan_url,
 				[
-					'headers' => $this->get_request_headers(),
+					'headers' => $this->get_request_headers( 'GET', $scan_url ),
 					'timeout' => 30,
 				]
 			);
@@ -689,7 +777,33 @@ class SaasClient {
 	 */
 	public function cleanup_active_scan(): void {
 		delete_option( self::SCAN_OPTION_KEY );
+		$this->clear_scan_bypass_token();
 		$this->unschedule_polling();
+	}
+
+	/**
+	 * Generate a site-context-bound scan bypass token.
+	 *
+	 * Keeps a 64-char hex shape so blocker validation remains unchanged.
+	 *
+	 * @param string $base_url Site URL context for binding.
+	 * @since 0.0.1-beta.3
+	 * @throws \Exception When CSPRNG bytes cannot be generated.
+	 * @return string
+	 */
+	private function generate_scan_bypass_token( string $base_url ): string {
+		$token_input = $base_url . ':' . microtime( true ) . ':' . bin2hex( random_bytes( 32 ) );
+		return hash_hmac( 'sha256', 'scan-bypass:' . $token_input, wp_salt( 'auth' ) );
+	}
+
+	/**
+	 * Remove the temporary scan bypass token transient.
+	 *
+	 * @since 0.0.1-beta.3
+	 * @return void
+	 */
+	private function clear_scan_bypass_token(): void {
+		delete_transient( self::SCAN_BYPASS_TRANSIENT_KEY );
 	}
 
 	/**
@@ -699,14 +813,15 @@ class SaasClient {
 	 * (401/403/auth_*) invalidate the cache. Other HTTP errors keep the cache
 	 * and surface an `error_code` so the UI can react.
 	 *
-	 * @since 0.0.1-beta.2
+	 * @since 0.0.1-beta.3
 	 * @return array{success: bool, quota: array<string, mixed>, plan?: string, message?: string, error_code?: string}
 	 */
 	public function get_quota(): array {
 		$site_url = Utils::get_site_url();
 
-		// Localhost / dev sites can't authenticate with the SaaS (no API key is generated — see get_api_key()), so the request would 404 on every poll and spam the log.
-		// Mirror start_scan()'s early-return and surface a dedicated error_code so the UI can show an appropriate message.
+		// Localhost / dev sites can't reach the SaaS — the request would 404 on
+		// every poll and spam the log. Surface a dedicated error_code so the UI
+		// can show an appropriate message.
 		if ( self::is_local_url( $site_url ) ) {
 			Logger::get_instance()->save_log( 'Quota fetch blocked: localhost sites are not supported.' );
 			return [
@@ -717,7 +832,22 @@ class SaasClient {
 			];
 		}
 
-		// SaaS middleware needs `base_url` + `site_id` to activate; POST /scan/start sends them in the body.
+		// Issue #473: a fresh install with no scan history has no credentials
+		// yet. Surface a typed error_code so the UI can render a "register
+		// first" state instead of an unhelpful 401. We deliberately do NOT
+		// auto-register here — registration is initiated by an explicit user
+		// action (clicking Scan), not by a passive quota fetch on page load.
+		if ( $this->get_api_key() === '' ) {
+			return [
+				'success'    => false,
+				'message'    => __( 'Scanner credentials are not yet issued. Run your first scan to register.', 'surecookie' ),
+				'error_code' => 'not_registered',
+				'quota'      => $this->get_cached_quota(),
+			];
+		}
+
+		// AuthenticateScanRequest derives the site from the signed key prefix —
+		// base_url/site_id in the query are kept for log/debug usefulness only.
 		$url = add_query_arg(
 			[
 				'base_url' => $site_url,
@@ -729,7 +859,7 @@ class SaasClient {
 		$response = wp_remote_get(
 			$url,
 			[
-				'headers' => $this->get_request_headers(),
+				'headers' => $this->get_request_headers( 'GET', $url ),
 				'timeout' => 10,
 			]
 		);
@@ -837,7 +967,7 @@ class SaasClient {
 	/**
 	 * Wipe the cached quota (transient + option) on auth failures so stale tier numbers don't survive a license/auth change.
 	 *
-	 * @since 0.0.1-beta.2
+	 * @since 0.0.1-beta.3
 	 * @return void
 	 */
 	public function invalidate_quota_cache(): void {
@@ -853,7 +983,7 @@ class SaasClient {
 	 *
 	 * @param array<string, mixed> $quota Quota snapshot from SaaS.
 	 * @param string|null          $plan  Plan tier reported by SaaS (e.g. 'free', 'pro').
-	 * @since 0.0.1-beta.2
+	 * @since 0.0.1-beta.3
 	 * @return void
 	 */
 	public function persist_quota( array $quota, ?string $plan = null ): void {
@@ -875,7 +1005,7 @@ class SaasClient {
 	/**
 	 * Read cached quota: transient first, last-known option as fallback.
 	 *
-	 * @since 0.0.1-beta.2
+	 * @since 0.0.1-beta.3
 	 * @return array<string, mixed>
 	 */
 	public function get_cached_quota(): array {
@@ -890,12 +1020,474 @@ class SaasClient {
 	/**
 	 * Return the SaaS-reported plan stored in the cached quota, or empty string if absent.
 	 *
-	 * @since 0.0.1-beta.2
+	 * @since 0.0.1-beta.3
 	 * @return string
 	 */
 	public function get_cached_plan(): string {
 		$cached = $this->get_cached_quota();
 		return isset( $cached['_plan'] ) ? (string) $cached['_plan'] : '';
+	}
+
+	/**
+	 * Push the billing-account / license linkage to the SaaS (issue #469).
+	 *
+	 * Fire-and-forget — SaaS queues a tier-refresh job from this and the next
+	 * scan resolves tier from there. We don't block the OAuth callback page.
+	 *
+	 * @since 0.0.1-beta.3
+	 *
+	 * @param string      $account_ref Opaque UUID from billing portal OAuth.
+	 * @param string|null $license_id  SureCart license UUID (Pro path only).
+	 * @param string|null $license_key SureCart license key — one-time only.
+	 */
+	public function link_billing_account( string $account_ref, ?string $license_id = null, ?string $license_key = null ): void {
+
+		if ( $this->get_api_key() === '' ) {
+			return; // Site not registered; OAuth flow can re-fire after registration.
+		}
+
+		$payload = [];
+		if ( $account_ref !== '' ) {
+			$payload['billing_account_ref'] = $account_ref;
+		}
+		if ( $license_id !== null && $license_id !== '' ) {
+			$payload['license_id'] = $license_id;
+		}
+		if ( $license_key !== null && $license_key !== '' ) {
+			$payload['license_key'] = $license_key;
+		}
+
+		if ( $payload === [] ) {
+			return;
+		}
+
+		$body = (string) wp_json_encode( $payload );
+		$url  = $this->get_api_base_url() . 'site/billing-link';
+
+		wp_remote_post(
+			$url,
+			[
+				'method'   => 'POST',
+				'timeout'  => 5,
+				'blocking' => false, // Fire-and-forget.
+				'headers'  => $this->get_request_headers( 'POST', $url, $body ),
+				'body'     => $body,
+			]
+		);
+	}
+
+	/**
+	 * Exchange a stored admin email for the matching account_ref (issue #469).
+	 *
+	 * Synchronous; SaaS proxies to billing portal (plugin lacks SCS secret).
+	 * One-time legacy-auth migration helper; sunsets on 410 Gone from upstream.
+	 *
+	 * @since 0.0.1-beta.3
+	 *
+	 * @param string $email Email from the legacy surecookie_auth option.
+	 * @return array{success: bool, account_ref?: string, status: int}
+	 */
+	public function exchange_legacy_email( string $email ): array {
+
+		if ( $this->get_api_key() === '' || ! is_email( $email ) ) {
+			return [
+				'success' => false,
+				'status'  => 0,
+			];
+		}
+
+		$body = (string) wp_json_encode( [ 'email' => $email ] );
+		$url  = $this->get_api_base_url() . 'auth/exchange-email-for-ref';
+
+		$response = wp_remote_post(
+			$url,
+			[
+				'method'  => 'POST',
+				'timeout' => 10,
+				'headers' => $this->get_request_headers( 'POST', $url, $body ),
+				'body'    => $body,
+			]
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return [
+				'success' => false,
+				'status'  => 0,
+			];
+		}
+
+		$status = (int) wp_remote_retrieve_response_code( $response );
+		$data   = json_decode( (string) wp_remote_retrieve_body( $response ), true );
+
+		if ( $status === 200 && is_array( $data ) && ! empty( $data['account_ref'] ) ) {
+			return [
+				'success'     => true,
+				'account_ref' => (string) $data['account_ref'],
+				'status'      => $status,
+			];
+		}
+
+		return [
+			'success' => false,
+			'status'  => $status,
+		];
+	}
+
+	/**
+	 * Read the stored credentials, returning [] if absent or if the registered
+	 * domain no longer matches the current site URL (clone/migration drift).
+	 *
+	 * The domain-drift purge is critical: copying a WP install to a new host
+	 * must not let the new host use the original's credentials. The next scan
+	 * triggers a fresh registration from the new domain.
+	 *
+	 * @since 0.0.1-beta.3
+	 * @return array<string, mixed>
+	 */
+	private function get_credentials(): array {
+		$creds = get_option( SURECOOKIE_SITE_CREDENTIALS_OPTION, [] );
+		if ( ! is_array( $creds ) || empty( $creds['api_key'] ) || empty( $creds['registered_domain'] ) ) {
+			return [];
+		}
+
+		$current_domain = wp_parse_url( Utils::get_site_url(), PHP_URL_HOST );
+		if ( $creds['registered_domain'] !== $current_domain ) {
+			Logger::get_instance()->save_log(
+				sprintf(
+					'Domain drift detected (registered=%s, current=%s). Clearing credentials.',
+					(string) $creds['registered_domain'],
+					(string) $current_domain
+				)
+			);
+			delete_option( SURECOOKIE_SITE_CREDENTIALS_OPTION );
+			return [];
+		}
+
+		return $creds;
+	}
+
+	/**
+	 * Wipe stored credentials. Called on 401 responses indicating the SaaS
+	 * has invalidated the key (rotation, MD5 invalidation migration, etc.).
+	 *
+	 * @since 0.0.1-beta.3
+	 * @return void
+	 */
+	private function clear_credentials(): void {
+		delete_option( SURECOOKIE_SITE_CREDENTIALS_OPTION );
+	}
+
+	/**
+	 * Ensure the site is registered with the SaaS. Idempotent; only performs
+	 * the network flow when credentials are missing.
+	 *
+	 * Uses a transient lock to prevent a "Scan now" double-click from kicking
+	 * off two concurrent registrations.
+	 *
+	 * @since 0.0.1-beta.3
+	 * @return array{success: bool, message?: string}
+	 */
+	private function ensure_registered(): array {
+		if ( $this->get_api_key() !== '' ) {
+			return [ 'success' => true ];
+		}
+
+		// Lock to serialize concurrent ensure_registered() invocations.
+		if ( get_transient( self::REGISTERING_LOCK_TRANSIENT ) === false ) {
+			set_transient( self::REGISTERING_LOCK_TRANSIENT, 1, self::REGISTERING_LOCK_TTL );
+		} else {
+			return [
+				'success' => false,
+				'message' => __( 'Another registration is already in progress. Please try again in a moment.', 'surecookie' ),
+			];
+		}
+
+		try {
+			return $this->register_site();
+		} finally {
+			delete_transient( self::REGISTERING_LOCK_TRANSIENT );
+		}
+	}
+
+	/**
+	 * Run the two-step registration handshake with the SaaS.
+	 *
+	 *  Step 1: POST /api/register with site_url + admin_email + install_nonce.
+	 *          SaaS returns a verification_token and the path it expects to find it at.
+	 *  Step 2: Stash the token in a transient that the REST verification handler reads.
+	 *  Step 3: POST /api/register/complete — SaaS HTTP-GETs the REST handler, verifies
+	 *          the response matches, then issues the sk_* key.
+	 *  Step 4: Persist the issued key to the dedicated wp_option.
+	 *
+	 * @since 0.0.1-beta.3
+	 * @return array{success: bool, message?: string}
+	 */
+	private function register_site(): array {
+		$site_url = Utils::get_site_url();
+		$domain   = wp_parse_url( $site_url, PHP_URL_HOST );
+		if ( empty( $domain ) ) {
+			return [
+				'success' => false,
+				'message' => __( 'Could not determine site domain.', 'surecookie' ),
+			];
+		}
+
+		// random_bytes() throws on CSPRNG unavailability — fail gracefully
+		// instead of fataling the whole scan-start flow.
+		try {
+			$install_nonce = bin2hex( random_bytes( 32 ) );
+		} catch ( \Throwable $e ) {
+			Logger::get_instance()->save_log( 'Could not generate install_nonce: ' . $e->getMessage() );
+			return [
+				'success' => false,
+				'message' => __( 'Could not generate a secure registration nonce. Please retry.', 'surecookie' ),
+			];
+		}
+		$admin_email = (string) get_option( 'admin_email', '' );
+
+		$register_body = [
+			'site_url'       => $site_url,
+			'admin_email'    => $admin_email,
+			'install_nonce'  => $install_nonce,
+			'plugin_version' => SURECOOKIE_VERSION,
+		];
+
+		/**
+		 * Filter the registration request body.
+		 *
+		 * Allows Pro (or third parties) to inject additional metadata.
+		 * Does NOT permit short-circuiting the key — only augmenting the request.
+		 *
+		 * @since 0.0.1-beta.3
+		 * @param array<string, mixed> $register_body Body sent to /api/register.
+		 * @param string               $site_url       Current site URL.
+		 */
+		$register_body = (array) apply_filters( 'surecookie_register_site_args', $register_body, $site_url );
+
+		$encoded = wp_json_encode( $register_body );
+		if ( $encoded === false ) {
+			return [
+				'success' => false,
+				'message' => __( 'Failed to encode registration request.', 'surecookie' ),
+			];
+		}
+
+		$register_resp = wp_remote_post(
+			$this->get_api_base_url() . 'register',
+			[
+				'headers' => [
+					'Content-Type' => 'application/json',
+					'Accept'       => 'application/json',
+				],
+				'body'    => $encoded,
+				'timeout' => 15,
+			]
+		);
+
+		if ( is_wp_error( $register_resp ) ) {
+			Logger::get_instance()->save_log( 'Registration step 1 failed: ' . $register_resp->get_error_message() );
+			return [
+				'success' => false,
+				'message' => sprintf(
+					/* translators: %s: error message from the network call */
+					__( 'Could not reach the SureCookie service: %s', 'surecookie' ),
+					$register_resp->get_error_message()
+				),
+			];
+		}
+
+		$step1_code = (int) wp_remote_retrieve_response_code( $register_resp );
+		$step1_data = json_decode( (string) wp_remote_retrieve_body( $register_resp ), true );
+		if ( $step1_code !== 202 || ! is_array( $step1_data ) || empty( $step1_data['verification_token'] ) || empty( $step1_data['site_id'] ) ) {
+			Logger::get_instance()->save_log( sprintf( 'Registration step 1 returned unexpected response (HTTP %d).', $step1_code ) );
+			return [
+				'success' => false,
+				'message' => is_array( $step1_data ) && ! empty( $step1_data['message'] )
+					? (string) $step1_data['message']
+					: __( 'Registration could not be initiated.', 'surecookie' ),
+			];
+		}
+
+		$verification_token = (string) $step1_data['verification_token'];
+		$wp_site_id         = (string) $step1_data['site_id'];
+
+		// The REST verification route only matches 64-char lowercase hex
+		// (see VerificationHandler::register_routes). If the SaaS ever returns
+		// a token that doesn't conform — uppercase, wrong length, base64 — the
+		// callback would never find the route and registration would silently
+		// hang for the full 5s timeout. Surface the mismatch immediately.
+		if ( ! preg_match( '/^[a-f0-9]{64}$/', $verification_token ) ) {
+			Logger::get_instance()->save_log( 'Registration step 1 returned a malformed verification token.' );
+			return [
+				'success' => false,
+				'message' => __( 'Received an invalid verification token. Please retry.', 'surecookie' ),
+			];
+		}
+
+		// Make the token discoverable by the REST verification handler. The
+		// handler returns this value when the SaaS GETs /site-verify/{token}.
+		set_transient( self::PENDING_VERIFICATION_TRANSIENT, $verification_token, self::PENDING_VERIFICATION_TTL );
+
+		$complete_body = wp_json_encode(
+			[
+				'wp_site_id'    => $wp_site_id,
+				'install_nonce' => $install_nonce,
+			]
+		);
+		if ( $complete_body === false ) {
+			delete_transient( self::PENDING_VERIFICATION_TRANSIENT );
+			return [
+				'success' => false,
+				'message' => __( 'Failed to encode verification completion.', 'surecookie' ),
+			];
+		}
+
+		$complete_resp = wp_remote_post(
+			$this->get_api_base_url() . 'register/complete',
+			[
+				'headers' => [
+					'Content-Type' => 'application/json',
+					'Accept'       => 'application/json',
+				],
+				'body'    => $complete_body,
+				'timeout' => 15,
+			]
+		);
+
+		// Verification token is one-shot regardless of outcome.
+		delete_transient( self::PENDING_VERIFICATION_TRANSIENT );
+
+		if ( is_wp_error( $complete_resp ) ) {
+			Logger::get_instance()->save_log( 'Registration step 2 failed: ' . $complete_resp->get_error_message() );
+			return [
+				'success' => false,
+				'message' => $complete_resp->get_error_message(),
+			];
+		}
+
+		$step2_code = (int) wp_remote_retrieve_response_code( $complete_resp );
+		$step2_data = json_decode( (string) wp_remote_retrieve_body( $complete_resp ), true );
+		if ( $step2_code !== 201 || ! is_array( $step2_data ) || empty( $step2_data['api_key'] ) || empty( $step2_data['key_prefix'] ) ) {
+			Logger::get_instance()->save_log( sprintf( 'Registration step 2 returned unexpected response (HTTP %d).', $step2_code ) );
+			return [
+				'success' => false,
+				'message' => is_array( $step2_data ) && ! empty( $step2_data['message'] )
+					? (string) $step2_data['message']
+					: __( 'Domain verification failed — please retry the scan.', 'surecookie' ),
+			];
+		}
+
+		// install_nonce is intentionally NOT persisted — it's only meaningful
+		// during the in-flight handshake (idempotency window on the SaaS side).
+		// Keeping it out of wp_options reduces the long-lived sensitive surface.
+		$payload = [
+			'api_key'           => (string) $step2_data['api_key'],
+			'key_prefix'        => (string) $step2_data['key_prefix'],
+			'registered_domain' => (string) $domain,
+			'registered_at'     => time(),
+		];
+
+		if ( get_option( SURECOOKIE_SITE_CREDENTIALS_OPTION, false ) === false ) {
+			add_option( SURECOOKIE_SITE_CREDENTIALS_OPTION, $payload, '', false );
+		} else {
+			update_option( SURECOOKIE_SITE_CREDENTIALS_OPTION, $payload, false );
+		}
+
+		/**
+		 * Fires after the site successfully registers and obtains its sk_ key.
+		 *
+		 * @since 0.0.1-beta.3
+		 * @param string $key_prefix Public key prefix (sk_xxxxxxxx).
+		 * @param string $domain     Registered domain.
+		 */
+		do_action( 'surecookie_site_registered', (string) $payload['key_prefix'], (string) $domain );
+
+		Logger::get_instance()->save_log( 'Site registered successfully with SaaS scanner.' );
+
+		return [ 'success' => true ];
+	}
+
+	/**
+	 * Build the HMAC-signed headers for an outgoing scan request.
+	 *
+	 * Signs the canonical request: METHOD\nPATH\nTIMESTAMP\nNONCE\nsha256(body).
+	 * PATH is signed without query string — CDN/proxy normalization in transit
+	 * would otherwise diverge from what the SaaS reconstructs. Matches the
+	 * verification performed in AuthenticateScanRequest on the SaaS.
+	 *
+	 * @since 0.0.1-beta.3
+	 * @param string $method  HTTP method (GET, POST, …).
+	 * @param string $path    Path with leading slash, no query string (e.g. /api/scan/start, /api/scan/quota).
+	 * @param string $body    Request body (empty string for GET/HEAD).
+	 * @return array<string, string> Signature headers.
+	 */
+	private function sign_request( string $method, string $path, string $body = '' ): array {
+		$api_key    = $this->get_api_key();
+		$key_prefix = $this->get_key_prefix();
+		if ( $api_key === '' || $key_prefix === '' ) {
+			return [];
+		}
+
+		$timestamp = (string) time();
+		// random_bytes() can throw if the CSPRNG is unavailable. Returning an
+		// empty header set lets the SaaS reject with a clean 401 (which the
+		// caller's handle_unauthorized_response path then triggers a retry on)
+		// rather than fataling the whole scan request.
+		try {
+			$nonce = bin2hex( random_bytes( 16 ) ); // 32 hex chars matching the SaaS validator.
+		} catch ( \Throwable $e ) {
+			Logger::get_instance()->save_log( 'Could not generate signing nonce: ' . $e->getMessage() );
+			return [];
+		}
+		$canonical = strtoupper( $method ) . "\n" . $path . "\n" . $timestamp . "\n" . $nonce . "\n" . hash( 'sha256', $body );
+		$signature = base64_encode( hash_hmac( 'sha256', $canonical, $api_key, true ) );
+
+		return [
+			'X-SureCookie-Key-Prefix' => $key_prefix,
+			'X-SureCookie-Timestamp'  => $timestamp,
+			'X-SureCookie-Nonce'      => $nonce,
+			'X-SureCookie-Signature'  => $signature,
+		];
+	}
+
+	/**
+	 * Inspect a wp_remote response for auth failures that warrant re-registration.
+	 *
+	 * Returns true if credentials were cleared and a retry is appropriate.
+	 *
+	 * @since 0.0.1-beta.3
+	 * @param array<string, mixed>|\WP_Error $response The response from wp_remote_*.
+	 */
+	private function handle_unauthorized_response( $response ): bool {
+		if ( is_wp_error( $response ) ) {
+			return false;
+		}
+
+		if ( (int) wp_remote_retrieve_response_code( $response ) !== 401 ) {
+			return false;
+		}
+
+		$body = json_decode( (string) wp_remote_retrieve_body( $response ), true );
+		if ( ! is_array( $body ) ) {
+			return false;
+		}
+
+		$error       = (string) ( $body['error'] ?? '' );
+		$recoverable = [
+			'invalid_credentials',
+			'invalid_signature',
+			'site_not_verified',
+			'requires_reregistration',
+			'invalid_key_prefix',
+		];
+
+		if ( ! in_array( $error, $recoverable, true ) ) {
+			return false;
+		}
+
+		Logger::get_instance()->save_log( sprintf( 'Clearing credentials after 401 (%s) and re-registering.', $error ) );
+		$this->clear_credentials();
+		return true;
 	}
 
 	/**
@@ -918,22 +1510,32 @@ class SaasClient {
 	}
 
 	/**
-	 * Get default request headers.
+	 * Build the headers for an outgoing SaaS request, including HMAC signature.
 	 *
-	 * @since 0.0.1
+	 * Issue #473: the deterministic `X-API-Key` header is replaced by a
+	 * timestamped/nonced HMAC signature. The Pro plugin's filter
+	 * (`surecookie_saas_request_args`) composes cleanly — Pro adds X-License-Id
+	 * + X-License-Sig (HMAC over the same canonical request), proving
+	 * possession of the license key without ever transmitting it.
+	 *
+	 * @since 0.0.1-beta.3
+	 * @param string $method HTTP method for the request being signed.
+	 * @param string $url    Full URL (path is extracted for signing; query is ignored).
+	 * @param string $body   Request body (empty for GET/HEAD).
 	 * @return array<string, string>
 	 */
-	private function get_request_headers(): array {
+	private function get_request_headers( string $method = 'GET', string $url = '', string $body = '' ): array {
 		$headers = [
 			'Content-Type'     => 'application/json',
 			'Accept'           => 'application/json',
 			'X-Plugin-Version' => SURECOOKIE_VERSION,
 		];
 
-		// Add domain-based API key for authentication.
-		$api_key = $this->get_api_key();
-		if ( ! empty( $api_key ) ) {
-			$headers['X-API-Key'] = $api_key;
+		if ( $url !== '' && $this->get_api_key() !== '' ) {
+			// Sign path only — query strings get normalized in transit (Cloudflare reorders/re-encodes), breaking signatures. Replay/forgery protection comes from the api_key secret, nonce, and body hash in canonical.
+			$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+
+			$headers = array_merge( $headers, $this->sign_request( $method, $path, $body ) );
 		}
 
 		// Signal SaaS to allow local/private URLs when local scanning is enabled.
@@ -941,7 +1543,30 @@ class SaasClient {
 			$headers['X-Allow-Local'] = 'true';
 		}
 
-		return apply_filters( 'surecookie_scanning_request_header', $headers );
+		/**
+		 * Filter the full SaaS request context.
+		 *
+		 * Replaces `surecookie_scanning_request_header`. Hookers (notably Pro)
+		 * receive method/url/body alongside headers so they can sign the same
+		 * canonical request the site HMAC signed.
+		 *
+		 * @since 0.0.1-beta.3
+		 *
+		 * @param array{headers: array<string,string>, method: string, url: string, body: string} $args Request context.
+		 */
+		$args = apply_filters(
+			'surecookie_saas_request_args',
+			[
+				'headers' => $headers,
+				'method'  => $method,
+				'url'     => $url,
+				'body'    => $body,
+			]
+		);
+
+		return is_array( $args ) && isset( $args['headers'] ) && is_array( $args['headers'] )
+			? $args['headers']
+			: $headers;
 	}
 
 	/**

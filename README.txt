@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, privacy, cookie banner
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.0.1-beta.2
+Stable tag: 0.0.1-beta.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://www.paypal.me/BrainstormForce
@@ -194,6 +194,8 @@ SureCookie provides the technical infrastructure for consent management. Legal c
 
 When you run a cookie scan, SureCookie sends the URLs of your selected pages to the scanner. A real Playwright-powered browser visits those pages, just like an actual user would, and detects every cookie, tracking script, and third-party service running on your site. Detected cookies are then automatically categorized using a continuously improving detection database.
 
+**Scanner Registration & Authentication:** Before your first scan, SureCookie performs a one-time registration handshake with `library.surecookie.com/api/register`. The request includes your site URL, the WordPress administrator email, and the SureCookie plugin version so the SaaS can associate scan results with your site. The SaaS issues a per-site credential which is stored locally in your WordPress database (the `surecookie_site_credentials` option) and used to sign every subsequent scan request with HMAC-SHA256. To prove that the registration is initiated by an admin who actually controls the domain, the SaaS makes a single follow-up GET request to `https://yoursite.example/wp-json/surecookie/v1/site-verify/{token}` and confirms the token matches before issuing the credential. No user content or personal data is sent during this handshake — only the site URL, the administrator email, and the plugin version. Credentials are automatically invalidated and re-issued if the site moves to a new domain.
+
 **Consent IP Logs:** For region-aware consent, visitor IP addresses are processed through MaxMind integration to determine country-level location, so the correct Country gets into the consent log.
 
 **PDF Export (PDFObject):** SureCookie allows administrators to download consent logs as PDF files. This feature uses the [PDFObject](https://pdfobject.com/) library, loaded from the cdnjs Cloudflare CDN: `https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.1.1/pdfobject.min.js`. PDFObject is used solely to render the consent log data as a PDF in the browser. No user data is sent to the CDN — the library file itself is fetched and executed locally in the browser. PDFObject is MIT-licensed and GPL-compatible.
@@ -258,6 +260,10 @@ No. SureCookie works the same whether a site receives 1,000 or 1,000,000 visitor
 
 == Changelog ==
 
+= 0.0.1-beta.3 - 19-May-2026 =
+- New: Introduced "Learn" section in the dashboard with educational resources about cookie compliance.
+- Improvement: Hardened the security of the plugin.
+
 = 0.0.1-beta.2 - 1-May-2026 =
 - New: Cookie Policy custom post type for managing policy pages within the plugin.
 - New: Type-module script blocking until user grants consent.
@@ -314,6 +320,18 @@ Alpha public release of SureCookie.
 == Privacy Policy ==
 
 SureCookie processes data through its API service at library.surecookie.com to empower cookie scanning and region-aware consent. Here is exactly what happens and why.
+
+**What we send to surecookie.com:**
+
+When your site is connected to the billing portal, the plugin sends only:
+
+* An opaque account identifier (UUID) — never your email address.
+* The site URL, plugin version, and the URLs you're scanning.
+* For Pro users: an HMAC signature derived from your license key (the license key itself never crosses the wire after activation).
+
+Your admin email is never transmitted on scan requests, scan polling, or any other recurring call after authentication completes.
+
+
 
 **What Is Processed and Why:**
 

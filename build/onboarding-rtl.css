@@ -1950,6 +1950,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.surecookie-styles .py-4 {
   padding-top: 1rem;
   padding-bottom: 1rem;
+}.surecookie-styles .py-5 {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
 }.surecookie-styles .py-6 {
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
@@ -1974,6 +1977,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   padding-right: 0.25rem;
 }.surecookie-styles .pl-10 {
   padding-right: 2.5rem;
+}.surecookie-styles .pl-12 {
+  padding-right: 3rem;
 }.surecookie-styles .pl-2 {
   padding-right: 0.5rem;
 }.surecookie-styles .pl-2\.5 {
@@ -2595,6 +2600,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.surecookie-styles .first\:border-border-subtle:first-child {
   --tw-border-opacity: 1;
   border-color: rgb(229 231 235 / var(--tw-border-opacity, 1));
+}.surecookie-styles .first\:pt-0:first-child {
+  padding-top: 0px;
 }.surecookie-styles .last\:mb-0:last-child {
   margin-bottom: 0px;
 }.surecookie-styles .last\:rounded-br:last-child {
@@ -2605,6 +2612,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   border-width: 0px;
 }.surecookie-styles .last\:border-b-0:last-child {
   border-bottom-width: 0px;
+}.surecookie-styles .last\:pb-0:last-child {
+  padding-bottom: 0px;
 }.surecookie-styles .checked\:border-border-interactive:checked {
   --tw-border-opacity: 1;
   border-color: rgb(55 122 0 / var(--tw-border-opacity, 1));
@@ -3066,12 +3075,28 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     display: inline;
   }
 
+  .surecookie-styles .sm\:shrink-0 {
+    flex-shrink: 0;
+  }
+
   .surecookie-styles .sm\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .surecookie-styles .sm\:flex-row {
+    flex-direction: row;
+  }
+
+  .surecookie-styles .sm\:items-center {
+    align-items: center;
+  }
+
   .surecookie-styles .sm\:gap-3 {
     gap: 0.75rem;
+  }
+
+  .surecookie-styles .sm\:pl-2 {
+    padding-right: 0.5rem;
   }
 }@media (min-width: 768px) {
 
@@ -4245,6 +4270,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.surecookie-styles .\[\&_div\]\:text-text-primary div {
   --tw-text-opacity: 1;
   color: rgb(17 24 39 / var(--tw-text-opacity, 1));
+}.surecookie-styles .\[\&_div\]\:text-text-secondary div {
+  --tw-text-opacity: 1;
+  color: rgb(75 85 99 / var(--tw-text-opacity, 1));
 }.surecookie-styles .\[\&_input\]\:\!px-3\.5 input {
   padding-right: 0.875rem !important;
   padding-left: 0.875rem !important;

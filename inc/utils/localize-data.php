@@ -73,6 +73,7 @@ class LocalizeData {
 			'pricing_upgrade_cpt'            => [ 'pricing/', 'pricing_upgrade_cpt' ],
 			'pricing_upgrade_notice'         => [ 'pricing/', 'pricing_upgrade_notice' ],
 			'pricing_geo_rules_banner'       => [ 'pricing/', 'pricing_geo_rules_banner' ],
+			'pricing_hide_banner_pages'      => [ 'pricing/', 'pricing_hide_banner_pages' ],
 		];
 
 		$links = [];
