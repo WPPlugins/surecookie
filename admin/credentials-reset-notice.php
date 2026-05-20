@@ -1,67 +1,55 @@
 <?php
 /**
- * Credentials Reset Notice handler for SureCookie plugin.
+ * Credentials Reset Notice — surfaces when an authenticated install lost its
+ * scanner credentials (issue #473). Dismissing clears `surecookie_auth` so
+ * the user re-runs the Connect flow.
  *
- * Surfaces a one-time admin notice to beta-testers transitioning from the
- * legacy `md5(base64_encode($domain))` scanner authentication scheme to the
- * new per-site sk_* credentials issued by the SaaS register flow (issue #473).
- *
- * The gate is data-driven, not version-driven: a notice fires only when the
- * user has previously run a scan (legacy scheme was in use) AND the new
- * credentials option is still empty (re-registration hasn't happened yet).
- * Once the plugin auto-re-registers on the next scan, the gate closes and
- * the notice disappears naturally.
+ * Will have to remove this notice after 1 update.
  *
  * @package    SureCookie
  * @subpackage SureCookie\Admin
- * @since      0.0.1-beta.3
+ * @since      0.0.1-beta.4
  */
 
 namespace SureCookie\Admin;
 
+use SureCookie\Inc\Modules\Auth\Controller as AuthController;
 use SureCookie\Inc\Traits\GetInstance;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Credentials Reset Notice.
+ * Eligibility gate + message body. BSF_Admin_Notices owns the chrome + dismissal.
  *
- * Registers an info-style notice via the BSF_Admin_Notices library (matches
- * the {@see Rating_Notice} pattern). The library handles dismissal tracking,
- * AJAX dismissal, repeat scheduling, and the WordPress notice chrome; this
- * class only owns the eligibility gate and the message body.
- *
- * @since 0.0.1-beta.3
+ * @since 0.0.1-beta.4
  */
 class Credentials_Reset_Notice {
 	use GetInstance;
 
 	/**
-	 * Unique notice ID used by BSF_Admin_Notices for dismissal tracking.
+	 * Notice ID used by BSF_Admin_Notices for dismissal tracking.
 	 *
-	 * @since 0.0.1-beta.3
+	 * @since 0.0.1-beta.4
 	 */
 	private const NOTICE_ID = 'surecookie-credentials-reset-notice';
 
 	/**
 	 * Constructor.
 	 *
-	 * @since 0.0.1-beta.3
+	 * @since 0.0.1-beta.4
 	 */
 	public function __construct() {
 		add_action( 'admin_notices', [ $this, 'display_notice' ] );
+
+		// BSF persists dismissal as user_meta (key=NOTICE_ID, value='notice-dismissed'), cap+nonce verified upstream.
+		add_action( 'added_user_meta', [ $this, 'force_reauth_on_dismissal' ], 10, 4 );
+		add_action( 'updated_user_meta', [ $this, 'force_reauth_on_dismissal' ], 10, 4 );
 	}
 
 	/**
-	 * Register the notice with BSF_Admin_Notices when the eligibility gate is met.
+	 * Register the notice with BSF_Admin_Notices when eligible.
 	 *
-	 * Short-circuits (in order) when:
-	 *  - the current user lacks {@see SURECOOKIE_CAPABILITY},
-	 *  - the `surecookie_show_credentials_reset_notice` filter returns false,
-	 *  - the user never ran a scan under the legacy scheme (nothing to migrate),
-	 *  - new credentials have already been issued (re-registration succeeded).
-	 *
-	 * @since 0.0.1-beta.3
+	 * @since 0.0.1-beta.4
 	 * @return void
 	 */
 	public function display_notice(): void {
@@ -70,10 +58,9 @@ class Credentials_Reset_Notice {
 		}
 
 		/**
-		 * Allow third parties (agencies, managed hosts) to suppress the
-		 * credentials reset notice entirely.
+		 * Suppress the credentials reset notice (agencies, managed hosts).
 		 *
-		 * @since 0.0.1-beta.3
+		 * @since 0.0.1-beta.4
 		 * @param bool $show Whether to register the notice. Default true.
 		 */
 		if ( ! apply_filters( 'surecookie_show_credentials_reset_notice', true ) ) {
@@ -101,42 +88,43 @@ class Credentials_Reset_Notice {
 	}
 
 	/**
-	 * Eligibility gate — true when the user has a legacy scan history but no
-	 * new credentials yet.
+	 * Eligibility — scanned before, no new sk_* yet, currently authed.
 	 *
-	 * This is intentionally data-driven (not version-driven): once the plugin
-	 * auto-re-registers on the next scan and writes
-	 * {@see SURECOOKIE_SITE_CREDENTIALS_OPTION}, this returns false and the
-	 * notice stops surfacing — no version comparison required.
-	 *
-	 * @since 0.0.1-beta.3
+	 * @since 0.0.1-beta.4
 	 * @return bool
 	 */
 	private function needs_notice(): bool {
-		// The user never scanned under the legacy scheme — nothing to migrate.
-		if ( ! get_option( 'surecookie_first_scan_started_flag', false ) ) {
-			return false;
-		}
-
-		// The user has already been issued new sk_* credentials — gate closes.
 		$creds = get_option( SURECOOKIE_SITE_CREDENTIALS_OPTION, [] );
 		if ( is_array( $creds ) && ! empty( $creds['api_key'] ) ) {
 			return false;
 		}
 
-		return true;
+		// Anonymous scanners re-register silently — only nag authed users.
+		return (bool) AuthController::get_instance()->get_auth_status();
 	}
 
 	/**
-	 * Build the HTML markup for the notice body.
+	 * Clear `surecookie_auth` when the user dismisses this notice.
 	 *
-	 * Mirrors {@see Rating_Notice::build_message()} so styling inherits from
-	 * the shared BSF_Admin_Notices stylesheet already enqueued by the library.
+	 * @since 0.0.1-beta.4
+	 * @param int    $meta_id    Meta row ID (unused).
+	 * @param int    $user_id    User ID (unused).
+	 * @param string $meta_key   Meta key.
+	 * @param mixed  $meta_value Meta value.
+	 * @return void
+	 */
+	public function force_reauth_on_dismissal( $meta_id, $user_id, $meta_key, $meta_value ): void {
+		if ( $meta_key !== self::NOTICE_ID || $meta_value !== 'notice-dismissed' ) {
+			return;
+		}
+
+		AuthController::get_instance()->clear_auth();
+	}
+
+	/**
+	 * Build the notice HTML. `astra-notice-close` triggers BSF's dismiss AJAX.
 	 *
-	 * The "Got it" link carries the `astra-notice-close` class which the
-	 * library's dismissal handler intercepts.
-	 *
-	 * @since 0.0.1-beta.3
+	 * @since 0.0.1-beta.4
 	 * @return string
 	 */
 	private function build_message(): string {
@@ -153,11 +141,11 @@ class Credentials_Reset_Notice {
 		</div>
 		<div class="notice-content">
 			<div class="notice-heading">
-				<?php esc_html_e( 'SureCookie scanner credentials reset', 'surecookie' ); ?>
+				<?php esc_html_e( 'Reconnect SureCookie to continue', 'surecookie' ); ?>
 			</div>
 			<?php
 			esc_html_e(
-				'For improved security, your SureCookie scanner credentials have been reset. The next time you run a cookie scan, the plugin will automatically re-register with the SureCookie service — no action is required from you.',
+				'For improved security, your SureCookie scanner credentials have been reset. To keep your account-linked scans working, please reconnect SureCookie from the plugin settings - dismissing this notice will sign you out of the agent app until you reconnect.',
 				'surecookie'
 			);
 			?>

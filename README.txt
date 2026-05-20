@@ -2,9 +2,9 @@
 Contributors: brainstormforce
 Tags: cookie consent, gdpr, ccpa, privacy, cookie banner
 Requires at least: 6.7
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 0.0.1-beta.3
+Stable tag: 0.0.1-beta.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://www.paypal.me/BrainstormForce
@@ -259,6 +259,10 @@ No. SureCookie works the same whether a site receives 1,000 or 1,000,000 visitor
 7. Consent Logs: View and manage recorded user consent choices
 
 == Changelog ==
+
+= 0.0.1-beta.4 - 20-May-2026 =
+- Improvement: Added a credential reset notice to existing users to re-connect site with SureCookie agent app after security improvements.
+- Improvement: WordPress 7.0 compatibility.
 
 = 0.0.1-beta.3 - 19-May-2026 =
 - New: Introduced "Learn" section in the dashboard with educational resources about cookie compliance.
