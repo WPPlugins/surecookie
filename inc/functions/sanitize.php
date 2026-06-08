@@ -169,6 +169,25 @@ class Sanitize {
 	}
 
 	/**
+	 * Sanitize a hex color (3- or 6-digit, with leading '#').
+	 *
+	 * Returns an empty string for invalid input so consumers can fall back to
+	 * defaults without leaking unsafe values into inline styles. Defers to
+	 * WordPress' sanitize_hex_color() to keep behaviour consistent with core.
+	 *
+	 * @since 1.0.0
+	 * @param mixed $value Color value to sanitize.
+	 * @return string Sanitized hex (e.g. "#aabbcc") or empty string.
+	 */
+	public static function hex_color( $value ) {
+		if ( ! is_string( $value ) || $value === '' ) {
+			return '';
+		}
+		$sanitized = sanitize_hex_color( $value );
+		return is_string( $sanitized ) ? $sanitized : '';
+	}
+
+	/**
 	 * Sanitize settings
 	 *
 	 * @param array<string, mixed> $data   Data to sanitize.

@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, privacy, cookie banner
 Requires at least: 6.7
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 0.0.1-beta.4
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://www.paypal.me/BrainstormForce
@@ -259,6 +259,10 @@ No. SureCookie works the same whether a site receives 1,000 or 1,000,000 visitor
 7. Consent Logs: View and manage recorded user consent choices
 
 == Changelog ==
+= 1.0.0 - 8-June-2026 =
+- Official public release of SureCookie.
+- Improvement: SureCookie is now ready with translations for 20 languages, including English, Spanish, Indonesian, Portuguese (Brazil), French, German, Russian, Italian, Turkish, Dutch, Japanese, Chinese (Simplified), Polish, Arabic, Swedish, Vietnamese, Hebrew, Thai, Greek, and Czech.
+- Fix: Admin cookie category labels and banner content placeholders now translate via WPML/Polylang to match the active locale.
 
 = 0.0.1-beta.4 - 20-May-2026 =
 - Improvement: Added a credential reset notice to existing users to re-connect site with SureCookie agent app after security improvements.

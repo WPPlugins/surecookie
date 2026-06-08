@@ -434,19 +434,31 @@
 
 /* Button background colors */
 #surecookie-public-root .surecookie-accept-btn,
-#surecookie-public-root .surecookie-accept-all-btn,
-#surecookie-public-root .surecookie-decline-btn {
+#surecookie-public-root .surecookie-accept-all-btn {
 	background-color: var( --surecookie-banner-primary-color, #2563eb );
 	color: #fff;
 }
 
-/* Button hover styles */
+/* Decline button uses the secondary palette role. Falls back to primary so
+   existing palettes that did not define a separate decline color keep
+   their previous appearance. */
+#surecookie-public-root .surecookie-decline-btn {
+	background-color: var( --surecookie-banner-secondary-color, var( --surecookie-banner-primary-color, #2563eb ) );
+	color: #fff;
+}
+
+/* Button hover styles — accept/accept-all darken via primary-hover. */
 #surecookie-public-root .surecookie-accept-btn:hover,
 #surecookie-public-root .surecookie-accept-all-btn:hover,
-#surecookie-public-root .surecookie-decline-btn:hover,
 #surecookie-public-root .surecookie-btn-primary:hover {
 	background-color: var( --surecookie-banner-primary-hover-color, #1d4ed8 );
 	border-color: var( --surecookie-banner-primary-hover-color, #1d4ed8 );
+}
+
+/* Decline hover: subtle darken via filter so we don't need a separate
+   secondary-hover variable. */
+#surecookie-public-root .surecookie-decline-btn:hover {
+	filter: brightness( 0.92 );
 }
 
 #surecookie-public-root .surecookie-preferences-btn {
@@ -456,8 +468,11 @@
 	opacity: 0.8;
 }
 
-/* Add border to preferences button only when banner background is dark */
-#surecookie-public-root .surecookie-banner[data-dark-mode="true"] .surecookie-preferences-btn {
+/* Preferences button always carries a primary-colored border so the button
+   is discoverable on both light and dark banners. Both the public root and
+   the preview root are listed because the rule needs to fire in both. */
+#surecookie-public-root .surecookie-preferences-btn,
+.surecookie-preview-root-container .surecookie-preferences-btn {
 	border: 1px solid var( --surecookie-banner-primary-color, #2563eb );
 }
 
@@ -654,7 +669,8 @@
 }
 .surecookie-preferences-modal .surecookie-always-active {
 	font-size: 12px;
-	color: #6b7280;
+	color: var( --surecookie-banner-text-color, #6b7280 );
+	opacity: 0.65;
 	font-weight: 500;
 }
 .surecookie-preferences-modal .surecookie-toggle-btn {
@@ -734,7 +750,11 @@
 	gap: 12px;
 	flex: 1;
 }
-.surecookie-preferences-modal .surecookie-btn-outline {
+/* Outline buttons share base sizing/typography. Border color comes from the
+   relevant palette role; the label uses the banner's text color so it stays
+   readable on any palette and doesn't compete with the brand color. */
+.surecookie-preferences-modal .surecookie-btn-outline,
+.surecookie-preferences-modal .surecookie-btn-outline-secondary {
 	min-width: 82px;
 	height: 40px;
 	padding: 0 12px;
@@ -744,10 +764,20 @@
 	background-color: transparent;
 	cursor: pointer;
 	white-space: nowrap;
-	border: 1px solid var( --surecookie-banner-primary-color );
-	color: var( --surecookie-banner-primary-color );
+	color: var( --surecookie-banner-text-color, #374151 );
 	text-transform: none;
 	letter-spacing: 0;
+}
+
+.surecookie-preferences-modal .surecookie-btn-outline {
+	border: 1px solid var( --surecookie-banner-primary-color );
+}
+
+/* Secondary variant — Reject All button in the preferences modal so the
+   border mirrors the banner's Decline button. Falls back to primary when
+   no separate secondary is defined so pre-existing palettes look unchanged. */
+.surecookie-preferences-modal .surecookie-btn-outline-secondary {
+	border: 1px solid var( --surecookie-banner-secondary-color, var( --surecookie-banner-primary-color ) );
 }
 .surecookie-preferences-modal .surecookie-btn-primary {
 	min-width: 136px;
@@ -774,29 +804,43 @@
 	font-size: 13px;
 }
 .surecookie-modal-footer-branding {
-	border-top: 1px solid #1f2937;
+	/* Border + container text derive from the banner text color so the
+	   footer aligns with whatever palette (preset or custom) is active. */
+	border-top: 1px solid color-mix( in srgb, var( --surecookie-banner-text-color, #1f2937 ) 15%, transparent );
 	display: flex;
 	align-items: center;
 	gap: 4px;
 	justify-content: flex-end;
 	padding: 12px 20px;
-	color: #9ca3af;
+	color: var( --surecookie-banner-text-color, #9ca3af );
 	font-size: 12px;
 	font-weight: 400;
 }
 
-/* Light theme branding border */
-.surecookie-preferences-modal[style*="backgroundColor: #fff"] .surecookie-modal-footer-branding,
-.surecookie-preferences-modal[style*="backgroundColor: rgb(255"] .surecookie-modal-footer-branding {
-	border-top-color: #37415115;
+/* Fallback for browsers without color-mix() support — keeps the original
+   binary light/dark border colors so old browsers still render correctly. */
+@supports not ( border-top-color: color-mix( in srgb, red 50%, blue ) ) {
+	.surecookie-modal-footer-branding {
+		border-top: 1px solid #1f2937;
+	}
+	.surecookie-preferences-modal[style*="backgroundColor: #fff"] .surecookie-modal-footer-branding,
+	.surecookie-preferences-modal[style*="backgroundColor: rgb(255"] .surecookie-modal-footer-branding {
+		border-top-color: #37415115;
+	}
 }
 
-/* Branding content wrapper — keeps the three branding elements together on the right */
+/* Branding content wrapper — keeps the three branding elements together on
+   the right. Uses the banner text color (muted) so the "Powered by SureCookie"
+   line reads as branding, not as a CTA, regardless of the active palette. */
 .surecookie-modal-branding-content {
 	display: flex;
 	align-items: center;
 	gap: 4px;
-	color: var( --surecookie-banner-primary-color, #2563eb );
+	color: var( --surecookie-banner-text-color, #6b7280 );
+	opacity: 0.75;
+}
+.surecookie-modal-branding-content:hover {
+	opacity: 1;
 }
 
 /* Cookie policy page link in preferences modal footer */

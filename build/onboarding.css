@@ -1072,6 +1072,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   width: 26rem;
 }.surecookie-styles .w-\[28rem\] {
   width: 28rem;
+}.surecookie-styles .w-\[3\.25rem\] {
+  width: 3.25rem;
 }.surecookie-styles .w-\[32rem\] {
   width: 32rem;
 }.surecookie-styles .w-\[36rem\] {
@@ -1660,6 +1662,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.surecookie-styles .border-green-200 {
   --tw-border-opacity: 1;
   border-color: rgb(187 247 208 / var(--tw-border-opacity, 1));
+}.surecookie-styles .border-indigo-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(165 180 252 / var(--tw-border-opacity, 1));
 }.surecookie-styles .border-red-200 {
   --tw-border-opacity: 1;
   border-color: rgb(254 202 202 / var(--tw-border-opacity, 1));
@@ -2896,6 +2901,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   --tw-ring-opacity: 1;
   --tw-ring-color: rgb(59 130 246 / var(--tw-ring-opacity, 1));
 }.surecookie-styles .focus\:ring-border-interactive:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(55 122 0 / var(--tw-ring-opacity, 1));
+}.surecookie-styles .focus\:ring-brand-primary-600:focus {
   --tw-ring-opacity: 1;
   --tw-ring-color: rgb(55 122 0 / var(--tw-ring-opacity, 1));
 }.surecookie-styles .focus\:ring-field-color-error:focus {

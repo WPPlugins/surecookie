@@ -407,9 +407,26 @@ class Get {
 
 		$palette_data = $palette_codes[ $color_palette ];
 
+		/**
+		 * Filters resolved palette colors before CSS-var emission.
+		 *
+		 * Array shape mirrors Get::color_palette_codes() entries.
+		 *
+		 * @since 1.0.0
+		 * @param array<string, string> $palette_data  Resolved palette colors.
+		 * @param string                $color_palette Active palette id.
+		 */
+		$filtered     = apply_filters( 'surecookie_resolved_palette_colors', $palette_data, $color_palette );
+		$palette_data = is_array( $filtered ) ? $filtered : $palette_data;
+
+		// Decline falls back to text color (not accept) so a missing
+		// secondary never visually collapses accept and decline together.
+		$secondary_fallback = $palette_data['textColor'] ?? '#374151';
+
 		$css_variables = [
 			'--surecookie-banner-primary-color'       => $palette_data['acceptButton'] ?? '#1463FF',
 			'--surecookie-banner-primary-hover-color' => $palette_data['acceptButtonHover'] ?? '#3B82F6',
+			'--surecookie-banner-secondary-color'     => $palette_data['declineButton'] ?? $secondary_fallback,
 			'--surecookie-banner-text-color'          => $palette_data['textColor'] ?? '#374151',
 			'--surecookie-banner-background-color'    => $palette_data['bgColor'] ?? '#FFFFFF',
 		];

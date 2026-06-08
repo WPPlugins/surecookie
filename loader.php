@@ -57,6 +57,7 @@ class SureCookie_Loader {
 		add_action( 'plugins_loaded', [ $this, 'load_routes' ] );
 
 		// Initialize plugin hooks.
+		add_action( 'init', [ $this, 'load_textdomain' ], 1 );
 		add_action( 'init', [ $this, 'load_plugin' ], 999 );
 		add_action( 'admin_init', [ $this, 'activation_redirect' ] );
 
@@ -242,6 +243,16 @@ class SureCookie_Loader {
 		 * @since 0.0.1
 		 */
 		do_action( 'surecookie_loaded' );
+	}
+
+	/**
+	 * Load plugin textdomain.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
+	public function load_textdomain(): void {
+		load_plugin_textdomain( 'surecookie', false, dirname( SURECOOKIE_BASE ) . '/languages/' );
 	}
 
 	/**

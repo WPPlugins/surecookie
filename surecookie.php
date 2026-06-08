@@ -5,12 +5,12 @@
  * Description: Real cookie consent for WordPress. Browser-based scanning, smart categorization, strict script blocking, and consent logs stored in your database.
  * Author: SureCookie
  * Author URI: https://surecookie.com/
- * Version: 0.0.1-beta.4
+ * Version: 1.0.0
  * License: GPL-2.0-or-later
  * Text Domain: surecookie
  * Requires at least: 6.7
  * Requires PHP: 7.4
- * Tested up to: 6.9
+ * Tested up to: 7.0
  *
  * @package surecookie
  */
@@ -26,7 +26,7 @@ define( 'SURECOOKIE_FILE', __FILE__ );
 define( 'SURECOOKIE_BASE', plugin_basename( SURECOOKIE_FILE ) );
 define( 'SURECOOKIE_DIR', plugin_dir_path( SURECOOKIE_FILE ) );
 define( 'SURECOOKIE_URL', plugins_url( '/', SURECOOKIE_FILE ) );
-define( 'SURECOOKIE_VERSION', '0.0.1-beta.4' );
+define( 'SURECOOKIE_VERSION', '1.0.0' );
 
 /**
  * Define the necessary core constants.
