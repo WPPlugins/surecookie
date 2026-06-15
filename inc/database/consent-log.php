@@ -27,6 +27,42 @@ class ConsentLog extends Base {
 	private const QUERY_CACHE_GROUP = 'surecookie_consent_log';
 
 	/**
+	 * Get the rolling activity window for active-site evaluation.
+	 *
+	 * @since 1.1.0
+	 * @return int
+	 */
+	public static function active_site_window_days(): int {
+		/**
+		 * Filters the active-site activity window length, in days.
+		 *
+		 * @since 1.1.0
+		 * @param int $window_days Window length in days. Default 30.
+		 */
+		$window_days = (int) apply_filters( 'surecookie_active_site_window_days', 30 );
+
+		return max( 1, $window_days );
+	}
+
+	/**
+	 * Get the consent-log threshold required for a site to be active.
+	 *
+	 * @since 1.1.0
+	 * @return int
+	 */
+	public static function active_site_log_threshold(): int {
+		/**
+		 * Filters the consent-log count required to treat a site as active.
+		 *
+		 * @since 1.1.0
+		 * @param int $threshold Minimum recent consent logs. Default 30.
+		 */
+		$threshold = (int) apply_filters( 'surecookie_active_site_log_threshold', 30 );
+
+		return max( 1, $threshold );
+	}
+
+	/**
 	 * {@inheritDoc}
 	 *
 	 * @var string
@@ -74,6 +110,18 @@ class ConsentLog extends Base {
 			'geo_preset_id' => [
 				'type' => 'string',
 			],
+			// Consent Forwarding: 1 when this row was written by a partner site.
+			'is_forwarded'  => [
+				'type' => 'boolean',
+			],
+			// Consent Forwarding: URL of the site that originally captured this consent.
+			'origin_site'   => [
+				'type' => 'string',
+			],
+			// Consent Forwarding: JSON array of partner site URLs this consent was forwarded to.
+			'forwarded_to'  => [
+				'type' => 'string',
+			],
 		];
 	}
 
@@ -90,14 +138,19 @@ class ConsentLog extends Base {
 			'action ENUM(\'accepted\', \'declined\', \'partially_accepted\') NOT NULL DEFAULT \'partially_accepted\'',
 			'country varchar(100) DEFAULT \'Unknown\'',
 			'geo_preset_id varchar(100) DEFAULT NULL',
+			// Consent Forwarding: is_forwarded/origin_site mark rows received
+			// from a partner site; forwarded_to is set on local origin rows
+			// after they are forwarded out.
+			'is_forwarded tinyint(1) NOT NULL DEFAULT 0',
+			'origin_site varchar(255) DEFAULT NULL',
+			'forwarded_to text DEFAULT NULL',
 			'timestamp datetime NOT NULL DEFAULT CURRENT_TIMESTAMP',
 			// Index for geo preset filtering and audit queries.
 			'KEY geo_preset_id (geo_preset_id)',
-			// Deduplicate concurrent identical requests (same session + same second).
-			// Using (session_id, timestamp) instead of session_id alone preserves consent
-			// history: re-consents arrive at a later second and always create a new row.
-			// Concurrent duplicate requests within the same second are collapsed to one row
-			// via ON DUPLICATE KEY UPDATE in upsert().
+			// Index for the received/shared forwarding filters.
+			'KEY is_forwarded (is_forwarded)',
+			// (session_id, timestamp) dedupes same-second duplicates via upsert()'s ON DUPLICATE KEY
+			// UPDATE, while later re-consents (new second) still create a fresh history row.
 			'UNIQUE KEY session_unique (session_id, timestamp)',
 			// Composite index for ordered session-history queries.
 			'KEY session_timestamp (session_id, timestamp DESC)',
@@ -147,10 +200,27 @@ class ConsentLog extends Base {
 	 * @return int|false The number of rows deleted, or false on error.
 	 */
 	public static function delete_by_log_id( $log_id ) {
-		$result = self::get_instance()->use_delete( [ 'id' => absint( $log_id ) ], [ '%d' ] );
+		$log_id = absint( $log_id );
+
+		// Fetch before deletion so hook listeners receive the row payload (e.g. forwarded_to).
+		$log    = self::get_by_log_id( $log_id );
+		$result = self::get_instance()->use_delete( [ 'id' => $log_id ], [ '%d' ] );
 
 		if ( $result !== false ) {
 			self::invalidate_query_cache();
+
+			/**
+			 * Fires after a consent log row has been deleted.
+			 *
+			 * Consumed by Pro's Consent Forwarding module to cascade the erasure
+			 * to forwarded copies on partner Multisite subsites.
+			 *
+			 * @since 1.1.0
+			 *
+			 * @param int                  $log_id Deleted row id.
+			 * @param array<string, mixed> $log    Row data at time of deletion (empty if row was not found).
+			 */
+			do_action( 'surecookie_consent_log_deleted', $log_id, $log );
 		}
 
 		return $result;
@@ -175,11 +245,42 @@ class ConsentLog extends Base {
 		$table_name   = self::get_instance()->get_tablename();
 		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
 
+		// Pre-fetch the rows being deleted — hook listeners need forwarded_to to cascade erasures.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, session_id, timestamp, forwarded_to, is_forwarded FROM `{$table_name}` WHERE id IN ({$placeholders})", $ids ), ARRAY_A );
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+
+		$logs = [];
+		if ( is_array( $rows ) ) {
+			foreach ( $rows as $row ) {
+				$logs[ (int) $row['id'] ] = $row;
+			}
+		}
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Bulk delete with dynamic %d placeholders on custom table.
 		$result = $wpdb->query( $wpdb->prepare( "DELETE FROM `{$table_name}` WHERE id IN ({$placeholders})", $ids ) );
 
 		if ( $result !== false ) {
 			self::invalidate_query_cache();
+
+			/**
+			 * Fires after multiple consent log rows have been deleted.
+			 *
+			 * $logs is a partial payload (forwarding-cascade columns only);
+			 * for full rows hook the per-row `surecookie_consent_log_deleted`.
+			 *
+			 * @since 1.1.0
+			 *
+			 * @param array<int> $ids  Deleted row IDs (re-indexed).
+			 * @param array<int, array{
+			 *     id: int,
+			 *     session_id: string,
+			 *     timestamp: string,
+			 *     forwarded_to: ?string,
+			 *     is_forwarded: int
+			 * }> $logs Pre-delete rows indexed by id.
+			 */
+			do_action( 'surecookie_consent_log_deleted_bulk', array_values( $ids ), $logs );
 		}
 
 		return $result;
@@ -229,7 +330,7 @@ class ConsentLog extends Base {
 	 * Get filtered logs with search, action, country, and pagination.
 	 *
 	 * @param string $search  Search term matched against ip_address and session_id.
-	 * @param string $action  Filter by action type. Empty string returns all actions.
+	 * @param string $action  Filter by action (accepted|declined|partially_accepted|received|shared). Empty returns all.
 	 * @param string $country Filter by country. Empty string returns all countries.
 	 * @param int    $limit   Number of results to return.
 	 * @param int    $offset  Number of results to skip.
@@ -239,9 +340,10 @@ class ConsentLog extends Base {
 	public static function get_filtered( string $search, string $action, string $country, int $limit, int $offset ): array {
 		global $wpdb;
 
-		$table_name = self::get_instance()->get_tablename();
-		$where_sql  = self::build_filter_where_clause( $search, $country, $action );
-		$cache_key  = self::get_query_cache_key(
+		$table_name                        = self::get_instance()->get_tablename();
+		[ $action_enum, $forwarding_type ] = self::split_action_filter( $action );
+		$where_sql                         = self::build_filter_where_clause( $search, $country, $action_enum, $forwarding_type );
+		$cache_key                         = self::get_query_cache_key(
 			'filtered',
 			[
 				'search'  => $search,
@@ -251,7 +353,7 @@ class ConsentLog extends Base {
 				'offset'  => $offset,
 			]
 		);
-		$cached     = wp_cache_get( $cache_key, self::QUERY_CACHE_GROUP );
+		$cached                            = wp_cache_get( $cache_key, self::QUERY_CACHE_GROUP );
 
 		if ( is_array( $cached ) ) {
 			return $cached;
@@ -283,7 +385,7 @@ class ConsentLog extends Base {
 	 *
 	 * @param string $search  Search term matched against ip_address and session_id.
 	 * @param string $country Filter by country. Empty string matches all countries.
-	 * @param string $action  Filter by action type. Empty string matches all actions.
+	 * @param string $action  Filter by action (accepted|declined|partially_accepted|received|shared). Empty matches all.
 	 * @since 0.0.1
 	 * @return array{total: int, accepted: int, declined: int, partially_accepted: int}
 	 */
@@ -306,8 +408,9 @@ class ConsentLog extends Base {
 		}
 
 		// Build WHERE with active filters so chart counts match the filtered dataset.
-		$where_sql = self::build_filter_where_clause( $search, $country, $action );
-		$query     = "SELECT
+		[ $action_enum, $forwarding_type ] = self::split_action_filter( $action );
+		$where_sql                         = self::build_filter_where_clause( $search, $country, $action_enum, $forwarding_type );
+		$query                             = "SELECT
 			COUNT(*) AS total,
 			SUM(action = 'accepted') AS accepted,
 			SUM(action = 'declined') AS declined,
@@ -339,6 +442,61 @@ class ConsentLog extends Base {
 	}
 
 	/**
+	 * Count consent logs created inside the rolling activity window.
+	 *
+	 * @param int|null $days Optional. Override window length in days.
+	 * @since 1.1.0
+	 * @return int
+	 */
+	public static function count_recent_logs( ?int $days = null ): int {
+		global $wpdb;
+
+		$days = max( 1, (int) ( $days ?? self::active_site_window_days() ) );
+
+		// Key on $days only — a write bumps the version and the TTL ages the rolling window out.
+		$cache_key = self::get_query_cache_key( 'recent-log-count', [ 'days' => $days ] );
+		$cached    = wp_cache_get( $cache_key, self::QUERY_CACHE_GROUP );
+
+		if ( false !== $cached ) {
+			return max( 0, (int) $cached );
+		}
+
+		$table_name = self::get_instance()->get_tablename();
+		$cutoff     = gmdate( 'Y-m-d H:i:s', time() - ( $days * DAY_IN_SECONDS ) );
+
+		// %i quotes the table and column identifiers.
+		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+		$query = $wpdb->prepare(
+			'SELECT COUNT(*) FROM %i WHERE %i >= %s',
+			$table_name,
+			'timestamp',
+			$cutoff
+		);
+		// phpcs:enable WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+
+		if ( ! is_string( $query ) ) {
+			return 0;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Prepared above; cached below with a versioned key plus TTL.
+		$count = max( 0, (int) $wpdb->get_var( $query ) );
+
+		wp_cache_set( $cache_key, $count, self::QUERY_CACHE_GROUP, HOUR_IN_SECONDS );
+
+		return $count;
+	}
+
+	/**
+	 * Determine whether the site is active based on recent consent log volume.
+	 *
+	 * @since 1.1.0
+	 * @return bool
+	 */
+	public static function has_recent_log_activity(): bool {
+		return self::count_recent_logs() >= self::active_site_log_threshold();
+	}
+
+	/**
 	 * Delete consent logs older than specified days.
 	 *
 	 * @param int $days Number of days. Records older than this will be deleted. Must be positive.
@@ -362,6 +520,77 @@ class ConsentLog extends Base {
 	}
 
 	/**
+	 * Delete forwarded consent rows matching a session ID and origin site.
+	 *
+	 * Called by Pro's Consent Forwarding module while inside a switch_to_blog()
+	 * context to cascade erasures from the origin site to each partner subsite.
+	 *
+	 * @param string $session_id  Session UUID of the row to delete.
+	 * @param string $origin_site Origin site canonical URL stored in the forwarded row.
+	 * @return bool True when at least one row was deleted.
+	 * @since 1.1.0
+	 */
+	public static function delete_forwarded_by_session( string $session_id, string $origin_site ): bool {
+		if ( $session_id === '' || $origin_site === '' ) {
+			return false;
+		}
+
+		global $wpdb;
+
+		$table = self::get_instance()->get_tablename();
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Targeted deletion on custom table inside switch_to_blog context; invalidated below.
+		$result = $wpdb->delete(
+			$table,
+			[
+				'session_id'   => $session_id,
+				'is_forwarded' => 1,
+				'origin_site'  => $origin_site,
+			],
+			[ '%s', '%d', '%s' ]
+		);
+
+		if ( $result ) {
+			self::invalidate_query_cache();
+		}
+
+		return (bool) $result;
+	}
+
+	/**
+	 * Record the list of partner sites a consent was forwarded to.
+	 *
+	 * Called by the Pro Consent Forwarding module after a successful forward
+	 * so the admin log can show exactly which sites received the consent.
+	 *
+	 * @param int           $log_id    Row id of the original (local) consent.
+	 * @param array<string> $site_urls Ordered list of partner site home URLs.
+	 * @return bool
+	 * @since 1.1.0
+	 */
+	public static function update_forwarded_to( int $log_id, array $site_urls ): bool {
+		if ( $log_id <= 0 || empty( $site_urls ) ) {
+			return false;
+		}
+
+		$json = wp_json_encode( array_values( $site_urls ) );
+		if ( ! is_string( $json ) ) {
+			return false;
+		}
+
+		$result = self::get_instance()->use_update(
+			[ 'forwarded_to' => $json ],
+			[ 'id' => $log_id ]
+		);
+
+		if ( $result !== false ) {
+			self::invalidate_query_cache();
+		}
+
+		return $result !== false;
+	}
+
+	/**
 	 * Insert or update the consent record for a session.
 	 *
 	 * Uses INSERT … ON DUPLICATE KEY UPDATE so that concurrent requests carrying
@@ -380,10 +609,12 @@ class ConsentLog extends Base {
 	 * @param string      $country       Country name derived from IP.
 	 * @param string|null $timestamp     UTC datetime string; defaults to current UTC time.
 	 * @param string|null $geo_preset_id Geo preset ID active when consent was recorded.
+	 * @param bool        $is_forwarded  Whether this consent was forwarded from a partner site.
+	 * @param string|null $origin_site   Origin site URL when this is a forwarded consent.
 	 * @since 0.0.1
 	 * @return int|false Row ID of the inserted or updated entry, or false on error.
 	 */
-	public static function upsert( $ip_address, $user_id, $session_id, $preferences, $action, $country, $timestamp = null, $geo_preset_id = null ) {
+	public static function upsert( $ip_address, $user_id, $session_id, $preferences, $action, $country, $timestamp = null, $geo_preset_id = null, bool $is_forwarded = false, ?string $origin_site = null ) {
 		global $wpdb;
 
 		if ( $timestamp === null ) {
@@ -396,33 +627,31 @@ class ConsentLog extends Base {
 
 		$table_name = self::get_instance()->get_tablename();
 
-		// Security: on collision we DO NOT overwrite stored fields. The
-		// ON DUPLICATE KEY UPDATE touches only `id = LAST_INSERT_ID(id)` so
-		// `$wpdb->insert_id` returns the existing row's id to the caller.
-		// This keeps issue #457's dedup intent (concurrent identical requests
-		// collapse to one row) while closing the hijack primitive where a
-		// forged `session_id` could silently overwrite another visitor's
-		// preferences / action / ip_address. First write for a
-		// (session_id, timestamp) pair is the authoritative one.
-		//
-		// `geo_preset_id` is bound with an explicit NULL when empty so the
-		// column's `DEFAULT NULL` semantics are preserved for downstream
-		// `WHERE geo_preset_id IS NULL` readers; a literal empty string
-		// would inflate the `KEY geo_preset_id` index and break those
-		// queries.
+		// ON DUPLICATE KEY UPDATE touches only `id = LAST_INSERT_ID(id)` — a forged
+		// session_id can't overwrite another visitor's stored consent.
+		// geo_preset_id/origin_site bind explicit NULL when empty to preserve DEFAULT NULL.
 		$preset         = ! empty( $geo_preset_id ) ? sanitize_text_field( (string) $geo_preset_id ) : null;
 		$preset_sql     = $preset === null ? 'NULL' : '%s';
 		$preset_binding = $preset === null ? [] : [ $preset ];
 
+		// Consent-forwarding columns. Keep origin_site NULL for local rows
+		// so the column default semantic (no origin = local) stays clean.
+		$origin         = ! empty( $origin_site ) ? esc_url_raw( (string) $origin_site ) : null;
+		$origin_sql     = $origin === null ? 'NULL' : '%s';
+		$origin_binding = $origin === null ? [] : [ $origin ];
+		$forwarded_flag = $is_forwarded ? 1 : 0;
+
 		$values = array_merge(
 			[ $table_name, $ip_address, (int) $user_id, $session_id, $preferences, $action, $country, $timestamp ],
-			$preset_binding
+			$preset_binding,
+			[ $forwarded_flag ],
+			$origin_binding
 		);
 
-		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $preset_sql is a hardcoded switch between 'NULL' (literal) and '%s' (placeholder); not user-controlled.
+		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $preset_sql / $origin_sql are hardcoded switches between 'NULL' (literal) and '%s' (placeholder); not user-controlled.
 		$query = $wpdb->prepare(
-			'INSERT INTO %i (ip_address, user_id, session_id, preferences, action, country, timestamp, geo_preset_id)
-			 VALUES (%s, %d, %s, %s, %s, %s, %s, ' . $preset_sql . ')
+			'INSERT INTO %i (ip_address, user_id, session_id, preferences, action, country, timestamp, geo_preset_id, is_forwarded, origin_site)
+			 VALUES (%s, %d, %s, %s, %s, %s, %s, ' . $preset_sql . ', %d, ' . $origin_sql . ')
 			 ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)',
 			$values
 		);
@@ -441,11 +670,42 @@ class ConsentLog extends Base {
 
 		self::invalidate_query_cache();
 
-		// On INSERT: insert_id = new auto-increment id.
-		// On UPDATE (collision): insert_id = existing row id via LAST_INSERT_ID(id).
-		// MySQL 5.7+/8.0 fires the LAST_INSERT_ID expression even when
-		// affected_rows = 0 (no-op update), so the returned id is correct.
-		return $wpdb->insert_id > 0 ? $wpdb->insert_id : false;
+		// insert_id = new id on INSERT, or existing id via LAST_INSERT_ID(id) on collision
+		// (fires even on a no-op update in MySQL 5.7+/8.0).
+		$log_id = $wpdb->insert_id > 0 ? $wpdb->insert_id : false;
+
+		if ( $log_id ) {
+			/**
+			 * Fires after a consent log row has been successfully written.
+			 *
+			 * Consumed by Pro's Consent Forwarding module to replicate the
+			 * event to partner Multisite subsites. Listeners MUST NOT block
+			 * because the public banner's REST response is waiting.
+			 *
+			 * @since 1.1.0
+			 *
+			 * @param int                  $log_id   Row id just written.
+			 * @param array<string, mixed> $row_data The full row payload.
+			 */
+			do_action(
+				'surecookie_consent_log_inserted',
+				$log_id,
+				[
+					'ip_address'    => $ip_address,
+					'user_id'       => (int) $user_id,
+					'session_id'    => $session_id,
+					'preferences'   => $preferences,
+					'action'        => $action,
+					'country'       => $country,
+					'timestamp'     => $timestamp,
+					'geo_preset_id' => $preset,
+					'is_forwarded'  => (bool) $forwarded_flag,
+					'origin_site'   => $origin,
+				]
+			);
+		}
+
+		return $log_id;
 	}
 
 	/**
@@ -518,15 +778,16 @@ class ConsentLog extends Base {
 	}
 
 	/**
-	 * Build prepared WHERE clause parts for search, country, and action filters.
+	 * Build prepared WHERE clause parts.
 	 *
-	 * @param string $search  Search term matched against ip_address and session_id.
-	 * @param string $country Filter by country. Empty string matches all countries.
-	 * @param string $action  Filter by action type. Empty string matches all actions.
+	 * @param string $search          Matched against ip_address and session_id.
+	 * @param string $country         Empty matches all countries.
+	 * @param string $action_enum     Empty | accepted | declined | partially_accepted.
+	 * @param string $forwarding_type Empty | received | shared.
 	 * @since 0.0.1
 	 * @return array{sql: string, values: array<int, string>} Prepared WHERE clause data.
 	 */
-	private static function build_filter_where_clause( string $search, string $country, string $action ): array {
+	private static function build_filter_where_clause( string $search, string $country, string $action_enum, string $forwarding_type = '' ): array {
 		global $wpdb;
 
 		$where_parts = [];
@@ -544,14 +805,41 @@ class ConsentLog extends Base {
 			$values[]      = $country;
 		}
 
-		if ( ! empty( $action ) ) {
+		if ( ! empty( $action_enum ) ) {
 			$where_parts[] = 'action = %s';
-			$values[]      = $action;
+			$values[]      = $action_enum;
+		}
+
+		if ( $forwarding_type === 'received' ) {
+			$where_parts[] = 'is_forwarded = 1';
+		} elseif ( $forwarding_type === 'shared' ) {
+			$where_parts[] = 'forwarded_to IS NOT NULL AND forwarded_to != %s AND forwarded_to != %s';
+			$values[]      = '';
+			$values[]      = '[]';
 		}
 
 		return [
 			'sql'    => ! empty( $where_parts ) ? ' WHERE ' . implode( ' AND ', $where_parts ) : '',
 			'values' => $values,
 		];
+	}
+
+	/**
+	 * Translate the overloaded $action REST param into [ action_enum, forwarding_type ].
+	 *
+	 * The public REST contract accepts a single $action value that's either a
+	 * consent-action enum (accepted/declined/partially_accepted) OR a
+	 * forwarding-direction filter (received/shared). Internal callers want
+	 * these as two clean axes — this is the one place the overload is unpacked.
+	 *
+	 * @since 1.1.0
+	 * @param string $action Raw $action value from the REST request.
+	 * @return array{0: string, 1: string} [ action_enum, forwarding_type ] — one is always empty.
+	 */
+	private static function split_action_filter( string $action ): array {
+		if ( $action === 'received' || $action === 'shared' ) {
+			return [ '', $action ];
+		}
+		return [ $action, '' ];
 	}
 }

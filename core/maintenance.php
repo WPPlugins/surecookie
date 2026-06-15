@@ -41,6 +41,9 @@ class Maintenance {
 	 * @return void
 	 */
 	public static function init(): void {
+		// DB schema versioning is independent of the plugin version below SURECOOKIE_DB_VERSION can change without a plugin release, so this must run before the saved-version early returns.
+		self::maybe_upgrade_db();
+
 		do_action( 'surecookie_update_before' );
 
 		// Get auto saved version number.
@@ -83,6 +86,63 @@ class Maintenance {
 		}
 
 		self::migrate_consent_log_unique_key();
+	}
+
+	/**
+	 * Re-run dbDelta when SURECOOKIE_DB_VERSION changed, so column additions
+	 * apply without a deactivate/reactivate cycle.
+	 *
+	 * @since 1.1.0
+	 * @return void
+	 */
+	public static function maybe_upgrade_db(): void {
+		$stored = is_multisite()
+			? get_network_option( null, 'surecookie_db_version' )
+			: get_option( 'surecookie_db_version' );
+
+		if ( $stored === SURECOOKIE_DB_VERSION ) {
+			return;
+		}
+
+		try {
+			DB_Init::create_db_tables();
+
+			// dbDelta() swallows SQL errors (e.g. a failed ALTER on a locked table) — verify the column landed before storing the version, otherwise the upgrade would never retry.
+			if ( self::schema_upgrade_applied() ) {
+				self::store_db_version();
+			}
+		} catch ( \Throwable $e ) {
+			error_log( 'SureCookie: schema upgrade failed — ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		}
+	}
+
+	/**
+	 * Persist the current DB schema version (network-wide on multisite).
+	 *
+	 * @since 1.1.0
+	 * @return void
+	 */
+	public static function store_db_version(): void {
+		if ( is_multisite() ) {
+			update_network_option( null, 'surecookie_db_version', SURECOOKIE_DB_VERSION );
+		} else {
+			update_option( 'surecookie_db_version', SURECOOKIE_DB_VERSION );
+		}
+	}
+
+	/**
+	 * Spot-check the newest column added by the current SURECOOKIE_DB_VERSION.
+	 *
+	 * @since 1.1.0
+	 * @return bool
+	 */
+	private static function schema_upgrade_applied(): bool {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- One-shot schema verification; %i is the WP 6.2+ identifier placeholder.
+		$column = $wpdb->get_results( $wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', $wpdb->prefix . SURECOOKIE_CONSENT_LOG_DB, 'is_forwarded' ) );
+
+		return ! empty( $column );
 	}
 
 	/**

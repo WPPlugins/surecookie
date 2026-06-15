@@ -44,7 +44,7 @@ class Options {
 					'default' => '',
 				],
 				'message_description'            => [
-					'type'    => 'string',
+					'type'    => 'rich_text',
 					'default' => __( 'We use cookies to improve your experience and understand how you use our site. You can review your choices at any time.', 'surecookie' ),
 				],
 
@@ -140,7 +140,7 @@ class Options {
 					'default' => __( 'Privacy Preference', 'surecookie' ),
 				],
 				'preferences_modal_description'  => [
-					'type'    => 'string',
+					'type'    => 'rich_text',
 					'default' => __( 'We use cookies and similar technologies to help personalize content, tailor and measure ads, and provide a better experience.', 'surecookie' ),
 				],
 				'scan_pages'                     => [
@@ -176,6 +176,10 @@ class Options {
 					'default' => '',
 				],
 				'delete_data_on_uninstall'       => [
+					'type'    => 'bool',
+					'default' => false,
+				],
+				'enable_mcp'                     => [
 					'type'    => 'bool',
 					'default' => false,
 				],

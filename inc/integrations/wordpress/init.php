@@ -13,6 +13,7 @@
 
 namespace SureCookie\Inc\Integrations\Wordpress;
 
+use SureCookie\Inc\Functions\Settings;
 use SureCookie\Inc\Traits\GetInstance;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -48,12 +49,35 @@ class Init {
 	}
 
 	/**
+	 * Whether SureCookie abilities should be registered.
+	 *
+	 * Driven by the `enable_mcp` admin setting (default false). When
+	 * disabled, no abilities are registered and AI clients cannot connect.
+	 *
+	 * @return bool
+	 * @since 1.1.0
+	 */
+	public static function abilities_enabled(): bool {
+		/**
+		 * Filters whether SureCookie abilities should register with the Abilities API.
+		 *
+		 * @param bool $enabled Defaults to the `enable_mcp` admin setting.
+		 * @since 1.1.0
+		 */
+		return (bool) apply_filters( 'surecookie_abilities_api_enabled', (bool) Settings::get( 'enable_mcp' ) );
+	}
+
+	/**
 	 * Register the SureCookie ability category.
 	 *
 	 * @return void
 	 * @since 0.0.1-alpha.1
 	 */
 	public function register_category(): void {
+		if ( ! self::abilities_enabled() ) {
+			return;
+		}
+
 		wp_register_ability_category(
 			self::CATEGORY_SLUG,
 			[
@@ -73,6 +97,10 @@ class Init {
 	 * @since 0.0.1-alpha.1
 	 */
 	public function register_abilities(): void {
+		if ( ! self::abilities_enabled() ) {
+			return;
+		}
+
 		$ability_classes = Actions::get_abilities();
 
 		foreach ( $ability_classes as $class ) {

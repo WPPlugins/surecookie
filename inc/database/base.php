@@ -43,14 +43,6 @@ abstract class Base {
 	protected $table_suffix;
 
 	/**
-	 * Full table name mixed with table prefix and table suffix.
-	 *
-	 * @var string
-	 * @since 0.0.1
-	 */
-	private $table_name;
-
-	/**
 	 * Current table database result caches.
 	 *
 	 * @var array<mixed>
@@ -69,7 +61,6 @@ abstract class Base {
 
 		$this->wpdb         = $wpdb;
 		$this->table_prefix = $this->wpdb->prefix;
-		$this->table_name   = $this->table_prefix . $this->table_suffix;
 	}
 
 	/**
@@ -81,8 +72,7 @@ abstract class Base {
 	 */
 	public function initialize_site( $site ): void {
 		switch_to_blog( intval( $site->blog_id ) );
-		$this->table_name = $this->wpdb->prefix . $this->table_suffix;
-		$columns          = $this->get_columns_definition();
+		$columns = $this->get_columns_definition();
 		if ( ! empty( $columns ) ) {
 			$this->create( $columns );
 		}
@@ -113,7 +103,9 @@ abstract class Base {
 	 * @return string
 	 */
 	public function get_tablename() {
-		return $this->table_name;
+		// Derive from the current $wpdb->prefix so switch_to_blog() is
+		// respected — the cached $table_name is stale after a blog switch.
+		return $this->wpdb->prefix . $this->table_suffix;
 	}
 
 	/**
@@ -172,6 +164,11 @@ abstract class Base {
 		}
 
 		$result = $this->wpdb->insert( $this->get_tablename(), $prepared_data['data'], $format );
+
+		if ( $result ) {
+			$this->cache_reset();
+		}
+
 		return $result ? $this->wpdb->insert_id : false;
 	}
 
@@ -207,17 +204,45 @@ abstract class Base {
 	 * @return int|false The number of rows deleted, or false on error.
 	 */
 	public function use_delete( $where, $where_format = null ) {
-		return $this->wpdb->delete( $this->get_tablename(), $where, $where_format );
+		$result = $this->wpdb->delete( $this->get_tablename(), $where, $where_format );
+
+		if ( $result ) {
+			$this->cache_reset();
+		}
+
+		return $result;
 	}
 
 	/**
 	 * Delete all data of current table.
 	 *
+	 * Uses a prepared DELETE: wpdb::delete() with an empty WHERE builds
+	 * invalid SQL ("DELETE FROM t WHERE ") and always fails.
+	 *
 	 * @since 0.0.1
 	 * @return int|false The number of rows deleted, or false on error.
 	 */
 	public function use_delete_all() {
-		return $this->wpdb->delete( $this->get_tablename(), [] );
+		// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- %i is the WP 6.2+ identifier placeholder.
+		$query = $this->wpdb->prepare( 'DELETE FROM %i', $this->get_tablename() );
+		if ( ! is_string( $query ) ) {
+			return false;
+		}
+
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Prepared above; intentional full-table delete.
+		$result = $this->wpdb->query( $query );
+
+		if ( $result === false ) {
+			return false;
+		}
+
+		$result = (int) $result;
+
+		if ( $result > 0 ) {
+			$this->cache_reset();
+		}
+
+		return $result;
 	}
 
 	/**
@@ -596,7 +621,8 @@ abstract class Base {
 	 * @return string
 	 */
 	private function get_cache_version_key(): string {
-		return 'table-version:' . md5( $this->table_name );
+		// get_tablename() (not a cached value) keeps keys blog-specific under switch_to_blog().
+		return 'table-version:' . md5( $this->get_tablename() );
 	}
 
 	/**
@@ -624,7 +650,9 @@ abstract class Base {
 	 * @return string
 	 */
 	private function get_cache_key( string $key ): string {
-		return md5( $this->table_name . '|' . $this->get_cache_version() . '|' . $key );
+		// get_tablename() carries the live blog prefix, so the in-request $caches memo
+		// never serves one blog's rows to another after switch_to_blog() on this singleton.
+		return md5( $this->get_tablename() . '|' . $this->get_cache_version() . '|' . $key );
 	}
 
 	/**
@@ -683,10 +711,9 @@ abstract class Base {
 		$results = [];
 		foreach ( $blog_ids as $blog_id ) {
 			switch_to_blog( intval( $blog_id ) );
-			$this->table_name = $this->wpdb->prefix . $this->table_suffix;
-
+			// get_tablename() is dynamic — it reads $wpdb->prefix, which
+			// switch_to_blog() has already updated to the target blog.
 			$results[] = $this->create_table( $this->get_tablename(), $columns );
-
 			restore_current_blog();
 		}
 

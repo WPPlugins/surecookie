@@ -124,6 +124,7 @@ class ConsentLogs extends Base {
 					'log_action' => [
 						'required'          => false,
 						'type'              => 'string',
+						'enum'              => [ '', 'accepted', 'declined', 'partially_accepted', 'received', 'shared' ],
 						'sanitize_callback' => 'sanitize_text_field',
 					],
 					'country'    => [
@@ -338,7 +339,12 @@ class ConsentLogs extends Base {
 				'data'    => [
 					'logs'  => array_map(
 						static function ( $log ) {
-							$log['country'] = $log['country'] ?? '';
+							$log['country']      = $log['country'] ?? '';
+							$log['is_forwarded'] = (int) ( $log['is_forwarded'] ?? 0 );
+							$log['origin_site']  = Sanitize::text( $log['origin_site'] ?? '' );
+							$forwarded_to        = json_decode( (string) ( $log['forwarded_to'] ?? '' ), true );
+							$log['forwarded_to'] = is_array( $forwarded_to ) ? array_map( 'esc_url_raw', array_values( array_filter( $forwarded_to, 'is_string' ) ) ) : [];
+							unset( $log['session_id'] );
 							return $log;
 						},
 						$logs
@@ -526,41 +532,6 @@ class ConsentLogs extends Base {
 	}
 
 	/**
-	 * Check and increment per-IP consent log submission counters.
-	 *
-	 * Fixed-window + 64-shard transient strategy: bounds wp_options row count
-	 * (≤128 active rows across two overlapping windows) regardless of IP cardinality.
-	 * Race note: get/set is non-atomic so concurrent bursts may exceed the limit
-	 * by a handful of requests — acceptable for an abuse-prevention control.
-	 *
-	 * @param string $raw_ip Client IP address.
-	 * @return bool True when the request should be blocked.
-	 * @since 0.0.1-beta.3
-	 */
-	private function is_rate_limited( string $raw_ip ): bool {
-		$ip_hash      = wp_hash( $raw_ip );
-		$window_index = (int) floor( time() / self::RATE_LIMIT_WINDOW_SECONDS );
-		// crc32() can return signed ints; cast via unsigned string for stable,
-		// non-negative shard assignment across 32-bit/64-bit PHP runtimes.
-		$shard       = (int) ( sprintf( '%u', crc32( $ip_hash ) ) % self::RATE_LIMIT_SHARDS );
-		$transient   = self::RATE_LIMIT_TRANSIENT_PREFIX . $window_index . '_' . $shard;
-		$window_data = get_transient( $transient );
-		$window_data = is_array( $window_data ) ? $window_data : [];
-
-		$attempts = isset( $window_data[ $ip_hash ] ) ? (int) $window_data[ $ip_hash ] : 0;
-		if ( $attempts >= self::RATE_LIMIT_MAX_ATTEMPTS ) {
-			return true;
-		}
-
-		$window_data[ $ip_hash ] = $attempts + 1;
-		// Keep bucket briefly past the window edge to avoid boundary races between
-		// near-simultaneous requests that straddle expiration.
-		set_transient( $transient, $window_data, self::RATE_LIMIT_WINDOW_SECONDS + MINUTE_IN_SECONDS );
-
-		return false;
-	}
-
-	/**
 	 * Get PDF prerequisites - returns all logs for the session of the given log ID.
 	 *
 	 * @param \WP_REST_Request<array<string, mixed>> $request Request object.
@@ -598,7 +569,8 @@ class ConsentLogs extends Base {
 
 		$sanitized_logs = array_map(
 			static function ( $entry ) {
-				$preferences = json_decode( $entry['preferences'] ?? '', true );
+				$preferences  = json_decode( $entry['preferences'] ?? '', true );
+				$forwarded_to = json_decode( (string) ( $entry['forwarded_to'] ?? '' ), true );
 
 				return [
 					'id'            => Sanitize::integer( $entry['id'] ?? '' ),
@@ -609,6 +581,10 @@ class ConsentLogs extends Base {
 					'preferences'   => is_array( $preferences ) ? $preferences : [],
 					'session_id'    => Sanitize::text( $entry['session_id'] ?? '' ),
 					'geo_preset_id' => Sanitize::text( $entry['geo_preset_id'] ?? '' ),
+					// Consent-forwarding fields — needed by the JS PDF generator.
+					'is_forwarded'  => (int) ( $entry['is_forwarded'] ?? 0 ),
+					'origin_site'   => Sanitize::text( $entry['origin_site'] ?? '' ),
+					'forwarded_to'  => is_array( $forwarded_to ) ? array_map( 'esc_url_raw', array_values( array_filter( $forwarded_to, 'is_string' ) ) ) : [],
 				];
 			},
 			$session_logs
@@ -634,10 +610,12 @@ class ConsentLogs extends Base {
 		global $wpdb;
 		$table_name = $wpdb->prefix . SURECOOKIE_CONSENT_LOG_DB;
 
-		$countries = $wpdb->get_col( $wpdb->prepare( 'SELECT DISTINCT country FROM `' . $table_name . '` WHERE country IS NOT NULL AND country != %s', '' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table query, caching not needed for admin-only filter list.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Admin-only filter list; %i is a valid WP 6.2+ identifier placeholder.
+		$countries = $wpdb->get_col( $wpdb->prepare( 'SELECT DISTINCT country FROM %i WHERE country IS NOT NULL AND country != %s', $table_name, '' ) );
 
-		// Remove duplicates again after mapping (if any codes mapped to same name) and re-index.
-		$countries = array_values( array_unique( $countries ) );
+		$countries = is_array( $countries )
+			? array_values( array_unique( array_map( 'sanitize_text_field', $countries ) ) )
+			: [];
 
 		SendJson::success(
 			[
@@ -731,13 +709,37 @@ class ConsentLogs extends Base {
 	 * @return void
 	 */
 	public function delete_all_consent_logs( $request ): void {
+		global $wpdb;
+		$table = $wpdb->prefix . SURECOOKIE_CONSENT_LOG_DB;
+
+		// Pre-fetch origin rows that were forwarded to partner subsites so the
+		// cascade hook can erase forwarded copies *after* the local wipe succeeds.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- One-shot admin delete; %i is a valid WP 6.2+ identifier placeholder.
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, session_id, forwarded_to, is_forwarded FROM %i WHERE is_forwarded = 0 AND forwarded_to IS NOT NULL AND forwarded_to != %s AND forwarded_to != %s', $table, '', '[]' ), ARRAY_A );
+
+		$ids  = [];
+		$logs = [];
+		if ( is_array( $rows ) ) {
+			foreach ( $rows as $row ) {
+				$id          = (int) $row['id'];
+				$ids[]       = $id;
+				$logs[ $id ] = $row;
+			}
+		}
+
 		$result = DBConsentLog::get_instance()->use_delete_all();
 
-		if ( $result ) {
+		if ( $result && ! empty( $ids ) ) {
+			// Fire AFTER the local wipe succeeds so partners never erase ahead of origin.
+			do_action( 'surecookie_consent_log_deleted_bulk', $ids, $logs );
+		}
+
+		// 0 rows (already-empty table) is a success, not a failure.
+		if ( $result !== false ) {
 			SendJson::success(
 				[
 					'message' => __( 'All logs deleted successfully.', 'surecookie' ),
-					'deleted' => $result,
+					'deleted' => (int) $result,
 				]
 			);
 			return;
@@ -748,5 +750,40 @@ class ConsentLogs extends Base {
 				'message' => __( 'Failed to delete logs.', 'surecookie' ),
 			]
 		);
+	}
+
+	/**
+	 * Check and increment per-IP consent log submission counters.
+	 *
+	 * Fixed-window + 64-shard transient strategy: bounds wp_options row count
+	 * (≤128 active rows across two overlapping windows) regardless of IP cardinality.
+	 * Race note: get/set is non-atomic so concurrent bursts may exceed the limit
+	 * by a handful of requests — acceptable for an abuse-prevention control.
+	 *
+	 * @param string $raw_ip Client IP address.
+	 * @return bool True when the request should be blocked.
+	 * @since 0.0.1-beta.3
+	 */
+	private function is_rate_limited( string $raw_ip ): bool {
+		$ip_hash      = wp_hash( $raw_ip );
+		$window_index = (int) floor( time() / self::RATE_LIMIT_WINDOW_SECONDS );
+		// crc32() can return signed ints; cast via unsigned string for stable,
+		// non-negative shard assignment across 32-bit/64-bit PHP runtimes.
+		$shard       = (int) ( sprintf( '%u', crc32( $ip_hash ) ) % self::RATE_LIMIT_SHARDS );
+		$transient   = self::RATE_LIMIT_TRANSIENT_PREFIX . $window_index . '_' . $shard;
+		$window_data = get_transient( $transient );
+		$window_data = is_array( $window_data ) ? $window_data : [];
+
+		$attempts = isset( $window_data[ $ip_hash ] ) ? (int) $window_data[ $ip_hash ] : 0;
+		if ( $attempts >= self::RATE_LIMIT_MAX_ATTEMPTS ) {
+			return true;
+		}
+
+		$window_data[ $ip_hash ] = $attempts + 1;
+		// Keep bucket briefly past the window edge to avoid boundary races between
+		// near-simultaneous requests that straddle expiration.
+		set_transient( $transient, $window_data, self::RATE_LIMIT_WINDOW_SECONDS + MINUTE_IN_SECONDS );
+
+		return false;
 	}
 }

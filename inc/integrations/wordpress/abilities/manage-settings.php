@@ -196,30 +196,57 @@ class ManageSettings extends Base {
 		$configurations = Options::get_all_configurations();
 		$valid_keys     = array_keys( $configurations );
 		$updated_keys   = [];
+		$denied_keys    = [];
 
 		foreach ( $settings_to_update as $key => $value ) {
 			$key = sanitize_text_field( $key );
-			if ( in_array( $key, $valid_keys, true ) ) {
-				Settings::update( $key, $value );
-				$updated_keys[] = $key;
+
+			if ( ! in_array( $key, $valid_keys, true ) ) {
+				continue;
 			}
+
+			// Mirror the REST endpoint's gate (inc/api/settings.php): custom CSS
+			// is inlined on every frontend page, so it requires unfiltered_html.
+			if ( $key === 'custom_css' && ! current_user_can( 'unfiltered_html' ) ) {
+				$denied_keys[] = $key;
+				continue;
+			}
+
+			Settings::update( $key, $value );
+			$updated_keys[] = $key;
 		}
 
 		if ( empty( $updated_keys ) ) {
 			return [
 				'success'  => false,
-				'message'  => __( 'No valid settings keys provided.', 'surecookie' ),
+				'message'  => empty( $denied_keys )
+					? __( 'No valid settings keys provided.', 'surecookie' )
+					: sprintf(
+						/* translators: %s: comma-separated setting keys */
+						__( 'Permission denied for: %s. Updating custom_css requires the unfiltered_html capability.', 'surecookie' ),
+						implode( ', ', $denied_keys )
+					),
 				'settings' => [],
 			];
 		}
 
+		$message = sprintf(
+			/* translators: %d: number of settings updated */
+			__( '%d setting(s) updated successfully.', 'surecookie' ),
+			count( $updated_keys )
+		);
+
+		if ( ! empty( $denied_keys ) ) {
+			$message .= ' ' . sprintf(
+				/* translators: %s: comma-separated setting keys */
+				__( 'Skipped (permission denied): %s.', 'surecookie' ),
+				implode( ', ', $denied_keys )
+			);
+		}
+
 		return [
 			'success'  => true,
-			'message'  => sprintf(
-				/* translators: %d: number of settings updated */
-				__( '%d setting(s) updated successfully.', 'surecookie' ),
-				count( $updated_keys )
-			),
+			'message'  => $message,
 			'settings' => Settings::get(),
 		];
 	}
@@ -231,7 +258,7 @@ class ManageSettings extends Base {
 	 * Options::get_all_configurations() are automatically available
 	 * without modifying this file.
 	 *
-	 * @return array<string, array<string, string>>
+	 * @return array<string, array<string, string|array<int, string>>>
 	 * @since 0.0.1-alpha.1
 	 */
 	private static function build_settings_properties(): array {
@@ -242,7 +269,8 @@ class ManageSettings extends Base {
 			'bool'   => 'boolean',
 			'int'    => 'integer',
 			'string' => 'string',
-			'array'  => 'object',
+			// PHP 'array' settings hold both lists and maps, so accept either.
+			'array'  => [ 'array', 'object' ],
 		];
 
 		foreach ( $configurations as $key => $config ) {

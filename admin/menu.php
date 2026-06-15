@@ -73,12 +73,12 @@ class Menu {
 					'page_title' => __( 'Cookie Manager', 'surecookie' ),
 				],
 				[
-					'id'         => SURECOOKIE_PREFIX . '#/banner/content',
-					'page_title' => __( 'Settings', 'surecookie' ),
-				],
-				[
 					'id'         => SURECOOKIE_PREFIX . '#/analytics',
 					'page_title' => __( 'Logs', 'surecookie' ),
+				],
+				[
+					'id'         => SURECOOKIE_PREFIX . '#/banner/content',
+					'page_title' => __( 'Settings', 'surecookie' ),
 				],
 				[
 					'id'         => SURECOOKIE_PREFIX . '#/learn',
@@ -178,6 +178,13 @@ class Menu {
 		wp_enqueue_style(
 			'surecookie-admin',
 			SURECOOKIE_URL . 'build/' . Get::admin_style_css(),
+			[],
+			SURECOOKIE_VERSION
+		);
+
+		wp_enqueue_style(
+			'surecookie-jodit-library',
+			SURECOOKIE_URL . 'assets/css/' . Get::jodit_style_css(),
 			[],
 			SURECOOKIE_VERSION
 		);
@@ -332,6 +339,31 @@ class Menu {
 		wp_register_style( 'surecookie-admin-menu-icon', false, [], SURECOOKIE_VERSION );
 		wp_enqueue_style( 'surecookie-admin-menu-icon' );
 		wp_add_inline_style( 'surecookie-admin-menu-icon', $this->get_admin_menu_icon_css() );
+		wp_add_inline_style( 'surecookie-admin-menu-icon', $this->get_admin_menu_separator_css() );
+	}
+
+	/**
+	 * Build the submenu group-separator stylesheet.
+	 *
+	 * @since 1.1.0
+	 * @return string
+	 */
+	private function get_admin_menu_separator_css(): string {
+		return '#toplevel_page_surecookie li {
+				clear: both;
+			}
+			#toplevel_page_surecookie li:not(:last-child) a[href^="admin.php?page=surecookie"]:after {
+				border-bottom: 1px solid hsla(0,0%,100%,.2);
+				display: block;
+				float: left;
+				margin: 13px -15px 8px;
+				content: "";
+				width: calc(100% + 26px);
+			}
+			#toplevel_page_surecookie li:not(:last-child) a[href^="admin.php?page=surecookie#/cookie-manager/scan"]:after,
+			#toplevel_page_surecookie li:not(:last-child) a[href^="admin.php?page=surecookie#/banner/content"]:after {
+				content: none;
+			}';
 	}
 
 	/**

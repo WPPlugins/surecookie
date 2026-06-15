@@ -20,7 +20,9 @@ use SureCookie\Inc\API\Init as API_Initializer;
 use SureCookie\Inc\Database\Init as DB_Initializer;
 use SureCookie\Inc\Functions\Get;
 use SureCookie\Inc\Integrations\Init as Integrations_Initializer;
+use SureCookie\Inc\Integrations\Wordpress\Init as Wordpress_Abilities_Initializer;
 use SureCookie\Inc\Modules\Init as Modules_Initiator;
+use SureCookie\Inc\Modules\Mcp\Init as Mcp_Initializer;
 
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
@@ -95,7 +97,7 @@ class SureCookie_Loader {
 	 * @param string $message The error message.
 	 * @param string $version The version.
 	 * @return void
-	 * @since 1.0.0
+	 * @since 0.0.1
 	 */
 	public function prevent_qm_collection( $function_name, $message, $version ): void {
 		if ( $function_name === '_load_textdomain_just_in_time' && strpos( $message, 'surecookie' ) !== false ) {
@@ -129,7 +131,7 @@ class SureCookie_Loader {
 	 * @param string $version      Version.
 	 *
 	 * @return bool
-	 * @since 1.0.0
+	 * @since 0.0.1
 	 */
 	public function suppress_translation_error( $status, $function_name, $message, $version ) {
 		if ( $function_name === '_load_textdomain_just_in_time' && strpos( $message, 'surecookie' ) !== false ) {
@@ -197,6 +199,16 @@ class SureCookie_Loader {
 		/* Maintenance & API Initializer tasks */
 		Maintenance::get_instance();
 		API_Initializer::get_instance();
+
+		/*
+		 * MCP + abilities must hook before init:20, where the MCP Adapter fires
+		 * mcp_adapter_init under WP-CLI (modules/integrations auto-load too late
+		 * at init:999). Singletons, so the later auto-discovery calls are no-ops.
+		 */
+		Mcp_Initializer::get_instance();
+		if ( function_exists( 'wp_register_ability' ) ) {
+			Wordpress_Abilities_Initializer::get_instance();
+		}
 
 		/* BSF Analytics */
 		Analytics::get_instance();
@@ -315,6 +327,7 @@ class SureCookie_Loader {
 			add_option( 'surecookie_usage_installed_time', time(), '', false );
 		}
 		DB_Initializer::create_db_tables();
+		Maintenance::store_db_version();
 	}
 
 	/**

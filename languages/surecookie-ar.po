@@ -41,28 +41,28 @@ msgid "Got it"
 msgstr "فهمت"
 
 #: admin/menu.php:69
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Dashboard"
 msgstr "لوحة التحكم"
 
 #: admin/menu.php:73
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Cookie Manager"
 msgstr "مدير ملفات تعريف الارتباط"
 
-#: admin/menu.php:77
-#: admin/menu.php:261
-#: build/admin.js:1
+#: admin/menu.php:81
+#: admin/menu.php:268
+#: build/admin.js:2
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: admin/menu.php:81
-#: build/admin.js:1
+#: admin/menu.php:77
+#: build/admin.js:2
 msgid "Logs"
 msgstr "السجلات"
 
 #: admin/menu.php:85
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Learn"
 msgstr "تعلم"
 
@@ -70,8 +70,8 @@ msgstr "تعلم"
 msgid "You don't have access to this page."
 msgstr "ليس لديك صلاحية الوصول إلى هذه الصفحة."
 
-#: admin/menu.php:287
-#: admin/menu.php:288
+#: admin/menu.php:294
+#: admin/menu.php:295
 msgid "Upgrade"
 msgstr "ترقية"
 
@@ -136,93 +136,93 @@ msgstr "انتهت صلاحية جلستك. يرجى تحديث الصفحة و�
 msgid "Search by IP address or Session ID"
 msgstr "البحث بواسطة عنوان IP أو معرف الجلسة"
 
-#: inc/api/consent-logs.php:250
+#: inc/api/consent-logs.php:251
 msgid "Request origin could not be verified."
 msgstr "تعذر التحقق من مصدر الطلب."
 
-#: inc/api/consent-logs.php:258
+#: inc/api/consent-logs.php:259
 msgid "Request origin is not allowed."
 msgstr "مصدر الطلب غير مسموح به."
 
-#: inc/api/consent-logs.php:337
+#: inc/api/consent-logs.php:338
 msgid "Consent logs retrieved successfully."
 msgstr "تم استرجاع سجلات الموافقة بنجاح."
 
-#: inc/api/consent-logs.php:369
+#: inc/api/consent-logs.php:375
 msgid "Consent processed successfully (logging disabled)"
 msgstr "تمت معالجة الموافقة بنجاح (تم تعطيل التسجيل)"
 
-#: inc/api/consent-logs.php:392
+#: inc/api/consent-logs.php:398
 msgid "Too many requests. Please try again later."
 msgstr "طلبات كثيرة جدًا. يرجى المحاولة لاحقًا."
 
-#: inc/api/consent-logs.php:412
+#: inc/api/consent-logs.php:418
 msgid "Preferences should not be empty."
 msgstr "يجب ألا تكون التفضيلات فارغة."
 
-#: inc/api/consent-logs.php:421
+#: inc/api/consent-logs.php:427
 msgid "Preferences data is too large."
 msgstr "بيانات التفضيلات كبيرة جدًا."
 
-#: inc/api/consent-logs.php:432
-#: inc/api/consent-logs.php:443
+#: inc/api/consent-logs.php:438
+#: inc/api/consent-logs.php:449
 msgid "Invalid preferences format."
 msgstr "تنسيق التفضيلات غير صالح."
 
-#: inc/api/consent-logs.php:452
+#: inc/api/consent-logs.php:458
 msgid "Session ID is required."
 msgstr "معرف الجلسة مطلوب."
 
-#: inc/api/consent-logs.php:491
+#: inc/api/consent-logs.php:497
 msgid "Accept All is not enabled for this site."
 msgstr "ميزة قبول الكل غير مفعلة لهذا الموقع."
 
-#: inc/api/consent-logs.php:513
+#: inc/api/consent-logs.php:519
 msgid "Consent saved successfully."
 msgstr "تم حفظ الموافقة بنجاح."
 
-#: inc/api/consent-logs.php:523
+#: inc/api/consent-logs.php:529
 msgid "Failed to save consent."
 msgstr "فشل في حفظ الموافقة."
 
-#: inc/api/consent-logs.php:576
-#: inc/api/consent-logs.php:701
+#: inc/api/consent-logs.php:547
+#: inc/api/consent-logs.php:679
 msgid "Invalid log ID"
 msgstr "معرف السجل غير صالح"
 
-#: inc/api/consent-logs.php:588
+#: inc/api/consent-logs.php:559
 msgid "Log not found."
 msgstr "السجل غير موجود."
 
-#: inc/api/consent-logs.php:619
-#: inc/api/consent-logs.php:644
+#: inc/api/consent-logs.php:595
+#: inc/api/consent-logs.php:622
 msgid "Log details retrieved successfully."
 msgstr "تم استرجاع تفاصيل السجل بنجاح."
 
-#: inc/api/consent-logs.php:666
+#: inc/api/consent-logs.php:644
 msgid "Invalid log IDs"
 msgstr "معرفات السجل غير صالحة"
 
-#: inc/api/consent-logs.php:677
-#: inc/api/consent-logs.php:748
+#: inc/api/consent-logs.php:655
+#: inc/api/consent-logs.php:750
 msgid "Failed to delete logs."
 msgstr "فشل في حذف السجلات."
 
 #. translators: %d: number of logs deleted
-#: inc/api/consent-logs.php:687
+#: inc/api/consent-logs.php:665
 #, php-format
 msgid "%d log(s) deleted successfully."
 msgstr "%d سجل(سجلات) تم حذفها بنجاح."
 
-#: inc/api/consent-logs.php:712
+#: inc/api/consent-logs.php:690
 msgid "Log deleted successfully."
 msgstr "تم حذف السجل بنجاح."
 
-#: inc/api/consent-logs.php:721
+#: inc/api/consent-logs.php:699
 msgid "Failed to delete log."
 msgstr "فشل في حذف السجل."
 
-#: inc/api/consent-logs.php:739
+#: inc/api/consent-logs.php:741
 msgid "All logs deleted successfully."
 msgstr "تم حذف جميع السجلات بنجاح."
 
@@ -280,7 +280,7 @@ msgid "Plugin not found."
 msgstr "الإضافة غير موجودة."
 
 #: inc/api/plugin.php:172
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Plugin activated successfully."
 msgstr "تم تفعيل الإضافة بنجاح."
 
@@ -293,7 +293,7 @@ msgid "Plugin is already inactive."
 msgstr "الإضافة غير مفعلة بالفعل."
 
 #: inc/api/plugin.php:206
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Plugin deactivated successfully."
 msgstr "تم تعطيل الإضافة بنجاح."
 
@@ -414,14 +414,14 @@ msgid "No user email found in the decrypted data."
 msgstr "لم يتم العثور على بريد إلكتروني للمستخدم في البيانات المفككة."
 
 #: inc/modules/cookie-policy/api.php:76
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Cookie Policy page already exists."
 msgstr "صفحة سياسة ملفات تعريف الارتباط موجودة بالفعل."
 
 #: inc/modules/cookie-policy/api.php:90
-#: build/admin.js:1
-#: build/admin.js:22
-#: build/admin.js:39
+#: build/admin.js:2
+#: build/admin.js:29
+#: build/admin.js:46
 #: build/public.js:1
 msgid "Cookie Policy"
 msgstr "سياسة ملفات تعريف الارتباط"
@@ -524,39 +524,39 @@ msgstr "إذا كان لديك أي أسئلة أو مخاوف بشأن سياس
 msgid "[Your Company Name], [Your Address], [your-email@example.com]"
 msgstr "[اسم شركتك]، [عنوانك]، [your-email@example.com]"
 
-#: inc/modules/cookie-policy/shortcode.php:128
-#: inc/modules/cookie-policy/shortcode.php:129
+#: inc/modules/cookie-policy/shortcode.php:141
+#: inc/modules/cookie-policy/shortcode.php:142
 msgid "Table of Contents"
 msgstr "جدول المحتويات"
 
-#: inc/modules/cookie-policy/shortcode.php:188
-#: build/admin.js:13
+#: inc/modules/cookie-policy/shortcode.php:201
+#: build/admin.js:20
 msgid "Cookie Name"
 msgstr "اسم ملف تعريف الارتباط"
 
-#: inc/modules/cookie-policy/shortcode.php:189
-#: build/admin.js:13
+#: inc/modules/cookie-policy/shortcode.php:202
+#: build/admin.js:20
 msgid "Purpose"
 msgstr "الغرض"
 
-#: inc/modules/cookie-policy/shortcode.php:190
-#: build/admin.js:25
+#: inc/modules/cookie-policy/shortcode.php:203
+#: build/admin.js:32
 #: build/public.js:4
 msgid "Duration"
 msgstr "المدة"
 
-#: inc/modules/cookie-policy/shortcode.php:191
-#: build/admin.js:13
+#: inc/modules/cookie-policy/shortcode.php:204
+#: build/admin.js:20
 msgid "Domain"
 msgstr "النطاق"
 
 #. translators: %s: formatted date string.
-#: inc/modules/cookie-policy/shortcode.php:248
+#: inc/modules/cookie-policy/shortcode.php:268
 #, php-format
 msgid "Last updated: %s"
 msgstr "آخر تحديث: %s"
 
-#: inc/modules/cookie-policy/shortcode.php:279
+#: inc/modules/cookie-policy/shortcode.php:354
 msgid "This website"
 msgstr "هذا الموقع"
 
@@ -755,23 +755,23 @@ msgstr "فشل المسح على الخادم."
 msgid "Scan is in progress. Checking again…"
 msgstr "المسح جارٍ. جارٍ التحقق مرة أخرى…"
 
-#: inc/modules/site-scanner/saas-client.php:829
+#: inc/modules/site-scanner/saas-client.php:804
 msgid "Quota is not available on localhost or development sites."
 msgstr "الحصة غير متاحة على المواقع المحلية أو مواقع التطوير."
 
-#: inc/modules/site-scanner/saas-client.php:843
+#: inc/modules/site-scanner/saas-client.php:818
 msgid "Scanner credentials are not yet issued. Run your first scan to register."
 msgstr "لم يتم إصدار بيانات اعتماد الماسح بعد. قم بتشغيل المسح الأول للتسجيل."
 
-#: inc/modules/site-scanner/saas-client.php:889
+#: inc/modules/site-scanner/saas-client.php:864
 msgid "Unexpected response from server."
 msgstr "استجابة غير متوقعة من الخادم."
 
-#: inc/modules/site-scanner/saas-client.php:937
+#: inc/modules/site-scanner/saas-client.php:912
 msgid "Authentication required."
 msgstr "المصادقة مطلوبة."
 
-#: inc/modules/site-scanner/saas-client.php:947
+#: inc/modules/site-scanner/saas-client.php:922
 msgid "Failed to fetch quota."
 msgstr "فشل في جلب الحصة."
 
@@ -834,24 +834,24 @@ msgid "Category created successfully."
 msgstr "تم إنشاء الفئة بنجاح."
 
 #: inc/services/cookie-category-service.php:115
-#: inc/services/cookie-category-service.php:181
+#: inc/services/cookie-category-service.php:180
 msgid "Category ID is required."
 msgstr "معرّف الفئة مطلوب."
 
 #: inc/services/cookie-category-service.php:125
-#: inc/services/cookie-category-service.php:200
+#: inc/services/cookie-category-service.php:199
 msgid "Category not found."
 msgstr "الفئة غير موجودة."
 
-#: inc/services/cookie-category-service.php:158
+#: inc/services/cookie-category-service.php:157
 msgid "Category updated successfully."
 msgstr "تم تحديث الفئة بنجاح."
 
-#: inc/services/cookie-category-service.php:190
+#: inc/services/cookie-category-service.php:189
 msgid "Default categories cannot be deleted."
 msgstr "لا يمكن حذف الفئات الافتراضية."
 
-#: inc/services/cookie-category-service.php:239
+#: inc/services/cookie-category-service.php:238
 msgid "Category deleted successfully."
 msgstr "تم حذف الفئة بنجاح."
 
@@ -932,22 +932,22 @@ msgid "We use cookies to improve your experience and understand how you use our 
 msgstr "نستخدم الكوكيز لتحسين تجربتك وفهم كيفية استخدامك لموقعنا. يمكنك مراجعة اختياراتك في أي وقت."
 
 #: inc/utils/options.php:62
-#: build/admin.js:1
-#: build/admin.js:25
+#: build/admin.js:2
+#: build/admin.js:32
 #: build/public.js:4
 msgid "Only Essential"
 msgstr "الأساسية فقط"
 
 #: inc/utils/options.php:71
-#: build/admin.js:1
-#: build/admin.js:25
+#: build/admin.js:2
+#: build/admin.js:32
 #: build/public.js:4
 msgid "Accept All"
 msgstr "قبول الكل"
 
 #: inc/utils/options.php:75
-#: build/admin.js:1
-#: build/admin.js:25
+#: build/admin.js:2
+#: build/admin.js:32
 #: build/public.js:4
 msgid "Decline"
 msgstr "رفض"
@@ -957,8 +957,8 @@ msgid "Cookie Settings"
 msgstr "إعدادات الكوكيز"
 
 #: inc/utils/options.php:136
-#: build/admin.js:1
-#: build/admin.js:25
+#: build/admin.js:2
+#: build/admin.js:32
 #: build/public.js:4
 msgid "Preferences"
 msgstr "التفضيلات"
@@ -972,30 +972,30 @@ msgid "We use cookies and similar technologies to help personalize content, tail
 msgstr "نستخدم الكوكيز والتقنيات المماثلة للمساعدة في تخصيص المحتوى، وتفصيل وقياس الإعلانات، وتوفير تجربة أفضل."
 
 #: inc/utils/options.php:164
-#: build/admin.js:2
 #: build/admin.js:3
-#: build/admin.js:39
+#: build/admin.js:4
+#: build/admin.js:46
 msgid "Cookie Preferences"
 msgstr "تفضيلات الكوكيز"
 
 #: build/admin.js:1
-#: build/admin.js:2
 #: build/admin.js:3
+#: build/admin.js:4
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "Accepted"
 msgstr "تم القبول"
 
 #: build/admin.js:1
-#: build/admin.js:2
+#: build/admin.js:3
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "Partially Accepted"
 msgstr "تم القبول جزئياً"
 
 #: build/admin.js:1
-#: build/admin.js:2
 #: build/admin.js:3
+#: build/admin.js:4
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "Declined"
@@ -1022,9 +1022,11 @@ msgid "Failed to cancel scan."
 msgstr "فشل إلغاء الفحص."
 
 #: build/admin.js:1
-#: build/admin.js:13
-#: build/admin.js:16
-#: build/admin.js:39
+#: build/admin.js:2
+#: build/admin.js:23
+#: build/admin.js:32
+#: build/admin.js:46
+#: build/admin.js:50
 msgid "Failed to load settings"
 msgstr "فشل تحميل الإعدادات"
 
@@ -1057,2347 +1059,2316 @@ msgid "365 days"
 msgstr "365 يومًا"
 
 #: build/admin.js:1
-#: build/admin.js:13
+#: build/admin.js:2
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "Never"
 msgstr "أبدًا"
 
-#: build/admin.js:1
-#: build/admin.js:31
-#: build/admin.js:39
+#: build/admin.js:2
+#: build/admin.js:38
+#: build/admin.js:46
 msgid "Cookie Scanner"
 msgstr "ماسح الكوكيز"
 
-#: build/admin.js:1
-#: build/admin.js:16
+#: build/admin.js:2
+#: build/admin.js:23
 msgid "All Cookies"
 msgstr "جميع الكوكيز"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Banner"
 msgstr "الشريط"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Content"
 msgstr "المحتوى"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Layout"
 msgstr "التخطيط"
 
-#: build/admin.js:1
-#: build/admin.js:39
+#: build/admin.js:2
+#: build/admin.js:46
 msgid "Visibility"
 msgstr "الرؤية"
 
-#: build/admin.js:1
-#: build/admin.js:39
+#: build/admin.js:2
+#: build/admin.js:46
 msgid "Re-Consent"
 msgstr "إعادة الموافقة"
 
-#: build/admin.js:1
-#: build/admin.js:16
+#: build/admin.js:2
+#: build/admin.js:23
 msgid "Custom CSS"
 msgstr "CSS مخصص"
 
-#: build/admin.js:1
-#: build/admin.js:13
-msgid "General Settings"
-msgstr "الإعدادات العامة"
-
-#: build/admin.js:1
-#: build/admin.js:40
+#: build/admin.js:2
+#: build/admin.js:47
 msgid "Geographic Targeting"
 msgstr "الاستهداف الجغرافي"
 
-#: build/admin.js:1
-msgid "Advanced Settings"
-msgstr "الإعدادات المتقدمة"
-
-#: build/admin.js:1
-#: build/admin.js:39
+#: build/admin.js:2
+#: build/admin.js:46
 msgid "Resource Blocking"
 msgstr "حجب الموارد"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Google Consent Mode"
 msgstr "وضع موافقة جوجل"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Additional Consent"
 msgstr "موافقة إضافية"
 
-#: build/admin.js:1
-msgid "IAB-TCF Compliance"
-msgstr "الامتثال لـ IAB-TCF"
-
-#: build/admin.js:1
-#: build/admin.js:13
+#: build/admin.js:2
+#: build/admin.js:20
 msgid "Consent Logs"
 msgstr "سجلات الموافقة"
 
-#: build/admin.js:1
+#: build/admin.js:2
 #: build/onboarding.js:1
 msgid "Authentication timeout. Please try again."
 msgstr "انتهت مهلة المصادقة. يرجى المحاولة مرة أخرى."
 
-#: build/admin.js:1
+#: build/admin.js:2
 #: build/onboarding.js:1
 msgid "Authentication successful!"
 msgstr "تمت المصادقة بنجاح!"
 
-#: build/admin.js:1
+#: build/admin.js:2
 #: build/onboarding.js:1
 msgid "An error occurred during authentication"
 msgstr "حدث خطأ أثناء المصادقة"
 
-#: build/admin.js:1
+#: build/admin.js:2
 #: build/onboarding.js:1
 msgid "Authentication cancelled. Please try again."
 msgstr "تم إلغاء المصادقة. يرجى المحاولة مرة أخرى."
 
-#: build/admin.js:1
-#: build/admin.js:16
+#: build/admin.js:2
+#: build/admin.js:23
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: build/admin.js:1
-#: build/admin.js:3
+#: build/admin.js:2
 #: build/admin.js:4
-#: build/admin.js:13
-#: build/admin.js:16
+#: build/admin.js:5
+#: build/admin.js:20
+#: build/admin.js:23
 msgid "Delete"
 msgstr "حذف"
 
-#: build/admin.js:1
-#: build/admin.js:16
-#: build/admin.js:39
+#: build/admin.js:2
+#: build/admin.js:23
+#: build/admin.js:46
 msgid "Save"
 msgstr "حفظ"
 
-#: build/admin.js:1
+#: build/admin.js:2
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "No options available"
 msgstr "لا توجد خيارات متاحة"
 
-#: build/admin.js:1
+#: build/admin.js:2
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "Authentication successful"
 msgstr "تمت المصادقة بنجاح"
 
-#: build/admin.js:1
+#: build/admin.js:2
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "Authentication completed successfully. Closing tab in 3 seconds…"
 msgstr "اكتملت المصادقة بنجاح. سيتم إغلاق التبويب خلال 3 ثوانٍ…"
 
-#: build/admin.js:1
+#: build/admin.js:2
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "Authentication failed"
 msgstr "فشلت المصادقة"
 
-#: build/admin.js:1
+#: build/admin.js:2
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "Please return to the SureCookie dashboard and try again."
 msgstr "يرجى العودة إلى لوحة تحكم SureCookie والمحاولة مرة أخرى."
 
-#: build/admin.js:1
+#: build/admin.js:2
 #: build/onboarding.js:1
 msgid "Let's Get Started"
 msgstr "لنبدأ"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Automatic Cookie Detection"
 msgstr "الكشف التلقائي عن الكوكيز"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Smart Categorization"
 msgstr "التصنيف الذكي"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Compliance Recommendations"
 msgstr "توصيات الامتثال"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Connect to scan your website"
 msgstr "الاتصال لفحص موقعك الإلكتروني"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Connect your SureCookie account to automatically detect cookies on your website, categorize them, and get compliance recommendations."
 msgstr "قم بربط حساب SureCookie الخاص بك لاكتشاف الكوكيز تلقائيًا على موقعك، وتصنيفها، والحصول على توصيات الامتثال."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Learn more"
 msgstr "تعرف على المزيد"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Free Plan Limit Reached"
 msgstr "تم الوصول إلى حد الخطة المجانية"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "You've used all available AI requests in your Free Plan. Upgrade to SureCookie Pro to keep using AI features."
 msgstr "لقد استخدمت جميع طلبات الذكاء الاصطناعي المتاحة في خطتك المجانية. قم بالترقية إلى SureCookie Pro للاستمرار في استخدام ميزات الذكاء الاصطناعي."
 
-#: build/admin.js:1
-#: build/admin.js:4
-#: build/admin.js:39
+#: build/admin.js:2
+#: build/admin.js:5
+#: build/admin.js:46
 msgid "Upgrade Now"
 msgstr "قم بالترقية الآن"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Unlock this feature"
 msgstr "افتح هذه الميزة"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Upgrade to SureCookie Pro to access this feature."
 msgstr "قم بالترقية إلى SureCookie Pro للوصول إلى هذه الميزة."
 
-#: build/admin.js:1
-#: build/admin.js:13
-#: build/admin.js:38
-#: build/admin.js:39
+#: build/admin.js:2
+#: build/admin.js:32
+#: build/admin.js:45
+#: build/admin.js:46
 #: build/onboarding.js:7
 msgid "Upgrade to Pro"
 msgstr "الترقية إلى Pro"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "WordPress updates API not available."
 msgstr "واجهة برمجة تحديثات ووردبريس غير متوفرة."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Plugin activation failed."
 msgstr "فشل تفعيل الإضافة."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Plugin installation failed."
 msgstr "فشل تثبيت الإضافة."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Plugin installed and activated successfully."
 msgstr "تم تثبيت وتفعيل الإضافة بنجاح."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Failed to install and activate plugin."
 msgstr "فشل تثبيت وتفعيل الإضافة."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Failed to activate plugin."
 msgstr "فشل تفعيل الإضافة."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Install and Activate"
 msgstr "تثبيت وتفعيل"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Activate"
 msgstr "تفعيل"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Activated"
 msgstr "تم التفعيل"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Settings saved!"
 msgstr "تم حفظ الإعدادات!"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Your settings have been successfully saved."
 msgstr "تم حفظ إعداداتك بنجاح."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Save failed!"
 msgstr "فشل الحفظ!"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "There was an error saving your settings. Please try again."
 msgstr "حدث خطأ أثناء حفظ إعداداتك. يرجى المحاولة مرة أخرى."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Saving…"
 msgstr "جارٍ الحفظ…"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Banner Content"
 msgstr "محتوى الشعار"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Configure the text content that appears in your cookie consent banner and preference modal"
 msgstr "قم بتكوين محتوى النص الذي يظهر في لافتة موافقة الكوكيز ونموذج التفضيلات"
 
-#: build/admin.js:1
-#: build/admin.js:13
-#: build/admin.js:16
-#: build/admin.js:39
+#: build/admin.js:2
+#: build/admin.js:23
+#: build/admin.js:32
+#: build/admin.js:46
+#: build/admin.js:50
 msgid "An error occurred while loading settings. Please refresh the page to try again."
 msgstr "حدث خطأ أثناء تحميل الإعدادات. يرجى تحديث الصفحة والمحاولة مرة أخرى."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Enable Cookie Banner Switch"
 msgstr "تفعيل مفتاح لافتة الكوكيز"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Show cookie consent banner to comply with privacy regulations."
 msgstr "عرض لافتة موافقة الكوكيز للامتثال للوائح الخصوصية."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Enable Cookie Banner"
 msgstr "تفعيل لافتة الكوكيز"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Consent Banner"
 msgstr "لافتة الموافقة"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Preference Modal"
 msgstr "نموذج التفضيلات"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Banner Heading"
 msgstr "عنوان اللافتة"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Cookie Notice (optional)"
 msgstr "إشعار الكوكيز (اختياري)"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Banner Message"
 msgstr "رسالة اللافتة"
 
-#: build/admin.js:1
-msgid "A default message is provided. You can customize it as needed."
-msgstr "تم توفير رسالة افتراضية. يمكنك تخصيصها حسب الحاجة."
-
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Enable Accept All Button"
 msgstr "تفعيل زر قبول الكل"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Show the \"Accept All\" button on the consent banner. When off, the button is removed from the banner and from the Button Order list."
 msgstr "عرض زر \"قبول الكل\" على لافتة الموافقة. عند إيقافه، يتم إزالة الزر من اللافتة ومن قائمة ترتيب الأزرار."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Preference Modal Title"
 msgstr "عنوان نموذج التفضيلات"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Preference Modal Description"
 msgstr "وصف نموذج التفضيلات"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Shown at the top of the preference modal. Use {cookie_policy_link} anywhere in the text to position the Cookie Policy link inline."
 msgstr "يُعرض في أعلى نموذج التفضيلات. استخدم {cookie_policy_link} في أي مكان في النص لوضع رابط سياسة الكوكيز ضمن النص."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Preference modal description cannot be empty."
 msgstr "لا يمكن أن يكون وصف نموذج التفضيلات فارغًا."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Banner message cannot be empty."
 msgstr "لا يمكن أن تكون رسالة اللافتة فارغة."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Button Order"
 msgstr "ترتيب الأزرار"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Drag and drop to reorder buttons. This order can be overridden per Geographic Targeting Rule."
 msgstr "اسحب وأفلت لإعادة ترتيب الأزرار. يمكن تجاوز هذا الترتيب حسب قاعدة الاستهداف الجغرافي."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Drag and drop to reorder buttons."
 msgstr "اسحب وأفلت لإعادة ترتيب الأزرار."
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Banner Layout"
 msgstr "تخطيط اللافتة"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Configure how and where your cookie banner appears on your website"
 msgstr "قم بتكوين كيفية ومكان ظهور لافتة الكوكيز على موقعك"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Upload Logo"
 msgstr "تحميل الشعار"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Logo"
 msgstr "الشعار"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Select Logo"
 msgstr "اختر الشعار"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Use this logo"
 msgstr "استخدم هذا الشعار"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Banner Type"
 msgstr "نوع اللافتة"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Floating Banner"
 msgstr "لافتة عائمة"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Full-width Banner"
 msgstr "لافتة بعرض كامل"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Banner Width"
 msgstr "عرض اللافتة"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "px"
 msgstr "بكسل"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Position"
 msgstr "الموضع"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Bottom Left"
 msgstr "أسفل اليسار"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Bottom Center"
 msgstr "أسفل الوسط"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Bottom Right"
 msgstr "أسفل اليمين"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Middle"
 msgstr "الوسط"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Top"
 msgstr "أعلى"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Bottom"
 msgstr "أسفل"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Banner Animation"
 msgstr "تحريك اللافتة"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Fade"
 msgstr "تلاشي"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Slide"
 msgstr "انزلاق"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Color Palette: <span></span>"
 msgstr "لوحة الألوان: <span></span>"
 
-#: build/admin.js:1
 #: build/admin.js:2
 #: build/admin.js:3
+#: build/admin.js:4
 msgid "Default"
 msgstr "افتراضي"
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "Consent Details"
 msgstr "تفاصيل الموافقة"
 
-#: build/admin.js:2
-#: build/admin.js:13
-#: build/admin.js:39
+#: build/admin.js:3
+#: build/admin.js:20
+#: build/admin.js:46
 msgid "Unknown"
 msgstr "غير معروف"
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "No data available."
 msgstr "لا توجد بيانات متاحة."
 
-#: build/admin.js:2
-#: build/admin.js:13
+#: build/admin.js:3
+#: build/admin.js:20
 msgid "Actions"
 msgstr "الإجراءات"
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "Consent logs"
 msgstr "سجلات الموافقة"
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "Date & Time"
 msgstr "التاريخ والوقت"
 
-#: build/admin.js:2
 #: build/admin.js:3
+#: build/admin.js:4
 msgid "IP Address"
 msgstr "عنوان IP"
 
-#: build/admin.js:2
 #: build/admin.js:3
+#: build/admin.js:4
 msgid "Country"
 msgstr "البلد"
 
-#: build/admin.js:2
 #: build/admin.js:3
+#: build/admin.js:4
 msgid "Status"
 msgstr "الحالة"
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "Download PDF"
 msgstr "تحميل PDF"
 
 #. translators: %s: consent log timestamp
-#: build/admin.js:3
+#: build/admin.js:4
 #, js-format
 msgid "Download PDF for consent log from %s"
 msgstr "تحميل PDF لسجل الموافقة من %s"
 
-#: build/admin.js:2
 #: build/admin.js:3
+#: build/admin.js:4
 msgid "PROOF OF CONSENT"
 msgstr "دليل الموافقة"
 
-#: build/admin.js:2
 #: build/admin.js:3
+#: build/admin.js:4
 msgid "This document serves as legal proof of consent given by the user in accordance with GDPR and other applicable privacy regulations."
 msgstr "يعمل هذا المستند كدليل قانوني على الموافقة التي قدمها المستخدم وفقًا للائحة GDPR وغيرها من لوائح الخصوصية المعمول بها."
 
-#: build/admin.js:3
+#: build/admin.js:4
 msgid "Session Summary"
 msgstr "ملخص الجلسة"
 
-#: build/admin.js:2
 #: build/admin.js:3
+#: build/admin.js:4
 msgid "Field"
 msgstr "الحقل"
 
-#: build/admin.js:2
 #: build/admin.js:3
+#: build/admin.js:4
 msgid "Value"
 msgstr "القيمة"
 
-#: build/admin.js:3
+#: build/admin.js:4
 msgid "Session ID"
 msgstr "معرّف الجلسة"
 
-#: build/admin.js:3
+#: build/admin.js:4
 msgid "Total Records"
 msgstr "إجمالي السجلات"
 
-#: build/admin.js:3
+#: build/admin.js:4
 msgid "Date Range"
 msgstr "نطاق التاريخ"
 
-#: build/admin.js:3
+#: build/admin.js:4
 msgid "Consent Record"
 msgstr "سجل الموافقة"
 
-#: build/admin.js:2
 #: build/admin.js:3
+#: build/admin.js:4
 msgid "Log ID"
 msgstr "معرّف السجل"
 
-#: build/admin.js:2
 #: build/admin.js:3
+#: build/admin.js:4
 msgid "Timestamp"
 msgstr "الطابع الزمني"
 
-#: build/admin.js:2
 #: build/admin.js:3
+#: build/admin.js:4
 msgid "Consent Status"
 msgstr "حالة الموافقة"
 
-#: build/admin.js:2
 #: build/admin.js:3
+#: build/admin.js:4
 msgid "Consent Preset"
 msgstr "إعداد الموافقة المسبق"
 
-#: build/admin.js:2
 #: build/admin.js:3
-#: build/admin.js:13
-#: build/admin.js:39
+#: build/admin.js:4
+#: build/admin.js:20
+#: build/admin.js:46
 msgid "Category"
 msgstr "الفئة"
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "Legal Information"
 msgstr "المعلومات القانونية"
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "Date of Generation"
 msgstr "تاريخ الإنشاء"
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "Website"
 msgstr "الموقع الإلكتروني"
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "This document is automatically generated by the SureCookie plugin and serves as proof of user consent for cookie usage and data processing in accordance with GDPR and other applicable privacy regulations. The information contained in this document is accurate and complete to the best of our knowledge at the time of generation."
 msgstr "يتم إنشاء هذا المستند تلقائيًا بواسطة إضافة SureCookie ويعمل كدليل على موافقة المستخدم على استخدام ملفات تعريف الارتباط ومعالجة البيانات وفقًا للائحة حماية البيانات العامة (GDPR) واللوائح الأخرى المعمول بها لحماية الخصوصية. المعلومات الواردة في هذا المستند دقيقة وكاملة حسب أفضل معرفتنا في وقت الإنشاء."
 
 #. translators: %s: consent log timestamp
-#: build/admin.js:4
+#: build/admin.js:5
 #, js-format
 msgid "Delete consent log from %s"
 msgstr "حذف سجل الموافقة من %s"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "Consent log is empty"
 msgstr "سجل الموافقة فارغ"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "Your consent logs will be displayed here once users interact with the banner"
 msgstr "سيتم عرض سجلات موافقتك هنا بمجرد تفاعل المستخدمين مع الشريط"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "Consent Logging Disabled"
 msgstr "تسجيل الموافقة معطل"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "Enable consent logging to view analytics data and recent consent logs."
 msgstr "قم بتمكين تسجيل الموافقة لعرض بيانات التحليلات وسجلات الموافقة الأخيرة."
 
-#: build/admin.js:4
-#: build/admin.js:13
+#: build/admin.js:2
+#: build/admin.js:5
 msgid "Enable Consent Logging"
 msgstr "تمكين تسجيل الموافقة"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "<span></span> Selected"
 msgstr "<span></span> تم الاختيار"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "Deleting…"
 msgstr "جارٍ الحذف…"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "All Actions"
 msgstr "كل الإجراءات"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "All Countries"
 msgstr "كل البلدان"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "IP address or Session ID…"
 msgstr "عنوان IP أو معرّف الجلسة…"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "Clear Filters"
 msgstr "مسح الفلاتر"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "View All Logs"
 msgstr "عرض كل السجلات"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "Consents"
 msgstr "الموافقات"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "No Consents Yet"
 msgstr "لا توجد موافقات حتى الآن"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "Data will appear here once visitors interact with the cookie banner."
 msgstr "ستظهر البيانات هنا بمجرد تفاعل الزوار مع شريط ملفات تعريف الارتباط."
 
 #. translators: %s: log/logs
-#: build/admin.js:7
+#: build/admin.js:8
 #, js-format
 msgid "Failed to delete consent %s"
 msgstr "فشل في حذف الموافقة %s"
 
-#: build/admin.js:7
-#: build/admin.js:10
-#: build/admin.js:13
+#: build/admin.js:8
+#: build/admin.js:11
+#: build/admin.js:17
 msgid "log"
 msgid_plural "logs"
 msgstr[0] "سجل"
 msgstr[1] ""
 
 #. translators: %s: log/logs
-#: build/admin.js:10
+#: build/admin.js:11
 #, js-format
 msgid "Successfully deleted consent %s"
 msgstr "تم حذف الموافقة %s بنجاح"
 
-#: build/admin.js:10
+#: build/admin.js:11
 msgid "Failed to delete consent log"
 msgstr "فشل في حذف سجل الموافقة"
 
-#: build/admin.js:10
-#: build/admin.js:13
+#: build/admin.js:11
+#: build/admin.js:20
 msgid "Delete Consent Log"
 msgstr "حذف سجل الموافقة"
 
-#: build/admin.js:10
-#: build/admin.js:13
+#: build/admin.js:11
+#: build/admin.js:20
 msgid "Are you sure you want to delete this consent log? This action cannot be undone."
 msgstr "هل أنت متأكد من رغبتك في حذف سجل الموافقة هذا؟ لا يمكن التراجع عن هذا الإجراء."
 
-#: build/admin.js:10
+#: build/admin.js:14
 msgid "Delete Selected Consent Logs"
 msgstr "حذف سجلات الموافقة المحددة"
 
 #. translators: %s: the log string pluralized.
-#: build/admin.js:13
+#: build/admin.js:17
 #, js-format
 msgid "Are you sure you want to delete the selected consent %s? This action cannot be undone."
 msgstr "هل أنت متأكد من رغبتك في حذف الموافقة %s المحددة؟ لا يمكن التراجع عن هذا الإجراء."
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Failed to load countries"
 msgstr "فشل في تحميل البلدان"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Page"
 msgstr "الصفحة"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "of"
 msgstr "من"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Consent Logs Pagination"
 msgstr "ترقيم صفحات سجلات الموافقة"
 
-#: build/admin.js:13
-msgid "Manage cookie and consent preferences for your website"
-msgstr "إدارة تفضيلات ملفات تعريف الارتباط والموافقة لموقعك الإلكتروني"
-
-#: build/admin.js:13
+#: build/admin.js:2
 msgid "Consent Duration (in days)"
 msgstr "مدة الموافقة (بالأيام)"
 
-#: build/admin.js:13
+#: build/admin.js:2
 msgid "Please enter a value between 1 and 365 days."
 msgstr "يرجى إدخال قيمة بين 1 و 365 يومًا."
 
-#: build/admin.js:13
+#: build/admin.js:2
 msgid "How long user consent remains valid before requiring renewal (1–365 days)."
 msgstr "مدة صلاحية موافقة المستخدم قبل الحاجة إلى تجديدها (1–365 يومًا)."
 
-#: build/admin.js:13
+#: build/admin.js:2
 msgid "Enable Consent Logging Switch"
 msgstr "مفتاح تمكين تسجيل الموافقة"
 
-#: build/admin.js:13
+#: build/admin.js:2
 msgid "Store consent records in database for compliance reporting and analytics."
 msgstr "تخزين سجلات الموافقة في قاعدة البيانات لتقارير الامتثال والتحليلات."
 
-#: build/admin.js:13
+#: build/admin.js:2
 msgid "Clear Logs After"
 msgstr "مسح السجلات بعد"
 
-#: build/admin.js:13
+#: build/admin.js:2
 msgid "Select retention period"
 msgstr "اختر فترة الاحتفاظ"
 
-#: build/admin.js:13
+#: build/admin.js:2
 msgid "Automatically delete consent logs older than the selected period."
 msgstr "حذف سجلات الموافقة تلقائيًا التي تزيد عن الفترة المحددة."
 
-#: build/admin.js:13
+#: build/admin.js:32
 msgid "SureCookie admin menu location toggle"
 msgstr "مفتاح موقع قائمة إدارة SureCookie"
 
-#: build/admin.js:13
-msgid "Admin Menu"
-msgstr "قائمة الإدارة"
-
-#: build/admin.js:13
-msgid "Toggle to show"
-msgstr "تبديل للعرض"
-
-#: build/admin.js:13
-msgid "in the main menu or under Settings →"
-msgstr "في القائمة الرئيسية أو تحت الإعدادات →"
-
-#: build/admin.js:13
+#: build/admin.js:32
 msgid "Hide SureCookie branding toggle"
 msgstr "مفتاح إخفاء شعار SureCookie"
 
-#: build/admin.js:13
+#: build/admin.js:32
 msgid "Hide SureCookie Branding"
 msgstr "إخفاء شعار SureCookie"
 
-#: build/admin.js:13
+#: build/admin.js:32
 msgid "Remove the \"Powered by SureCookie\" text from the consent banner and preferences modal."
 msgstr "إزالة نص \"مدعوم من SureCookie\" من لافتة الموافقة ونموذج التفضيلات."
 
-#: build/admin.js:13
+#: build/admin.js:32
 msgid "to remove the \"Powered by SureCookie\" text from the consent banner and preferences modal."
 msgstr "لإزالة نص \"مدعوم من SureCookie\" من لافتة الموافقة ونموذج التفضيلات."
 
-#: build/admin.js:13
+#: build/admin.js:2
 msgid "Delete data on uninstall toggle"
 msgstr "حذف البيانات عند تبديل إلغاء التثبيت"
 
-#: build/admin.js:13
+#: build/admin.js:2
 msgid "Delete Data on Uninstall"
 msgstr "حذف البيانات عند إلغاء التثبيت"
 
-#: build/admin.js:13
+#: build/admin.js:2
 msgid "When enabled, all plugin data including consent logs, settings, and scan results will be permanently deleted when you uninstall SureCookie. Leave disabled to preserve data for compliance records or future reinstallation."
 msgstr "عند التمكين، سيتم حذف جميع بيانات الإضافة بما في ذلك سجلات الموافقة والإعدادات ونتائج الفحص بشكل دائم عند إلغاء تثبيت SureCookie. اتركه معطلاً للحفاظ على البيانات لسجلات الامتثال أو لإعادة التثبيت في المستقبل."
 
-#: build/admin.js:13
+#: build/admin.js:32
 msgid "Contribute to SureCookie toggle"
 msgstr "المساهمة في تبديل SureCookie"
 
-#: build/admin.js:13
+#: build/admin.js:32
 msgid "Contribute to SureCookie"
 msgstr "المساهمة في SureCookie"
 
-#: build/admin.js:13
+#: build/admin.js:32
 msgid "Help shape the future of SureCookie. Share how you use the plugin so we can build features that matter, fix issues faster, and make smarter decisions."
 msgstr "ساعد في تشكيل مستقبل SureCookie. شارك كيف تستخدم الإضافة حتى نتمكن من بناء ميزات مهمة، وإصلاح المشكلات بشكل أسرع، واتخاذ قرارات أذكى."
 
-#: build/admin.js:13
+#: build/admin.js:32
+#: build/admin.js:47
 msgid "Learn More"
 msgstr "تعرف على المزيد"
 
-#: build/admin.js:13
+#: build/admin.js:2
 msgid "Compliance Notice"
 msgstr "إشعار الامتثال"
 
-#: build/admin.js:13
+#: build/admin.js:2
 msgid "Consent logs may be required to demonstrate proof of consent under GDPR Article 7(1). Consider exporting consent records before uninstalling."
 msgstr "قد تكون سجلات الموافقة مطلوبة لإثبات الموافقة بموجب المادة 7(1) من اللائحة العامة لحماية البيانات GDPR. يُرجى التفكير في تصدير سجلات الموافقة قبل إلغاء التثبيت."
 
-#: build/admin.js:13
-#: build/admin.js:25
+#: build/admin.js:20
+#: build/admin.js:32
 #: build/public.js:4
 msgid "Name"
 msgstr "الاسم"
 
-#: build/admin.js:13
-#: build/admin.js:25
+#: build/admin.js:20
+#: build/admin.js:32
 #: build/public.js:4
 msgid "Provider"
 msgstr "المزود"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Duration (Days)"
 msgstr "المدة (أيام)"
 
-#: build/admin.js:13
-#: build/admin.js:39
+#: build/admin.js:20
+#: build/admin.js:46
 msgid "Type"
 msgstr "النوع"
 
-#: build/admin.js:13
-#: build/admin.js:39
+#: build/admin.js:20
+#: build/admin.js:46
 msgid "Uncategorized"
 msgstr "غير مصنف"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Change Category"
 msgstr "تغيير الفئة"
 
-#: build/admin.js:13
-#: build/admin.js:16
+#: build/admin.js:20
+#: build/admin.js:23
 msgid "Edit"
 msgstr "تعديل"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Scanned"
 msgstr "تم الفحص"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Custom"
 msgstr "مخصص"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Are you sure you want to delete the cookie \"<strong></strong>\"? This action cannot be undone."
 msgstr "هل أنت متأكد أنك تريد حذف ملف تعريف الارتباط \"<strong></strong>\"؟ لا يمكن التراجع عن هذا الإجراء."
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Are you sure you want to delete this cookie? This action cannot be undone."
 msgstr "هل أنت متأكد أنك تريد حذف هذا ملف تعريف الارتباط؟ لا يمكن التراجع عن هذا الإجراء."
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Delete Custom Cookie"
 msgstr "حذف ملف تعريف الارتباط المخصص"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Change Cookie Category"
 msgstr "تغيير فئة ملف تعريف الارتباط"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Update Category"
 msgstr "تحديث الفئة"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Edit Cookie"
 msgstr "تعديل ملف تعريف الارتباط"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Update Cookie"
 msgstr "تحديث ملف تعريف الارتباط"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Add New Cookie"
 msgstr "إضافة ملف تعريف ارتباط جديد"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Save Cookie"
 msgstr "حفظ ملف تعريف الارتباط"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "e.g., my_custom_cookie"
 msgstr "مثال: my_custom_cookie"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Select a category"
 msgstr "اختر فئة"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "No categories available. Please create a category first."
 msgstr "لا توجد فئات متاحة. يرجى إنشاء فئة أولاً."
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "e.g., 30"
 msgstr "مثال: 30"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "e.g., Your Company Name"
 msgstr "مثال: اسم شركتك"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "e.g., .example.com"
 msgstr "مثال: .example.com"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Description"
 msgstr "الوصف"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Enter a description for this cookie…"
 msgstr "أدخل وصفًا لهذا ملف تعريف الارتباط…"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Describe the purpose of this cookie…"
 msgstr "وصف الغرض من هذا ملف تعريف الارتباط…"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Category Name"
 msgstr "اسم الفئة"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "e.g., Performance Cookies"
 msgstr "مثال: ملفات تعريف الارتباط الخاصة بالأداء"
 
-#: build/admin.js:13
+#: build/admin.js:20
 msgid "Enter a description for this cookie category…"
 msgstr "أدخل وصفًا لفئة ملفات تعريف الارتباط هذه…"
 
 #. translators: %1$s is the category name, %2$s is the number of cookies
-#: build/admin.js:16
+#: build/admin.js:23
 #, js-format
 msgid "Are you sure you want to delete this cookie category? <br/> The category \"%1$s\" has %2$s assigned to it:"
 msgstr "هل أنت متأكد أنك تريد حذف فئة ملفات تعريف الارتباط هذه؟ <br/> الفئة \"%1$s\" تحتوي على %2$s ملفات تعريف ارتباط مخصصة لها:"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "cookie"
 msgid_plural "cookies"
 msgstr[0] "ملف تعريف ارتباط"
 msgstr[1] ""
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Are you sure you want to delete this cookie category? This action cannot be undone."
 msgstr "هل أنت متأكد أنك تريد حذف فئة ملفات تعريف الارتباط هذه؟ لا يمكن التراجع عن هذا الإجراء."
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Delete Cookie Category"
 msgstr "حذف فئة ملفات تعريف الارتباط"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Keep cookies when deleting category"
 msgstr "الاحتفاظ بملفات تعريف الارتباط عند حذف الفئة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Keep cookies"
 msgstr "الاحتفاظ بملفات تعريف الارتباط"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Assigned cookies will be moved to \"Uncategorized\"."
 msgstr "سيتم نقل ملفات تعريف الارتباط المعينة إلى \"غير مصنف\"."
 
-#: build/admin.js:16
+#: build/admin.js:23
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "Please enter a category name"
 msgstr "يرجى إدخال اسم الفئة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "No cookie categories found. Click \"Add New Category\" to create one."
 msgstr "لم يتم العثور على فئات ملفات تعريف الارتباط. انقر على \"إضافة فئة جديدة\" لإنشاء واحدة."
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Edit Category"
 msgstr "تعديل الفئة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Add New Category"
 msgstr "إضافة فئة جديدة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Manage Categories"
 msgstr "إدارة الفئات"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Manage cookie categories that appear in the privacy preferences modal"
 msgstr "إدارة فئات ملفات تعريف الارتباط التي تظهر في نافذة تفضيلات الخصوصية"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Add Category"
 msgstr "إضافة فئة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "Please enter a cookie name"
 msgstr "يرجى إدخال اسم ملف تعريف الارتباط"
 
-#: build/admin.js:16
+#: build/admin.js:23
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "Please select a category"
 msgstr "يرجى اختيار فئة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Failed to load custom cookies"
 msgstr "فشل في تحميل ملفات تعريف الارتباط المخصصة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Failed to create custom cookie"
 msgstr "فشل في إنشاء ملف تعريف ارتباط مخصص"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Custom cookie created successfully"
 msgstr "تم إنشاء ملف تعريف الارتباط المخصص بنجاح"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Failed to update custom cookie"
 msgstr "فشل في تحديث ملف تعريف الارتباط المخصص"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Custom cookie updated successfully"
 msgstr "تم تحديث ملف تعريف الارتباط المخصص بنجاح"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Failed to delete custom cookie"
 msgstr "فشل في حذف ملف تعريف الارتباط المخصص"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Custom cookie deleted successfully"
 msgstr "تم حذف ملف تعريف الارتباط المخصص بنجاح"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Failed to update cookie category"
 msgstr "فشل في تحديث فئة ملف تعريف الارتباط"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Cookie category updated successfully"
 msgstr "تم تحديث فئة ملف تعريف الارتباط بنجاح"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Failed to create category"
 msgstr "فشل في إنشاء الفئة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Category created successfully"
 msgstr "تم إنشاء الفئة بنجاح"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Failed to update category"
 msgstr "فشل في تحديث الفئة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Category updated successfully"
 msgstr "تم تحديث الفئة بنجاح"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Failed to delete category"
 msgstr "فشل في حذف الفئة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Category deleted successfully"
 msgstr "تم حذف الفئة بنجاح"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Manage All Cookies"
 msgstr "إدارة جميع ملفات تعريف الارتباط"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Create and manage all cookies for your website. These cookies will appear in the selected privacy preference categories."
 msgstr "قم بإنشاء وإدارة جميع ملفات تعريف الارتباط لموقعك الإلكتروني. ستظهر هذه الملفات في فئات تفضيلات الخصوصية المحددة."
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Manage Cookies"
 msgstr "إدارة ملفات تعريف الارتباط"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "New Cookie"
 msgstr "ملف تعريف ارتباط جديد"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "All your cookies will be displayed here"
 msgstr "سيتم عرض جميع ملفات تعريف الارتباط الخاصة بك هنا"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Click the button below to create your first custom cookie"
 msgstr "انقر على الزر أدناه لإنشاء أول ملف تعريف ارتباط مخصص لك"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Add custom CSS to style your cookie banner. Changes will be reflected in both preview and frontend after saving."
 msgstr "أضف CSS مخصص لتنسيق لافتة ملفات تعريف الارتباط الخاصة بك. ستنعكس التغييرات في كل من المعاينة والواجهة الأمامية بعد الحفظ."
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "CSS Code Editor"
 msgstr "محرر كود CSS"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Reset Custom CSS"
 msgstr "إعادة تعيين CSS المخصص"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Are you sure you want to reset custom CSS? This will remove all your custom styles."
 msgstr "هل أنت متأكد من رغبتك في إعادة تعيين CSS المخصص؟ سيؤدي هذا إلى إزالة جميع التنسيقات المخصصة الخاصة بك."
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Custom CSS has been reset. The banner will now use default styles."
 msgstr "تم إعادة تعيين CSS المخصص. ستستخدم اللافتة الآن التنسيقات الافتراضية."
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Write your custom CSS below. Use <strong>!important</strong> to override inline styles.<br />You can target banner elements using classes like <strong>.surecookie-banner</strong>, <strong>.surecookie-accept-btn</strong>, etc."
 msgstr "اكتب CSS المخصص أدناه. استخدم <strong>!important</strong> لتجاوز التنسيقات المضمنة.<br />يمكنك استهداف عناصر اللافتة باستخدام الفئات مثل <strong>.surecookie-banner</strong>، <strong>.surecookie-accept-btn</strong>، إلخ."
 
-#: build/admin.js:16
-#: build/admin.js:31
+#: build/admin.js:23
+#: build/admin.js:38
 msgid "<span></span> Quick Tips:"
 msgstr "<span></span> نصائح سريعة:"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Use <b>.surecookie-banner</b> to target the cookie banner (works in both preview and frontend)"
 msgstr "استخدم <b>.surecookie-banner</b> لاستهداف لافتة ملفات تعريف الارتباط (تعمل في كل من المعاينة والواجهة الأمامية)"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Use <b>.surecookie-accept-btn</b>, <b>.surecookie-decline-btn</b> for buttons"
 msgstr "استخدم <b>.surecookie-accept-btn</b>، <b>.surecookie-decline-btn</b> للأزرار"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Important: Use <b>!important</b> to override inline styles"
 msgstr "مهم: استخدم <b>!important</b> لتجاوز التنسيقات المضمنة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Changes take effect after clicking \"Save Changes\" below"
 msgstr "تسري التغييرات بعد النقر على \"حفظ التغييرات\" أدناه"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Your CSS is saved and will persist after page refresh"
 msgstr "تم حفظ CSS الخاص بك وسيستمر بعد تحديث الصفحة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Disabled"
 msgstr "معطل"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Consent Logging"
 msgstr "تسجيل الموافقة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Enable consent logging to view consent analytics"
 msgstr "قم بتمكين تسجيل الموافقة لعرض تحليلات الموافقة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Enable"
 msgstr "تمكين"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Overview"
 msgstr "نظرة عامة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Active"
 msgstr "نشط"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Inactive"
 msgstr "غير نشط"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Cookie Banner"
 msgstr "لافتة ملفات تعريف الارتباط"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Your website is compliant with cookie consent regulations"
 msgstr "موقعك الإلكتروني متوافق مع لوائح موافقة ملفات تعريف الارتباط"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Your website is not compliant with cookie consent regulations"
 msgstr "موقعك الإلكتروني غير متوافق مع لوائح موافقة ملفات تعريف الارتباط"
 
-#: build/admin.js:16
-#: build/admin.js:19
+#: build/admin.js:23
+#: build/admin.js:26
 msgid "Configure"
 msgstr "تكوين"
 
-#: build/admin.js:16
+#: build/admin.js:23
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "Launch Setup Wizard"
 msgstr "تشغيل معالج الإعداد"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Open Support Ticket"
 msgstr "فتح تذكرة دعم"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Help Center"
 msgstr "مركز المساعدة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Join our Community"
 msgstr "انضم إلى مجتمعنا"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Leave Us a Review"
 msgstr "اترك لنا مراجعة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Quick Access"
 msgstr "وصول سريع"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Recent Consent Logs"
 msgstr "سجلات الموافقة الأخيرة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Toggle Preview"
 msgstr "تبديل المعاينة"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Click this button to show or hide the cookie consent banner preview."
 msgstr "انقر على هذا الزر لإظهار أو إخفاء معاينة لافتة موافقة ملفات تعريف الارتباط."
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Click here to start"
 msgstr "انقر هنا للبدء"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "design your banner"
 msgstr "صمم لافتتك"
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "Here's a preview of the cookie consent banner."
 msgstr "إليك معاينة للافتة موافقة ملفات تعريف الارتباط."
 
-#: build/admin.js:16
+#: build/admin.js:23
 msgid "You can adjust the content and design settings."
 msgstr "يمكنك تعديل المحتوى وإعدادات التصميم."
 
 #. translators: 1: number of completed steps, 2: total number of steps
-#: build/admin.js:19
+#: build/admin.js:26
 #, js-format
 msgid "%1$d of %2$d steps complete"
 msgstr "%1$d من %2$d خطوات مكتملة"
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "You're all set! SureCookie is ready to protect your site."
 msgstr "أنت جاهز! SureCookie مستعد لحماية موقعك."
 
-#: build/admin.js:19
+#: build/admin.js:26
 #: build/onboarding.js:7
 msgid "Go to Dashboard"
 msgstr "اذهب إلى لوحة التحكم"
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "Scan Your Site for Cookies"
 msgstr "افحص موقعك بحثًا عن الكوكيز"
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "Run the cookie scanner to discover and categorize cookies your site uses."
 msgstr "شغّل ماسح الكوكيز لاكتشاف وتصنيف الكوكيز التي يستخدمها موقعك."
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "Scan Now"
 msgstr "افحص الآن"
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "Set up the Consent Banner"
 msgstr "قم بإعداد لافتة الموافقة"
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "Customize your cookie consent banner - content, layout, and visibility."
 msgstr "خصص لافتة موافقة الكوكيز - المحتوى، التخطيط، والرؤية."
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "Review Consent Logs"
 msgstr "راجع سجلات الموافقة"
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "See who has consented and when - useful for compliance audits."
 msgstr "شاهد من وافق ومتى - مفيد لتدقيقات الامتثال."
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "View Logs"
 msgstr "عرض السجلات"
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "Publish Your Cookie Policy"
 msgstr "انشر سياسة الكوكيز الخاصة بك"
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "Review and publish the cookie policy page on your site."
 msgstr "راجع وانشر صفحة سياسة الكوكيز على موقعك."
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "Review Page"
 msgstr "مراجعة الصفحة"
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "Generate a cookie policy page so visitors know how you handle their data."
 msgstr "أنشئ صفحة سياسة الكوكيز ليعرف الزوار كيف تتعامل مع بياناتهم."
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "Create Page"
 msgstr "إنشاء الصفحة"
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "Get Started with SureCookie"
 msgstr "ابدأ مع SureCookie"
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "Follow these steps to set up cookie consent on your site in minutes."
 msgstr "اتبع هذه الخطوات لإعداد موافقة الكوكيز على موقعك في دقائق."
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "See full documentation →"
 msgstr "شاهد الوثائق الكاملة →"
 
-#: build/admin.js:19
+#: build/admin.js:26
 msgid "Continue Learning"
 msgstr "تابع التعلم"
 
 #. translators: 1: number of completed steps, 2: total number of steps
-#: build/admin.js:22
+#: build/admin.js:29
 #, js-format
 msgid "%1$d of %2$d setup steps complete."
 msgstr "%1$d من %2$d خطوات الإعداد مكتملة."
 
-#: build/admin.js:22
+#: build/admin.js:29
 msgid "Open Learn"
 msgstr "افتح التعلم"
 
-#: build/admin.js:22
+#: build/admin.js:29
 #: build/public.js:1
 msgid "All cookies accepted."
 msgstr "تم قبول جميع الكوكيز."
 
-#: build/admin.js:22
+#: build/admin.js:29
 #: build/public.js:1
 msgid "Non-essential cookies rejected."
 msgstr "تم رفض الكوكيز غير الأساسية."
 
-#: build/admin.js:22
+#: build/admin.js:29
 #: build/public.js:1
 msgid "Preferences saved successfully."
 msgstr "تم حفظ التفضيلات بنجاح."
 
-#: build/admin.js:22
+#: build/admin.js:29
 #: build/public.js:1
 msgid "Close privacy preferences dialog"
 msgstr "أغلق مربع حوار تفضيلات الخصوصية"
 
-#: build/admin.js:23
+#: build/admin.js:30
 #: build/public.js:2
 msgid "Always Active"
 msgstr "نشط دائمًا"
 
 #. translators: %s: cookie category name
-#: build/admin.js:24
+#: build/admin.js:31
 #: build/public.js:3
 #, js-format
 msgid "%s: always active, cannot be disabled"
 msgstr "%s: نشط دائمًا، لا يمكن تعطيله"
 
-#: build/admin.js:24
+#: build/admin.js:31
 #: build/public.js:3
 msgid "View Cookies"
 msgstr "عرض الكوكيز"
 
 #. translators: %s: cookie category name
-#: build/admin.js:25
+#: build/admin.js:32
 #: build/public.js:4
 #, js-format
 msgid "%s cookies details"
 msgstr "%s تفاصيل الكوكيز"
 
-#: build/admin.js:25
+#: build/admin.js:32
 #: build/public.js:4
 msgid "Expiry"
 msgstr "انتهاء الصلاحية"
 
-#: build/admin.js:25
+#: build/admin.js:32
 #: build/public.js:4
 msgid "Reject All"
 msgstr "رفض الكل"
 
-#: build/admin.js:25
+#: build/admin.js:32
 #: build/public.js:4
 msgid "Confirm My Choices"
 msgstr "تأكيد اختياراتي"
 
-#: build/admin.js:25
+#: build/admin.js:32
 #: build/public.js:4
 msgid "Powered by SureCookie (opens in new tab)"
 msgstr "مدعوم من SureCookie (يفتح في تبويب جديد)"
 
-#: build/admin.js:25
+#: build/admin.js:32
 #: build/public.js:4
 msgid "Powered by"
 msgstr "مدعوم من"
 
-#: build/admin.js:25
+#: build/admin.js:32
 msgid "Buttons are for reference only in preview."
 msgstr "الأزرار للمرجعية فقط في المعاينة."
 
-#: build/admin.js:25
+#: build/admin.js:32
 msgid "This is a preview"
 msgstr "هذه معاينة"
 
-#: build/admin.js:25
+#: build/admin.js:32
 msgid "Close preview"
 msgstr "أغلق المعاينة"
 
-#: build/admin.js:25
-#: build/admin.js:26
+#: build/admin.js:32
+#: build/admin.js:33
 msgid "Complete"
 msgstr "مكتمل"
 
-#: build/admin.js:25
-#: build/admin.js:26
+#: build/admin.js:32
+#: build/admin.js:33
 msgid "Queued…"
 msgstr "قيد الانتظار…"
 
-#: build/admin.js:25
-#: build/admin.js:26
+#: build/admin.js:32
+#: build/admin.js:33
 msgid "Starting scan…"
 msgstr "بدء الفحص…"
 
 #. translators: 1: current page index, 2: total pages
-#: build/admin.js:26
+#: build/admin.js:33
 #, js-format
 msgid "Scanning page %1$d of %2$d…"
 msgstr "جارٍ فحص الصفحة %1$d من %2$d…"
 
-#: build/admin.js:26
+#: build/admin.js:33
 msgid "Scanning pages…"
 msgstr "جارٍ فحص الصفحات…"
 
-#: build/admin.js:26
+#: build/admin.js:33
 msgid "Analyzing cookies…"
 msgstr "جارٍ تحليل الكوكيز…"
 
-#: build/admin.js:26
+#: build/admin.js:33
 msgid "Finalizing…"
 msgstr "جارٍ الانتهاء…"
 
-#: build/admin.js:26
+#: build/admin.js:33
 msgid "Scan failed"
 msgstr "فشل الفحص"
 
-#: build/admin.js:26
+#: build/admin.js:33
 msgid "In progress…"
 msgstr "قيد التقدم…"
 
-#: build/admin.js:26
+#: build/admin.js:33
 msgid "Scan progress"
 msgstr "تقدم الفحص"
 
 #. translators: 1: completed pages, 2: total pages
-#: build/admin.js:27
+#: build/admin.js:34
 #, js-format
 msgid "%1$d of %2$d pages scanned"
 msgstr "%1$d من %2$d صفحات تم فحصها"
 
-#: build/admin.js:27
+#: build/admin.js:34
 msgid "Preparing scan…"
 msgstr "جارٍ تحضير الفحص…"
 
 #. translators: %s: estimated time remaining
-#: build/admin.js:28
+#: build/admin.js:35
 #, js-format
 msgid "· ~%s left"
 msgstr "· ~%s متبقي"
 
-#: build/admin.js:28
+#: build/admin.js:35
 msgid "Scan Completed with Errors"
 msgstr "اكتمل الفحص مع وجود أخطاء"
 
 #. translators: %d: number of failed pages
-#: build/admin.js:29
+#: build/admin.js:36
 #, js-format
 msgid "%d page(s) could not be scanned. Check the logs for details."
 msgstr "%d صفحة(صفحات) لم يتمكن من فحصها. تحقق من السجلات للتفاصيل."
 
-#: build/admin.js:29
+#: build/admin.js:36
 msgid "Scan Completed!"
 msgstr "اكتمل الفحص!"
 
-#: build/admin.js:29
+#: build/admin.js:36
 msgid "Cookie scan has been completed successfully."
 msgstr "تم الانتهاء من فحص الكوكيز بنجاح."
 
-#: build/admin.js:29
+#: build/admin.js:36
 msgid "Could not copy logs automatically."
 msgstr "تعذر نسخ السجلات تلقائيًا."
 
-#: build/admin.js:29
+#: build/admin.js:36
 msgid "Logs copied to clipboard!"
 msgstr "تم نسخ السجلات إلى الحافظة!"
 
-#: build/admin.js:29
+#: build/admin.js:36
 msgid "Latest Scanning Logs"
 msgstr "أحدث سجلات الفحص"
 
-#: build/admin.js:29
+#: build/admin.js:36
 msgid "View logs from the most recent cookie scanning process."
 msgstr "عرض السجلات من أحدث عملية فحص للكوكيز."
 
-#: build/admin.js:29
+#: build/admin.js:36
 msgid "Copied"
 msgstr "تم النسخ"
 
-#: build/admin.js:29
+#: build/admin.js:36
 msgid "Copy"
 msgstr "نسخ"
 
-#: build/admin.js:29
+#: build/admin.js:36
 msgid "This field contains the scanning status results only."
 msgstr "يحتوي هذا الحقل على نتائج حالة الفحص فقط."
 
-#: build/admin.js:29
+#: build/admin.js:36
 msgid "Scan appears stuck"
 msgstr "يبدو أن الفحص متوقف"
 
 #. translators: 1: completed pages, 2: total pages, 3: elapsed time
-#: build/admin.js:30
+#: build/admin.js:37
 #, js-format
 msgid "%1$d of %2$d pages scanned after %3$s with no recent progress."
 msgstr "%1$d من %2$d صفحات تم فحصها بعد %3$s بدون تقدم حديث."
 
 #. translators: %s: elapsed time
-#: build/admin.js:31
+#: build/admin.js:38
 #, js-format
 msgid "No progress detected after %s."
 msgstr "لم يتم الكشف عن تقدم بعد %s."
 
-#: build/admin.js:31
+#: build/admin.js:38
 msgid "Possible causes: scan server under heavy load, your site is unreachable from our scanner, or a page caused a browser timeout."
 msgstr "الأسباب المحتملة: خادم الفحص تحت حمل ثقيل، موقعك غير متاح من ماسحنا، أو صفحة تسببت في انتهاء مهلة المتصفح."
 
-#: build/admin.js:31
-#: build/admin.js:39
+#: build/admin.js:38
+#: build/admin.js:46
 msgid "Cancelling…"
 msgstr "جارٍ الإلغاء…"
 
-#: build/admin.js:31
+#: build/admin.js:38
 msgid "Cancel Scan"
 msgstr "إلغاء الفحص"
 
-#: build/admin.js:31
+#: build/admin.js:38
 msgid "Copy Logs for Support"
 msgstr "نسخ السجلات للدعم"
 
-#: build/admin.js:31
+#: build/admin.js:38
 msgid "Once the scan is complete, your cookies will appear under <a>All Cookies</a>."
 msgstr "بمجرد اكتمال الفحص، ستظهر الكوكيز الخاصة بك تحت <a>جميع الكوكيز</a>."
 
-#: build/admin.js:31
+#: build/admin.js:38
 msgid "Your scan limit will reset tomorrow."
 msgstr "سيتم إعادة تعيين حد الفحص الخاص بك غدًا."
 
-#: build/admin.js:31
+#: build/admin.js:38
 msgid "The scan runs in the background - you can safely navigate away."
 msgstr "يتم تشغيل الفحص في الخلفية - يمكنك التنقل بأمان بعيدًا."
 
-#: build/admin.js:31
+#: build/admin.js:38
 msgid "Make sure your site is publicly accessible (not behind basic auth or maintenance mode)."
 msgstr "تأكد من أن موقعك متاح للجمهور (ليس خلف مصادقة أساسية أو وضع الصيانة)."
 
-#: build/admin.js:31
+#: build/admin.js:38
 msgid "Check if a firewall or security plugin is blocking external requests to your site."
 msgstr "تحقق مما إذا كان جدار حماية أو إضافة أمان تمنع الطلبات الخارجية إلى موقعك."
 
-#: build/admin.js:31
+#: build/admin.js:38
 msgid "Pages with heavy JavaScript may take longer to scan. If scanning fails repeatedly, try fewer pages."
 msgstr "الصفحات التي تحتوي على جافا سكريبت كثيف قد تستغرق وقتًا أطول للفحص. إذا فشل الفحص مرارًا، حاول تقليل عدد الصفحات."
 
-#: build/admin.js:31
+#: build/admin.js:38
 msgid "If issues persist, copy the logs and <a>contact our support team.</a>"
 msgstr "إذا استمرت المشاكل، انسخ السجلات و<a>اتصل بفريق الدعم لدينا.</a>"
 
-#: build/admin.js:31
+#: build/admin.js:38
 msgid "contact our support team"
 msgstr "اتصل بفريق الدعم لدينا"
 
-#: build/admin.js:31
-#: build/admin.js:39
+#: build/admin.js:38
+#: build/admin.js:46
 #: build/onboarding.js:1
 msgid "(no title)"
 msgstr "(بدون عنوان)"
 
-#: build/admin.js:31
+#: build/admin.js:38
 #: build/onboarding.js:1
 msgid "Failed to initiate scan"
 msgstr "فشل في بدء الفحص"
 
-#: build/admin.js:31
-#: build/admin.js:39
+#: build/admin.js:38
+#: build/admin.js:46
 msgid "Scan your website to detect all cookies being used."
 msgstr "افحص موقعك لاكتشاف جميع ملفات تعريف الارتباط المستخدمة."
 
 #. translators: 1: remaining scans, 2: total daily scans
-#: build/admin.js:32
+#: build/admin.js:39
 #: build/onboarding.js:2
 #, js-format
 msgid "You have %1$d of %2$d daily scans remaining"
 msgstr "لديك %1$d من %2$d عمليات الفحص اليومية المتبقية"
 
 #. translators: %s: time until reset (e.g. "4h 22m")
-#: build/admin.js:33
+#: build/admin.js:40
 #, js-format
 msgid "Resets in %s"
 msgstr "يتم إعادة التعيين خلال %s"
 
-#: build/admin.js:33
+#: build/admin.js:40
 #: build/onboarding.js:2
 msgid "Limits refreshed."
 msgstr "تم تحديث الحدود."
 
-#: build/admin.js:33
+#: build/admin.js:40
 #: build/onboarding.js:2
 msgid "Failed to refresh limits."
 msgstr "فشل في تحديث الحدود."
 
-#: build/admin.js:33
+#: build/admin.js:40
 msgid "Your session expired. Please reload to reconnect."
 msgstr "انتهت صلاحية جلستك. يرجى إعادة التحميل لإعادة الاتصال."
 
-#: build/admin.js:33
+#: build/admin.js:40
 #: build/onboarding.js:2
 msgid "We couldn't fetch your limits right now. Please try again in a moment."
 msgstr "لم نتمكن من جلب حدودك الآن. يرجى المحاولة مرة أخرى بعد لحظة."
 
-#: build/admin.js:33
+#: build/admin.js:40
 #: build/onboarding.js:2
 msgid "Refreshing…"
 msgstr "جارٍ التحديث…"
 
-#: build/admin.js:33
+#: build/admin.js:40
 #: build/onboarding.js:2
 msgid "Refresh limits"
 msgstr "تحديث الحدود"
 
 #. translators: %d: maximum pages
-#: build/admin.js:34
+#: build/admin.js:41
 #: build/onboarding.js:3
 #, js-format
 msgid "Select up to %d pages to scan…"
 msgstr "حدد حتى %d صفحات للفحص…"
 
-#: build/admin.js:34
+#: build/admin.js:41
 #: build/onboarding.js:3
 msgid "Select Pages"
 msgstr "حدد الصفحات"
 
 #. translators: %d: maximum pages
-#: build/admin.js:35
+#: build/admin.js:42
 #: build/onboarding.js:4
 #, js-format
 msgid "You have selected more than %d pages"
 msgstr "لقد اخترت أكثر من %d صفحات"
 
-#: build/admin.js:35
+#: build/admin.js:42
 #: build/onboarding.js:4
 msgid "Select the pages you want to scan."
 msgstr "حدد الصفحات التي تريد فحصها."
 
 #. translators: %d: maximum pages
-#: build/admin.js:36
+#: build/admin.js:43
 #: build/onboarding.js:5
 #, js-format
 msgid "Your plan supports scanning up to %d pages. Please remove extra pages to continue."
 msgstr "يدعم خطتك فحص حتى %d صفحات. يرجى إزالة الصفحات الزائدة للمتابعة."
 
 #. translators: %d: maximum pages
-#: build/admin.js:37
+#: build/admin.js:44
 #: build/onboarding.js:6
 #, js-format
 msgid "The free plan supports scanning up to %d pages. To scan additional pages and keep your cookie list updated automatically, join the waitlist."
 msgstr "يدعم الخطة المجانية فحص حتى %d صفحات. لفحص صفحات إضافية والحفاظ على تحديث قائمة ملفات تعريف الارتباط تلقائيًا، انضم إلى قائمة الانتظار."
 
 #. translators: %d: maximum pages
-#: build/admin.js:38
+#: build/admin.js:45
 #, js-format
 msgid "We'll visit these pages to detect all cookies in use. Allowed %d pages per scan due to resource constraints."
 msgstr "سنزور هذه الصفحات لاكتشاف جميع ملفات تعريف الارتباط المستخدمة. مسموح بفحص %d صفحات لكل عملية فحص بسبب قيود الموارد."
 
-#: build/admin.js:38
-#: build/admin.js:39
+#: build/admin.js:45
+#: build/admin.js:46
 #: build/onboarding.js:7
 msgid "Get the Scan Booster add-on"
 msgstr "احصل على إضافة معزز الفحص"
 
-#: build/admin.js:38
+#: build/admin.js:45
 msgid "Daily Limit Reached"
 msgstr "تم الوصول إلى الحد اليومي"
 
 #. translators: 1: scans used, 2: scan limit
-#: build/admin.js:39
+#: build/admin.js:46
 #, js-format
 msgid "You've used %1$d of %2$d daily scans. Your credits will refresh automatically tomorrow."
 msgstr "لقد استخدمت %1$d من %2$d عمليات الفحص اليومية. سيتم تحديث رصيدك تلقائيًا غدًا."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "You've used all your scan credits for today. Your credits will refresh automatically tomorrow."
 msgstr "لقد استخدمت جميع أرصدة الفحص الخاصة بك لهذا اليوم. سيتم تحديث رصيدك تلقائيًا غدًا."
 
-#: build/admin.js:39
+#: build/admin.js:46
 #: build/onboarding.js:7
 msgid "Scan Started!"
 msgstr "تم بدء الفحص!"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Scanning your pages for cookies. This may take a few minutes."
 msgstr "جارٍ فحص صفحاتك للبحث عن ملفات تعريف الارتباط. قد يستغرق هذا بضع دقائق."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Network error occurred"
 msgstr "حدث خطأ في الشبكة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 #: build/onboarding.js:7
 msgid "Scanning…"
 msgstr "جارٍ الفحص…"
 
-#: build/admin.js:39
+#: build/admin.js:46
 #: build/onboarding.js:7
 msgid "Start Scan"
 msgstr "ابدأ الفحص"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "View Scanning Logs"
 msgstr "عرض سجلات الفحص"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Cancel Stuck Scan"
 msgstr "إلغاء الفحص العالق"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "<p>By scanning you accept our <a>terms, conditions, and policy</a>.</p>"
 msgstr "<p>بالفحص أنت توافق على <a>الشروط والأحكام والسياسة</a> الخاصة بنا.</p>"
 
-#: build/admin.js:39
+#: build/admin.js:46
 #: build/onboarding.js:7
 msgid "Privacy Policy"
 msgstr "سياسة الخصوصية"
 
-#: build/admin.js:39
+#: build/admin.js:46
 #: build/onboarding.js:7
 msgid "WordPress Cron is Disabled"
 msgstr "تم تعطيل كرون ووردبريس"
 
-#: build/admin.js:39
+#: build/admin.js:46
 #: build/onboarding.js:7
 msgid "The WordPress cron system is not working on your site. Cookie scanning may not work as expected. Please enable WP-Cron or set up a server cron job to ensure proper functionality."
 msgstr "نظام كرون ووردبريس لا يعمل على موقعك. قد لا يعمل فحص ملفات تعريف الارتباط كما هو متوقع. يرجى تمكين WP-Cron أو إعداد مهمة كرون على الخادم لضمان الوظائف الصحيحة."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Select"
 msgstr "اختر"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Configure how the \"Cookie Preferences\" button appears on your site, allowing users to update their consent at any time."
 msgstr "قم بتكوين كيفية ظهور زر \"تفضيلات ملفات تعريف الارتباط\" على موقعك، مما يسمح للمستخدمين بتحديث موافقتهم في أي وقت."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "No re-consent method active"
 msgstr "لا توجد طريقة لإعادة الموافقة نشطة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Visitors won't be able to update their cookie preferences unless you add a menu item or place the shortcode on a page. You can safely ignore this if the shortcode is already added."
 msgstr "لن يتمكن الزوار من تحديث تفضيلات ملفات تعريف الارتباط الخاصة بهم ما لم تقم بإضافة عنصر قائمة أو وضع الرمز المختصر على صفحة. يمكنك تجاهل هذا بأمان إذا تم إضافة الرمز المختصر بالفعل."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Button Label"
 msgstr "تسمية الزر"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "The label shown on the Cookie Preferences link."
 msgstr "التسمية المعروضة على رابط تفضيلات ملفات تعريف الارتباط."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Menu Level"
 msgstr "مستوى القائمة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Shortcode"
 msgstr "الرمز المختصر"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Floating Widget"
 msgstr "الأداة العائمة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Select a WordPress menu to automatically add the Cookie Preferences link to it. When clicked, it opens the consent preferences modal directly."
 msgstr "اختر قائمة ووردبريس لإضافة رابط تفضيلات ملفات تعريف الارتباط إليها تلقائيًا. عند النقر عليه، يفتح نافذة تفضيلات الموافقة مباشرة."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "No WordPress menus found."
 msgstr "لم يتم العثور على قوائم ووردبريس."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Create a menu in Appearance > Menus."
 msgstr "قم بإنشاء قائمة في المظهر > القوائم."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Select Menu"
 msgstr "اختر القائمة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Use this shortcode to display the Cookie Preferences link anywhere on your site. When clicked, it opens the consent preferences modal directly."
 msgstr "استخدم هذا الرمز المختصر لعرض رابط تفضيلات ملفات تعريف الارتباط في أي مكان على موقعك. عند النقر عليه، يفتح نافذة تفضيلات الموافقة مباشرة."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Shortcode Copied!"
 msgstr "تم نسخ الرمز المختصر!"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Could not copy to clipboard. Please copy the shortcode manually."
 msgstr "تعذر النسخ إلى الحافظة. يرجى نسخ الرمز المختصر يدويًا."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Copied!"
 msgstr "تم النسخ!"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Copy shortcode"
 msgstr "نسخ الرمز المختصر"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Enable Floating Widget"
 msgstr "تمكين الأداة العائمة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "to show a floating cookie preferences button on every page."
 msgstr "لعرض زر تفضيلات ملفات تعريف الارتباط العائم في كل صفحة."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Failed to deactivate plugin."
 msgstr "فشل في تعطيل الإضافة."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Conflicting Plugins Detected."
 msgstr "تم اكتشاف إضافات متعارضة."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "It's recommended to deactivate them to avoid issues."
 msgstr "يوصى بتعطيلها لتجنب المشاكل."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Deactivate Plugin"
 msgstr "تعطيل الإضافة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Conflicting Plugins Detected"
 msgstr "تم اكتشاف إضافات متعارضة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "The following plugins may conflict with SureCookie. It's recommended to deactivate them to avoid issues."
 msgstr "قد تتعارض الإضافات التالية مع SureCookie. يُنصح بتعطيلها لتجنب المشاكل."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Version:"
 msgstr "الإصدار:"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Deactivation successful. Reloading the page in 3 seconds."
 msgstr "تم التعطيل بنجاح. سيتم إعادة تحميل الصفحة خلال 3 ثوانٍ."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "The plugin could not be deactivated. Please try again."
 msgstr "تعذر تعطيل الإضافة. يرجى المحاولة مرة أخرى."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Deactivating…"
 msgstr "جارٍ التعطيل…"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Deactivate"
 msgstr "تعطيل"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Close"
 msgstr "إغلاق"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Preview:"
 msgstr "معاينة:"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "ON"
 msgstr "تشغيل"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "OFF"
 msgstr "إيقاف"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Upgrade to Pro to unlock advanced features like Geo Rules, Advanced Scanning, and more."
 msgstr "قم بالترقية إلى النسخة الاحترافية لفتح ميزات متقدمة مثل قواعد جغرافية، الفحص المتقدم، والمزيد."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "What's New?"
 msgstr "ما الجديد؟"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Free version"
 msgstr "النسخة المجانية"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Pro version"
 msgstr "النسخة الاحترافية"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Knowledge Base"
 msgstr "قاعدة المعرفة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Analytics"
 msgstr "التحليلات"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Marketing"
 msgstr "التسويق"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Functional"
 msgstr "وظيفي"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Essential"
 msgstr "أساسي"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Detected Resources"
 msgstr "الموارد المكتشفة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "No scan data available. Run a scan to detect third-party resources."
 msgstr "لا توجد بيانات فحص متاحة. قم بتشغيل فحص لاكتشاف الموارد الخارجية."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "detected by scanner"
 msgstr "تم اكتشافه بواسطة الماسح"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Replace data on next scan"
 msgstr "استبدال البيانات في الفحص التالي"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Resource"
 msgstr "المورد"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Block"
 msgstr "حظر"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Script"
 msgstr "سكريبت"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Iframe"
 msgstr "إطار مضمّن"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Block non-essential resources until user consent is given"
 msgstr "حظر الموارد غير الأساسية حتى يتم منح موافقة المستخدم"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Enable Script and Content Blocking Switch"
 msgstr "تمكين مفتاح حظر السكريبت والمحتوى"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Enable Script and Content Blocking"
 msgstr "تمكين حظر السكريبت والمحتوى"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Prevent non-essential scripts and embedded content from loading until user consent is given. Supported services are listed <a>here</a>."
 msgstr "منع تحميل السكريبتات والمحتوى المضمّن غير الأساسي حتى يتم منح موافقة المستخدم. الخدمات المدعومة مدرجة <a>هنا</a>."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "here"
 msgstr "هنا"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Control where your cookie banner appears on your site."
 msgstr "تحكم في مكان ظهور لافتة ملفات تعريف الارتباط على موقعك."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Want More Control over Your Cookie Banner?"
 msgstr "هل تريد مزيدًا من التحكم في لافتة ملفات تعريف الارتباط؟"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Upgrade to hide it on selected pages, posts, archives, or on specific user roles."
 msgstr "قم بالترقية لإخفائها في صفحات أو منشورات أو أرشيفات محددة، أو لأدوار مستخدمين معينة."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "The previously selected page no longer exists or could not be loaded."
 msgstr "الصفحة التي تم اختيارها سابقًا لم تعد موجودة أو لم يمكن تحميلها."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "The selected page is not published and will not appear to visitors."
 msgstr "الصفحة المختارة غير منشورة ولن تظهر للزوار."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Generate a cookie policy page or use a shortcode to display your cookie policy anywhere on your site."
 msgstr "قم بإنشاء صفحة سياسة ملفات تعريف الارتباط أو استخدم رمزًا قصيرًا لعرض سياسة ملفات تعريف الارتباط في أي مكان على موقعك."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Cookie Policy Page"
 msgstr "صفحة سياسة ملفات تعريف الارتباط"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Clear selected page"
 msgstr "مسح الصفحة المختارة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Select a Page"
 msgstr "اختر صفحة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "A link to this page will appear in the consent preferences modal footer."
 msgstr "سيظهر رابط لهذه الصفحة في تذييل نافذة تفضيلات الموافقة."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Auto Generate"
 msgstr "إنشاء تلقائي"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Automatically create a published Cookie Policy page containing a dynamically generated cookie table that always stays up to date."
 msgstr "إنشاء صفحة سياسة ملفات تعريف الارتباط منشورة تلقائيًا تحتوي على جدول ملفات تعريف ارتباط يتم إنشاؤه ديناميكيًا ويبقى محدثًا دائمًا."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Cookie Policy page created successfully!"
 msgstr "تم إنشاء صفحة سياسة ملفات تعريف الارتباط بنجاح!"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Failed to generate page. Please try again."
 msgstr "فشل في إنشاء الصفحة. يرجى المحاولة مرة أخرى."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "An error occurred while generating the page. Please try again."
 msgstr "حدث خطأ أثناء إنشاء الصفحة. يرجى المحاولة مرة أخرى."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Page Already Linked"
 msgstr "الصفحة مرتبطة بالفعل"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Generate Cookie Policy Page"
 msgstr "إنشاء صفحة سياسة ملفات تعريف الارتباط"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Edit Page"
 msgstr "تعديل الصفحة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "View Page"
 msgstr "عرض الصفحة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Use this shortcode to display the cookie policy with a dynamically generated cookie table on any page or post. The table always reflects the latest scanned and custom cookies."
 msgstr "استخدم هذا الرمز القصير لعرض سياسة ملفات تعريف الارتباط مع جدول ملفات تعريف ارتباط يتم إنشاؤه ديناميكيًا على أي صفحة أو منشور. يعكس الجدول دائمًا أحدث ملفات تعريف الارتباط الممسوحة والمخصصة."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Please enter at least one region code"
 msgstr "يرجى إدخال رمز منطقة واحد على الأقل"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Invalid region code format. Use ISO 3166 codes like EU, US, US-CA, or GB."
 msgstr "تنسيق رمز المنطقة غير صالح. استخدم رموز ISO 3166 مثل EU، US، US-CA، أو GB."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "EU/EEA (GDPR)"
 msgstr "الاتحاد الأوروبي / المنطقة الاقتصادية الأوروبية (GDPR)"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "California (CCPA)"
 msgstr "كاليفورنيا (CCPA)"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "United Kingdom"
 msgstr "المملكة المتحدة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Brazil (LGPD)"
 msgstr "البرازيل (LGPD)"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Edit Regional Rule"
 msgstr "تعديل القاعدة الإقليمية"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Add Regional Rule"
 msgstr "إضافة قاعدة إقليمية"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Set default consent state for visitors from this region. Google uses the most specific match."
 msgstr "تعيين حالة الموافقة الافتراضية للزوار من هذه المنطقة. تستخدم Google التطابق الأكثر تحديدًا."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Add Rule"
 msgstr "إضافة قاعدة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Quick Presets"
 msgstr "الإعدادات المسبقة السريعة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Apply preset:"
 msgstr "تطبيق الإعداد المسبق:"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Region Codes"
 msgstr "رموز المناطق"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Comma-separated ISO 3166 codes: EU, US, US-CA, GB, BR, etc."
 msgstr "رموز ISO 3166 مفصولة بفواصل: EU، US، US-CA، GB، BR، إلخ."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Default Consent State"
 msgstr "حالة الموافقة الافتراضية"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Choose which categories are granted by default for visitors from this region before they interact with the banner."
 msgstr "اختر الفئات التي تُمنح افتراضيًا للزوار من هذه المنطقة قبل تفاعلهم مع الشريط."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Functional Storage"
 msgstr "التخزين الوظيفي"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Enables storage for site functionality like preferences and language."
 msgstr "يُمكّن التخزين لوظائف الموقع مثل التفضيلات واللغة."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Functional storage default"
 msgstr "التخزين الوظيفي الافتراضي"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Analytics Storage"
 msgstr "تخزين التحليلات"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Enables storage for analytics purposes like visit duration and page views."
 msgstr "يُمكّن التخزين لأغراض التحليلات مثل مدة الزيارة وعدد مرات مشاهدة الصفحة."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Analytics storage default"
 msgstr "تخزين التحليلات الافتراضي"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Marketing / Ads Storage"
 msgstr "تخزين التسويق / الإعلانات"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Enables storage for advertising purposes including ad personalization and user data."
 msgstr "يُمكّن التخزين لأغراض الإعلان بما في ذلك تخصيص الإعلانات وبيانات المستخدم."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Marketing storage default"
 msgstr "تخزين التسويق الافتراضي"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Essential cookies (security_storage) are always granted. These defaults apply before the visitor interacts with the consent banner."
 msgstr "يتم دائمًا منح ملفات تعريف الارتباط الأساسية (security_storage). تنطبق هذه الإعدادات الافتراضية قبل تفاعل الزائر مع شريط الموافقة."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Granted"
 msgstr "ممنوح"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Denied"
 msgstr "مرفوض"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Active Regional Rules"
 msgstr "القواعد الإقليمية النشطة"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Set different default consent states per region. Google uses the most specific match (e.g., US-CA overrides US)."
 msgstr "تعيين حالات موافقة افتراضية مختلفة حسب المنطقة. تستخدم Google التطابق الأكثر تحديدًا (مثلًا، US-CA يتجاوز US)."
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Edit rule for"
 msgstr "تحرير القاعدة لـ"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "Delete rule for"
 msgstr "حذف القاعدة لـ"
 
-#: build/admin.js:39
+#: build/admin.js:46
 msgid "No regional rules configured. The global default (deny all except essential) applies to all visitors."
 msgstr "لا توجد قواعد إقليمية مكونة. ينطبق الإعداد الافتراضي العالمي (رفض الكل باستثناء الضروري) على جميع الزوار."
 
 #. translators: %s: comma-separated duplicate region codes
-#: build/admin.js:40
+#: build/admin.js:47
 #, js-format
 msgid "These region codes already exist in another rule: %s"
 msgstr "رموز المناطق هذه موجودة بالفعل في قاعدة أخرى: %s"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Delete Regional Rule"
 msgstr "حذف القاعدة الإقليمية"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Are you sure you want to delete this regional consent rule? Visitors from this region will use the global default."
 msgstr "هل أنت متأكد من رغبتك في حذف قاعدة الموافقة الإقليمية هذه؟ سيستخدم الزوار من هذه المنطقة الإعداد الافتراضي العالمي."
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Google Consent Mode v2"
 msgstr "وضع موافقة Google الإصدار 2"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Automatically communicate user consent preferences to Google services."
 msgstr "التواصل تلقائيًا مع تفضيلات موافقة المستخدم لخدمات Google."
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Enable Google Consent Mode Switch"
 msgstr "تمكين مفتاح تبديل وضع موافقة Google"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Enable Google Consent Mode"
 msgstr "تمكين وضع موافقة Google"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Supported services: Analytics 4, Google Ads, Tag Manager, Campaign Manager 360, Ad Manager, Floodlight, and DV360"
 msgstr "الخدمات المدعومة: Analytics 4، إعلانات Google، مدير العلامات، Campaign Manager 360، Ad Manager، Floodlight، و DV360"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Wait Time (milliseconds)"
 msgstr "وقت الانتظار (بالملي ثانية)"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "How long Google services wait for consent before making requests. Default: 500ms. Range: 0–2000ms."
 msgstr "مدة انتظار خدمات Google للموافقة قبل إجراء الطلبات. الافتراضي: 500 مللي ثانية. النطاق: 0–2000 مللي ثانية."
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Mandatory for EU/EEA as of March 2024"
 msgstr "إلزامي للاتحاد الأوروبي/المنطقة الاقتصادية الأوروبية اعتبارًا من مارس 2024"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Google now requires Consent Mode v2 for all websites using Google services in the European Economic Area."
 msgstr "تتطلب Google الآن وضع الموافقة الإصدار 2 لجميع المواقع التي تستخدم خدمات Google في المنطقة الاقتصادية الأوروبية."
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Learn more about Google Consent Mode v2 →"
 msgstr "تعرف على المزيد حول وضع موافقة Google الإصدار 2 →"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Show the cookie banner only where you want, based on visitor location."
 msgstr "عرض لافتة ملفات تعريف الارتباط فقط حيث تريد، بناءً على موقع الزائر."
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Where should the banner appear?"
 msgstr "أين يجب أن تظهر اللافتة؟"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Choose where the banner is shown. Visitors outside selected regions will not see it."
 msgstr "اختر مكان عرض اللافتة. الزوار خارج المناطق المحددة لن يروا اللافتة."
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Show to all visitors worldwide"
 msgstr "عرض لجميع الزوار في جميع أنحاء العالم"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Use the same experience for everyone, regardless of location."
 msgstr "استخدم نفس التجربة للجميع، بغض النظر عن الموقع."
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Pro"
 msgstr "احترافي"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Show only where required by law"
 msgstr "العرض فقط حيثما يقتضي القانون"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Target specific regions with tailored consent experiences."
 msgstr "استهداف مناطق محددة بتجارب موافقة مخصصة."
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Mode: Show to all visitors worldwide"
 msgstr "الوضع: العرض لجميع الزوار في جميع أنحاء العالم"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Your existing banner settings apply to all visitors. No geographic targeting is active."
 msgstr "تنطبق إعدادات اللافتة الحالية على جميع الزوار. لا يوجد استهداف جغرافي نشط."
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Unlock Regional Targeting"
 msgstr "فتح الاستهداف الإقليمي"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Show banner only in selected regions, create custom regional rules, and control fallback behavior."
 msgstr "عرض اللافتة فقط في المناطق المختارة، إنشاء قواعد إقليمية مخصصة، والتحكم في سلوك الاسترجاع."
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Location detection uses GeoLite2 data by MaxMind, available from <link>https://www.maxmind.com</link>."
 msgstr "يستخدم اكتشاف الموقع بيانات GeoLite2 من MaxMind، المتاحة من <link>https://www.maxmind.com</link>."
 
-#: build/admin.js:40
+#: build/admin.js:50
 msgid "IAB Transparency & Consent Framework"
 msgstr "إطار الشفافية والموافقة الخاص بـ IAB"
 
-#: build/admin.js:40
+#: build/admin.js:50
 msgid "Make your consent banner compliant with IAB TCF 2.3 and integrate with the Global Vendor List."
 msgstr "اجعل لافتة الموافقة الخاصة بك متوافقة مع IAB TCF 2.3 وادمجها مع قائمة البائعين العالمية."
 
-#: build/admin.js:40
+#: build/admin.js:50
 msgid "Unlock IAB TCF 2.3 Compliance - Coming Soon"
 msgstr "فتح التوافق مع IAB TCF 2.3 - قريبا"
 
-#: build/admin.js:40
+#: build/admin.js:50
 msgid "Enable full TCF mode, generate TC strings, and display the IAB vendor list to your visitors."
 msgstr "تمكين وضع TCF الكامل، إنشاء سلاسل TC، وعرض قائمة بائعي IAB لزوارك."
 
-#: build/admin.js:40
+#: build/admin.js:50
 msgid "Google Additional Consent (AC)"
 msgstr "موافقة Google الإضافية (AC)"
 
-#: build/admin.js:40
+#: build/admin.js:50
 msgid "Add Google Additional Consent alongside IAB TCF to handle ad-tech vendors not on the IAB Global Vendor List."
 msgstr "أضف موافقة Google الإضافية جنبًا إلى جنب مع IAB TCF للتعامل مع بائعي تقنيات الإعلان غير المدرجين في قائمة بائعي IAB العالمية."
 
-#: build/admin.js:40
+#: build/admin.js:50
 msgid "Unlock Google Additional Consent - Coming Soon"
 msgstr "فتح موافقة جوجل الإضافية - قريبا"
 
-#: build/admin.js:40
+#: build/admin.js:50
 msgid "Generate the AC string, mirror the addtl_consent cookie, and display Google's Additional Consent provider list to your visitors - required for full Google Ads / GAM monetization."
 msgstr "توليد سلسلة AC، عكس ملف تعريف الارتباط addtl_consent، وعرض قائمة مزودي موافقة جوجل الإضافية لزوارك - مطلوب لتحقيق تحقيق الدخل الكامل من إعلانات جوجل / GAM."
 
@@ -3601,7 +3572,7 @@ msgstr "ميزات SureCookie"
 msgid "Exit Setup"
 msgstr "خروج من الإعداد"
 
-#: build/admin.js:25
+#: build/admin.js:32
 #: build/public.js:4
 msgid "This website uses cookies to enhance your browsing experience, personalize content, provide social media features, and analyze our traffic. You can review and manage your cookie settings at any time, or accept all cookies to proceed."
 msgstr "يستخدم هذا الموقع ملفات تعريف الارتباط لتحسين تجربة التصفح الخاصة بك، تخصيص المحتوى، توفير ميزات وسائل التواصل الاجتماعي، وتحليل حركة المرور لدينا. يمكنك مراجعة وإدارة إعدادات ملفات تعريف الارتباط في أي وقت، أو قبول جميع ملفات تعريف الارتباط للمتابعة."
@@ -3638,124 +3609,344 @@ msgstr "أعد توصيل SureCookie للمتابعة"
 msgid "For improved security, your SureCookie scanner credentials have been reset. To keep your account-linked scans working, please reconnect SureCookie from the plugin settings - dismissing this notice will sign you out of the agent app until you reconnect."
 msgstr "لتحسين الأمان، تم إعادة تعيين بيانات اعتماد ماسح SureCookie الخاص بك. للحفاظ على عمل عمليات الفحص المرتبطة بحسابك، يرجى إعادة توصيل SureCookie من إعدادات الإضافة - تجاهل هذا الإشعار سيؤدي إلى تسجيل خروجك من تطبيق الوكيل حتى تعيد الاتصال."
 
-#: build/admin.js:1
-#: build/admin.js:22
-#: build/admin.js:40
+#: build/admin.js:2
+#: build/admin.js:29
+#: build/admin.js:47
 #: build/public.js:1
 msgid "Consent Forwarding"
 msgstr "إعادة توجيه الموافقة"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Custom colors upgrade"
 msgstr "ترقية الألوان المخصصة"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Want custom brand colors?"
 msgstr "هل تريد ألوان علامة تجارية مخصصة؟"
 
-#: build/admin.js:1
+#: build/admin.js:2
 msgid "Upgrade to SureCookie Pro to pick custom primary, secondary, foreground, and background colors for your banner."
 msgstr "قم بالترقية إلى SureCookie Pro لاختيار الألوان الأساسية والثانوية ولون المقدمة والخلفية المخصصة لشريط التنبيه الخاص بك."
 
-#: build/admin.js:1
 #: build/admin.js:2
+#: build/admin.js:3
 msgid "Received from"
 msgstr "تم الاستلام من"
 
-#: build/admin.js:1
 #: build/admin.js:2
+#: build/admin.js:3
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "Received"
 msgstr "تم الاستلام"
 
 #. translators: %d: number of sites
-#: build/admin.js:2
+#: build/admin.js:3
 #, js-format
 msgid "Shared to %d site(s)"
 msgstr "تمت المشاركة مع %d موقع"
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "Consent not received for"
 msgstr "لم يتم استلام الموافقة لـ"
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "These categories exist only on this site and were not part of the forwarded consent. The visitor will be prompted to set their preferences for these when they visit this site directly."
 msgstr "هذه الفئات موجودة فقط على هذا الموقع ولم تكن جزءًا من الموافقة المعاد توجيهها. سيتم مطالبة الزائر بتعيين تفضيلاته لهذه الفئات عند زيارته لهذا الموقع مباشرة."
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "More information about these categories"
 msgstr "مزيد من المعلومات حول هذه الفئات"
 
-#: build/admin.js:2
+#: build/admin.js:3
 #: build/onboarding.js:1
 #: build/public.js:1
 msgid "Shared"
 msgstr "تمت المشاركة"
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "Shared to"
 msgstr "تمت المشاركة إلى"
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "Consent Session ID"
 msgstr "معرف جلسة الموافقة"
 
-#: build/admin.js:2
+#: build/admin.js:3
 msgid "Localhost"
 msgstr "المضيف المحلي"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "Consent log export upgrade"
 msgstr "ترقية تصدير سجل الموافقة"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "Export consent logs"
 msgstr "تصدير سجلات الموافقة"
 
-#: build/admin.js:4
+#: build/admin.js:5
 msgid "Upgrade to Pro to download CSV, JSON, and PDF reports for legal audits and GDPR Article 7 documentation."
 msgstr "قم بالترقية إلى Pro لتنزيل تقارير CSV و JSON و PDF للتدقيقات القانونية وتوثيق المادة 7 من اللائحة العامة لحماية البيانات."
 
-#: build/admin.js:22
+#: build/admin.js:29
 #: build/public.js:1
 msgid "Preference sections"
 msgstr "أقسام التفضيلات"
 
-#: build/admin.js:22
+#: build/admin.js:29
 #: build/public.js:1
 msgid "Cookies"
 msgstr "الكوكيز"
 
 #. translators: %d: number of partner sites
-#: build/admin.js:23
+#: build/admin.js:30
 #: build/public.js:2
 #, js-format
 msgid "%d connected site(s)"
 msgstr "%d موقع متصل"
 
-#: build/admin.js:23
+#: build/admin.js:30
 #: build/public.js:2
 msgid "Sites that will receive your consent"
 msgstr "المواقع التي ستتلقى موافقتك"
 
-#: build/admin.js:23
+#: build/admin.js:30
 #: build/public.js:2
 msgid "No partner sites configured."
 msgstr "لا توجد مواقع شريكة مكونة."
 
-#: build/admin.js:25
+#: build/admin.js:32
 msgid "Cookie Notice"
 msgstr "إشعار الكوكيز"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Share visitor consent across multiple sites so users do not have to consent again."
 msgstr "شارك موافقة الزائر عبر مواقع متعددة حتى لا يضطر المستخدمون إلى الموافقة مرة أخرى."
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Unlock Consent Forwarding"
 msgstr "افتح إعادة توجيه الموافقة"
 
-#: build/admin.js:40
+#: build/admin.js:47
 msgid "Automatically sync cookie consent across multiple domains and forward consent choices to connected services, without asking visitors to consent again."
 msgstr "قم بمزامنة موافقة الكوكيز تلقائيًا عبر نطاقات متعددة وأعد توجيه خيارات الموافقة إلى الخدمات المتصلة، دون مطالبة الزائرين بالموافقة مرة أخرى."
+
+#: inc/functions/get.php:118
+msgid "Your consent also applies to our connected partner sites."
+msgstr "يطبق موافقتك أيضًا على مواقع شركائنا المتصلة."
+
+#: inc/modules/mcp/server.php:100
+msgid "SureCookie MCP Server"
+msgstr "خادم SureCookie MCP"
+
+#: inc/modules/mcp/server.php:101
+msgid "SureCookie MCP Server for cookie consent settings, consent logs, cookie management, and site scanning workflows."
+msgstr "خادم SureCookie MCP لإعدادات موافقة الكوكيز، سجلات الموافقة، إدارة الكوكيز، وسير عمل فحص الموقع."
+
+#. translators: %s: navigation group label
+#: build/admin.js:2
+#, js-format
+msgid "%s submenu"
+msgstr "%s القائمة الفرعية"
+
+#: build/admin.js:2
+msgid "General"
+msgstr "عام"
+
+#: build/admin.js:2
+msgid "Consent & Data"
+msgstr "الموافقة والبيانات"
+
+#: build/admin.js:2
+msgid "Compliance"
+msgstr "الامتثال"
+
+#: build/admin.js:2
+msgid "Consent Frameworks"
+msgstr "أُطُر الموافقة"
+
+#: build/admin.js:2
+msgid "IAB-TCF"
+msgstr "IAB-TCF"
+
+#: build/admin.js:2
+msgid "AI Assistants (MCP)"
+msgstr "المساعدون الذكيون (MCP)"
+
+#: build/admin.js:2
+msgid "Enter text"
+msgstr "أدخل النص"
+
+#: build/admin.js:2
+msgid "Enter Banner Message"
+msgstr "أدخل رسالة الشريط"
+
+#: build/admin.js:2
+msgid "You can add links and basic formatting like bold/italic to the banner message."
+msgstr "يمكنك إضافة روابط وتنسيقات أساسية مثل الغامق/المائل إلى رسالة الشريط."
+
+#: build/admin.js:2
+msgid "Control how long consent stays valid and how consent records are stored."
+msgstr "تحكم في مدة صلاحية الموافقة وكيفية تخزين سجلات الموافقة."
+
+#: build/admin.js:3
+msgid "N/A"
+msgstr "غير متوفر"
+
+#. translators: %d: number of partner sites that received the forwarded consent.
+#: build/admin.js:14
+#, js-format
+msgid "This consent was shared with %d connected site. Deleting it here will also erase the copy from that site (GDPR Art. 17)."
+msgid_plural "This consent was shared with %d connected sites. Deleting it here will also erase the copies from those sites (GDPR Art. 17)."
+msgstr[0] "تمت مشاركة هذه الموافقة مع %d موقعًا متصلًا. حذفها هنا سيؤدي أيضًا إلى مسح النسخة من ذلك الموقع (المادة 17 من اللائحة العامة لحماية البيانات)."
+msgstr[1] ""
+
+#. translators: %d: number of selected logs that were forwarded to partner sites.
+#: build/admin.js:20
+#, js-format
+msgid "%d of these logs was shared with connected partner sites. Deleting will also erase those forwarded copies (GDPR Art. 17)."
+msgid_plural "%d of these logs were shared with connected partner sites. Deleting will also erase those forwarded copies (GDPR Art. 17)."
+msgstr[0] "%d من هذه السجلات تم مشاركته مع مواقع شركاء متصلة. الحذف سيؤدي أيضًا إلى مسح النسخ المحولة (المادة 17 من اللائحة العامة لحماية البيانات)."
+msgstr[1] ""
+
+#: build/admin.js:32
+msgid "Admin and plugin preferences for SureCookie."
+msgstr "تفضيلات المسؤول والإضافات لـ SureCookie."
+
+#: build/admin.js:32
+msgid "SureCookie Admin Menu"
+msgstr "قائمة إدارة SureCookie"
+
+#: build/admin.js:32
+msgid "Toggle to show SureCookie in the main menu or under Settings → SureCookie."
+msgstr "تبديل لإظهار SureCookie في القائمة الرئيسية أو تحت الإعدادات → SureCookie."
+
+#: build/admin.js:47
+msgid "Connect Your AI Client"
+msgstr "اتصل بعميل الذكاء الاصطناعي الخاص بك"
+
+#: build/admin.js:47
+msgid "Create an Application Password"
+msgstr "إنشاء كلمة مرور للتطبيق"
+
+#: build/admin.js:47
+msgid "Open Application Passwords"
+msgstr "فتح كلمات مرور التطبيق"
+
+#: build/admin.js:47
+msgid "Add to your AI client:"
+msgstr "أضف إلى عميل الذكاء الاصطناعي الخاص بك:"
+
+#: build/admin.js:47
+msgid "Learn more about the WordPress MCP Adapter"
+msgstr "تعرف على المزيد حول محول MCP لـ WordPress"
+
+#: build/admin.js:47
+msgid "Claude Code"
+msgstr "Claude Code"
+
+#: build/admin.js:47
+msgid "Claude Desktop"
+msgstr "Claude Desktop"
+
+#: build/admin.js:47
+msgid "Cursor"
+msgstr "Cursor"
+
+#: build/admin.js:47
+msgid "VS Code"
+msgstr "VS Code"
+
+#: build/admin.js:47
+msgid "ChatGPT"
+msgstr "ChatGPT"
+
+#: build/admin.js:47
+msgid "go to Settings → Connectors → Add Connector, paste the endpoint URL, and use your WordPress username + Application Password."
+msgstr "اذهب إلى الإعدادات → الموصلات → إضافة موصل، الصق عنوان URL للنقطة النهائية، واستخدم اسم مستخدم WordPress + كلمة مرور التطبيق."
+
+#: build/admin.js:47
+msgid "Learn more about ChatGPT connectors"
+msgstr "تعرف على المزيد حول موصلات ChatGPT"
+
+#: build/admin.js:47
+msgid "Replace \"your-application-password\" in the JSON with the password from Step 1."
+msgstr "استبدل \"your-application-password\" في JSON بكلمة المرور من الخطوة 1."
+
+#: build/admin.js:47
+msgid "SureCookie Only"
+msgstr "SureCookie فقط"
+
+#: build/admin.js:47
+msgid "Global"
+msgstr "عالمي"
+
+#: build/admin.js:47
+msgid "Copy setup prompt for AI client"
+msgstr "نسخ موجه الإعداد لعميل الذكاء الاصطناعي"
+
+#: build/admin.js:47
+msgid "Prompt copied! Paste it into your AI client."
+msgstr "تم نسخ الموجه! الصقه في عميل الذكاء الاصطناعي الخاص بك."
+
+#: build/admin.js:47
+msgid "Failed to copy prompt to clipboard"
+msgstr "فشل في نسخ الموجه إلى الحافظة"
+
+#: build/admin.js:47
+msgid "Copy JSON config"
+msgstr "نسخ تكوين JSON"
+
+#: build/admin.js:47
+msgid "Copied to clipboard"
+msgstr "تم النسخ إلى الحافظة"
+
+#: build/admin.js:47
+msgid "Failed to copy to clipboard"
+msgstr "فشل في النسخ إلى الحافظة"
+
+#: build/admin.js:47
+msgid "MCP Adapter plugin not detected"
+msgstr "لم يتم اكتشاف إضافة MCP Adapter"
+
+#. translators: %s: WP MCP Adapter plugin name.
+#: build/admin.js:50
+#, js-format
+msgid "To connect AI clients to your site, the %s plugin is required. Download the latest release from GitHub, upload it via Plugins > Add New > Upload Plugin, and activate."
+msgstr "لتوصيل عملاء الذكاء الاصطناعي بموقعك، يلزم إضافة %s. قم بتنزيل الإصدار الأخير من GitHub، ارفعها عبر الإضافات > أضف جديد > رفع إضافة، وقم بالتفعيل."
+
+#: build/admin.js:50
+msgid "Download from GitHub"
+msgstr "تنزيل من GitHub"
+
+#: build/admin.js:50
+msgid "MCP"
+msgstr "MCP"
+
+#: build/admin.js:50
+msgid "Configure AI client access to SureCookie through the Model Context Protocol."
+msgstr "تكوين وصول عميل الذكاء الاصطناعي إلى SureCookie عبر بروتوكول سياق النموذج."
+
+#: build/admin.js:50
+msgid "Enable MCP"
+msgstr "تمكين MCP"
+
+#: build/admin.js:50
+msgid "Allow AI clients like Claude, ChatGPT, and Cursor to manage your cookie banner, scanner, and consent settings through SureCookie. When disabled, no abilities are registered and AI clients cannot connect."
+msgstr "السماح لعملاء الذكاء الاصطناعي مثل Claude وChatGPT وCursor بإدارة شريط الكوكيز، الفاحص، وإعدادات الموافقة عبر SureCookie. عند تعطيله، لا يتم تسجيل أي صلاحيات ولا يمكن للعملاء الاتصال."
+
+#: build/admin.js:50
+msgid "WordPress Abilities API not available"
+msgstr "واجهة برمجة تطبيقات صلاحيات WordPress غير متوفرة"
+
+#: build/admin.js:50
+msgid "MCP requires the WordPress Abilities API (WordPress 6.9 or later). Update WordPress to use this feature."
+msgstr "يتطلب MCP واجهة برمجة تطبيقات القدرات في ووردبريس (ووردبريس 6.9 أو أحدث). قم بتحديث ووردبريس لاستخدام هذه الميزة."
+
+#: build/admin.js:50
+msgid "Unsaved changes"
+msgstr "تغييرات غير محفوظة"
+
+#: build/admin.js:50
+msgid "The MCP endpoint becomes active only after you save your settings."
+msgstr "يصبح نقطة نهاية MCP نشطة فقط بعد حفظ إعداداتك."

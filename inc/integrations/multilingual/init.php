@@ -43,6 +43,7 @@ class Init {
 		'reconsent_button_label',
 		'preferences_modal_heading',
 		'preferences_modal_description',
+		'consent_forwarding_description',
 	];
 
 	/**

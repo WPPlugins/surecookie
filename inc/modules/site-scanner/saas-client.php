@@ -782,31 +782,6 @@ class SaasClient {
 	}
 
 	/**
-	 * Generate a site-context-bound scan bypass token.
-	 *
-	 * Keeps a 64-char hex shape so blocker validation remains unchanged.
-	 *
-	 * @param string $base_url Site URL context for binding.
-	 * @since 0.0.1-beta.3
-	 * @throws \Exception When CSPRNG bytes cannot be generated.
-	 * @return string
-	 */
-	private function generate_scan_bypass_token( string $base_url ): string {
-		$token_input = $base_url . ':' . microtime( true ) . ':' . bin2hex( random_bytes( 32 ) );
-		return hash_hmac( 'sha256', 'scan-bypass:' . $token_input, wp_salt( 'auth' ) );
-	}
-
-	/**
-	 * Remove the temporary scan bypass token transient.
-	 *
-	 * @since 0.0.1-beta.3
-	 * @return void
-	 */
-	private function clear_scan_bypass_token(): void {
-		delete_transient( self::SCAN_BYPASS_TRANSIENT_KEY );
-	}
-
-	/**
 	 * Fetch the daily quota from SaaS (GET /api/scan/quota).
 	 *
 	 * Network errors keep the cached value (offline fallback). Auth errors
@@ -1131,6 +1106,31 @@ class SaasClient {
 			'success' => false,
 			'status'  => $status,
 		];
+	}
+
+	/**
+	 * Generate a site-context-bound scan bypass token.
+	 *
+	 * Keeps a 64-char hex shape so blocker validation remains unchanged.
+	 *
+	 * @param string $base_url Site URL context for binding.
+	 * @since 0.0.1-beta.3
+	 * @throws \Exception When CSPRNG bytes cannot be generated.
+	 * @return string
+	 */
+	private function generate_scan_bypass_token( string $base_url ): string {
+		$token_input = $base_url . ':' . microtime( true ) . ':' . bin2hex( random_bytes( 32 ) );
+		return hash_hmac( 'sha256', 'scan-bypass:' . $token_input, wp_salt( 'auth' ) );
+	}
+
+	/**
+	 * Remove the temporary scan bypass token transient.
+	 *
+	 * @since 0.0.1-beta.3
+	 * @return void
+	 */
+	private function clear_scan_bypass_token(): void {
+		delete_transient( self::SCAN_BYPASS_TRANSIENT_KEY );
 	}
 
 	/**

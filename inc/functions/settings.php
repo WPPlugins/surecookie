@@ -167,6 +167,8 @@ class Settings {
 				return Sanitize::stylesheet( $value );
 			case 'hex_color':
 				return Sanitize::hex_color( $value );
+			case 'rich_text':
+				return Sanitize::rich_text( $value );
 			case 'string':
 			default:
 				return Sanitize::text( $value );

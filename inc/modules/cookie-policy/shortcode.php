@@ -39,16 +39,25 @@ class Shortcode {
 	/**
 	 * Render the cookie policy content shortcode.
 	 *
+	 * Supports a `show_timestamp` attribute (default "true", accepts
+	 * true/false/yes/no/on/off/1/0) to toggle the last updated notice.
+	 *
 	 * @param array<string, mixed> $atts Shortcode attributes.
 	 * @return string Rendered HTML.
 	 * @since 0.0.0-alpha.1
 	 */
 	public function render( $atts ): string {
-		$atts = shortcode_atts( [], $atts, 'surecookie_cookie_policy_content' );
+		$atts = shortcode_atts(
+			[
+				'show_timestamp' => 'true',
+			],
+			$atts,
+			'surecookie_cookie_policy_content'
+		);
 
 		wp_enqueue_style(
 			'surecookie-cookie-policy',
-			SURECOOKIE_URL . 'assets/css/cookie-policy.css',
+			SURECOOKIE_URL . 'assets/css/' . Get::cookie_policy_style_css(),
 			[],
 			SURECOOKIE_VERSION
 		);
@@ -62,7 +71,11 @@ class Shortcode {
 		$output  = '<div class="surecookie-cookie-policy">';
 		$output .= self::build_table_of_contents( $category_data );
 		$output .= self::build_cookie_tables( $category_data );
-		$output .= self::build_last_updated();
+
+		if ( filter_var( $atts['show_timestamp'], FILTER_VALIDATE_BOOLEAN ) ) {
+			$output .= self::build_last_updated();
+		}
+
 		$output .= '</div>';
 
 		return $output;
@@ -227,19 +240,26 @@ class Shortcode {
 	 * @return string HTML for the last updated date.
 	 */
 	private static function build_last_updated(): string {
-		$scan_details = Get::option( SURECOOKIE_SCANNED_DETAILS_OPTION, [], 'array' );
+		/**
+		 * Filters the resolved "Last updated" timestamp for the cookie policy.
+		 *
+		 * Return a falsy value to hide the notice.
+		 *
+		 * @since 1.1.0
+		 * @param int|null $timestamp Unix timestamp, or null when unavailable.
+		 * @param int      $page_id   Configured cookie policy page ID.
+		 */
+		$timestamp = apply_filters(
+			'surecookie_cookie_policy_last_updated_date',
+			self::get_last_updated_timestamp(),
+			absint( Settings::get( 'cookie_policy_page_id' ) )
+		);
 
-		if ( empty( $scan_details['date'] ) ) {
+		if ( ! is_numeric( $timestamp ) || (int) $timestamp <= 0 ) {
 			return '';
 		}
 
-		$timestamp = strtotime( $scan_details['date'] );
-
-		if ( $timestamp === false ) {
-			return '';
-		}
-
-		$formatted_date = date_i18n( get_option( 'date_format' ), $timestamp );
+		$formatted_date = date_i18n( get_option( 'date_format' ), (int) $timestamp );
 
 		return '<p class="surecookie-cookie-policy-last-updated">'
 			. esc_html(
@@ -250,6 +270,61 @@ class Shortcode {
 				)
 			)
 			. '</p>';
+	}
+
+	/**
+	 * Resolve the last updated timestamp.
+	 *
+	 * Uses the later of the policy page's modified date and the last scan
+	 * date, so manual page edits and fresh scans both refresh the notice.
+	 *
+	 * @since 1.1.0
+	 * @return int|null Unix timestamp, or null when none is available.
+	 */
+	private static function get_last_updated_timestamp(): ?int {
+		$timestamps = array_filter(
+			[
+				self::get_modified_post_timestamp(),
+				self::get_scan_timestamp(),
+			]
+		);
+
+		return empty( $timestamps ) ? null : max( $timestamps );
+	}
+
+	/**
+	 * Get the modified timestamp of the rendered post, falling back to the
+	 * configured cookie policy page when it is published.
+	 *
+	 * @since 1.1.0
+	 * @return int|null Unix timestamp, or null when unavailable.
+	 */
+	private static function get_modified_post_timestamp(): ?int {
+		$timestamp = get_post_modified_time( 'U' );
+
+		if ( false === $timestamp ) {
+			$page_id = absint( Settings::get( 'cookie_policy_page_id' ) );
+
+			if ( $page_id > 0 && 'publish' === get_post_status( $page_id ) ) {
+				$timestamp = get_post_modified_time( 'U', false, $page_id );
+			}
+		}
+
+		return false === $timestamp ? null : (int) $timestamp;
+	}
+
+	/**
+	 * Get the last cookie scan timestamp.
+	 *
+	 * @since 1.1.0
+	 * @return int|null Unix timestamp, or null when unavailable.
+	 */
+	private static function get_scan_timestamp(): ?int {
+		$scan_details = Get::option( SURECOOKIE_SCANNED_DETAILS_OPTION, [], 'array' );
+		$scan_date    = $scan_details['date'] ?? '';
+		$timestamp    = is_string( $scan_date ) && '' !== $scan_date ? strtotime( $scan_date ) : false;
+
+		return false === $timestamp ? null : $timestamp;
 	}
 
 	/**

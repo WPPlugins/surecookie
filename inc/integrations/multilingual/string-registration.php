@@ -83,7 +83,9 @@ class String_Registration {
 				continue;
 			}
 
-			$is_multiline = $key === 'message_description';
+			// Rich-text fields hold multi-line HTML and must be registered as
+			// multiline so translators can edit the full markup.
+			$is_multiline = in_array( $key, [ 'message_description', 'preferences_modal_description' ], true );
 			$string_name  = 'surecookie_' . $key;
 
 			if ( Init::is_polylang_active() ) {

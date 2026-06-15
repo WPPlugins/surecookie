@@ -128,7 +128,7 @@ class CookieCategoryService {
 
 		$category = $categories[ $category_id ];
 
-		// Check if it's a default category - prevent changing required status.
+		// Default categories have a fixed required status (only "essential" is mandatory).
 		$default_category_ids = Get::default_cookie_categories_keys();
 		$is_default_category  = in_array( $category_id, $default_category_ids, true );
 
@@ -141,13 +141,12 @@ class CookieCategoryService {
 			$category['description'] = sanitize_textarea_field( $data['description'] );
 		}
 
-		// Update required status if provided.
+		// Update required status if provided. Default categories keep their fixed status
+		// (only "essential" is mandatory; the rest are opt-in per GDPR); custom categories are free.
 		if ( isset( $data['required'] ) ) {
-			if ( $is_default_category ) {
-				$category['required'] = true;
-			} else {
-				$category['required'] = (bool) $data['required'];
-			}
+			$category['required'] = $is_default_category
+				? ( $category_id === 'essential' )
+				: (bool) $data['required'];
 		}
 
 		$categories[ $category_id ] = $category;

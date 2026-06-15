@@ -116,6 +116,8 @@ class LocalizeData {
 		$cron_status         = Helper::are_crons_available();
 		$installed_time      = (int) get_option( 'surecookie_usage_installed_time', 0 );
 		$consent_counts      = ConsentLog::count_all_actions( '', '' );
+		$recent_consent_logs = ConsentLog::count_recent_logs();
+		$active_threshold    = ConsentLog::active_site_log_threshold();
 		$total_consent_logs  = (int) ( $consent_counts['total'] ?? 0 );
 
 		// Show upgrade notice if either the install age gate or the consent logs gate has been passed.
@@ -137,6 +139,12 @@ class LocalizeData {
 				'cookieCategories'           => Settings::get( 'cookie_categories' ),
 				'colorPalettes'              => Get::color_palette_codes(),
 				'nudges'                     => Utils::get_instance()->get_nudges(),
+				'site_activity'              => [
+					'active'      => $recent_consent_logs >= $active_threshold,
+					'recent_logs' => $recent_consent_logs,
+					'threshold'   => $active_threshold,
+					'window_days' => ConsentLog::active_site_window_days(),
+				],
 				'is_pro_active'              => Helper::is_pro_active(),
 				'website_links'              => self::get_website_links(),
 				'core_version'               => SURECOOKIE_VERSION,

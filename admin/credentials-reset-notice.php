@@ -88,22 +88,6 @@ class Credentials_Reset_Notice {
 	}
 
 	/**
-	 * Eligibility — scanned before, no new sk_* yet, currently authed.
-	 *
-	 * @since 0.0.1-beta.4
-	 * @return bool
-	 */
-	private function needs_notice(): bool {
-		$creds = get_option( SURECOOKIE_SITE_CREDENTIALS_OPTION, [] );
-		if ( is_array( $creds ) && ! empty( $creds['api_key'] ) ) {
-			return false;
-		}
-
-		// Anonymous scanners re-register silently — only nag authed users.
-		return (bool) AuthController::get_instance()->get_auth_status();
-	}
-
-	/**
 	 * Clear `surecookie_auth` when the user dismisses this notice.
 	 *
 	 * @since 0.0.1-beta.4
@@ -119,6 +103,22 @@ class Credentials_Reset_Notice {
 		}
 
 		AuthController::get_instance()->clear_auth();
+	}
+
+	/**
+	 * Eligibility — scanned before, no new sk_* yet, currently authed.
+	 *
+	 * @since 0.0.1-beta.4
+	 * @return bool
+	 */
+	private function needs_notice(): bool {
+		$creds = get_option( SURECOOKIE_SITE_CREDENTIALS_OPTION, [] );
+		if ( is_array( $creds ) && ! empty( $creds['api_key'] ) ) {
+			return false;
+		}
+
+		// Anonymous scanners re-register silently — only nag authed users.
+		return (bool) AuthController::get_instance()->get_auth_status();
 	}
 
 	/**

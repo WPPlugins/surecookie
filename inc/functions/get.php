@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Get - This class will handle all functions to get data from database.
  *
- * @since 1.0.0
+ * @since 0.0.1
  */
 class Get {
 	/**
@@ -36,7 +36,7 @@ class Get {
 	 * @param mixed  $default     Default value.
 	 * @param string $format      Format.
 	 *
-	 * @since 1.0.0
+	 * @since 0.0.1
 	 * @return mixed
 	 */
 	public static function option( $option_name, $default = false, $format = 'string' ) {
@@ -57,7 +57,7 @@ class Get {
 	 * Returns associative array format to match database storage.
 	 *
 	 * @since 0.0.1
-	 * @return array<string, array<string, string|true>>
+	 * @return array<string, array<string, string|bool>>
 	 */
 	public static function default_cookie_categories() {
 		return [
@@ -71,25 +71,25 @@ class Get {
 				'id'          => 'functional',
 				'name'        => __( 'Functional Cookies', 'surecookie' ),
 				'description' => __( 'Enable features like saved preferences and personalized content.', 'surecookie' ),
-				'required'    => true,
+				'required'    => false,
 			],
 			'analytics'     => [
 				'id'          => 'analytics',
 				'name'        => __( 'Analytics Cookies', 'surecookie' ),
 				'description' => __( 'Help us understand how visitors use our site so we can improve it.', 'surecookie' ),
-				'required'    => true,
+				'required'    => false,
 			],
 			'marketing'     => [
 				'id'          => 'marketing',
 				'name'        => __( 'Marketing Cookies', 'surecookie' ),
 				'description' => __( 'Used to show you relevant ads based on your interests.', 'surecookie' ),
-				'required'    => true,
+				'required'    => false,
 			],
 			'uncategorized' => [
 				'id'          => 'uncategorized',
 				'name'        => __( 'Uncategorized Cookies', 'surecookie' ),
 				'description' => __( 'Cookies that haven\'t been categorized yet.', 'surecookie' ),
-				'required'    => true,
+				'required'    => false,
 			],
 		];
 	}
@@ -102,6 +102,20 @@ class Get {
 	 */
 	public static function default_cookie_categories_keys() {
 		return array_keys( self::default_cookie_categories() );
+	}
+
+	/**
+	 * Default banner notice shown when Consent Forwarding is enabled.
+	 *
+	 * Lives in Free (with the `surecookie` text domain) so it's picked up by
+	 * the bundled 20-language .mo files and translated automatically. Pro
+	 * references this for both the setting default and the runtime fallback.
+	 *
+	 * @since 1.1.0
+	 * @return string
+	 */
+	public static function default_consent_forwarding_description(): string {
+		return __( 'Your consent also applies to our connected partner sites.', 'surecookie' );
 	}
 
 	/**
@@ -491,6 +505,34 @@ class Get {
 			$onboarding_style_file = 'onboarding-rtl.css';
 		}
 		return $onboarding_style_file;
+	}
+
+	/**
+	 * Get jodit style.
+	 *
+	 * @since 1.1.0
+	 * @return string $jodit_style_file CSS file name depending on RTL or LTR.
+	 */
+	public static function jodit_style_css() {
+		$jodit_style_file = 'jodit.css';
+		if ( Get::is_rtl() && file_exists( SURECOOKIE_DIR . 'assets/css/jodit-rtl.css' ) ) {
+			$jodit_style_file = 'jodit-rtl.css';
+		}
+		return $jodit_style_file;
+	}
+
+	/**
+	 * Get cookie-policy style.
+	 *
+	 * @since 1.1.0
+	 * @return string $cookie_policy_style_file CSS file name depending on RTL or LTR.
+	 */
+	public static function cookie_policy_style_css() {
+		$cookie_policy_style_file = 'cookie-policy.css';
+		if ( Get::is_rtl() && file_exists( SURECOOKIE_DIR . 'assets/css/cookie-policy-rtl.css' ) ) {
+			$cookie_policy_style_file = 'cookie-policy-rtl.css';
+		}
+		return $cookie_policy_style_file;
 	}
 
 	/**

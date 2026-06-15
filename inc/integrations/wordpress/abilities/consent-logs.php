@@ -43,7 +43,24 @@ class ConsentLogs extends Base {
 			$country = sanitize_text_field( $input['country'] ?? '' );
 			$offset  = ( $page - 1 ) * $limit;
 
-			$logs   = ConsentLog::get_filtered( $search, $action, $country, $limit, $offset );
+			// wpdb returns every column as a string and the rows carry extra
+			// columns, so normalize to the exact shape the output schema
+			// declares — the MCP adapter validates against it.
+			$logs = array_map(
+				static function ( array $row ): array {
+					return [
+						'id'          => (int) ( $row['id'] ?? 0 ),
+						'ip_address'  => (string) ( $row['ip_address'] ?? '' ),
+						'session_id'  => (string) ( $row['session_id'] ?? '' ),
+						'preferences' => (string) ( $row['preferences'] ?? '' ),
+						'action'      => (string) ( $row['action'] ?? '' ),
+						'timestamp'   => (string) ( $row['timestamp'] ?? '' ),
+						'country'     => (string) ( $row['country'] ?? '' ),
+					];
+				},
+				ConsentLog::get_filtered( $search, $action, $country, $limit, $offset )
+			);
+
 			$counts = ConsentLog::count_all_actions( $search, $country, $action );
 
 			return [

@@ -47,6 +47,21 @@ class Sanitize {
 	}
 
 	/**
+	 * Sanitize rich text content for banner/message fields.
+	 *
+	 * @param mixed $value Value to sanitize.
+	 * @since 0.0.1
+	 * @return string
+	 */
+	public static function rich_text( $value ) {
+		if ( ! is_string( $value ) || $value === '' ) {
+			return '';
+		}
+
+		return wp_kses_post( $value );
+	}
+
+	/**
 	 * Sanitize a CSS stylesheet string before it is inlined.
 	 *
 	 * Blocklist-based. All neutralizing passes run inside a single stabilize
@@ -140,20 +155,21 @@ class Sanitize {
 	 * @return array<string, mixed>|array<int, string>
 	 */
 	public static function array( array $data_array ) {
-		if ( empty( $data_array ) ) {
-			return [];
-		}
+		/**
+		 * Leaf keys whose string values hold rich text and should be sanitized
+		 * with wp_kses_post (basic formatting preserved) instead of being
+		 * flattened by sanitize_text_field. Extensions register their keys here
+		 * — e.g. SureCookie Pro's per-region banner copy (`custom_text`).
+		 *
+		 * @since 0.0.1
+		 * @param array<int, string> $rich_keys Leaf keys treated as rich text.
+		 */
+		$rich_keys = apply_filters( 'surecookie_rich_text_array_keys', [] );
 
-		$response = [];
-		foreach ( $data_array as $key => $data ) {
-			if ( Validate::array( $data ) ) {
-				$response[ $key ] = self::array( $data );
-			} else {
-				$response[ $key ] = sanitize_text_field( $data );
-			}
-		}
-
-		return $response;
+		return self::sanitize_array_recursive(
+			$data_array,
+			is_array( $rich_keys ) ? $rich_keys : []
+		);
 	}
 
 	/**
@@ -206,5 +222,34 @@ class Sanitize {
 		}
 
 		return $sanitized_settings;
+	}
+
+	/**
+	 * Recursively sanitize an array. Leaves are run through sanitize_text_field,
+	 * except those whose key is registered as rich text (see Sanitize::array),
+	 * which use wp_kses_post so basic formatting survives.
+	 *
+	 * @param array<string, mixed>|array<int, string> $data_array Array to sanitize.
+	 * @param array<int, string>                      $rich_keys  Keys treated as rich text.
+	 * @since 0.0.1
+	 * @return array<string, mixed>|array<int, string>
+	 */
+	private static function sanitize_array_recursive( array $data_array, array $rich_keys ) {
+		if ( empty( $data_array ) ) {
+			return [];
+		}
+
+		$response = [];
+		foreach ( $data_array as $key => $data ) {
+			if ( Validate::array( $data ) ) {
+				$response[ $key ] = self::sanitize_array_recursive( $data, $rich_keys );
+			} elseif ( is_string( $data ) && in_array( $key, $rich_keys, true ) ) {
+				$response[ $key ] = wp_kses_post( $data );
+			} else {
+				$response[ $key ] = sanitize_text_field( $data );
+			}
+		}
+
+		return $response;
 	}
 }
