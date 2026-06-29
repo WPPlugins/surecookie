@@ -27,6 +27,22 @@ class ConsentLog extends Base {
 	private const QUERY_CACHE_GROUP = 'surecookie_consent_log';
 
 	/**
+	 * Per-user option key storing each admin's last-viewed consent log ID.
+	 *
+	 * Stored via update_user_option() so it lives in user meta (auto-removed
+	 * with the user) yet stays blog-scoped on multisite, matching the per-blog
+	 * consent log table.
+	 */
+	private const LAST_VIEWED_OPTION_KEY = 'surecookie_last_viewed_consent_log';
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @var string
+	 */
+	protected $table_suffix = SURECOOKIE_CONSENT_LOG_DB;
+
+	/**
 	 * Get the rolling activity window for active-site evaluation.
 	 *
 	 * @since 1.1.0
@@ -61,13 +77,6 @@ class ConsentLog extends Base {
 
 		return max( 1, $threshold );
 	}
-
-	/**
-	 * {@inheritDoc}
-	 *
-	 * @var string
-	 */
-	protected $table_suffix = SURECOOKIE_CONSENT_LOG_DB;
 
 	/**
 	 * {@inheritDoc}
@@ -457,7 +466,7 @@ class ConsentLog extends Base {
 		$cache_key = self::get_query_cache_key( 'recent-log-count', [ 'days' => $days ] );
 		$cached    = wp_cache_get( $cache_key, self::QUERY_CACHE_GROUP );
 
-		if ( false !== $cached ) {
+		if ( $cached !== false ) {
 			return max( 0, (int) $cached );
 		}
 
@@ -484,6 +493,143 @@ class ConsentLog extends Base {
 		wp_cache_set( $cache_key, $count, self::QUERY_CACHE_GROUP, HOUR_IN_SECONDS );
 
 		return $count;
+	}
+
+	/**
+	 * Count consent logs created after a specific log ID.
+	 *
+	 * @param int $after_log_id Log ID threshold. Only newer rows are counted.
+	 * @since 1.2.0
+	 * @return int
+	 */
+	public static function count_logs_after_id( int $after_log_id ): int {
+		global $wpdb;
+
+		$after_log_id = max( 0, $after_log_id );
+		$cache_key    = self::get_query_cache_key( 'logs-after-id-count', [ 'after_log_id' => $after_log_id ] );
+		$cached       = wp_cache_get( $cache_key, self::QUERY_CACHE_GROUP );
+
+		if ( $cached !== false ) {
+			return max( 0, (int) $cached );
+		}
+
+		$table_name = self::get_instance()->get_tablename();
+
+		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+		$query = $wpdb->prepare(
+			'SELECT COUNT(*) FROM %i WHERE %i > %d',
+			$table_name,
+			'id',
+			$after_log_id
+		);
+		// phpcs:enable WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+
+		if ( ! is_string( $query ) ) {
+			return 0;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Prepared above; cached below with a versioned object-cache key.
+		$count = max( 0, (int) $wpdb->get_var( $query ) );
+
+		wp_cache_set( $cache_key, $count, self::QUERY_CACHE_GROUP, HOUR_IN_SECONDS );
+
+		return $count;
+	}
+
+	/**
+	 * Get the latest consent log ID currently stored.
+	 *
+	 * @since 1.2.0
+	 * @return int
+	 */
+	public static function get_latest_log_id(): int {
+		global $wpdb;
+
+		$cache_key = self::get_query_cache_key( 'latest-log-id', [] );
+		$cached    = wp_cache_get( $cache_key, self::QUERY_CACHE_GROUP );
+
+		if ( $cached !== false ) {
+			return max( 0, (int) $cached );
+		}
+
+		$table_name = self::get_instance()->get_tablename();
+
+		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+		$query = $wpdb->prepare(
+			'SELECT COALESCE( MAX(%i), 0 ) FROM %i',
+			'id',
+			$table_name
+		);
+		// phpcs:enable WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+
+		if ( ! is_string( $query ) ) {
+			return 0;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Prepared above; cached below with a versioned object-cache key.
+		$latest_log_id = max( 0, (int) $wpdb->get_var( $query ) );
+
+		wp_cache_set( $cache_key, $latest_log_id, self::QUERY_CACHE_GROUP, HOUR_IN_SECONDS );
+
+		return $latest_log_id;
+	}
+
+	/**
+	 * Get the last-viewed consent log ID for a specific user.
+	 *
+	 * @param int $user_id WordPress user ID.
+	 * @since 1.2.0
+	 * @return int
+	 */
+	public static function get_last_viewed_log_id_for_user( int $user_id ): int {
+		$user_id = absint( $user_id );
+
+		if ( ! $user_id ) {
+			return 0;
+		}
+
+		return max( 0, (int) get_user_option( self::LAST_VIEWED_OPTION_KEY, $user_id ) );
+	}
+
+	/**
+	 * Count unread consent logs for a specific user.
+	 *
+	 * @param int $user_id WordPress user ID.
+	 * @since 1.2.0
+	 * @return int
+	 */
+	public static function count_unread_logs_for_user( int $user_id ): int {
+		$user_id = absint( $user_id );
+
+		if ( ! $user_id ) {
+			return 0;
+		}
+
+		return self::count_logs_after_id( self::get_last_viewed_log_id_for_user( $user_id ) );
+	}
+
+	/**
+	 * Mark the current latest consent log as viewed for a specific user.
+	 *
+	 * @param int $user_id WordPress user ID.
+	 * @since 1.2.0
+	 * @return bool
+	 */
+	public static function mark_logs_viewed_for_user( int $user_id ): bool {
+		$user_id = absint( $user_id );
+
+		if ( ! $user_id ) {
+			return false;
+		}
+
+		$latest_log_id = self::get_latest_log_id();
+
+		// Already up to date — treat as a successful no-op.
+		if ( self::get_last_viewed_log_id_for_user( $user_id ) === $latest_log_id ) {
+			return true;
+		}
+
+		return (bool) update_user_option( $user_id, self::LAST_VIEWED_OPTION_KEY, $latest_log_id );
 	}
 
 	/**

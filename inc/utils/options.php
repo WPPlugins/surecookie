@@ -123,6 +123,12 @@ class Options {
 					'type'    => 'int',
 					'default' => 365,
 				],
+				// Unix timestamp of the last admin "Renew consent" action. Consents
+				// recorded before this are treated as stale so the banner reappears.
+				'consent_renewed_at'             => [
+					'type'    => 'int',
+					'default' => 0,
+				],
 				'color_palette'                  => [
 					'type'    => 'string',
 					'default' => 'green-lime',
@@ -158,6 +164,10 @@ class Options {
 				'banner_animation'               => [
 					'type'    => 'string',
 					'default' => 'fade',
+				],
+				'banner_overlay_enabled'         => [
+					'type'    => 'bool',
+					'default' => false,
 				],
 				'reconsent_button_label'         => [
 					'type'    => 'string',
@@ -199,6 +209,24 @@ class Options {
 					'type'    => 'int',
 					'default' => 0,
 				],
+
+				// Automatic Scanning (Free base). Pro adds the Weekly frequency + email/apply/guard keys.
+				'auto_scan_enabled'              => [
+					'type'    => 'bool',
+					'default' => false,
+				],
+				'auto_scan_frequency'            => [
+					'type'    => 'string',
+					'default' => 'monthly',
+				],
+				'auto_scan_scope'                => [
+					'type'    => 'string',
+					'default' => 'same_as_manual',
+				],
+				'auto_scan_pages'                => [
+					'type'    => 'array',
+					'default' => [],
+				],
 			]
 		);
 	}
@@ -232,7 +260,9 @@ class Options {
 				'custom_cookies',
 				'consent_logging_enabled',
 				'consent_duration_days',
+				'consent_renewed_at',
 				'banner_animation',
+				'banner_overlay_enabled',
 				'reconsent_button_label',
 				'consent_model',
 			]

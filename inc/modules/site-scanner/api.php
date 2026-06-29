@@ -296,8 +296,12 @@ class Api extends Base {
 
 			SendJson::success(
 				[
-					'message'     => __( 'Cookie scan has been initiated.', 'surecookie' ),
-					'description' => __( 'The scan is running. You will be notified when it completes.', 'surecookie' ),
+					'message'       => __( 'Cookie scan has been initiated.', 'surecookie' ),
+					'description'   => __( 'The scan is running. You will be notified when it completes.', 'surecookie' ),
+					// Surfaced so the UI can tell the user some pages were skipped
+					// because the shared daily page budget ran out (auto-trim).
+					'pages_scanned' => $result['pages_scanned'] ?? null,
+					'pages_dropped' => $result['pages_dropped'] ?? 0,
 				]
 			);
 		} catch ( \Exception $e ) {

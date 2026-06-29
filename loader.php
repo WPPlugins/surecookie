@@ -9,7 +9,6 @@
 namespace SureCookie;
 
 use SureCookie\Admin\Analytics;
-use SureCookie\Admin\Credentials_Reset_Notice;
 use SureCookie\Admin\Menu;
 use SureCookie\Admin\Onboarding;
 use SureCookie\Admin\Rating_Notice;
@@ -97,7 +96,7 @@ class SureCookie_Loader {
 	 * @param string $message The error message.
 	 * @param string $version The version.
 	 * @return void
-	 * @since 0.0.1
+	 * @since 1.0.0
 	 */
 	public function prevent_qm_collection( $function_name, $message, $version ): void {
 		if ( $function_name === '_load_textdomain_just_in_time' && strpos( $message, 'surecookie' ) !== false ) {
@@ -131,7 +130,7 @@ class SureCookie_Loader {
 	 * @param string $version      Version.
 	 *
 	 * @return bool
-	 * @since 0.0.1
+	 * @since 1.0.0
 	 */
 	public function suppress_translation_error( $status, $function_name, $message, $version ) {
 		if ( $function_name === '_load_textdomain_just_in_time' && strpos( $message, 'surecookie' ) !== false ) {
@@ -239,7 +238,6 @@ class SureCookie_Loader {
 			Menu::get_instance();
 			Onboarding::get_instance();
 			Rating_Notice::get_instance();
-			Credentials_Reset_Notice::get_instance();
 		} else {
 			/* Public app */
 			Frontend_App::get_instance();
@@ -339,6 +337,7 @@ class SureCookie_Loader {
 	public function deactivation(): void {
 		wp_clear_scheduled_hook( 'surecookie_cleanup_consent_logs' );
 		wp_clear_scheduled_hook( 'surecookie_poll_scan_status' );
+		wp_clear_scheduled_hook( 'surecookie_auto_scan_run' );
 	}
 }
 

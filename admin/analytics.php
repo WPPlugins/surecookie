@@ -10,6 +10,8 @@ namespace SureCookie\Admin;
 
 use SureCookie\Inc\Functions\Helper;
 use SureCookie\Inc\Functions\Settings;
+use SureCookie\Inc\Modules\Auth\Controller as AuthController;
+use SureCookie\Inc\Modules\SiteScanner\Utils as ScannerUtils;
 use SureCookie\Inc\Traits\GetInstance;
 
 defined( 'ABSPATH' ) || exit;
@@ -25,11 +27,46 @@ class Analytics {
 	use GetInstance;
 
 	/**
+	 * Analytics events schema version. Bump whenever an existing event's shape
+	 * (value or properties) changes, and add a `<new-version> => [ 'event' ]`
+	 * entry to RESHAPED_EVENTS_BY_VERSION so the installed base re-emits it once.
+	 * v1 = original schema.
+	 *
+	 * @since 1.2.0
+	 * @var int
+	 */
+	private const ANALYTICS_EVENTS_VERSION = 2;
+
+	/**
+	 * Events reshaped in each schema version, keyed by the version that introduced
+	 * the change. The migration re-emits the events for every version a site is
+	 * newly crossing, so each entry fires exactly once per site and older entries
+	 * are never replayed — nothing here needs to be removed on a future bump.
+	 *
+	 * @since 1.2.0
+	 * @var array<int, array<int, string>>
+	 */
+	private const RESHAPED_EVENTS_BY_VERSION = [
+		2 => [ 'banner_configured' ],
+	];
+
+	/**
 	 * Events tracker.
 	 *
 	 * @var \BSF_Analytics_Events|null
 	 */
 	private static $events_tracker = null;
+
+	/**
+	 * Plugin version recorded before this request, captured on `plugins_loaded`
+	 * (before Maintenance updates `surecookie_saved_version` on `admin_init`).
+	 * Lets detect_state_events() identify upgrades even though it now runs on
+	 * `admin_init`.
+	 *
+	 * @since 1.2.0
+	 * @var string
+	 */
+	private $pre_upgrade_version = '';
 
 	/**
 	 * Constructor.
@@ -69,6 +106,34 @@ class Analytics {
 		/** @var \BSF_Analytics_Loader $loader */
 		$loader = \BSF_Analytics_Loader::get_instance();
 		// Upstream docblock types $data as string, but the implementation pushes it onto an array of entity configs — see class-bsf-analytics-loader.php::set_entity().
+
+		$deactivation_surveys = [
+			[
+				'id'                => 'deactivation-survey-surecookie',
+				'popup_logo'        => SURECOOKIE_URL . 'assets/images/surecookie--brand-colored.svg',
+				'plugin_slug'       => 'surecookie',
+				'popup_title'       => 'Quick Feedback',
+				'support_url'       => Helper::get_marketing_link( 'contact/', 'deactivation_survey_support' ),
+				'popup_description' => 'If you have a moment, please share why you are deactivating SureCookie:',
+				'show_on_screens'   => [ 'plugins', 'plugins-network' ],
+				'plugin_version'    => SURECOOKIE_VERSION,
+			],
+		];
+
+		// Capture Pro deactivations too when Pro is active.
+		if ( defined( 'SURECOOKIE_PRO_VERSION' ) ) {
+			$deactivation_surveys[] = [
+				'id'                => 'deactivation-survey-surecookie-pro',
+				'popup_logo'        => SURECOOKIE_URL . 'assets/images/surecookie--brand-colored.svg',
+				'plugin_slug'       => 'surecookie-pro',
+				'popup_title'       => 'Quick Feedback',
+				'support_url'       => Helper::get_marketing_link( 'contact/', 'deactivation_survey_support' ),
+				'popup_description' => 'If you have a moment, please share why you are deactivating SureCookie Pro:',
+				'show_on_screens'   => [ 'plugins', 'plugins-network' ],
+				'plugin_version'    => SURECOOKIE_PRO_VERSION,
+			];
+		}
+
 		$loader->set_entity(
 			[ // @phpstan-ignore argument.type
 				'surecookie' => [
@@ -77,18 +142,7 @@ class Analytics {
 					'author'              => 'Brainstorm Force',
 					'time_to_display'     => '+24 hours',
 					// IMPORTANT: Must be array of arrays — library iterates and passes each to show_feedback_form().
-					'deactivation_survey' => [
-						[
-							'id'                => 'deactivation-survey-surecookie',
-							'popup_logo'        => SURECOOKIE_URL . 'assets/images/surecookie--brand-colored.svg',
-							'plugin_slug'       => 'surecookie',
-							'popup_title'       => 'Quick Feedback',
-							'support_url'       => Helper::get_marketing_link( 'contact/', 'deactivation_survey_support' ),
-							'popup_description' => 'If you have a moment, please share why you are deactivating SureCookie:',
-							'show_on_screens'   => [ 'plugins' ],
-							'plugin_version'    => SURECOOKIE_VERSION,
-						],
-					],
+					'deactivation_survey' => apply_filters( 'surecookie_deactivation_survey_data', $deactivation_surveys ),
 				],
 			]
 		);
@@ -97,17 +151,21 @@ class Analytics {
 		// Runs before the daily throttle gate so an update is never missed between checks.
 		// Note: on frontend-first upgrades or BSF_Analytics_Events load failure, the
 		// `plugin_updated` event may be skipped — accepted tradeoff for key consolidation.
-		$saved_version = get_option( 'surecookie_saved_version', '' );
+		$saved_version             = get_option( 'surecookie_saved_version', '' );
+		$this->pre_upgrade_version = is_string( $saved_version ) ? $saved_version : '';
 		if ( ! empty( $saved_version ) && $saved_version !== SURECOOKIE_VERSION ) {
 			delete_transient( 'surecookie_state_events_checked' );
 		}
 
-		// State-based events — throttled to once per day.
-		// IMPORTANT: Transient is set INSIDE detect_state_events() after confirming
-		// BSF_Analytics_Events class is loaded. If class isn't ready, it retries next load.
-		if ( get_transient( 'surecookie_state_events_checked' ) === false ) {
-			$this->detect_state_events();
-		}
+		// One-time re-emit of reshaped events for the installed base (runs before
+		// the throttle gate so it can bust the transient and re-queue this load).
+		$this->maybe_migrate_events_schema();
+
+		// State-based events — throttled to once per day. Deferred to `admin_init`
+		// (rather than run inline on `plugins_loaded`) so add-ons that register a
+		// `surecookie_detect_state_events` listener while loading on `init` are
+		// attached before detection fires its extension hook.
+		add_action( 'admin_init', [ $this, 'maybe_detect_state_events' ] );
 	}
 
 	// ============================================
@@ -169,6 +227,64 @@ class Analytics {
 	// ============================================
 
 	/**
+	 * Run state-event detection once per day (throttle gate).
+	 *
+	 * Hooked to `admin_init` so add-on listeners registered during component load
+	 * (on `init`) are attached before detect_state_events() fires its hook.
+	 *
+	 * @since 1.2.0
+	 * @return void
+	 */
+	public function maybe_detect_state_events(): void {
+		if ( get_transient( 'surecookie_state_events_checked' ) === false ) {
+			$this->detect_state_events();
+		}
+	}
+
+	/**
+	 * Re-emit reshaped events once per analytics schema-version bump.
+	 *
+	 * When the stored schema version is older than the code's, the affected
+	 * events are removed from the pushed dedup list and the throttle transient is
+	 * cleared so detect_state_events() re-queues them with their new shape on this
+	 * same load. Idempotent: a no-op once the stored version matches.
+	 *
+	 * @since 1.2.0
+	 * @return void
+	 */
+	private function maybe_migrate_events_schema(): void {
+		$stored = (int) get_option( 'surecookie_analytics_events_version', 0 );
+
+		// Collect events reshaped in every version newer than the stored one.
+		// Already-migrated versions are skipped, so an event never replays — there
+		// is nothing to prune from the map on a future bump.
+		$to_flush = [];
+		foreach ( self::RESHAPED_EVENTS_BY_VERSION as $version => $event_names ) {
+			if ( $version > $stored ) {
+				$to_flush = array_merge( $to_flush, $event_names );
+			}
+		}
+
+		if ( [] === $to_flush ) {
+			return; // Already up to date — nothing to re-emit.
+		}
+
+		$events = self::events();
+
+		if ( $events === null ) {
+			// Tracker class not loaded yet — retry next load without bumping.
+			return;
+		}
+
+		// flush_pushed() with names re-opens only those events; the early return
+		// above guarantees we never pass [] (which would clear ALL dedup).
+		$events->flush_pushed( array_values( array_unique( $to_flush ) ) );
+		delete_transient( 'surecookie_state_events_checked' );
+
+		update_option( 'surecookie_analytics_events_version', self::ANALYTICS_EVENTS_VERSION, false );
+	}
+
+	/**
 	 * Detect and queue state-based events on admin page load.
 	 *
 	 * Runs on every admin load but throttled by a daily transient.
@@ -202,10 +318,10 @@ class Analytics {
 		$events->track( 'plugin_activated', SURECOOKIE_VERSION, [ 'source' => $source ] );
 
 		// ── 2. plugin_updated ────────────────────────────────────────────
-		// Read `surecookie_saved_version` (owned by Maintenance::init). On an admin
-		// request, Analytics runs on `plugins_loaded` p10 and Maintenance on
-		// `admin_init`, so the value read here is the pre-upgrade version.
-		$saved_version = get_option( 'surecookie_saved_version', '' );
+		// Use the version captured on `plugins_loaded` (before Maintenance::init
+		// updates `surecookie_saved_version` on `admin_init`), so the pre-upgrade
+		// version is preserved even though detection now runs on `admin_init`.
+		$saved_version = $this->pre_upgrade_version;
 		if ( $saved_version !== SURECOOKIE_VERSION && ! empty( $saved_version ) ) {
 			$events->flush_pushed( [ 'plugin_updated' ] );
 			$events->track(
@@ -233,37 +349,30 @@ class Analytics {
 
 		// ── 5. banner_configured ─────────────────────────────────────────
 		// Fires when admin settings have been explicitly saved at least once.
+		// Carries the selected compliance law (always set; default GDPR) so the
+		// GDPR/CCPA/LGPD distribution is captured without a separate always-on event.
 		if ( get_option( SURECOOKIE_SETTINGS_OPTION ) !== false ) {
+			$compliance_law = Settings::get( 'compliance_law' );
+			$law_name       = is_array( $compliance_law ) ? ( $compliance_law['name'] ?? '' ) : '';
 			$events->track(
 				'banner_configured',
 				SURECOOKIE_VERSION,
-				[ 'days_since_install' => (string) $days_since_install ]
+				[
+					'days_since_install' => (string) $days_since_install,
+					'compliance_law'     => (string) $law_name,
+				]
 			);
 		}
 
-		// ── 6. script_blocking_enabled ───────────────────────────────────
-		if ( (bool) Settings::get( 'script_blocking_enabled' ) ) {
-			$events->track( 'script_blocking_enabled', 'enabled' );
+		// ── 6. script_blocking_disabled ──────────────────────────────────
+		// `blocking_enabled` defaults to true, so an "enabled" event would fire for
+		// nearly every site. The meaningful signal is the rare cohort that turns
+		// script/iframe blocking OFF.
+		if ( ! (bool) Settings::get( 'blocking_enabled' ) ) {
+			$events->track( 'script_blocking_disabled', 'disabled' );
 		}
 
-		// ── 7. content_blocking_enabled ──────────────────────────────────
-		if ( (bool) Settings::get( 'content_blocking_enabled' ) ) {
-			$events->track( 'content_blocking_enabled', 'enabled' );
-		}
-
-		// ── 8. geo_targeting_configured ──────────────────────────────────
-		// Fires when at least one geographic compliance law (GDPR/CCPA/LGPD) is configured.
-		$geo_laws = Settings::get( 'geo_laws' );
-		if ( ! empty( $geo_laws ) && is_array( $geo_laws ) ) {
-			$law_ids = implode( ',', array_keys( $geo_laws ) );
-			$events->track(
-				'geo_targeting_configured',
-				$law_ids,
-				[ 'law_count' => (string) count( $geo_laws ) ]
-			);
-		}
-
-		// ── 9. first_scan_started ────────────────────────────────────────
+		// ── 7. first_scan_started ────────────────────────────────────────
 		if ( get_option( 'surecookie_first_scan_started_flag', false ) ) {
 			$pages_count = (int) get_option( 'surecookie_first_scan_pages_count', 0 );
 			$events->track(
@@ -273,7 +382,7 @@ class Analytics {
 			);
 		}
 
-		// ── 10. first_scan_completed (ACTIVATION EVENT) ──────────────────
+		// ── 8. first_scan_completed (ACTIVATION EVENT) ───────────────────
 		if ( get_option( 'surecookie_first_scan_completed_flag', false ) ) {
 			$pages_scanned = (int) get_option( 'surecookie_first_scan_pages_scanned', 0 );
 			$events->track(
@@ -286,7 +395,7 @@ class Analytics {
 			);
 		}
 
-		// ── 11. first_consent_recorded ───────────────────────────────────
+		// ── 9. first_consent_recorded ────────────────────────────────────
 		// Fires when the first real visitor consent is stored in the database.
 		$first_consent = Settings::get( 'total_logs' );
 		if ( $first_consent > 0 ) {
@@ -297,12 +406,12 @@ class Analytics {
 			);
 		}
 
-		// ── 12. consent_logging_enabled ──────────────────────────────────
+		// ── 10. consent_logging_enabled ──────────────────────────────────
 		if ( (bool) Settings::get( 'consent_logging_enabled' ) ) {
 			$events->track( 'consent_logging_enabled', 'enabled' );
 		}
 
-		// ── 13. first_custom_cookie_added ────────────────────────────────
+		// ── 11. first_custom_cookie_added ────────────────────────────────
 		// Fires when the user has manually added at least one custom cookie.
 		$custom_cookies = Settings::get( 'custom_cookies' );
 		if ( ! empty( $custom_cookies ) && is_array( $custom_cookies ) ) {
@@ -312,15 +421,123 @@ class Analytics {
 			);
 		}
 
-		// ── 14. upgrade_banner_dismissed ─────────────────────────────────
-		// Fires when the user has dismissed the pro upgrade banner nudge.
+		// ── 12. upgrade_banner_dismissed ─────────────────────────────────
+		// Fires once the user has dismissed the pro upgrade nudge at least once.
+		// Key off the dismissal count: the nudge's `display` flag stays true until
+		// the 2nd dismissal, so it cannot detect a single dismissal.
 		$nudges = get_option( SURECOOKIE_NUDGES, [] );
-		if ( ! empty( $nudges['upgrade_banner'] ) && empty( $nudges['upgrade_banner']['display'] ) ) {
+		if ( ! empty( $nudges['upgrade_banner']['count'] ) ) {
 			$events->track(
 				'upgrade_banner_dismissed',
-				(string) ( $nudges['upgrade_banner']['count'] ?? 1 )
+				(string) $nudges['upgrade_banner']['count']
 			);
 		}
+
+		// ── 13. consent_log_report_nudge_dismissed ───────────────────────
+		// Symmetric to the upgrade nudge — the second registered nudge type.
+		if ( ! empty( $nudges['consent_log_report']['count'] ) ) {
+			$events->track(
+				'consent_log_report_nudge_dismissed',
+				(string) $nudges['consent_log_report']['count']
+			);
+		}
+
+		// ── 14. google_consent_mode_enabled ──────────────────────────────
+		if ( (bool) Settings::get( 'gcm_enabled' ) ) {
+			$events->track( 'google_consent_mode_enabled', 'enabled' );
+		}
+
+		// ── 15. account_connected ────────────────────────────────────────
+		// Fires once the site has linked its SureCookie SaaS account (required for
+		// cloud scanning). `tier` segments this near-universal event by plan.
+		if ( AuthController::get_instance()->get_account_ref() !== null ) {
+			$events->track(
+				'account_connected',
+				'connected',
+				[ 'tier' => (string) ScannerUtils::get_plan() ]
+			);
+		}
+
+		// ── 16. auto_scanning_enabled ────────────────────────────────────
+		if ( (bool) Settings::get( 'auto_scan_enabled' ) ) {
+			$events->track(
+				'auto_scanning_enabled',
+				'enabled',
+				[ 'frequency' => (string) Settings::get( 'auto_scan_frequency' ) ]
+			);
+		}
+
+		// ── 17. first_auto_scan_started ──────────────────────────────────
+		// Fires once the scheduler has actually run an automatic scan (the
+		// realized-value milestone — vs auto_scanning_enabled, which is intent).
+		if ( get_option( 'surecookie_first_auto_scan_started_flag', false ) ) {
+			$events->track(
+				'first_auto_scan_started',
+				SURECOOKIE_VERSION,
+				[ 'frequency' => (string) get_option( 'surecookie_first_auto_scan_frequency', '' ) ]
+			);
+		}
+
+		// ── 18. mcp_server_enabled ───────────────────────────────────────
+		if ( (bool) Settings::get( 'enable_mcp' ) ) {
+			$events->track( 'mcp_server_enabled', 'enabled' );
+		}
+
+		// ── 19. opt_out_model_enabled ────────────────────────────────────
+		if ( Settings::get( 'consent_model' ) === 'opt-out' ) {
+			$events->track( 'opt_out_model_enabled', 'opt-out' );
+		}
+
+		// ── 20. cookie_policy_page_configured ────────────────────────────
+		$policy_page_id = (int) Settings::get( 'cookie_policy_page_id' );
+		if ( $policy_page_id > 0 ) {
+			$events->track( 'cookie_policy_page_configured', (string) $policy_page_id );
+		}
+
+		// ── 21. custom_css_applied ───────────────────────────────────────
+		if ( '' !== trim( (string) Settings::get( 'custom_css' ) ) ) {
+			$events->track( 'custom_css_applied', 'applied' );
+		}
+
+		// ── 22. reconsent_button_configured ──────────────────────────────
+		// Keyed off the assigned menu — the button label is always defaulted.
+		if ( '' !== (string) Settings::get( 'reconsent_menu_id' ) ) {
+			$events->track( 'reconsent_button_configured', 'configured' );
+		}
+
+		// ── 23. banner_customized ────────────────────────────────────────
+		// Fires when the banner's visual configuration diverges from defaults.
+		$banner_signals = [];
+		if ( '' !== (string) Settings::get( 'banner_logo' ) ) {
+			$banner_signals[] = 'logo';
+		}
+		if ( Settings::get( 'banner_animation' ) !== 'fade' ) {
+			$banner_signals[] = 'animation';
+		}
+		if ( (bool) Settings::get( 'banner_overlay_enabled' ) ) {
+			$banner_signals[] = 'overlay';
+		}
+		if ( Settings::get( 'notice_type' ) !== 'banner' ) {
+			$banner_signals[] = 'notice_type';
+		}
+		if ( ! empty( $banner_signals ) ) {
+			$events->track(
+				'banner_customized',
+				'customized',
+				[ 'signals' => implode( ',', $banner_signals ) ]
+			);
+		}
+
+		/**
+		 * Fires after SureCookie has queued its own state-based events, letting
+		 * add-ons (e.g. SureCookie Pro) push their events through the shared
+		 * tracker. Runs once per throttled detection cycle.
+		 *
+		 * @since 1.2.0
+		 * @param \BSF_Analytics_Events $events             Shared event tracker.
+		 * @param int                   $days_since_install Days since plugin install.
+		 */
+		do_action( 'surecookie_detect_state_events', $events, $days_since_install );
 	}
 
 	// ============================================

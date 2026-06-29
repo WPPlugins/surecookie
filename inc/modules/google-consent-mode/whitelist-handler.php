@@ -211,6 +211,72 @@ class Whitelist_Handler {
 	}
 
 	/**
+	 * Flag scan-detected resources that Google Consent Mode manages.
+	 *
+	 * Hooked on `surecookie_scanned_resources`. Sets `gcmManaged` on each
+	 * script/iframe so the scanner UI can replace the (no-op) block toggle with
+	 * a notice. Matches the stored resource URL with the same
+	 * should_whitelist() + is_google_service() path used by runtime blocking, so
+	 * the flag can never disagree with what actually happens.
+	 *
+	 * @since 1.2.0
+	 * @param mixed $resources Scanned resources payload ({ scripts: [], iframes: [] }).
+	 * @return mixed
+	 */
+	public function annotate_scanned_resources( $resources ) {
+		if ( ! is_array( $resources ) ) {
+			return $resources;
+		}
+
+		// The saved-state gate is constant for the whole request.
+		$managed_state = $this->should_whitelist();
+
+		foreach ( [ 'scripts', 'iframes' ] as $type ) {
+			if ( empty( $resources[ $type ] ) || ! is_array( $resources[ $type ] ) ) {
+				continue;
+			}
+
+			foreach ( $resources[ $type ] as $index => $resource ) {
+				if ( ! is_array( $resource ) ) {
+					continue;
+				}
+
+				// Match on the stored resource URL so this mirrors runtime blocking exactly. The scanner writes it under `url`; read
+				// `src` first for parity with the other reader (service-detector), then fall back to the domain when no URL was stored.
+				$src        = (string) ( $resource['src'] ?? $resource['url'] ?? '' );
+				$identifier = $src !== '' ? $src : (string) ( $resource['domain'] ?? '' );
+
+				// `gcmCompatible` is static (does the resource match a GCM-compatible Google service) so the admin UI can derive the managed state live
+				// from the in-flight gcm_enabled toggle. `gcmManaged` is that same flag gated by the saved GCM/blocking state.
+				$compatible = '' !== $identifier && $this->is_google_service( $identifier, '' );
+
+				$resources[ $type ][ $index ]['gcmCompatible'] = $compatible;
+				$resources[ $type ][ $index ]['gcmManaged']    = $compatible && $managed_state;
+			}
+		}
+
+		return $resources;
+	}
+
+	/**
+	 * Whether a resource is currently managed by Google Consent Mode: GCM
+	 * whitelisting is active (GCM + blocking enabled) AND the resource matches a
+	 * GCM-compatible service/pattern.
+	 *
+	 * @since 1.2.0
+	 * @param string $src  Resource URL (or domain).
+	 * @param string $name Optional known-script service name.
+	 * @return bool
+	 */
+	public function is_gcm_managed( string $src, string $name = '' ): bool {
+		if ( $src === '' && $name === '' ) {
+			return false;
+		}
+
+		return $this->should_whitelist() && $this->is_google_service( $src, $name );
+	}
+
+	/**
 	 * Register WordPress hooks.
 	 *
 	 * @return void
@@ -222,6 +288,24 @@ class Whitelist_Handler {
 		add_filter( 'surecookie_skip_iframe', [ $this, 'maybe_whitelist_iframe' ], 10, 4 );
 		add_filter( 'surecookie_skip_embed', [ $this, 'maybe_whitelist_embed' ], 10, 4 );
 		add_filter( 'surecookie_skip_object', [ $this, 'maybe_whitelist_object' ], 10, 4 );
+
+		// Flag scan-detected resources that GCM manages, for the scanner UI.
+		add_filter( 'surecookie_scanned_resources', [ $this, 'annotate_scanned_resources' ] );
+
+		// Let other modules (e.g. the Pro auto-scan guard) ask whether GCM manages a resource, without hard-depending on this class.
+		add_filter( 'surecookie_is_gcm_managed', [ $this, 'filter_is_gcm_managed' ], 10, 2 );
+	}
+
+	/**
+	 * Filter callback: report whether GCM manages the given resource.
+	 *
+	 * @param bool   $managed Incoming value (unused; we decide from the URL).
+	 * @param string $src     Resource URL.
+	 * @return bool
+	 * @since 1.2.0
+	 */
+	public function filter_is_gcm_managed( $managed, $src ) {
+		return $this->is_gcm_managed( (string) $src );
 	}
 
 	/**

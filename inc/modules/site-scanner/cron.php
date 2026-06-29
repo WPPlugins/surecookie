@@ -98,11 +98,8 @@ class Cron {
 			Logger::get_instance()->save_log( '' ); // Blank line.
 			Logger::get_instance()->save_log( __( 'Checking scan progress…', 'surecookie' ) );
 
-			// Analytics: flag first scan started for state detection on next admin load.
-			if ( ! get_option( 'surecookie_first_scan_started_flag', false ) ) {
-				update_option( 'surecookie_first_scan_started_flag', true, false );
-				update_option( 'surecookie_first_scan_pages_count', $pages_count, false );
-			}
+			// Note: the first-scan-started analytics flag is written in
+			// SaasClient::start_scan() so every scan entry point is covered.
 		} else {
 			Logger::get_instance()->save_log( 'Scanning status: ' . ( $result['message'] ?? __( 'Scan failed.', 'surecookie' ) ) );
 		}
@@ -172,13 +169,11 @@ class Cron {
 	 */
 	public function get_pages_urls_to_scan(): array {
 		$scan_pages = Settings::get( 'scan_pages' );
+		$scan_pages = is_array( $scan_pages ) ? $scan_pages : [];
+		$urls       = [];
 
-		if ( ! is_array( $scan_pages ) || empty( $scan_pages ) ) {
-			return [];
-		}
-
-		$urls = [];
-
+		// The filter below always runs (even with no manual selection) so
+		// extensions like Automatic Scanning can inject the scan scope.
 		foreach ( $scan_pages as $page ) {
 			if ( empty( $page['value'] ) ) {
 				continue;

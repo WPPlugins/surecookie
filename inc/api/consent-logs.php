@@ -38,6 +38,11 @@ class ConsentLogs extends Base {
 	protected const GET_LOGS = '/consent-logs/get-logs';
 
 	/**
+	 * Mark logs viewed route.
+	 */
+	protected const MARK_LOGS_VIEWED = '/consent-logs/mark-logs-viewed';
+
+	/**
 	 * Route Create a Log
 	 */
 	protected const CREATE_LOG = '/consent-logs/create-log';
@@ -133,6 +138,16 @@ class ConsentLogs extends Base {
 						'sanitize_callback' => 'sanitize_text_field',
 					],
 				],
+			]
+		);
+
+		register_rest_route(
+			$this->get_api_namespace(),
+			self::MARK_LOGS_VIEWED,
+			[
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => [ $this, 'mark_logs_viewed' ],
+				'permission_callback' => [ $this, 'validate_permission' ],
 			]
 		);
 
@@ -239,7 +254,7 @@ class ConsentLogs extends Base {
 	 * defends against spoofed-header forgery; the host check defends against
 	 * any token leaked via cached HTML being replayed cross-origin.
 	 *
-	 * @param \WP_REST_Request<array<string, mixed>> $request Request object.
+	 * @param \WP_REST_Request $request Request object.
 	 * @since 0.0.0-alpha.1
 	 * @return bool|WP_Error True when valid, error on invalid origin.
 	 */
@@ -306,6 +321,36 @@ class ConsentLogs extends Base {
 
 		// Same origin.
 		return true;
+	}
+
+	/**
+	 * Mark the latest consent log as viewed for the current admin user.
+	 *
+	 * @param \WP_REST_Request<array<string, mixed>> $request Request object.
+	 * @since 1.2.0
+	 * @return void
+	 */
+	public function mark_logs_viewed( $request ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Required REST callback signature.
+		$user_id = get_current_user_id();
+
+		if ( ! $user_id ) {
+			SendJson::error(
+				[
+					'message' => __( 'Unable to determine the current user.', 'surecookie' ),
+				],
+				403
+			);
+			return;
+		}
+
+		DBConsentLog::mark_logs_viewed_for_user( $user_id );
+
+		SendJson::success(
+			[
+				'message'        => __( 'Consent logs marked as viewed.', 'surecookie' ),
+				'last_viewed_id' => DBConsentLog::get_last_viewed_log_id_for_user( $user_id ),
+			]
+		);
 	}
 
 	/**

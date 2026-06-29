@@ -9,6 +9,7 @@
 
 namespace SureCookie\Admin;
 
+use SureCookie\Inc\Database\ConsentLog;
 use SureCookie\Inc\Functions\Get;
 use SureCookie\Inc\Functions\Helper;
 use SureCookie\Inc\Functions\Sanitize;
@@ -75,6 +76,7 @@ class Menu {
 				[
 					'id'         => SURECOOKIE_PREFIX . '#/analytics',
 					'page_title' => __( 'Logs', 'surecookie' ),
+					'menu_title' => $this->get_logs_submenu_title(),
 				],
 				[
 					'id'         => SURECOOKIE_PREFIX . '#/banner/content',
@@ -90,7 +92,7 @@ class Menu {
 				add_submenu_page(
 					SURECOOKIE_PREFIX,
 					$submenu['page_title'],
-					$submenu['page_title'],
+					$submenu['menu_title'] ?? $submenu['page_title'],
 					SURECOOKIE_CAPABILITY,
 					$submenu['id'],
 					[ $this, 'render_admin_page' ]
@@ -340,6 +342,33 @@ class Menu {
 		wp_enqueue_style( 'surecookie-admin-menu-icon' );
 		wp_add_inline_style( 'surecookie-admin-menu-icon', $this->get_admin_menu_icon_css() );
 		wp_add_inline_style( 'surecookie-admin-menu-icon', $this->get_admin_menu_separator_css() );
+	}
+
+	/**
+	 * Build the Logs submenu title with an unread-count badge when needed.
+	 *
+	 * @since 1.2.0
+	 * @return string
+	 */
+	private function get_logs_submenu_title(): string {
+		$label = __( 'Logs', 'surecookie' );
+
+		if ( ! current_user_can( SURECOOKIE_CAPABILITY ) ) {
+			return $label;
+		}
+
+		$unread_count = ConsentLog::count_unread_logs_for_user( get_current_user_id() );
+
+		if ( $unread_count <= 0 ) {
+			return $label;
+		}
+
+		return sprintf(
+			'%1$s <span class="update-plugins count-%2$d" data-surecookie-logs-badge="true"><span class="plugin-count">%3$s</span></span>',
+			$label,
+			$unread_count,
+			esc_html( number_format_i18n( $unread_count ) )
+		);
 	}
 
 	/**

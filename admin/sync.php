@@ -106,6 +106,64 @@ class Sync {
 
 		// Process and store scan-detected scripts and iframes (graceful fallback for older SaaS).
 		$this->process_scanned_resources( $pages );
+
+		/**
+		 * Fires after a scan's results have been processed and persisted.
+		 *
+		 * Automatic Scanning (change detection / diff) subscribes to this to
+		 * compare this scan's reported set against the previous scan and record
+		 * a scan-history entry. Cookies are merged "sticky" into the option (a
+		 * cookie absent from this scan is never auto-removed), so the diff must
+		 * be computed from this reported set — not the accumulated option.
+		 *
+		 * Not fired when a scan returns no pages (failed/empty), to avoid
+		 * mistaking an empty result for "everything removed".
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<string, array<int, array<string, mixed>>> $cookies_by_category This scan's reported cookies, grouped by category and deduped by signature_id.
+		 * @param array<string, mixed>                            $context             Scan context: cookies_count, scan_type, scanned_at, pages_scanned, domains.
+		 */
+		do_action(
+			'surecookie_scan_completed',
+			$cookies_by_category,
+			[
+				'cookies_count' => $cookies_count,
+				'scan_type'     => 'saas',
+				'scanned_at'    => current_time( 'mysql' ),
+				'pages_scanned' => count( $pages ),
+				'domains'       => $this->extract_third_party_domains( $pages ),
+			]
+		);
+	}
+
+	/**
+	 * Extract the unique third-party script/iframe domains reported in this scan.
+	 *
+	 * Used by the scan-completed diff to surface newly-introduced tracker domains.
+	 *
+	 * @param array<int, array<string, mixed>> $pages Scan result pages.
+	 * @since 1.2.0
+	 * @return array<int, string> Unique third-party domains.
+	 */
+	private function extract_third_party_domains( array $pages ): array {
+		$domains = [];
+
+		foreach ( $pages as $page ) {
+			foreach ( $page['scripts'] ?? [] as $script ) {
+				if ( ! empty( $script['is_third_party'] ) && ! empty( $script['domain'] ) ) {
+					$domains[ sanitize_text_field( $script['domain'] ) ] = true;
+				}
+			}
+
+			foreach ( $page['iframes'] ?? [] as $iframe ) {
+				if ( ! empty( $iframe['is_third_party'] ) && ! empty( $iframe['domain'] ) ) {
+					$domains[ sanitize_text_field( $iframe['domain'] ) ] = true;
+				}
+			}
+		}
+
+		return array_keys( $domains );
 	}
 
 	/**
@@ -445,20 +503,28 @@ class Sync {
 	 * @return void
 	 */
 	private function update_scan_history( int $cookies_count ): void {
-		$option = get_option(
-			SURECOOKIE_SCANNED_DETAILS_OPTION,
+		$option = get_option( SURECOOKIE_SCANNED_DETAILS_OPTION, [] );
+
+		if ( ! is_array( $option ) ) {
+			$option = [];
+		}
+
+		$total_scans = isset( $option['total_scans'] ) ? (int) $option['total_scans'] : 0;
+
+		// Merge (don't replace) so the change-detection keys (reported_snapshot/
+		// changes) written by the Automatic Scanning recorder survive this
+		// basic-field update and remain available as the diff baseline for the
+		// next scan.
+		$history = array_merge(
+			$option,
 			[
-				'total_scans' => 0,
+				'date'          => current_time( 'mysql' ),
+				'cookies_count' => $cookies_count,
+				'scan_type'     => 'saas',
+				'total_scans'   => $total_scans + 1, // Required for future analytics.
+				'success'       => true,
 			]
 		);
-
-		$history = [
-			'date'          => current_time( 'mysql' ),
-			'cookies_count' => $cookies_count,
-			'scan_type'     => 'saas',
-			'total_scans'   => $option['total_scans'] + 1, // Required for future analytics.
-			'success'       => true,
-		];
 
 		Update::option( SURECOOKIE_SCANNED_DETAILS_OPTION, $history );
 	}

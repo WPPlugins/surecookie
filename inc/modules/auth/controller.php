@@ -122,8 +122,7 @@ class Controller {
 	 * Get authenticated user email.
 	 *
 	 * Retained for UI display ("Logged in as X"). The email is NOT
-	 * transmitted to the SaaS scanner on any request after issue #469 —
-	 * see migrate_legacy_auth().
+	 * transmitted to the SaaS scanner on any request after issue #469.
 	 *
 	 * @since 0.0.1-beta.3
 	 * @return string|null
@@ -240,50 +239,6 @@ class Controller {
 		}
 
 		return true;
-	}
-
-	/**
-	 * One-time silent migration for pre-#469 authed installs.
-	 *
-	 * Triggered from Init::maybe_migrate_legacy_auth() (admin_init, throttled).
-	 * 4xx upstream → drop the option (terminal). 5xx/network → keep and retry.
-	 *
-	 * @since 0.0.1-beta.3
-	 */
-	public function migrate_legacy_auth(): void {
-		$auth_data = get_option( self::SETTINGS_KEY, [] );
-
-		if ( ! is_array( $auth_data ) || empty( $auth_data['user_email'] ) ) {
-			return;
-		}
-
-		if ( ! empty( $auth_data['account_ref'] ) ) {
-			return;
-		}
-
-		$email = (string) $auth_data['user_email'];
-
-		// Corrupted / non-email stored value would loop hourly forever — treat as terminal.
-		if ( ! is_email( $email ) ) {
-			delete_option( self::SETTINGS_KEY );
-			return;
-		}
-
-		$result = SaasClient::get_instance()->exchange_legacy_email( $email );
-
-		if ( ! empty( $result['success'] ) && ! empty( $result['account_ref'] ) ) {
-			$auth_data['account_ref'] = (string) $result['account_ref'];
-			update_option( self::SETTINGS_KEY, $auth_data );
-
-			SaasClient::get_instance()->link_billing_account( (string) $result['account_ref'] );
-			return;
-		}
-
-		// 4xx is terminal — drop the WHOLE option so get_auth_status() unambiguously returns false.
-		$status = isset( $result['status'] ) ? (int) $result['status'] : 0;
-		if ( $status >= 400 && $status < 500 ) {
-			delete_option( self::SETTINGS_KEY );
-		}
 	}
 
 	/**

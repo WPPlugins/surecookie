@@ -105,20 +105,6 @@ class Get {
 	}
 
 	/**
-	 * Default banner notice shown when Consent Forwarding is enabled.
-	 *
-	 * Lives in Free (with the `surecookie` text domain) so it's picked up by
-	 * the bundled 20-language .mo files and translated automatically. Pro
-	 * references this for both the setting default and the runtime fallback.
-	 *
-	 * @since 1.1.0
-	 * @return string
-	 */
-	public static function default_consent_forwarding_description(): string {
-		return __( 'Your consent also applies to our connected partner sites.', 'surecookie' );
-	}
-
-	/**
 	 * Get unique ID - Applicable for cookies, categories.
 	 *
 	 * @param string $prefix Prefix.

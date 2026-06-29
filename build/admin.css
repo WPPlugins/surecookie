@@ -536,6 +536,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   pointer-events: auto;
 }.surecookie-styles .visible {
   visibility: visible;
+}.surecookie-styles .invisible {
+  visibility: hidden;
 }.surecookie-styles .collapse {
   visibility: collapse;
 }.surecookie-styles .static {
@@ -899,6 +901,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   height: 0.5rem;
 }.surecookie-styles .h-2\.5 {
   height: 0.625rem;
+}.surecookie-styles .h-20 {
+  height: 5rem;
 }.surecookie-styles .h-24 {
   height: 6rem;
 }.surecookie-styles .h-28 {
@@ -925,6 +929,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   height: 24rem;
 }.surecookie-styles .h-\[34px\] {
   height: 34px;
+}.surecookie-styles .h-\[39px\] {
+  height: 39px;
 }.surecookie-styles .h-\[42px\] {
   height: 42px;
 }.surecookie-styles .h-\[calc\(100vh-64px\)\] {
@@ -1095,6 +1101,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   width: 3.25rem;
 }.surecookie-styles .w-\[32rem\] {
   width: 32rem;
+}.surecookie-styles .w-\[34rem\] {
+  width: 34rem;
 }.surecookie-styles .w-\[36rem\] {
   width: 36rem;
 }.surecookie-styles .w-\[4\.375rem\] {
@@ -1183,6 +1191,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   max-width: 100%;
 }.surecookie-styles .max-w-lg {
   max-width: 32rem;
+}.surecookie-styles .max-w-xl {
+  max-width: 36rem;
 }.surecookie-styles .max-w-xs {
   max-width: 20rem;
 }.surecookie-styles .flex-1 {
@@ -1266,6 +1276,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   cursor: auto;
 }.surecookie-styles .cursor-default {
   cursor: default;
+}.surecookie-styles .cursor-help {
+  cursor: help;
 }.surecookie-styles .cursor-move {
   cursor: move;
 }.surecookie-styles .cursor-not-allowed {
@@ -1453,6 +1465,10 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   --tw-space-y-reverse: 0;
   margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
   margin-bottom: calc(0.5rem * var(--tw-space-y-reverse));
+}.surecookie-styles .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.625rem * var(--tw-space-y-reverse));
 }.surecookie-styles .space-y-3 > :not([hidden]) ~ :not([hidden]) {
   --tw-space-y-reverse: 0;
   margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
@@ -1780,6 +1796,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.surecookie-styles .bg-blue-100 {
   --tw-bg-opacity: 1;
   background-color: rgb(219 234 254 / var(--tw-bg-opacity, 1));
+}.surecookie-styles .bg-blue-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(59 130 246 / var(--tw-bg-opacity, 1));
 }.surecookie-styles .bg-border-interactive {
   --tw-bg-opacity: 1;
   background-color: rgb(55 122 0 / var(--tw-bg-opacity, 1));
@@ -1863,6 +1882,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.surecookie-styles .bg-red-50 {
   --tw-bg-opacity: 1;
   background-color: rgb(254 242 242 / var(--tw-bg-opacity, 1));
+}.surecookie-styles .bg-red-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(239 68 68 / var(--tw-bg-opacity, 1));
 }.surecookie-styles .bg-tab-background {
   --tw-bg-opacity: 1;
   background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
@@ -2084,6 +2106,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.surecookie-styles .text-4xl {
   font-size: 2.25rem;
   line-height: 2.5rem;
+}.surecookie-styles .text-\[13px\] {
+  font-size: 13px;
 }.surecookie-styles .text-base {
   font-size: 1rem;
   line-height: 1.5rem;
@@ -2558,7 +2582,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }.surecookie-styles input[type=search][name=keyword] {
   padding-left: 1.75rem;
-}#wpcontent:has(#surecookie-admin-root){padding-left:0}#wpbody-content:has(#surecookie-admin-root){padding-bottom:0}#wpbody-content:has(#surecookie-admin-root) .wrap{margin:0;padding:0}#wpfooter{display:none}#surecookie-admin-root *{box-sizing:border-box;font-family:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif}.surecookie-preview-banner{position:fixed;display:block;visibility:visible;opacity:1;pointer-events:auto}.surecookie-preview-banner[data-preview=true]{box-sizing:border-box;border-top-right-radius:0}.surecookie-preview-banner.surecookie-banner-position-top{top:32px}.surecookie-preview-banner.surecookie-banner-position-top,.surecookie-preview-banner.surecookie-banner-position-bottom,.surecookie-preview-banner.surecookie-banner-position-box-base,.surecookie-preview-banner.surecookie-banner-position-bottom-center,.surecookie-preview-banner.surecookie-banner-position-middle,.surecookie-preview-banner.surecookie-banner-position-popup{z-index:99999}.surecookie-preview-root-container .surecookie-accept-btn,.surecookie-preview-root-container .surecookie-accept-all-btn,.surecookie-preview-root-container .surecookie-decline-btn{background-color:var(--surecookie-banner-primary-color, #2563eb);color:#fff}.surecookie-preview-root-container .surecookie-accept-btn:hover,.surecookie-preview-root-container .surecookie-accept-all-btn:hover,.surecookie-preview-root-container .surecookie-decline-btn:hover,.surecookie-preview-root-container .surecookie-btn-primary:hover{background-color:var(--surecookie-banner-primary-hover-color, #1d4ed8);border-color:var(--surecookie-banner-primary-hover-color, #1d4ed8)}.surecookie-preview-root-container .surecookie-preferences-btn{background-color:rgba(0,0,0,0)}.surecookie-preview-root-container .surecookie-preferences-btn:hover{opacity:.8}.surecookie-styles .recharts-sector:focus,.surecookie-styles .recharts-layer:focus,.surecookie-styles .recharts-surface:focus,.surecookie-styles .recharts-wrapper svg:focus,.surecookie-styles .recharts-wrapper svg *:focus{outline:none}@keyframes surecookie-progress-stripes{from{background-position:1rem 0}to{background-position:0 0}}.surecookie-progress-striped{background-image:linear-gradient(45deg, rgba(255, 255, 255, 0.2) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.2) 75%, transparent 75%, transparent);background-size:1rem 1rem;animation:surecookie-progress-stripes 2s linear infinite}.surecookie-styles .file\:border-0::file-selector-button {
+}#wpcontent:has(#surecookie-admin-root){padding-left:0}#wpbody-content:has(#surecookie-admin-root){padding-bottom:0}#wpbody-content:has(#surecookie-admin-root) .wrap{margin:0;padding:0}#wpfooter{display:none}#surecookie-admin-root *{box-sizing:border-box;font-family:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif}.surecookie-preview-banner{position:fixed;display:block;visibility:visible;opacity:1;pointer-events:auto}.surecookie-preview-banner-overlay{position:fixed;inset:0;background-color:rgba(0,0,0,.6);z-index:99998;pointer-events:none}.surecookie-preview-banner[data-preview=true]{box-sizing:border-box;border-top-right-radius:0}.surecookie-preview-banner.surecookie-banner-position-top{top:32px}.surecookie-preview-banner.surecookie-banner-position-top,.surecookie-preview-banner.surecookie-banner-position-bottom,.surecookie-preview-banner.surecookie-banner-position-box-base,.surecookie-preview-banner.surecookie-banner-position-bottom-center,.surecookie-preview-banner.surecookie-banner-position-middle{z-index:99999}.surecookie-preview-root-container .surecookie-accept-btn,.surecookie-preview-root-container .surecookie-accept-all-btn,.surecookie-preview-root-container .surecookie-decline-btn{background-color:var(--surecookie-banner-primary-color, #2563eb);color:#fff}.surecookie-preview-root-container .surecookie-accept-btn:hover,.surecookie-preview-root-container .surecookie-accept-all-btn:hover,.surecookie-preview-root-container .surecookie-decline-btn:hover,.surecookie-preview-root-container .surecookie-btn-primary:hover{background-color:var(--surecookie-banner-primary-hover-color, #1d4ed8);border-color:var(--surecookie-banner-primary-hover-color, #1d4ed8)}.surecookie-preview-root-container .surecookie-preferences-btn{background-color:rgba(0,0,0,0)}.surecookie-preview-root-container .surecookie-preferences-btn:hover{opacity:.8}.surecookie-styles .recharts-sector:focus,.surecookie-styles .recharts-layer:focus,.surecookie-styles .recharts-surface:focus,.surecookie-styles .recharts-wrapper svg:focus,.surecookie-styles .recharts-wrapper svg *:focus{outline:none}@keyframes surecookie-progress-stripes{from{background-position:1rem 0}to{background-position:0 0}}.surecookie-progress-striped{background-image:linear-gradient(45deg, rgba(255, 255, 255, 0.2) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.2) 75%, transparent 75%, transparent);background-size:1rem 1rem;animation:surecookie-progress-stripes 2s linear infinite}.surecookie-styles .file\:border-0::file-selector-button {
   border-width: 0px;
 }.surecookie-styles .file\:bg-transparent::file-selector-button {
   background-color: transparent;

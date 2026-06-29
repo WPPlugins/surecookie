@@ -34,6 +34,15 @@ class Blocker {
 	private const EXECUTABLE_SCRIPT_TYPES = [ 'text/javascript', 'module', 'application/javascript', 'application/ecmascript', 'text/ecmascript', 'importmap', 'speculationrules' ];
 
 	/**
+	 * Reserved blocking category for newly-detected trackers held by the Pro
+	 * Compliance Guard. Resources in this category are blocked until an admin
+	 * reviews them and are NEVER released by visitor consent. Mirrored in
+	 * `src/utils/consentManager.js` (`isAllowed`) and the Pro Guard
+	 * (`Guard::QUARANTINE_CATEGORY`).
+	 */
+	private const QUARANTINE_CATEGORY = 'quarantine';
+
+	/**
 	 * Known scripts instance.
 	 *
 	 * @var Known_Scripts
@@ -994,10 +1003,17 @@ class Blocker {
 		// Attribute used to stash the URL on the hidden element for later restore.
 		$data_url_attr = $tag === 'object' ? 'data-surecookie-data' : 'data-surecookie-src';
 
-		// Stash numeric width/height on the wrapper so consentManager can
-		// size placeholders whose parent block collapses to 0 height.
+		// Embed dimensions from the tag, used only as a pre-paint fallback size.
 		$original_width  = preg_match( '/(?:^|\s)width\s*=\s*["\']?(\d+)/i', $attributes, $w_match ) === 1 ? (int) $w_match[1] : 0;
 		$original_height = preg_match( '/(?:^|\s)height\s*=\s*["\']?(\d+)/i', $attributes, $h_match ) === 1 ? (int) $h_match[1] : 0;
+
+		// Fallback only; consentManager.matchPlaceholderSizes() then sets the
+		// exact height from the embed's real (often CSS-driven) rendered box.
+		if ( $original_height > 0 ) {
+			$wrapper_style = sprintf( 'width:100%%;height:%dpx;', $original_height );
+		} else {
+			$wrapper_style = 'width:100%;min-height:160px;';
+		}
 
 		// Outer placeholder wrapper.
 		$placeholder  = '<div class="surecookie-placeholder surecookie-placeholder-' . esc_attr( $name ) . '"';
@@ -1009,20 +1025,32 @@ class Blocker {
 		if ( $original_height > 0 ) {
 			$placeholder .= ' data-surecookie-height="' . esc_attr( (string) $original_height ) . '"';
 		}
+		$placeholder .= ' style="' . esc_attr( $wrapper_style ) . '"';
 		$placeholder .= '>';
 
-		// Placeholder overlay (text + Accept & Load button).
-		$placeholder .= '<div class="surecookie-placeholder-content">';
-		$placeholder .= '<p class="surecookie-placeholder-text">';
-		$placeholder .= sprintf(
-			/* translators: %s: Service name (e.g., YouTube, Google Maps) */
-			esc_html__( 'This content is blocked because it requires %s cookies.', 'surecookie' ),
-			esc_html( $label )
-		);
+		// Placeholder overlay (text + Accept & Load button). Quarantined trackers
+		// (Pro Compliance Guard) are held until an admin reviews them and can never
+		// be released by visitor consent (see ConsentManager.isAllowed), so the
+		// "Accept & Load" button is omitted — it would be a dead control — and the
+		// copy stays neutral rather than implying consent would load the content.
+		$is_quarantined = $mapped_category === self::QUARANTINE_CATEGORY;
+		$placeholder   .= '<div class="surecookie-placeholder-content">';
+		$placeholder   .= '<p class="surecookie-placeholder-text">';
+		if ( $is_quarantined ) {
+			$placeholder .= esc_html__( 'This content is currently blocked.', 'surecookie' );
+		} else {
+			$placeholder .= sprintf(
+				/* translators: %s: Service name (e.g., YouTube, Google Maps) */
+				esc_html__( 'This content is blocked because it requires %s cookies.', 'surecookie' ),
+				esc_html( $label )
+			);
+		}
 		$placeholder .= '</p>';
-		$placeholder .= '<button type="button" class="surecookie-placeholder-button" data-surecookie-category="' . esc_attr( $mapped_category ) . '">';
-		$placeholder .= esc_html__( 'Accept & Load', 'surecookie' );
-		$placeholder .= '</button>';
+		if ( ! $is_quarantined ) {
+			$placeholder .= '<button type="button" class="surecookie-placeholder-button" data-surecookie-category="' . esc_attr( $mapped_category ) . '">';
+			$placeholder .= esc_html__( 'Accept & Load', 'surecookie' );
+			$placeholder .= '</button>';
+		}
 		$placeholder .= '</div>';
 
 		// Hidden element (restored on consent).

@@ -62,6 +62,17 @@ class ScannedResources extends Base {
 	public function get_scanned_resources( $request ): void {
 		$resources = Get::option( SURECOOKIE_SCANNED_RESOURCES_OPTION, [], 'array' );
 
+		/**
+		 * Filter the scan-detected resources before they reach the scanner UI.
+		 * Modules annotate each resource here, e.g. Google Consent Mode flags
+		 * `gcmManaged` so the UI can disable the block toggle for scripts GCM
+		 * already lets through under consent-mode signaling.
+		 *
+		 * @since 1.2.0
+		 * @param array<string, mixed> $resources Scanned resources payload.
+		 */
+		$resources = apply_filters( 'surecookie_scanned_resources', $resources );
+
 		SendJson::success(
 			[
 				'message'   => __( 'Scanned resources retrieved successfully.', 'surecookie' ),

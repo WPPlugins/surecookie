@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, privacy, cookie banner
 Requires at least: 6.7
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://www.paypal.me/BrainstormForce
@@ -259,6 +259,16 @@ No. SureCookie works the same whether a site receives 1,000 or 1,000,000 visitor
 7. Consent Logs: View and manage recorded user consent choices
 
 == Changelog ==
+= 1.2.0 - 25-June-2026 =
+- New: Introducing "Re-request Consent" feature to allow admins to trigger a new consent request for all visitors.
+- New: Introducing "Background Overlay" option to the banner layout settings, which dims the page behind the banner until a choice is made.
+- New: Added highlighting logs count to the SureCookie admin menu > Logs, to show the number of new consent logs since the last visit.
+- Improvement: Added "Reset to Default" button for the Banner Content and Preference Modal Description fields, allowing admins to revert to default text easily.
+- Improvement: Upgraded pages scanning limit and total scanning limit are now synced with the SureCookie agent app, ensuring consistent scanning limits across platforms.
+- Fix: The content blocker scanner showed a block toggle for Google scripts managed by Google Consent Mode, even though the toggle had no effect. These resources now display an explanatory note instead, clarifying that Consent Mode manages them.
+- Fix: Deactivation conflict with other plugins resolved on network setup level.
+- Compatibility - Synced up Resource blocked scripts with Google consent mode scripts, so that the toggle is not shown for Google scripts managed by Consent Mode.
+
 = 1.1.0 - 15-June-2026 =
 - New: Introduced AI Assistants integration using MCP (Model Context Protocol), along with WordPress Abilities APIs for AI-powered SureCookie management.
 - New: "Banner Message" and "Preference Modal Description" fields in the Banner Content settings now support HTML tags for enhanced formatting options.

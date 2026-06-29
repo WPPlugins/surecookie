@@ -196,12 +196,34 @@ class Plugin extends Base {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
 
+		$plugin_path = (string) $plugin_path;
+
 		// Check if plugin is already inactive.
-		if ( ! is_plugin_active( (string) $plugin_path ) ) {
+		if ( ! is_plugin_active( $plugin_path ) ) {
 			SendJson::success( [ 'message' => __( 'Plugin is already inactive.', 'surecookie' ) ] );
 		}
 
-		deactivate_plugins( (array) $plugin_path );
+		$is_network_active = $this->is_network_activated_plugin( $plugin_path );
+
+		// Network-activated plugins can only be deactivated network-wide by a
+		// Super Admin. A regular site admin is pointed to Network Admin instead
+		// of silently failing.
+		if ( $is_network_active && ! current_user_can( 'manage_network_plugins' ) ) {
+			SendJson::error(
+				[
+					'message'           => __( 'This plugin is network-activated and must be deactivated by a Network Administrator from Network Admin > Plugins.', 'surecookie' ),
+					'requiresNetwork'   => true,
+					'networkPluginsUrl' => $this->get_plugin_management_url( $plugin_path, true ),
+				]
+			);
+		}
+
+		deactivate_plugins( [ $plugin_path ], false, $is_network_active );
+
+		// Never report success while the plugin is still active.
+		if ( is_plugin_active( $plugin_path ) ) {
+			SendJson::error( [ 'message' => __( 'Plugin could not be deactivated.', 'surecookie' ) ] );
+		}
 
 		SendJson::success( [ 'message' => __( 'Plugin deactivated successfully.', 'surecookie' ) ] );
 	}
@@ -219,39 +241,48 @@ class Plugin extends Base {
 
 		$all_plugins    = get_plugins();
 		$active_plugins = Get::option( 'active_plugins', [], 'array' );
+		// On multisite, network-activated plugins are active everywhere but live
+		// in a separate network option, so treat them as active too.
+		$network_active = $this->get_network_active_plugins();
 
 		$conflicting_plugins = [];
 
 		foreach ( $all_plugins as $plugin_path => $plugin_data ) {
-			if ( in_array( $plugin_path, $active_plugins, true ) ) {
-				if ( strpos( $plugin_path, 'surecookie' ) !== false ) {
-					continue;
-				}
+			$is_network_active = in_array( $plugin_path, $network_active, true );
 
-				// Check if plugin matches conflicting keywords.
-				$plugin_name        = strtolower( $plugin_data['Name'] );
-				$plugin_description = strtolower( $plugin_data['Description'] );
-				$text_domain        = isset( $plugin_data['TextDomain'] ) ? strtolower( $plugin_data['TextDomain'] ) : '';
-
-				$is_conflicting = $this->is_plugin_conflicting( $plugin_name, $plugin_description, $text_domain );
-
-				if ( $is_conflicting ) {
-					// Extract plugin slug from path for icon URL.
-					$slug = strpos( $plugin_path, '/' ) !== false
-						? dirname( $plugin_path )
-						: str_replace( '.php', '', $plugin_path );
-
-					$conflicting_plugins[ $plugin_path ] = [
-						'name'          => $plugin_data['Name'],
-						'slug'          => $slug,
-						'path'          => $plugin_path,
-						'version'       => $plugin_data['Version'],
-						'description'   => $plugin_data['Description'],
-						'managementUrl' => $this->get_plugin_management_url( $plugin_path ),
-						'icon'          => "https://ps.w.org/{$slug}/assets/icon-256x256.png",
-					];
-				}
+			if ( ! in_array( $plugin_path, $active_plugins, true ) && ! $is_network_active ) {
+				continue;
 			}
+
+			if ( strpos( $plugin_path, 'surecookie' ) !== false ) {
+				continue;
+			}
+
+			// Check if plugin matches conflicting keywords.
+			$plugin_name        = strtolower( $plugin_data['Name'] );
+			$plugin_description = strtolower( $plugin_data['Description'] );
+			$text_domain        = isset( $plugin_data['TextDomain'] ) ? strtolower( $plugin_data['TextDomain'] ) : '';
+
+			if ( ! $this->is_plugin_conflicting( $plugin_name, $plugin_description, $text_domain ) ) {
+				continue;
+			}
+
+			// Extract plugin slug from path for icon URL.
+			$slug = strpos( $plugin_path, '/' ) !== false
+				? dirname( $plugin_path )
+				: str_replace( '.php', '', $plugin_path );
+
+			$conflicting_plugins[ $plugin_path ] = [
+				'name'               => $plugin_data['Name'],
+				'slug'               => $slug,
+				'path'               => $plugin_path,
+				'version'            => $plugin_data['Version'],
+				'description'        => $plugin_data['Description'],
+				'managementUrl'      => $this->get_plugin_management_url( $plugin_path, $is_network_active ),
+				'icon'               => "https://ps.w.org/{$slug}/assets/icon-256x256.png",
+				'isNetworkActivated' => $is_network_active,
+				'canDeactivate'      => $this->can_deactivate( $is_network_active ),
+			];
 		}
 
 		SendJson::success(
@@ -263,24 +294,74 @@ class Plugin extends Base {
 	}
 
 	/**
-	 * Get the plugins screen URL for a plugin.
+	 * Get the plugins screen URL for a plugin. Network-activated plugins resolve
+	 * to the Network Admin plugins screen (the only place they can be managed).
 	 *
-	 * @param string $plugin_path Plugin path.
+	 * @param string $plugin_path          Plugin path.
+	 * @param bool   $is_network_activated Whether the plugin is network-activated.
 	 * @since 0.0.1
 	 * @return string
 	 */
-	private function get_plugin_management_url( string $plugin_path ): string {
+	private function get_plugin_management_url( string $plugin_path, bool $is_network_activated = false ): string {
 		$plugin_slug = strpos( $plugin_path, '/' ) !== false
 			? dirname( $plugin_path )
 			: str_replace( '.php', '', $plugin_path );
+
+		$base_url = $is_network_activated
+			? network_admin_url( 'plugins.php' )
+			: self_admin_url( 'plugins.php' );
 
 		return (string) add_query_arg(
 			[
 				'plugin_status' => 'all',
 				's'             => $plugin_slug,
 			],
-			self_admin_url( 'plugins.php' )
+			$base_url
 		);
+	}
+
+	/**
+	 * Plugin paths that are network-activated on this multisite network.
+	 * Empty on single-site installs.
+	 *
+	 * @since 1.2.0
+	 * @return array<int, string>
+	 */
+	private function get_network_active_plugins(): array {
+		if ( ! is_multisite() ) {
+			return [];
+		}
+
+		return array_keys( (array) get_site_option( 'active_sitewide_plugins', [] ) );
+	}
+
+	/**
+	 * Whether a plugin is network-activated.
+	 *
+	 * @since 1.2.0
+	 * @param string $plugin_path Plugin file path.
+	 * @return bool
+	 */
+	private function is_network_activated_plugin( string $plugin_path ): bool {
+		return in_array( $plugin_path, $this->get_network_active_plugins(), true );
+	}
+
+	/**
+	 * Whether the current user can deactivate the plugin from the SureCookie UI.
+	 * Mirrors the deactivate endpoint's gate: every plugin requires
+	 * activate_plugins, and network-activated plugins additionally require
+	 * manage_network_plugins.
+	 *
+	 * @since 1.2.0
+	 * @param bool $is_network_activated Whether the plugin is network-activated.
+	 * @return bool
+	 */
+	private function can_deactivate( bool $is_network_activated ): bool {
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			return false;
+		}
+
+		return ! $is_network_activated || current_user_can( 'manage_network_plugins' );
 	}
 
 	/**

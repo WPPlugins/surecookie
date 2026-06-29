@@ -302,15 +302,15 @@ class Shortcode {
 	private static function get_modified_post_timestamp(): ?int {
 		$timestamp = get_post_modified_time( 'U' );
 
-		if ( false === $timestamp ) {
+		if ( $timestamp === false ) {
 			$page_id = absint( Settings::get( 'cookie_policy_page_id' ) );
 
-			if ( $page_id > 0 && 'publish' === get_post_status( $page_id ) ) {
+			if ( $page_id > 0 && get_post_status( $page_id ) === 'publish' ) {
 				$timestamp = get_post_modified_time( 'U', false, $page_id );
 			}
 		}
 
-		return false === $timestamp ? null : (int) $timestamp;
+		return $timestamp === false ? null : (int) $timestamp;
 	}
 
 	/**
@@ -322,9 +322,9 @@ class Shortcode {
 	private static function get_scan_timestamp(): ?int {
 		$scan_details = Get::option( SURECOOKIE_SCANNED_DETAILS_OPTION, [], 'array' );
 		$scan_date    = $scan_details['date'] ?? '';
-		$timestamp    = is_string( $scan_date ) && '' !== $scan_date ? strtotime( $scan_date ) : false;
+		$timestamp    = is_string( $scan_date ) && $scan_date !== '' ? strtotime( $scan_date ) : false;
 
-		return false === $timestamp ? null : $timestamp;
+		return $timestamp === false ? null : $timestamp;
 	}
 
 	/**

@@ -43,11 +43,6 @@ class Init {
 		add_filter( 'surecookie_localized_admin_data', [ $this, 'add_admin_localization_vars' ] );
 		add_filter( 'surecookie_onboarding_localize_data', [ $this, 'add_onboarding_localization_vars' ] );
 
-		// One-time silent migration for existing free users authed under the
-		// pre-#469 protocol (email-only, no account_ref). Throttled by a
-		// transient so we never make the upstream call more than hourly.
-		add_action( 'admin_init', [ $this, 'maybe_migrate_legacy_auth' ] );
-
 		// Inbound POST callback from billing portal popup (issue #466).
 		// Registered here (not in Api class) because admin-post.php requests
 		// don't trigger rest_api_init. nopriv is required because SameSite=Lax
@@ -98,39 +93,6 @@ class Init {
 				'ai_authenticated' => Controller::get_instance()->get_auth_status(),
 			]
 		);
-	}
-
-	/**
-	 * Run the legacy-auth migration if the install needs it (issue #469).
-	 *
-	 * Gated on the admin capability so that any logged-in user with access to
-	 * wp-admin (e.g. a Subscriber visiting profile.php) cannot trigger this.
-	 * Throttle is only burned when there's actual work to attempt.
-	 *
-	 * @since 0.0.1-beta.3
-	 */
-	public function maybe_migrate_legacy_auth(): void {
-		if ( ! current_user_can( SURECOOKIE_CAPABILITY ) ) {
-			return;
-		}
-
-		$controller = Controller::get_instance();
-		$auth_data  = get_option( $controller::SETTINGS_KEY, [] );
-
-		if ( ! is_array( $auth_data ) || empty( $auth_data['user_email'] ) ) {
-			return;
-		}
-
-		if ( ! empty( $auth_data['account_ref'] ) ) {
-			return;
-		}
-
-		if ( get_transient( 'surecookie_legacy_migration_attempted' ) ) {
-			return;
-		}
-		set_transient( 'surecookie_legacy_migration_attempted', 1, HOUR_IN_SECONDS );
-
-		$controller->migrate_legacy_auth();
 	}
 
 	/**

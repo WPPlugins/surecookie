@@ -8,7 +8,7 @@
 	font-style: normal;
 	font-weight: 100;
 	font-display: fallback;
-	src: url( "../font/Figtree/Figtree-Light.ttf" ) format( "truetype" );
+	src: url("../font/Figtree/Figtree-Light.ttf") format("truetype");
 }
 
 @font-face {
@@ -16,7 +16,7 @@
 	font-style: normal;
 	font-weight: 200;
 	font-display: fallback;
-	src: url( "../font/Figtree/Figtree-Light.ttf" ) format( "truetype" );
+	src: url("../font/Figtree/Figtree-Light.ttf") format("truetype");
 }
 
 @font-face {
@@ -24,7 +24,7 @@
 	font-style: normal;
 	font-weight: 300;
 	font-display: fallback;
-	src: url( "../font/Figtree/Figtree-Light.ttf" ) format( "truetype" );
+	src: url("../font/Figtree/Figtree-Light.ttf") format("truetype");
 }
 
 @font-face {
@@ -32,7 +32,7 @@
 	font-style: normal;
 	font-weight: 400;
 	font-display: fallback;
-	src: url( "../font/Figtree/Figtree-Regular.ttf" ) format( "truetype" );
+	src: url("../font/Figtree/Figtree-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -40,7 +40,7 @@
 	font-style: normal;
 	font-weight: 500;
 	font-display: fallback;
-	src: url( "../font/Figtree/Figtree-Medium.ttf" ) format( "truetype" );
+	src: url("../font/Figtree/Figtree-Medium.ttf") format("truetype");
 }
 
 @font-face {
@@ -48,7 +48,7 @@
 	font-style: normal;
 	font-weight: 600;
 	font-display: fallback;
-	src: url( "../font/Figtree/Figtree-SemiBold.ttf" ) format( "truetype" );
+	src: url("../font/Figtree/Figtree-SemiBold.ttf") format("truetype");
 }
 
 @font-face {
@@ -56,7 +56,7 @@
 	font-style: normal;
 	font-weight: 700;
 	font-display: fallback;
-	src: url( "../font/Figtree/Figtree-Bold.ttf" ) format( "truetype" );
+	src: url("../font/Figtree/Figtree-Bold.ttf") format("truetype");
 }
 
 @font-face {
@@ -64,7 +64,7 @@
 	font-style: normal;
 	font-weight: 800;
 	font-display: fallback;
-	src: url( "../font/Figtree/Figtree-ExtraBold.ttf" ) format( "truetype" );
+	src: url("../font/Figtree/Figtree-ExtraBold.ttf") format("truetype");
 }
 
 @font-face {
@@ -72,7 +72,7 @@
 	font-style: normal;
 	font-weight: 900;
 	font-display: fallback;
-	src: url( "../font/Figtree/Figtree-Black.ttf" ) format( "truetype" );
+	src: url("../font/Figtree/Figtree-Black.ttf") format("truetype");
 }
 
 .surecookie-styles,
@@ -95,21 +95,21 @@
 #surecookie-public-root button:focus-visible,
 #surecookie-public-root a:focus-visible,
 #surecookie-public-root input:focus-visible {
-	outline: 2px solid var( --surecookie-banner-primary-color, #2563eb );
+	outline: 2px solid var(--surecookie-banner-primary-color, #2563eb);
 	box-shadow: none;
 }
 /* Category trigger + cookie table toggle — use box-shadow so the ring follows border-radius */
 #surecookie-public-root .surecookie-preferences-modal button.surecookie-category-trigger:focus-visible,
 #surecookie-public-root .surecookie-preferences-modal button.surecookie-cookie-table-toggle:focus-visible {
 	outline: none;
-	box-shadow: 0 0 0 2px var( --surecookie-banner-primary-color, #2563eb );
+	box-shadow: 0 0 0 2px var(--surecookie-banner-primary-color, #2563eb);
 }
 /* Toggle switch pill — ring must follow the pill shape, not form a box */
 #surecookie-public-root .surecookie-preferences-modal .surecookie-toggle-btn:focus-visible {
 	outline: none;
 	box-shadow:
 		0 0 0 2px #fff,
-		0 0 0 4px var( --surecookie-banner-primary-color, #2563eb );
+		0 0 0 4px var(--surecookie-banner-primary-color, #2563eb);
 }
 .surecookie-styles button:focus-visible,
 #surecookie-admin-root button:focus-visible,
@@ -126,31 +126,31 @@
 .surecookie-styles button:focus,
 #surecookie-admin-root button:focus,
 #surecookie-public-root button:focus,
-.surecookie-styles button:focus:not( :focus-visible ),
-#surecookie-admin-root button:focus:not( :focus-visible ),
-#surecookie-public-root button:focus:not( :focus-visible ) {
+.surecookie-styles button:focus:not(:focus-visible),
+#surecookie-admin-root button:focus:not(:focus-visible),
+#surecookie-public-root button:focus:not(:focus-visible) {
 	outline: none;
 }
 
 /* Keyframe Animations */
 @keyframes surecookie-slide-up-preview {
 	from {
-		transform: translateY( 100px );
+		transform: translateY(100px);
 		opacity: 0;
 	}
 	to {
-		transform: translateY( 0 );
+		transform: translateY(0);
 		opacity: 1;
 	}
 }
 
 @keyframes surecookie-slide-up {
 	from {
-		transform: translateY( 20px );
+		transform: translateY(20px);
 		opacity: 0;
 	}
 	to {
-		transform: translateY( 0 );
+		transform: translateY(0);
 		opacity: 1;
 	}
 }
@@ -159,21 +159,21 @@
 @keyframes surecookieFadeIn {
 	from {
 		opacity: 0;
-		backdrop-filter: blur( 0 );
+		backdrop-filter: blur(0);
 	}
 	to {
 		opacity: 1;
-		backdrop-filter: blur( 2px );
+		backdrop-filter: blur(2px);
 	}
 }
 
 @keyframes surecookieSlideIn {
 	from {
-		transform: translateY( 30px ) scale( 0.95 );
+		transform: translateY(30px) scale(0.95);
 		opacity: 0;
 	}
 	to {
-		transform: translateY( 0 ) scale( 1 );
+		transform: translateY(0) scale(1);
 		opacity: 1;
 	}
 }
@@ -203,11 +203,11 @@
 
 @keyframes surecookieBannerSlideIn {
 	from {
-		transform: translateY( 20px );
+		transform: translateY(20px);
 		opacity: 0;
 	}
 	to {
-		transform: translateY( 0 );
+		transform: translateY(0);
 		opacity: 1;
 	}
 }
@@ -223,8 +223,20 @@
 	/* Z-index layering — consent UI must sit above all third-party widgets.
 	   2147483647 = max signed 32-bit int, industry standard for consent tools.
 	   Modal must be above banner so it overlays correctly regardless of DOM order. */
+	--surecookie-z-overlay: 2147483645;
 	--surecookie-z-banner: 2147483646;
 	--surecookie-z-modal: 2147483647;
+}
+
+/* Full-screen dim behind the banner (opt-in). Sits just below the banner so
+   the banner stays interactive while the rest of the page is blocked. */
+#surecookie-public-root .surecookie-banner-overlay {
+	position: fixed;
+	inset: 0;
+	background-color: var(--surecookie-banner-overlay-color, rgba(0, 0, 0, 0.6));
+	z-index: var(--surecookie-z-overlay);
+	pointer-events: auto;
+	animation: surecookieFadeIn 0.2s ease-out;
 }
 
 /* Banner Position Styles */
@@ -235,7 +247,7 @@
 	right: 0;
 	margin: 0;
 	pointer-events: auto;
-	z-index: var( --surecookie-z-banner );
+	z-index: var(--surecookie-z-banner);
 }
 #surecookie-public-root .surecookie-banner-position-top {
 	top: 0;
@@ -248,8 +260,8 @@
 	position: fixed;
 	max-width: 90vw;
 	pointer-events: auto;
-	z-index: var( --surecookie-z-banner );
-	outline-color: var( --surecookie-banner-primary-color, #2563eb );
+	z-index: var(--surecookie-z-banner);
+	outline-color: var(--surecookie-banner-primary-color, #2563eb);
 }
 #surecookie-public-root .surecookie-banner-position-top-left {
 	top: 20px;
@@ -269,12 +281,11 @@
 }
 
 #surecookie-public-root .surecookie-banner-position-bottom-center,
-#surecookie-public-root .surecookie-banner-position-middle,
-#surecookie-public-root .surecookie-banner-position-popup {
+#surecookie-public-root .surecookie-banner-position-middle {
 	position: fixed;
 	max-width: 90vw;
 	pointer-events: auto;
-	z-index: var( --surecookie-z-banner );
+	z-index: var(--surecookie-z-banner);
 }
 /* Centering uses margin:auto instead of transform so slide animations
    (which set transform) don't override the centering and cause a jerk. */
@@ -291,18 +302,12 @@
 	width: fit-content;
 	height: fit-content;
 }
-#surecookie-public-root .surecookie-banner-position-popup {
-	inset: 0;
-	margin: auto;
-	width: fit-content;
-	height: fit-content;
-}
 
 /* Banner Container Styles */
 .surecookie-banner-container {
-	box-shadow: 0 0 50px -12px rgba( 0, 0, 0, 0.4 );
-	backdrop-filter: blur( 10px );
-	-webkit-backdrop-filter: blur( 10px );
+	box-shadow: 0 0 50px -12px rgba(0, 0, 0, 0.4);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
 	display: block;
 	visibility: visible;
 	opacity: 1;
@@ -382,7 +387,7 @@
 	font-size: 14px;
 	margin: 0;
 	line-height: 1.6;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 }
 .surecookie-banner-description p,
 .surecookie-modal-description p {
@@ -427,7 +432,7 @@
 }
 .jodit-wysiwyg a,
 .surecookie-banner-description a {
-	color: var( --surecookie-banner-primary-color, #2563eb );
+	color: var(--surecookie-banner-primary-color, #2563eb);
 	text-decoration: none;
 }
 
@@ -469,7 +474,7 @@
 
 /* Accessible focus indicator for banner buttons */
 #surecookie-public-root .surecookie-btn-base:focus-visible {
-	outline: 2px solid var( --surecookie-banner-text-color, #1a1a1a );
+	outline: 2px solid var(--surecookie-banner-text-color, #1a1a1a);
 	outline-offset: 2px;
 }
 
@@ -486,7 +491,7 @@
 /* Button background colors */
 #surecookie-public-root .surecookie-accept-btn,
 #surecookie-public-root .surecookie-accept-all-btn {
-	background-color: var( --surecookie-banner-primary-color, #2563eb );
+	background-color: var(--surecookie-banner-primary-color, #2563eb);
 	color: #fff;
 }
 
@@ -494,7 +499,7 @@
    existing palettes that did not define a separate decline color keep
    their previous appearance. */
 #surecookie-public-root .surecookie-decline-btn {
-	background-color: var( --surecookie-banner-secondary-color, var( --surecookie-banner-primary-color, #2563eb ) );
+	background-color: var(--surecookie-banner-secondary-color, var(--surecookie-banner-primary-color, #2563eb));
 	color: #fff;
 }
 
@@ -502,14 +507,14 @@
 #surecookie-public-root .surecookie-accept-btn:hover,
 #surecookie-public-root .surecookie-accept-all-btn:hover,
 #surecookie-public-root .surecookie-btn-primary:hover {
-	background-color: var( --surecookie-banner-primary-hover-color, #1d4ed8 );
-	border-color: var( --surecookie-banner-primary-hover-color, #1d4ed8 );
+	background-color: var(--surecookie-banner-primary-hover-color, #1d4ed8);
+	border-color: var(--surecookie-banner-primary-hover-color, #1d4ed8);
 }
 
 /* Decline hover: subtle darken via filter so we don't need a separate
    secondary-hover variable. */
 #surecookie-public-root .surecookie-decline-btn:hover {
-	filter: brightness( 0.92 );
+	filter: brightness(0.92);
 }
 
 #surecookie-public-root .surecookie-preferences-btn {
@@ -525,12 +530,12 @@
    the preview root are listed because the rule needs to fire in both. */
 #surecookie-public-root .surecookie-preferences-btn,
 .surecookie-preview-root-container .surecookie-preferences-btn {
-	border: 1px solid var( --surecookie-banner-primary-color, #2563eb );
+	border: 1px solid var(--surecookie-banner-primary-color, #2563eb);
 }
 
 /* On dark banners use the accent colour instead of the white text colour */
 #surecookie-public-root .surecookie-banner[data-dark-mode="true"] .surecookie-preferences-btn {
-	border-color: var( --surecookie-banner-primary-color, #2563eb );
+	border-color: var(--surecookie-banner-primary-color, #2563eb);
 }
 
 /* Public Banner Specific Styles */
@@ -541,7 +546,7 @@
 	opacity: 1;
 	pointer-events: auto;
 	box-sizing: border-box;
-	z-index: var( --surecookie-z-banner );
+	z-index: var(--surecookie-z-banner);
 }
 .surecookie-public-banner[data-banner="true"] {
 	box-sizing: border-box;
@@ -559,7 +564,7 @@
 	display: flex;
 	align-items: center;
 	gap: 4px;
-	color: var( --surecookie-banner-text-color, #374151 );
+	color: var(--surecookie-banner-text-color, #374151);
 	font-size: 12px;
 	font-weight: 400;
 	margin-left: auto;
@@ -583,8 +588,8 @@
 	left: 0;
 	right: 0;
 	bottom: 0;
-	background-color: rgba( 0, 0, 0, 0.6 );
-	z-index: var( --surecookie-z-modal );
+	background-color: rgba(0, 0, 0, 0.6);
+	z-index: var(--surecookie-z-modal);
 	overflow-x: hidden;
 	overflow-y: auto;
 	animation: surecookieFadeIn 0.2s ease-out;
@@ -608,7 +613,7 @@
 	flex-direction: column;
 	animation: surecookieSlideIn 0.3s ease-out;
 	position: relative;
-	outline-color: var( --surecookie-banner-primary-color );
+	outline-color: var(--surecookie-banner-primary-color);
 }
 .surecookie-preferences-modal .surecookie-modal-header {
 	padding: 24px 24px 20px 24px;
@@ -626,14 +631,14 @@
 	font-size: 16px;
 	font-weight: 600;
 	line-height: 1.3;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 }
 .surecookie-preferences-modal .surecookie-modal-description {
 	margin: 0;
 	font-size: 14px;
 	line-height: 1.5;
 	opacity: 0.85;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 }
 .surecookie-preferences-modal .surecookie-modal-close-btn {
 	flex-shrink: 0;
@@ -649,7 +654,7 @@
 	justify-content: center;
 	opacity: 0.6;
 	transition: opacity 0.2s;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 }
 .surecookie-preferences-modal .surecookie-modal-close-btn:hover {
 	opacity: 1;
@@ -667,7 +672,7 @@
 	padding: 10px 16px;
 	font-size: 13px;
 	font-weight: 500;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 	opacity: 0.6;
 	border-bottom: 2px solid transparent;
 	margin-bottom: -1px;
@@ -680,7 +685,7 @@
 }
 .surecookie-preferences-modal .surecookie-modal-tab.active {
 	opacity: 1;
-	border-bottom-color: var( --surecookie-banner-primary-color, #2563eb );
+	border-bottom-color: var(--surecookie-banner-primary-color, #2563eb);
 }
 .surecookie-preferences-modal .surecookie-forwarding-panel {
 	padding: 16px 24px;
@@ -692,14 +697,14 @@
 	font-size: 13px;
 	line-height: 1.5;
 	opacity: 0.85;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 }
 .surecookie-preferences-modal .surecookie-forwarding-note {
 	margin: 0;
 	font-size: 13px;
 	line-height: 1.5;
 	opacity: 0.7;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 }
 .surecookie-preferences-modal .surecookie-forwarding-accordion {
 	display: flex;
@@ -721,18 +726,18 @@
 .surecookie-preferences-modal .surecookie-forwarding-count {
 	font-size: 13px;
 	font-weight: 500;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 }
 .surecookie-preferences-modal .surecookie-forwarding-chevron {
 	display: flex;
 	align-items: center;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 	opacity: 0.6;
 	transition: transform 0.2s;
 	flex-shrink: 0;
 }
 .surecookie-preferences-modal .surecookie-forwarding-chevron.expanded {
-	transform: rotate( 90deg );
+	transform: rotate(90deg);
 }
 .surecookie-preferences-modal .surecookie-forwarding-sites {
 	list-style: none;
@@ -741,14 +746,14 @@
 	display: flex;
 	flex-direction: column;
 	border: 1px solid;
-	border-color: rgba( 55, 65, 81, 0.15 );
+	border-color: rgba(55, 65, 81, 0.15);
 	border-radius: 8px;
 	overflow: hidden;
 }
 .surecookie-preferences-modal .surecookie-forwarding-site {
 	display: flex;
 	align-items: center;
-	border-bottom: 1px solid rgba( 55, 65, 81, 0.1 );
+	border-bottom: 1px solid rgba(55, 65, 81, 0.1);
 }
 .surecookie-preferences-modal .surecookie-forwarding-site:last-child {
 	border-bottom: none;
@@ -760,7 +765,7 @@
 	width: 100%;
 	padding: 10px 12px;
 	font-size: 13px;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 	text-decoration: none;
 	opacity: 0.85;
 	transition:
@@ -769,7 +774,7 @@
 }
 .surecookie-preferences-modal .surecookie-forwarding-site-link:hover {
 	opacity: 1;
-	background-color: rgba( 55, 65, 81, 0.06 );
+	background-color: rgba(55, 65, 81, 0.06);
 	text-decoration: none;
 }
 .surecookie-preferences-modal .surecookie-forwarding-site-globe {
@@ -840,17 +845,17 @@
 	justify-content: center;
 	transition: transform 0.2s;
 	opacity: 0.5;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 	width: 20px;
 }
 .surecookie-preferences-modal .surecookie-expand-icon.expanded {
-	transform: rotate( 90deg );
+	transform: rotate(90deg);
 }
 .surecookie-preferences-modal .surecookie-category-name {
 	margin: 0;
 	font-size: 16px;
 	font-weight: 600;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 }
 .surecookie-preferences-modal .surecookie-category-controls {
 	display: flex;
@@ -859,7 +864,7 @@
 }
 .surecookie-preferences-modal .surecookie-always-active {
 	font-size: 12px;
-	color: var( --surecookie-banner-text-color, #6b7280 );
+	color: var(--surecookie-banner-text-color, #6b7280);
 	opacity: 0.65;
 	font-weight: 500;
 }
@@ -886,7 +891,7 @@
 	border-radius: 50%;
 	background-color: #fff;
 	transition: left 0.3s ease;
-	box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.2 );
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 .surecookie-preferences-modal .surecookie-toggle-knob.checked {
 	left: 24px;
@@ -899,7 +904,7 @@
 	margin: 0;
 	font-size: 14px;
 	line-height: 1.6;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 }
 .surecookie-preferences-modal .surecookie-cookie-table-wrapper {
 	overflow-x: auto;
@@ -912,7 +917,7 @@
 	margin-bottom: 0;
 	text-align: left;
 	border: none;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 }
 .surecookie-preferences-modal .surecookie-cookie-table td,
 .surecookie-preferences-modal .surecookie-cookie-table th {
@@ -926,7 +931,7 @@
 }
 .surecookie-preferences-modal .surecookie-cookie-table tr {
 	border: none;
-	border-bottom: 1px solid rgba( 156, 163, 175, 0.15 );
+	border-bottom: 1px solid rgba(156, 163, 175, 0.15);
 }
 .surecookie-preferences-modal .surecookie-modal-footer {
 	padding: 20px 24px;
@@ -954,7 +959,7 @@
 	background-color: transparent;
 	cursor: pointer;
 	white-space: nowrap;
-	color: var( --surecookie-banner-text-color, #374151 );
+	color: var(--surecookie-banner-text-color, #374151);
 	text-transform: none;
 	letter-spacing: 0;
 }
@@ -962,7 +967,7 @@
 /* Modal Reject All shares Accept All's border so the paired action group reads as one. */
 .surecookie-preferences-modal .surecookie-btn-outline,
 .surecookie-preferences-modal .surecookie-btn-outline-secondary {
-	border: 1px solid var( --surecookie-banner-primary-color );
+	border: 1px solid var(--surecookie-banner-primary-color);
 }
 .surecookie-preferences-modal .surecookie-btn-primary {
 	min-width: 136px;
@@ -975,13 +980,13 @@
 	cursor: pointer;
 	transition: all 0.2s;
 	white-space: nowrap;
-	background-color: var( --surecookie-banner-primary-color );
+	background-color: var(--surecookie-banner-primary-color);
 	color: #fff;
 	text-transform: none;
 	letter-spacing: 0;
 }
 .surecookie-preferences-modal .surecookie-btn-primary:hover {
-	background-color: var( --surecookie-banner-primary-hover-color );
+	background-color: var(--surecookie-banner-primary-hover-color);
 }
 .surecookie-preferences-modal .surecookie-btn-sm {
 	height: 32px;
@@ -991,20 +996,20 @@
 .surecookie-modal-footer-branding {
 	/* Border + container text derive from the banner text color so the
 	   footer aligns with whatever palette (preset or custom) is active. */
-	border-top: 1px solid color-mix( in srgb, var( --surecookie-banner-text-color, #1f2937 ) 15%, transparent );
+	border-top: 1px solid color-mix(in srgb, var(--surecookie-banner-text-color, #1f2937) 15%, transparent);
 	display: flex;
 	align-items: center;
 	gap: 4px;
 	justify-content: flex-end;
 	padding: 12px 20px;
-	color: var( --surecookie-banner-text-color, #9ca3af );
+	color: var(--surecookie-banner-text-color, #9ca3af);
 	font-size: 12px;
 	font-weight: 400;
 }
 
 /* Fallback for browsers without color-mix() support — keeps the original
    binary light/dark border colors so old browsers still render correctly. */
-@supports not ( border-top-color: color-mix( in srgb, red 50%, blue ) ) {
+@supports not (border-top-color: color-mix(in srgb, red 50%, blue)) {
 	.surecookie-modal-footer-branding {
 		border-top: 1px solid #1f2937;
 	}
@@ -1021,7 +1026,7 @@
 	display: flex;
 	align-items: center;
 	gap: 4px;
-	color: var( --surecookie-banner-text-color, #6b7280 );
+	color: var(--surecookie-banner-text-color, #6b7280);
 	opacity: 0.75;
 }
 .surecookie-modal-branding-content:hover {
@@ -1030,7 +1035,7 @@
 
 /* Cookie policy page link in preferences modal footer */
 .surecookie-modal-policy-link {
-	color: var( --surecookie-banner-primary-color );
+	color: var(--surecookie-banner-primary-color);
 	text-decoration: none;
 	font-size: inherit;
 }
@@ -1102,7 +1107,7 @@
 #surecookie-public-root .surecookie-preferences-modal .surecookie-cookie-table-label {
 	font-size: 13px;
 	font-weight: 600;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 	opacity: 0.9;
 }
 #surecookie-public-root .surecookie-preferences-modal .surecookie-table-chevron {
@@ -1110,10 +1115,10 @@
 	align-items: center;
 	transition: transform 0.2s ease;
 	opacity: 0.6;
-	color: var( --surecookie-banner-text-color );
+	color: var(--surecookie-banner-text-color);
 }
 #surecookie-public-root .surecookie-preferences-modal .surecookie-table-chevron.expanded {
-	transform: rotate( 90deg );
+	transform: rotate(90deg);
 }
 #surecookie-public-root .surecookie-preferences-modal .surecookie-cookie-table-wrapper {
 	margin-top: 8px;
@@ -1122,25 +1127,25 @@
 /* Content Blocking Placeholder Styles */
 /* Content blocker placeholder — doubled selectors (0,2,0 specificity) to beat theme styles without !important */
 .surecookie-placeholder.surecookie-placeholder {
-	position: absolute;
-	top: 0;
-	left: 0;
+	position: relative;
+	display: block;
 	width: 100%;
-	height: 100%;
+	max-width: 100%;
 	border: 0;
 	font-family: Figtree, sans-serif;
 }
 .surecookie-placeholder.surecookie-placeholder .surecookie-placeholder-content {
-	position: relative;
+	position: absolute;
+	inset: 0;
 	text-align: center;
 	padding: 24px;
 	z-index: 10;
-	background-color: var( --surecookie-banner-background-color, #1f2937 );
+	background-color: var(--surecookie-banner-background-color, #1f2937);
 	border-radius: 12px;
 	box-shadow:
-		0 4px 18px 0 rgb( 0 0 0 / 0.1 ),
-		0 2px 4px -2px rgb( 0 0 0 / 0.1 );
-	-webkit-backdrop-filter: blur( 10px );
+		0 4px 18px 0 rgb(0 0 0 / 0.1),
+		0 2px 4px -2px rgb(0 0 0 / 0.1);
+	-webkit-backdrop-filter: blur(10px);
 	width: 100%;
 	height: 100%;
 	display: none;
@@ -1153,7 +1158,7 @@
 	display: flex;
 }
 .surecookie-placeholder.surecookie-placeholder .surecookie-placeholder-text {
-	color: var( --surecookie-banner-text-color, #e5e7eb );
+	color: var(--surecookie-banner-text-color, #e5e7eb);
 	font-size: 14px;
 	margin: 0 0 16px 0;
 	line-height: 1.5;
@@ -1161,8 +1166,14 @@
 	text-transform: none;
 	letter-spacing: normal;
 }
+/* When there is no Accept & Load button (e.g. quarantined trackers held by the
+   Compliance Guard), the text is the last child — drop its bottom margin so the
+   overlay content stays vertically centered. */
+.surecookie-placeholder.surecookie-placeholder .surecookie-placeholder-text:last-child {
+	margin-bottom: 0;
+}
 .surecookie-placeholder.surecookie-placeholder button.surecookie-placeholder-button {
-	background-color: var( --surecookie-banner-primary-color, #2563eb );
+	background-color: var(--surecookie-banner-primary-color, #2563eb);
 	color: #fff;
 	border: none;
 	padding: 8px 16px;
@@ -1181,22 +1192,15 @@
 	margin: 0;
 }
 .surecookie-placeholder.surecookie-placeholder button.surecookie-placeholder-button:hover {
-	background-color: var( --surecookie-banner-primary-hover-color, #1d4ed8 );
+	background-color: var(--surecookie-banner-primary-hover-color, #1d4ed8);
 }
 .surecookie-placeholder.surecookie-placeholder button.surecookie-placeholder-button:focus {
-	outline: 2px solid var( --surecookie-banner-primary-color, #60a5fa );
+	outline: 2px solid var(--surecookie-banner-primary-color, #60a5fa);
 	outline-offset: 2px;
-}
-/* Hide placeholder content when iframe is loaded */
-.surecookie-placeholder.surecookie-loaded .surecookie-placeholder-content {
-	display: none;
-}
-.surecookie-placeholder.surecookie-loaded iframe {
-	display: block;
 }
 
 /* Responsive styles */
-@media ( max-width: 768px ) {
+@media (max-width: 768px) {
 	/* Small horizontal gutter so the rounded modal isn't flush with the screen edge. */
 	#surecookie-public-root .surecookie-modal-wrapper {
 		padding: 16px 8px;
@@ -1218,7 +1222,7 @@
 	}
 }
 
-@media ( max-width: 767px ) {
+@media (max-width: 767px) {
 	.surecookie-container-mobile {
 		padding: 20px 18px;
 	}
@@ -1244,7 +1248,7 @@
 }
 
 /* Stack preference-modal footer buttons vertically on very small screens. */
-@media ( max-width: 320px ) {
+@media (max-width: 320px) {
 	.surecookie-preferences-modal .surecookie-modal-footer,
 	.surecookie-preferences-modal .surecookie-footer-actions {
 		flex-direction: column;
@@ -1263,7 +1267,7 @@
 
 /* Screen-reader-only utility — visually hidden but announced by screen readers */
 .surecookie-sr-only {
-	clip-path: inset( 50% );
+	clip-path: inset(50%);
 	height: 1px;
 	overflow: hidden;
 	position: absolute;
@@ -1290,7 +1294,7 @@
 /* ==========================================================================
    Reduced Motion Support
 ========================================================================== */
-@media ( prefers-reduced-motion: reduce ) {
+@media (prefers-reduced-motion: reduce) {
 	/* Disable banner entrance animations */
 	.surecookie-banner-animation-fade,
 	.surecookie-banner-animation-slide {
@@ -1300,6 +1304,7 @@
 
 	/* Disable modal animations */
 	#surecookie-public-root .surecookie-modal-backdrop,
+	#surecookie-public-root .surecookie-banner-overlay,
 	.surecookie-preferences-modal {
 		animation: none;
 	}
@@ -1323,7 +1328,7 @@
 /* ==========================================================================
    High Contrast / Forced Colors Support
 ========================================================================== */
-@media ( forced-colors: active ) {
+@media (forced-colors: active) {
 	/* Ensure banner and modal buttons have visible borders */
 	#surecookie-public-root .surecookie-btn-base,
 	.surecookie-preferences-modal .surecookie-btn-outline,

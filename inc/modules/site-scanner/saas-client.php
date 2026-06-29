@@ -340,6 +340,33 @@ class SaasClient {
 
 		// SaaS API returns group_id instead of scan_id (group-based scanning system).
 		if ( $response_code !== 201 || empty( $data['group_id'] ) ) {
+			// Scheduled scan the SaaS deferred because the shared daily page budget
+			// is exhausted (see X-Scan-Trigger). Not a hard failure — signal the
+			// automatic-scanning runner to retry in ~24h instead of waiting for the
+			// next weekly/monthly cycle.
+			if ( is_array( $data ) && ( $data['reason'] ?? null ) === 'defer' ) {
+				$this->clear_scan_bypass_token();
+
+				/**
+				 * Fires when a scheduled scan is deferred by the SaaS for budget.
+				 *
+				 * @since 1.2.0
+				 * @param array<string, mixed> $data Decoded SaaS response.
+				 */
+				do_action( 'surecookie_scan_deferred', $data );
+
+				Logger::get_instance()->save_log( __( 'Scan deferred by server: daily page budget reached. It will retry automatically.', 'surecookie' ) );
+
+				return [
+					'success'   => false,
+					'deferred'  => true,
+					'message'   => $data['message'] ?? __( 'Daily page budget reached. The scheduled scan will retry automatically.', 'surecookie' ),
+					'code'      => 'scan_deferred',
+					'remaining' => $data['remaining'] ?? 0,
+					'plan'      => $data['plan'] ?? null,
+				];
+			}
+
 			$error_message = $data['message'] ?? __( 'Unknown error occurred.', 'surecookie' );
 			$error_code    = $data['error'] ?? null; // Extract error code from response.
 
@@ -394,13 +421,26 @@ class SaasClient {
 
 		update_option( self::SCAN_OPTION_KEY, $scan_data );
 
+		// Analytics: flag the first scan as started for the state-based tracker
+		// (`first_scan_started`). Written here — the single entry point both the
+		// manual REST scan and the scheduled cron handler funnel through — so the
+		// flag is set regardless of how the scan was triggered.
+		if ( ! get_option( 'surecookie_first_scan_started_flag', false ) ) {
+			update_option( 'surecookie_first_scan_started_flag', true, false );
+			update_option( 'surecookie_first_scan_pages_count', count( $pages ), false );
+		}
+
 		// Schedule polling cron.
 		$this->schedule_polling();
 
 		return [
-			'success'  => true,
-			'message'  => __( 'Scan has been started. You will be notified when it completes.', 'surecookie' ),
-			'group_id' => $data['group_id'],
+			'success'       => true,
+			'message'       => __( 'Scan has been started. You will be notified when it completes.', 'surecookie' ),
+			'group_id'      => $data['group_id'],
+			// Auto-trim feedback: when the license's shared daily page budget was
+			// short, the SaaS scans what fits and reports how many pages it dropped.
+			'pages_scanned' => $data['pages_scanned'] ?? null,
+			'pages_dropped' => $data['pages_dropped'] ?? 0,
 		];
 	}
 
@@ -1052,63 +1092,6 @@ class SaasClient {
 	}
 
 	/**
-	 * Exchange a stored admin email for the matching account_ref (issue #469).
-	 *
-	 * Synchronous; SaaS proxies to billing portal (plugin lacks SCS secret).
-	 * One-time legacy-auth migration helper; sunsets on 410 Gone from upstream.
-	 *
-	 * @since 0.0.1-beta.3
-	 *
-	 * @param string $email Email from the legacy surecookie_auth option.
-	 * @return array{success: bool, account_ref?: string, status: int}
-	 */
-	public function exchange_legacy_email( string $email ): array {
-
-		if ( $this->get_api_key() === '' || ! is_email( $email ) ) {
-			return [
-				'success' => false,
-				'status'  => 0,
-			];
-		}
-
-		$body = (string) wp_json_encode( [ 'email' => $email ] );
-		$url  = $this->get_api_base_url() . 'auth/exchange-email-for-ref';
-
-		$response = wp_remote_post(
-			$url,
-			[
-				'method'  => 'POST',
-				'timeout' => 10,
-				'headers' => $this->get_request_headers( 'POST', $url, $body ),
-				'body'    => $body,
-			]
-		);
-
-		if ( is_wp_error( $response ) ) {
-			return [
-				'success' => false,
-				'status'  => 0,
-			];
-		}
-
-		$status = (int) wp_remote_retrieve_response_code( $response );
-		$data   = json_decode( (string) wp_remote_retrieve_body( $response ), true );
-
-		if ( $status === 200 && is_array( $data ) && ! empty( $data['account_ref'] ) ) {
-			return [
-				'success'     => true,
-				'account_ref' => (string) $data['account_ref'],
-				'status'      => $status,
-			];
-		}
-
-		return [
-			'success' => false,
-			'status'  => $status,
-		];
-	}
-
-	/**
 	 * Generate a site-context-bound scan bypass token.
 	 *
 	 * Keeps a 64-char hex shape so blocker validation remains unchanged.
@@ -1529,6 +1512,10 @@ class SaasClient {
 			'Content-Type'     => 'application/json',
 			'Accept'           => 'application/json',
 			'X-Plugin-Version' => SURECOOKIE_VERSION,
+			// 'scheduled' only while the automatic-scanning runner is firing this
+			// request (it adds the filter for that window); 'manual' otherwise.
+			// Lets the SaaS defer/route scheduled scans without mislabeling manual ones.
+			'X-Scan-Trigger'   => apply_filters( 'surecookie_saas_scan_trigger', 'manual' ),
 		];
 
 		if ( $url !== '' && $this->get_api_key() !== '' ) {
