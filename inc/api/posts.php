@@ -114,7 +114,7 @@ class Posts extends Base {
 			'posts_per_page' => $per_page,
 			'orderby'        => 'title',
 			'order'          => 'ASC',
-			'no_found_rows'  => true, // Skips COUNT query — pagination not needed here.
+			'no_found_rows'  => true, // Skips COUNT query - pagination not needed here.
 		];
 
 		if ( ! empty( $search ) ) {
@@ -132,7 +132,7 @@ class Posts extends Base {
 			}
 			$posts[] = [
 				'id'    => $post->ID,
-				// Use the raw stored title instead of get_the_title() — that function runs the
+				// Use the raw stored title instead of get_the_title() - that function runs the
 				// `the_title` filter chain (SEO/translation plugins) which we don't want for an
 				// admin JSON picker where the raw title is the source of truth.
 				'title' => wp_strip_all_tags( $post->post_title ),
@@ -200,7 +200,7 @@ class Posts extends Base {
 	 * Get the allowed post types for cookie policy page selection.
 	 *
 	 * Defaults to `['page']` only. Developers can extend the searchable list
-	 * via the `surecookie_searchable_post_types` filter — the filter result
+	 * via the `surecookie_searchable_post_types` filter - the filter result
 	 * is the source of truth, including removal of `page` if explicitly chosen.
 	 *
 	 * @since 0.0.1-beta.2

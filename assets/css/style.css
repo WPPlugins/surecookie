@@ -98,13 +98,13 @@
 	outline: 2px solid var(--surecookie-banner-primary-color, #2563eb);
 	box-shadow: none;
 }
-/* Category trigger + cookie table toggle — use box-shadow so the ring follows border-radius */
+/* Category trigger + cookie table toggle - use box-shadow so the ring follows border-radius */
 #surecookie-public-root .surecookie-preferences-modal button.surecookie-category-trigger:focus-visible,
 #surecookie-public-root .surecookie-preferences-modal button.surecookie-cookie-table-toggle:focus-visible {
 	outline: none;
 	box-shadow: 0 0 0 2px var(--surecookie-banner-primary-color, #2563eb);
 }
-/* Toggle switch pill — ring must follow the pill shape, not form a box */
+/* Toggle switch pill - ring must follow the pill shape, not form a box */
 #surecookie-public-root .surecookie-preferences-modal .surecookie-toggle-btn:focus-visible {
 	outline: none;
 	box-shadow:
@@ -220,7 +220,7 @@
 	display: block;
 	position: relative;
 	pointer-events: none;
-	/* Z-index layering — consent UI must sit above all third-party widgets.
+	/* Z-index layering - consent UI must sit above all third-party widgets.
 	   2147483647 = max signed 32-bit int, industry standard for consent tools.
 	   Modal must be above banner so it overlays correctly regardless of DOM order. */
 	--surecookie-z-overlay: 2147483645;
@@ -397,7 +397,7 @@
 /*
  * Restore the browser-default heading scale inside the Jodit editor and the
  * banner description (the admin preflight resets h1–h6 to inherit). Plain CSS
- * file: selectors stay flat — native CSS nesting breaks parsing in browsers
+ * file: selectors stay flat - native CSS nesting breaks parsing in browsers
  * without CSS Nesting support.
  */
 .jodit-wysiwyg h1,
@@ -434,6 +434,25 @@
 .surecookie-banner-description a {
 	color: var(--surecookie-banner-primary-color, #2563eb);
 	text-decoration: none;
+}
+
+/*
+ * Restore browser-default list rendering for rich-text lists. The admin
+ * preflight and wp-admin's common.css strip list-style/margin/padding, which
+ * hides the bullets/numbers inside the Jodit editor and the banner/modal
+ * previews; on the frontend, themes with global list resets do the same.
+ */
+.jodit-wysiwyg ul,
+.jodit-wysiwyg ol,
+.surecookie-banner-description ul,
+.surecookie-banner-description ol,
+.surecookie-modal-description ul,
+.surecookie-modal-description ol,
+.surecookie-forwarding-description ul,
+.surecookie-forwarding-description ol {
+	list-style: revert;
+	margin: revert;
+	padding: revert;
 }
 
 /* Banner Buttons */
@@ -503,7 +522,7 @@
 	color: #fff;
 }
 
-/* Button hover styles — accept/accept-all darken via primary-hover. */
+/* Button hover styles - accept/accept-all darken via primary-hover. */
 #surecookie-public-root .surecookie-accept-btn:hover,
 #surecookie-public-root .surecookie-accept-all-btn:hover,
 #surecookie-public-root .surecookie-btn-primary:hover {
@@ -1007,7 +1026,7 @@
 	font-weight: 400;
 }
 
-/* Fallback for browsers without color-mix() support — keeps the original
+/* Fallback for browsers without color-mix() support - keeps the original
    binary light/dark border colors so old browsers still render correctly. */
 @supports not (border-top-color: color-mix(in srgb, red 50%, blue)) {
 	.surecookie-modal-footer-branding {
@@ -1019,7 +1038,7 @@
 	}
 }
 
-/* Branding content wrapper — keeps the three branding elements together on
+/* Branding content wrapper - keeps the three branding elements together on
    the right. Uses the banner text color (muted) so the "Powered by SureCookie"
    line reads as branding, not as a CTA, regardless of the active palette. */
 .surecookie-modal-branding-content {
@@ -1125,7 +1144,7 @@
 }
 
 /* Content Blocking Placeholder Styles */
-/* Content blocker placeholder — doubled selectors (0,2,0 specificity) to beat theme styles without !important */
+/* Content blocker placeholder - doubled selectors (0,2,0 specificity) to beat theme styles without !important */
 .surecookie-placeholder.surecookie-placeholder {
 	position: relative;
 	display: block;
@@ -1167,7 +1186,7 @@
 	letter-spacing: normal;
 }
 /* When there is no Accept & Load button (e.g. quarantined trackers held by the
-   Compliance Guard), the text is the last child — drop its bottom margin so the
+   Compliance Guard), the text is the last child - drop its bottom margin so the
    overlay content stays vertically centered. */
 .surecookie-placeholder.surecookie-placeholder .surecookie-placeholder-text:last-child {
 	margin-bottom: 0;
@@ -1265,7 +1284,7 @@
    Accessibility Styles
 ========================================================================== */
 
-/* Screen-reader-only utility — visually hidden but announced by screen readers */
+/* Screen-reader-only utility - visually hidden but announced by screen readers */
 .surecookie-sr-only {
 	clip-path: inset(50%);
 	height: 1px;
@@ -1275,7 +1294,7 @@
 	width: 1px;
 }
 
-/* Category accordion trigger — button reset so it inherits container layout */
+/* Category accordion trigger - button reset so it inherits container layout */
 #surecookie-public-root .surecookie-preferences-modal button.surecookie-category-trigger {
 	background: none;
 	border: none;

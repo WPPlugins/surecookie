@@ -207,9 +207,8 @@ class Blocker {
 			load_template( $template, true );
 			return (string) ob_get_clean();
 		} catch ( \Throwable $throwable ) {
-			if ( ob_get_level() > 0 ) {
-				ob_end_clean();
-			}
+			// The buffer opened above is still active on this path; discard it before re-throwing.
+			ob_end_clean();
 
 			throw $throwable;
 		}
@@ -622,7 +621,7 @@ class Blocker {
 			return $full_tag;
 		}
 
-		// Same-origin skip — don't wrap legitimate in-house PDFs/SVGs.
+		// Same-origin skip - don't wrap legitimate in-house PDFs/SVGs.
 		if ( $this->is_same_origin_url( $src ) ) {
 			return $full_tag;
 		}
@@ -810,12 +809,12 @@ class Blocker {
 			return false;
 		}
 
-		// Non-HTTP schemes and relative URLs — not third-party tracking.
+		// Non-HTTP schemes and relative URLs - not third-party tracking.
 		if ( preg_match( '/^(?:about|blob|data|file|javascript|mailto|tel):/i', $url ) === 1 ) {
 			return true;
 		}
 
-		// Protocol-relative URL — normalize so wp_parse_url resolves host.
+		// Protocol-relative URL - normalize so wp_parse_url resolves host.
 		if ( strpos( $url, '//' ) === 0 ) {
 			$url = 'http:' . $url;
 		}
@@ -983,7 +982,7 @@ class Blocker {
 
 		// Extract any existing `style` attribute from the original tag and strip it
 		// so we can merge its value with our `display:none;` declaration. Emitting
-		// two `style` attributes is invalid HTML — the HTML parser keeps only the
+		// two `style` attributes is invalid HTML - the HTML parser keeps only the
 		// first, which would silently discard our `display:none;` and leave the
 		// blocked element visible.
 		$existing_style = '';
@@ -1031,7 +1030,7 @@ class Blocker {
 		// Placeholder overlay (text + Accept & Load button). Quarantined trackers
 		// (Pro Compliance Guard) are held until an admin reviews them and can never
 		// be released by visitor consent (see ConsentManager.isAllowed), so the
-		// "Accept & Load" button is omitted — it would be a dead control — and the
+		// "Accept & Load" button is omitted - it would be a dead control - and the
 		// copy stays neutral rather than implying consent would load the content.
 		$is_quarantined = $mapped_category === self::QUARANTINE_CATEGORY;
 		$placeholder   .= '<div class="surecookie-placeholder-content">';

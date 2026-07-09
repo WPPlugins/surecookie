@@ -89,9 +89,9 @@ class Init {
 	 * Register SureCookie as a Consent Management Platform with WP Consent API.
 	 *
 	 * Two things are required for proper registration:
-	 * 1. `wp_consent_api_registered_{basename}` filter — tells WP Consent API
+	 * 1. `wp_consent_api_registered_{basename}` filter - tells WP Consent API
 	 *    that SureCookie is the active CMP.
-	 * 2. `wp_get_consent_type` filter — declares the consent model (optin/optout).
+	 * 2. `wp_get_consent_type` filter - declares the consent model (optin/optout).
 	 *    Without this, WP Consent API defaults to 'optout' which means
 	 *    wp_has_consent() returns true even before the user gives consent.
 	 *

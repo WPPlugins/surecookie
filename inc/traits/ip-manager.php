@@ -79,7 +79,7 @@ trait IpManager {
 			return self::$country_cache[ $ip ];
 		}
 
-		// Check persistent geo cache (single transient array — only 2 rows in wp_options, capped at 500 entries).
+		// Check persistent geo cache (single transient array - only 2 rows in wp_options, capped at 500 entries).
 		$geo_cache = get_transient( 'surecookie_geo_cache' );
 		if ( ! is_array( $geo_cache ) ) {
 			$geo_cache = [];
@@ -114,7 +114,7 @@ trait IpManager {
 		}
 
 		// Use raw IP for geolocation accuracy (anonymized .0 addresses may not resolve correctly).
-		// This is SureCookie's own Agent API — the IP is used transiently for lookup, not stored.
+		// This is SureCookie's own Agent API - the IP is used transiently for lookup, not stored.
 		// Privacy is enforced at the storage layer (consent-logs.php anonymizes before DB insert).
 		$api_url = Helper::get_agent_app_url() . 'api/geolocation/country';
 		$url     = add_query_arg( 'ip', $ip, $api_url );
@@ -283,23 +283,33 @@ trait IpManager {
 		}
 
 		$host = wp_parse_url( $url, PHP_URL_HOST );
-		if ( empty( $host ) ) {
+		if ( empty( $host ) || ! is_string( $host ) ) {
 			return false;
 		}
 
-		$localhost_patterns = [
-			'localhost',
-			'127.0.0.1',
-			'::1',
-			'.local',
-			'.test',
-			'.site',
-			'192.168.',
-			'10.',
-		];
+		// Normalize: lowercase and strip IPv6 brackets so "[::1]" matches "::1".
+		$host = strtolower( trim( $host, '[]' ) );
 
-		foreach ( $localhost_patterns as $pattern ) {
-			if ( strpos( $host, $pattern ) !== false ) {
+		// IP-literal hosts are local only when loopback (127.0.0.0/8, ::1) or in
+		// a private range. Anchored so public domains that merely contain "10."
+		// or "192.168." (e.g. "web10.example.com") are not misclassified.
+		if ( filter_var( $host, FILTER_VALIDATE_IP ) ) {
+			// inet_pton() normalizes every IPv6 loopback form (::1 and the full
+			// 0:0:0:0:0:0:0:1) to the same packed bytes; 127.0.0.0/8 covers
+			// IPv4 loopback.
+			return inet_pton( $host ) === inet_pton( '::1' )
+				|| strpos( $host, '127.' ) === 0
+				|| self::is_private_ip( $host );
+		}
+
+		// Hostnames: exactly "localhost", or a dev-only TLD suffix. Suffix-anchored
+		// so "localhostingpros.com" and "shop.localfoods.com" are not misclassified.
+		if ( $host === 'localhost' ) {
+			return true;
+		}
+
+		foreach ( [ '.localhost', '.local' ] as $suffix ) {
+			if ( substr( $host, -strlen( $suffix ) ) === $suffix ) {
 				return true;
 			}
 		}

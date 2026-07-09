@@ -197,8 +197,26 @@ class SiteScanner extends Base {
 
 		Logger::get_instance()->cleanup_logs();
 
-		$cron = Cron::get_instance();
-		$cron->start_site_scanning();
+		$cron   = Cron::get_instance();
+		$result = $cron->start_site_scanning();
+
+		// Surface the real outcome: on local/dev sites, when the plan limit is
+		// hit, or on a SaaS/network failure, start_scan() blocks the scan and
+		// returns success=false — don't report a scan that never started.
+		if ( empty( $result['success'] ) ) {
+			$data = [];
+			foreach ( [ 'code', 'limit', 'remaining' ] as $key ) {
+				if ( isset( $result[ $key ] ) ) {
+					$data[ $key ] = $result[ $key ];
+				}
+			}
+
+			return [
+				'success' => false,
+				'message' => $result['message'] ?? __( 'Failed to start cookie scan.', 'surecookie' ),
+				'data'    => $data,
+			];
+		}
 
 		return [
 			'success' => true,

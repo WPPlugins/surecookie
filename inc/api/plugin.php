@@ -449,14 +449,14 @@ class Plugin extends Base {
 	private function is_plugin_conflicting( string $plugin_name, string $plugin_description, string $text_domain ): bool {
 		$searchable = $plugin_name . ' ' . $plugin_description . ' ' . $text_domain;
 
-		// Brand keywords — always a conflict.
+		// Brand keywords - always a conflict.
 		foreach ( $this->get_brand_keywords() as $keyword ) {
 			if ( strpos( $searchable, $keyword ) !== false ) {
 				return true;
 			}
 		}
 
-		// Generic keywords — match only if present.
+		// Generic keywords - match only if present.
 		foreach ( $this->get_generic_keywords() as $keyword ) {
 			if ( strpos( $searchable, $keyword ) !== false ) {
 				return true;

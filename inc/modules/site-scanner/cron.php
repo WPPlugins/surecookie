@@ -43,7 +43,14 @@ class Cron {
 	 * @return void
 	 */
 	public function __construct() {
-		add_action( self::START_SITE_SCANNING, [ $this, 'start_site_scanning' ] );
+		// Wrapped in a closure so the action callback returns void - the
+		// method itself returns the scan-start result for direct callers.
+		add_action(
+			self::START_SITE_SCANNING,
+			function (): void {
+				$this->start_site_scanning();
+			}
+		);
 
 		// Initialize SaaS Client for polling functionality.
 		SaasClient::get_instance();
@@ -56,17 +63,22 @@ class Cron {
 	 * Uses SaaS API for actual cookie scanning.
 	 *
 	 * @since 0.0.1
-	 * @return void
+	 * @return array{success: bool, message?: string, code?: string, group_id?: string} Result of the scan-start attempt.
 	 */
-	public function start_site_scanning(): void {
+	public function start_site_scanning(): array {
 		Logger::get_instance()->save_log( __( 'Starting site scan (triggered by user).', 'surecookie' ) );
 
 		// Get pages to scan.
 		$pages_to_scan = $this->get_pages_urls_to_scan();
 
 		if ( empty( $pages_to_scan ) ) {
-			Logger::get_instance()->save_log( __( 'No pages selected for scanning.', 'surecookie' ) );
-			return;
+			$message = __( 'No pages selected for scanning.', 'surecookie' );
+			Logger::get_instance()->save_log( $message );
+			return [
+				'success' => false,
+				'code'    => 'no_pages',
+				'message' => $message,
+			];
 		}
 
 		// Limit pages based on plan.
@@ -85,8 +97,13 @@ class Cron {
 
 		// Check if scan already in progress.
 		if ( $saas_client->is_scan_in_progress() ) {
-			Logger::get_instance()->save_log( __( 'Scan already in progress. Skipping.', 'surecookie' ) );
-			return;
+			$message = __( 'Scan already in progress. Skipping.', 'surecookie' );
+			Logger::get_instance()->save_log( $message );
+			return [
+				'success' => false,
+				'code'    => 'scan_in_progress',
+				'message' => $message,
+			];
 		}
 
 		// Start scan via SaaS API.
@@ -103,6 +120,8 @@ class Cron {
 		} else {
 			Logger::get_instance()->save_log( 'Scanning status: ' . ( $result['message'] ?? __( 'Scan failed.', 'surecookie' ) ) );
 		}
+
+		return $result;
 	}
 
 	/**

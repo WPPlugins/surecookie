@@ -26,7 +26,7 @@ class Translation_Filter {
 	use GetInstance;
 
 	/**
-	 * WPML/Polylang string context — must match String_Registration.
+	 * WPML/Polylang string context - must match String_Registration.
 	 */
 	private const STRING_CONTEXT = 'SureCookie';
 
@@ -76,6 +76,37 @@ class Translation_Filter {
 	}
 
 	/**
+	 * Translate a single string using whichever plugin is active.
+	 *
+	 * Shared entry point: besides the banner localize-data filters in this
+	 * class, server-rendered surfaces (cookie-policy shortcode, re-consent
+	 * menu item and shortcode) call this statically so the WPML/Polylang
+	 * branching and sanitization live in one place. String names must match
+	 * those registered by String_Registration.
+	 *
+	 * Polylang keys by source string; WPML keys by context + name.
+	 *
+	 * @param string $value        Original string value.
+	 * @param string $name         String name used during registration (surecookie_*).
+	 * @param bool   $is_multiline Whether the string may contain HTML.
+	 * @return string Translated string, sanitized appropriately.
+	 * @since 1.0.0
+	 */
+	public static function translate_string( string $value, string $name, bool $is_multiline = false ): string {
+		$translated = $value;
+
+		if ( Init::is_polylang_active() ) {
+			$translated = pll__( $value );
+		} elseif ( Init::is_wpml_active() ) {
+			$translated = (string) apply_filters( 'wpml_translate_single_string', $value, self::STRING_CONTEXT, $name );
+		}
+
+		return $is_multiline
+			? wp_kses_post( $translated )
+			: sanitize_text_field( $translated );
+	}
+
+	/**
 	 * Translate setting string values.
 	 *
 	 * @param array<string, mixed> $data Frontend data.
@@ -89,7 +120,7 @@ class Translation_Filter {
 			}
 
 			$is_multiline = $key === 'message_description';
-			$data[ $key ] = $this->translate_string( $data[ $key ], 'surecookie_' . $key, $is_multiline );
+			$data[ $key ] = self::translate_string( $data[ $key ], 'surecookie_' . $key, $is_multiline );
 		}
 
 		return $data;
@@ -116,7 +147,7 @@ class Translation_Filter {
 			}
 
 			$is_multiline             = $key === 'message_description';
-			$data['defaults'][ $key ] = $this->translate_string( $value, 'surecookie_' . $key, $is_multiline );
+			$data['defaults'][ $key ] = self::translate_string( $value, 'surecookie_' . $key, $is_multiline );
 		}
 
 		return $data;
@@ -150,14 +181,14 @@ class Translation_Filter {
 			}
 
 			if ( ! empty( $category['name'] ) && is_string( $category['name'] ) ) {
-				$data[ $array_key ][ $index ]['name'] = $this->translate_string(
+				$data[ $array_key ][ $index ]['name'] = self::translate_string(
 					$category['name'],
 					'surecookie_cat_' . $cat_id . '_name'
 				);
 			}
 
 			if ( ! empty( $category['description'] ) && is_string( $category['description'] ) ) {
-				$data[ $array_key ][ $index ]['description'] = $this->translate_string(
+				$data[ $array_key ][ $index ]['description'] = self::translate_string(
 					$category['description'],
 					'surecookie_cat_' . $cat_id . '_description',
 					true
@@ -166,30 +197,5 @@ class Translation_Filter {
 		}
 
 		return $data;
-	}
-
-	/**
-	 * Translate a single string using whichever plugin is active.
-	 *
-	 * Polylang keys by source string; WPML keys by context + name.
-	 *
-	 * @param string $value        Original string value.
-	 * @param string $name         String name used during registration (surecookie_*).
-	 * @param bool   $is_multiline Whether the string may contain HTML.
-	 * @return string Translated string, sanitized appropriately.
-	 * @since 1.0.0
-	 */
-	private function translate_string( string $value, string $name, bool $is_multiline = false ): string {
-		$translated = $value;
-
-		if ( Init::is_polylang_active() ) {
-			$translated = pll__( $value );
-		} elseif ( Init::is_wpml_active() ) {
-			$translated = (string) apply_filters( 'wpml_translate_single_string', $value, self::STRING_CONTEXT, $name );
-		}
-
-		return $is_multiline
-			? wp_kses_post( $translated )
-			: sanitize_text_field( $translated );
 	}
 }

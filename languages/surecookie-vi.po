@@ -10,6 +10,7 @@ msgstr ""
 "POT-Creation-Date: 2026-05-19T05:50:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: surecookie\n"
 
@@ -81,10 +82,6 @@ msgstr "Hướng dẫn sử dụng"
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Bạn không có đủ quyền để truy cập trang này."
 
-#: admin/product-promotion.php:104
-msgid "Grow traffic of your website with SureRank — a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity."
-msgstr "Tăng lưu lượng truy cập trang web của bạn với SureRank — một plugin bộ công cụ SEO nhẹ dành cho người dùng WordPress muốn xếp hạng tốt hơn mà không phức tạp."
-
 #: admin/product-promotion.php:110
 msgid "A simple yet powerful way to create modern forms for your website."
 msgstr "Một cách đơn giản nhưng mạnh mẽ để tạo các biểu mẫu hiện đại cho trang web của bạn."
@@ -96,10 +93,6 @@ msgstr "Email WordPress thường bị mất hoặc vào thư rác vì các nhà
 #: admin/product-promotion.php:122
 msgid "The Spectra extends the Gutenberg functionality with several unique and feature-rich blocks that help build websites faster."
 msgstr "Spectra mở rộng chức năng Gutenberg với nhiều khối độc đáo và đầy đủ tính năng giúp xây dựng trang web nhanh hơn."
-
-#: admin/rating-notice.php:131
-msgid "Amazing! SureCookie discovered cookies on your site — let's keep growing together!"
-msgstr "Tuyệt vời! SureCookie đã phát hiện cookie trên trang của bạn — hãy cùng phát triển nhé!"
 
 #: admin/rating-notice.php:133
 msgid "If SureCookie has been helpful, would you mind taking a moment to leave a 5-star review on WordPress.org?"
@@ -129,97 +122,99 @@ msgstr "Kiểm tra bảo mật thất bại. Vui lòng làm mới trang và th�
 msgid "Your session expired. Please refresh the page and try again."
 msgstr "Phiên làm việc của bạn đã hết hạn. Vui lòng làm mới trang và thử lại."
 
-#: inc/api/consent-logs.php:126
+#: inc/api/consent-logs.php:146
 msgid "Search by IP address or Session ID"
 msgstr "Tìm kiếm theo địa chỉ IP hoặc ID Phiên làm việc"
 
-#: inc/api/consent-logs.php:266
+#: inc/api/consent-logs.php:318
+#: inc/api/consent-logs.php:345
 msgid "Request origin could not be verified."
 msgstr "Không thể xác minh nguồn yêu cầu."
 
-#: inc/api/consent-logs.php:274
+#: inc/api/consent-logs.php:368
 msgid "Request origin is not allowed."
 msgstr "Nguồn yêu cầu không được phép."
 
-#: inc/api/consent-logs.php:383
+#: inc/api/consent-logs.php:537
 msgid "Consent logs retrieved successfully."
 msgstr "Lấy nhật ký đồng ý thành công."
 
-#: inc/api/consent-logs.php:420
+#: inc/api/consent-logs.php:574
 msgid "Consent processed successfully (logging disabled)"
 msgstr "Xử lý đồng ý thành công (đã tắt ghi nhật ký)"
 
 #: inc/api/consent-logs.php:443
+#: inc/api/consent-logs.php:599
 msgid "Too many requests. Please try again later."
 msgstr "Quá nhiều yêu cầu. Vui lòng thử lại sau."
 
-#: inc/api/consent-logs.php:463
+#: inc/api/consent-logs.php:619
 msgid "Preferences should not be empty."
 msgstr "Tùy chọn không được để trống."
 
-#: inc/api/consent-logs.php:472
+#: inc/api/consent-logs.php:628
 msgid "Preferences data is too large."
 msgstr "Dữ liệu tùy chọn quá lớn."
 
-#: inc/api/consent-logs.php:483
-#: inc/api/consent-logs.php:494
+#: inc/api/consent-logs.php:639
+#: inc/api/consent-logs.php:650
 msgid "Invalid preferences format."
 msgstr "Định dạng tùy chọn không hợp lệ."
 
-#: inc/api/consent-logs.php:503
+#: inc/api/consent-logs.php:659
 msgid "Session ID is required."
 msgstr "Yêu cầu ID Phiên làm việc."
 
-#: inc/api/consent-logs.php:542
+#: inc/api/consent-logs.php:698
 msgid "Accept All is not enabled for this site."
 msgstr "Chức năng Chấp nhận Tất cả không được bật cho trang này."
 
-#: inc/api/consent-logs.php:564
+#: inc/api/consent-logs.php:720
 msgid "Consent saved successfully."
 msgstr "Lưu đồng ý thành công."
 
-#: inc/api/consent-logs.php:574
+#: inc/api/consent-logs.php:730
 msgid "Failed to save consent."
 msgstr "Lưu đồng ý thất bại."
 
-#: inc/api/consent-logs.php:592
-#: inc/api/consent-logs.php:724
+#: inc/api/consent-logs.php:748
+#: inc/api/consent-logs.php:880
 msgid "Invalid log ID"
 msgstr "ID nhật ký không hợp lệ"
 
-#: inc/api/consent-logs.php:604
+#: inc/api/consent-logs.php:760
 msgid "Log not found."
 msgstr "Không tìm thấy nhật ký."
 
-#: inc/api/consent-logs.php:640
-#: inc/api/consent-logs.php:667
+#: inc/api/consent-logs.php:796
+#: inc/api/consent-logs.php:823
 msgid "Log details retrieved successfully."
 msgstr "Chi tiết nhật ký đã được truy xuất thành công."
 
-#: inc/api/consent-logs.php:689
+#: inc/api/consent-logs.php:845
 msgid "Invalid log IDs"
 msgstr "ID nhật ký không hợp lệ"
 
-#: inc/api/consent-logs.php:700
-#: inc/api/consent-logs.php:795
+#: inc/api/consent-logs.php:856
+#: inc/api/consent-logs.php:951
 msgid "Failed to delete logs."
 msgstr "Xóa nhật ký thất bại."
 
 #. translators: %d: number of logs deleted
-#: inc/api/consent-logs.php:710
+#: inc/api/consent-logs.php:866
 #, php-format
 msgid "%d log(s) deleted successfully."
 msgstr "%d nhật ký đã được xóa thành công."
 
-#: inc/api/consent-logs.php:735
+#: inc/api/consent-logs.php:891
 msgid "Log deleted successfully."
 msgstr "Xóa nhật ký thành công."
 
-#: inc/api/consent-logs.php:744
+#: inc/api/consent-logs.php:900
 msgid "Failed to delete log."
 msgstr "Xóa nhật ký thất bại."
 
-#: inc/api/consent-logs.php:786
+#: inc/api/consent-logs.php:942
 msgid "All logs deleted successfully."
 msgstr "Tất cả nhật ký đã được xóa thành công."
 
@@ -290,7 +285,7 @@ msgid "Plugin is already inactive."
 msgstr "Plugin đã không hoạt động."
 
 #: inc/api/plugin.php:228
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Plugin deactivated successfully."
 msgstr "Hủy kích hoạt plugin thành công."
 
@@ -411,14 +406,14 @@ msgid "No user email found in the decrypted data."
 msgstr "Không tìm thấy email người dùng trong dữ liệu đã giải mã."
 
 #: inc/modules/cookie-policy/api.php:76
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cookie Policy page already exists."
 msgstr "Trang Chính sách Cookie đã tồn tại."
 
 #: inc/modules/cookie-policy/api.php:90
 #: build/admin.js:2
 #: build/admin.js:31
-#: build/admin.js:50
+#: build/admin.js:51
 #: build/public.js:1
 msgid "Cookie Policy"
 msgstr "Chính sách Cookie"
@@ -521,39 +516,39 @@ msgstr "Nếu bạn có bất kỳ câu hỏi hoặc thắc mắc nào về Chí
 msgid "[Your Company Name], [Your Address], [your-email@example.com]"
 msgstr "[Tên Công Ty của Bạn], [Địa Chỉ của Bạn], [your-email@example.com]"
 
-#: inc/modules/cookie-policy/shortcode.php:141
-#: inc/modules/cookie-policy/shortcode.php:142
+#: inc/modules/cookie-policy/shortcode.php:143
+#: inc/modules/cookie-policy/shortcode.php:144
 msgid "Table of Contents"
 msgstr "Mục lục"
 
-#: inc/modules/cookie-policy/shortcode.php:201
+#: inc/modules/cookie-policy/shortcode.php:203
 #: build/admin.js:21
 msgid "Cookie Name"
 msgstr "Tên Cookie"
 
-#: inc/modules/cookie-policy/shortcode.php:202
+#: inc/modules/cookie-policy/shortcode.php:204
 #: build/admin.js:21
 msgid "Purpose"
 msgstr "Mục đích"
 
-#: inc/modules/cookie-policy/shortcode.php:203
+#: inc/modules/cookie-policy/shortcode.php:205
 #: build/admin.js:34
 #: build/public.js:4
 msgid "Duration"
 msgstr "Thời gian"
 
-#: inc/modules/cookie-policy/shortcode.php:204
+#: inc/modules/cookie-policy/shortcode.php:206
 #: build/admin.js:21
 msgid "Domain"
 msgstr "Miền"
 
 #. translators: %s: formatted date string.
-#: inc/modules/cookie-policy/shortcode.php:268
+#: inc/modules/cookie-policy/shortcode.php:270
 #, php-format
 msgid "Last updated: %s"
 msgstr "Cập nhật lần cuối: %s"
 
-#: inc/modules/cookie-policy/shortcode.php:354
+#: inc/modules/cookie-policy/shortcode.php:356
 msgid "This website"
 msgstr "Trang web này"
 
@@ -580,12 +575,12 @@ msgid "\"%s\" has been disabled."
 msgstr "\"%s\" đã bị vô hiệu hóa."
 
 #. translators: %s: Service name (e.g., YouTube, Google Maps)
-#: inc/modules/script-blocking/blocker.php:1036
+#: inc/modules/script-blocking/blocker.php:1044
 #, php-format
 msgid "This content is blocked because it requires %s cookies."
 msgstr "Nội dung này bị chặn vì nó yêu cầu cookie %s."
 
-#: inc/modules/script-blocking/blocker.php:1043
+#: inc/modules/script-blocking/blocker.php:1051
 msgid "Accept & Load"
 msgstr "Chấp nhận & Tải"
 
@@ -598,13 +593,13 @@ msgid "No active scan to cancel."
 msgstr "Không có quét đang hoạt động để hủy."
 
 #: inc/modules/site-scanner/api.php:257
-#: inc/modules/site-scanner/saas-client.php:240
+#: inc/modules/site-scanner/saas-client.php:252
 msgid "A scan is already in progress. Please wait for it to complete."
 msgstr "Một lần quét đang tiến hành. Vui lòng đợi cho đến khi hoàn thành."
 
 #: inc/modules/site-scanner/api.php:273
-#: inc/modules/site-scanner/cron.php:68
-#: inc/modules/site-scanner/saas-client.php:247
+#: inc/modules/site-scanner/cron.php:75
+#: inc/modules/site-scanner/saas-client.php:259
 msgid "No pages selected for scanning."
 msgstr "Không có trang nào được chọn để quét."
 
@@ -626,57 +621,57 @@ msgstr "Quét đang chạy. Bạn sẽ được thông báo khi nó hoàn thành
 msgid "Failed to start site scanner: %s"
 msgstr "Không thể bắt đầu trình quét trang: %s"
 
-#: inc/modules/site-scanner/cron.php:62
+#: inc/modules/site-scanner/cron.php:69
 msgid "Starting site scan (triggered by user)."
 msgstr "Bắt đầu quét trang (kích hoạt bởi người dùng)."
 
 #. translators: %s: Plan name
-#: inc/modules/site-scanner/cron.php:79
+#: inc/modules/site-scanner/cron.php:91
 #, php-format
 msgid "Plan: %s."
 msgstr "Kế hoạch: %s."
 
 #. translators: %d: Number of pages
-#: inc/modules/site-scanner/cron.php:80
+#: inc/modules/site-scanner/cron.php:92
 #, php-format
 msgid "Pages selected: %d."
 msgstr "Số trang được chọn: %d."
 
-#: inc/modules/site-scanner/cron.php:82
+#: inc/modules/site-scanner/cron.php:94
 msgid "Sending scan request…"
 msgstr "Đang gửi yêu cầu quét…"
 
-#: inc/modules/site-scanner/cron.php:88
+#: inc/modules/site-scanner/cron.php:100
 msgid "Scan already in progress. Skipping."
 msgstr "Quét đang tiến hành. Bỏ qua."
 
-#: inc/modules/site-scanner/cron.php:96
+#: inc/modules/site-scanner/cron.php:113
 msgid "Scan started successfully."
 msgstr "Quét đã bắt đầu thành công."
 
 #. translators: %s: Group ID
-#: inc/modules/site-scanner/cron.php:97
+#: inc/modules/site-scanner/cron.php:114
 #, php-format
 msgid "Group ID: %s"
 msgstr "ID nhóm: %s"
 
-#: inc/modules/site-scanner/cron.php:99
+#: inc/modules/site-scanner/cron.php:116
 msgid "Checking scan progress…"
 msgstr "Đang kiểm tra tiến trình quét…"
 
-#: inc/modules/site-scanner/cron.php:104
+#: inc/modules/site-scanner/cron.php:121
 msgid "Scan failed."
 msgstr "Quét thất bại."
 
-#: inc/modules/site-scanner/cron.php:122
+#: inc/modules/site-scanner/cron.php:141
 msgid "No active scan."
 msgstr "Không có quét đang hoạt động."
 
-#: inc/modules/site-scanner/cron.php:139
+#: inc/modules/site-scanner/cron.php:158
 msgid "Scan in progress..."
 msgstr "Quét đang tiến hành..."
 
-#: inc/modules/site-scanner/cron.php:159
+#: inc/modules/site-scanner/cron.php:178
 msgid "Scan cancelled by user."
 msgstr "Quét đã bị hủy bởi người dùng."
 
@@ -684,133 +679,123 @@ msgstr "Quét đã bị hủy bởi người dùng."
 msgid "Every 1 Minute (SureCookie Polling)"
 msgstr "Mỗi 1 phút (Kiểm tra SureCookie)"
 
-#: inc/modules/site-scanner/saas-client.php:231
+#: inc/modules/site-scanner/saas-client.php:243
 msgid "Cookie scanning is not available for localhost or development sites. Please use a live domain."
 msgstr "Quét cookie không khả dụng cho localhost hoặc các trang phát triển. Vui lòng sử dụng tên miền trực tiếp."
 
-#: inc/modules/site-scanner/saas-client.php:262
+#: inc/modules/site-scanner/saas-client.php:274
 msgid "Could not generate a secure scan token. Please retry."
 msgstr "Không thể tạo mã quét an toàn. Vui lòng thử lại."
 
-#: inc/modules/site-scanner/saas-client.php:284
+#: inc/modules/site-scanner/saas-client.php:296
 msgid "Failed to encode scan request."
 msgstr "Không thể mã hóa yêu cầu quét."
 
 #. translators: %s: Error message
-#: inc/modules/site-scanner/saas-client.php:331
+#: inc/modules/site-scanner/saas-client.php:343
 #, php-format
 msgid "Failed to start scan: %s"
 msgstr "Không thể bắt đầu quét: %s"
 
-#: inc/modules/site-scanner/saas-client.php:370
+#: inc/modules/site-scanner/saas-client.php:382
 msgid "Unknown error occurred."
 msgstr "Đã xảy ra lỗi không xác định."
 
-#: inc/modules/site-scanner/saas-client.php:438
+#: inc/modules/site-scanner/saas-client.php:450
 msgid "Scan has been started. You will be notified when it completes."
 msgstr "Quét đã được bắt đầu. Bạn sẽ được thông báo khi nó hoàn thành."
 
-#: inc/modules/site-scanner/saas-client.php:480
+#: inc/modules/site-scanner/saas-client.php:492
 msgid "Failed to check scan status."
 msgstr "Không thể kiểm tra trạng thái quét."
 
-#: inc/modules/site-scanner/saas-client.php:616
+#: inc/modules/site-scanner/saas-client.php:628
 msgid "Failed to get scan group."
 msgstr "Không thể lấy nhóm quét."
 
-#: inc/modules/site-scanner/saas-client.php:706
+#: inc/modules/site-scanner/saas-client.php:718
 msgid "Scan timed out. Please try again."
 msgstr "Quét hết thời gian. Vui lòng thử lại."
 
 #. translators: 1: completed pages count, 2: total pages count
-#: inc/modules/site-scanner/saas-client.php:744
+#: inc/modules/site-scanner/saas-client.php:756
 #, php-format
 msgid "Progress: %1$d of %2$d pages scanned."
 msgstr "Tiến trình: %1$d trong %2$d trang đã được quét."
 
 #. translators: %d: number of failed pages
-#: inc/modules/site-scanner/saas-client.php:754
+#: inc/modules/site-scanner/saas-client.php:766
 #, php-format
 msgid "%d page(s) failed to scan."
 msgstr "%d trang đã quét thất bại."
 
-#: inc/modules/site-scanner/saas-client.php:777
+#: inc/modules/site-scanner/saas-client.php:789
 msgid "Scan completed!"
 msgstr "Quét hoàn tất!"
 
-#. translators: 1: page URL, 2: error message
-#: inc/modules/site-scanner/saas-client.php:789
-#, php-format
-msgid "Page failed: %1$s — %2$s"
-msgstr "Trang quét thất bại: %1$s — %2$s"
-
-#: inc/modules/site-scanner/saas-client.php:796
+#: inc/modules/site-scanner/saas-client.php:808
 msgid "Scan failed on server."
 msgstr "Quét thất bại trên máy chủ."
 
-#: inc/modules/site-scanner/saas-client.php:802
+#: inc/modules/site-scanner/saas-client.php:814
 msgid "Scan is in progress. Checking again…"
 msgstr "Quét đang tiến hành. Đang kiểm tra lại…"
 
-#: inc/modules/site-scanner/saas-client.php:844
+#: inc/modules/site-scanner/saas-client.php:856
 msgid "Quota is not available on localhost or development sites."
 msgstr "Hạn mức không khả dụng trên localhost hoặc các trang phát triển."
 
-#: inc/modules/site-scanner/saas-client.php:858
+#: inc/modules/site-scanner/saas-client.php:870
 msgid "Scanner credentials are not yet issued. Run your first scan to register."
 msgstr "Thông tin đăng nhập trình quét chưa được cấp. Hãy chạy quét đầu tiên để đăng ký."
 
-#: inc/modules/site-scanner/saas-client.php:904
+#: inc/modules/site-scanner/saas-client.php:916
 msgid "Unexpected response from server."
 msgstr "Phản hồi không mong đợi từ máy chủ."
 
-#: inc/modules/site-scanner/saas-client.php:952
+#: inc/modules/site-scanner/saas-client.php:964
 msgid "Authentication required."
 msgstr "Yêu cầu xác thực."
 
-#: inc/modules/site-scanner/saas-client.php:962
+#: inc/modules/site-scanner/saas-client.php:974
 msgid "Failed to fetch quota."
 msgstr "Không thể lấy hạn mức."
 
-#: inc/modules/site-scanner/saas-client.php:1184
+#: inc/modules/site-scanner/saas-client.php:1196
 msgid "Another registration is already in progress. Please try again in a moment."
 msgstr "Một đăng ký khác đang tiến hành. Vui lòng thử lại sau một lúc."
 
-#: inc/modules/site-scanner/saas-client.php:1214
+#: inc/modules/site-scanner/saas-client.php:1226
 msgid "Could not determine site domain."
 msgstr "Không thể xác định tên miền trang."
 
-#: inc/modules/site-scanner/saas-client.php:1226
+#: inc/modules/site-scanner/saas-client.php:1238
 msgid "Could not generate a secure registration nonce. Please retry."
 msgstr "Không thể tạo nonce đăng ký an toàn. Vui lòng thử lại."
 
-#: inc/modules/site-scanner/saas-client.php:1254
+#: inc/modules/site-scanner/saas-client.php:1266
 msgid "Failed to encode registration request."
 msgstr "Không thể mã hóa yêu cầu đăng ký."
 
 #. translators: %s: error message from the network call
-#: inc/modules/site-scanner/saas-client.php:1276
+#: inc/modules/site-scanner/saas-client.php:1288
 #, php-format
 msgid "Could not reach the SureCookie service: %s"
 msgstr "Không thể kết nối dịch vụ SureCookie: %s"
 
-#: inc/modules/site-scanner/saas-client.php:1290
+#: inc/modules/site-scanner/saas-client.php:1302
 msgid "Registration could not be initiated."
 msgstr "Không thể khởi động đăng ký."
 
-#: inc/modules/site-scanner/saas-client.php:1306
+#: inc/modules/site-scanner/saas-client.php:1318
 msgid "Received an invalid verification token. Please retry."
 msgstr "Nhận được mã xác minh không hợp lệ. Vui lòng thử lại."
 
-#: inc/modules/site-scanner/saas-client.php:1324
+#: inc/modules/site-scanner/saas-client.php:1336
 msgid "Failed to encode verification completion."
 msgstr "Không thể mã hóa hoàn tất xác minh."
 
-#: inc/modules/site-scanner/saas-client.php:1359
-msgid "Domain verification failed — please retry the scan."
-msgstr "Xác minh tên miền thất bại — vui lòng thử lại quét."
-
-#: inc/modules/site-scanner/saas-client.php:1598
+#: inc/modules/site-scanner/saas-client.php:1610
 msgid "Failed to fetch results."
 msgstr "Không thể lấy kết quả."
 
@@ -971,7 +956,7 @@ msgstr "Chúng tôi sử dụng cookie và các công nghệ tương tự để 
 #: inc/utils/options.php:174
 #: build/admin.js:4
 #: build/admin.js:5
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cookie Preferences"
 msgstr "Sở thích cookie"
 
@@ -979,14 +964,12 @@ msgstr "Sở thích cookie"
 #: build/admin.js:4
 #: build/admin.js:5
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Accepted"
 msgstr "Đã chấp nhận"
 
 #: build/admin.js:1
 #: build/admin.js:4
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Partially Accepted"
 msgstr "Chấp nhận một phần"
 
@@ -994,7 +977,6 @@ msgstr "Chấp nhận một phần"
 #: build/admin.js:4
 #: build/admin.js:5
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Declined"
 msgstr "Đã từ chối"
 
@@ -1022,8 +1004,8 @@ msgstr "Không hủy được việc quét."
 #: build/admin.js:2
 #: build/admin.js:24
 #: build/admin.js:34
-#: build/admin.js:50
-#: build/admin.js:59
+#: build/admin.js:51
+#: build/admin.js:60
 msgid "Failed to load settings"
 msgstr "Không tải được cài đặt"
 
@@ -1063,7 +1045,7 @@ msgid "Never"
 msgstr "Không bao giờ"
 
 #: build/admin.js:40
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cookie Scanner"
 msgstr "Trình quét cookie"
 
@@ -1085,12 +1067,12 @@ msgid "Layout"
 msgstr "Bố cục"
 
 #: build/admin.js:2
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Visibility"
 msgstr "Hiển thị"
 
 #: build/admin.js:2
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Re-Consent"
 msgstr "Đồng ý lại"
 
@@ -1100,12 +1082,12 @@ msgid "Custom CSS"
 msgstr "CSS tùy chỉnh"
 
 #: build/admin.js:2
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Geographic Targeting"
 msgstr "Nhắm mục tiêu địa lý"
 
 #: build/admin.js:2
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Resource Blocking"
 msgstr "Chặn tài nguyên"
 
@@ -1158,37 +1140,32 @@ msgstr "Xóa"
 
 #: build/admin.js:2
 #: build/admin.js:24
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Save"
 msgstr "Lưu"
 
 #: build/admin.js:2
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "No options available"
 msgstr "Không có tùy chọn nào"
 
 #: build/admin.js:2
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Authentication successful"
 msgstr "Xác thực thành công"
 
 #: build/admin.js:2
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Authentication completed successfully. Closing tab in 3 seconds…"
 msgstr "Xác thực hoàn tất thành công. Đóng tab trong 3 giây…"
 
 #: build/admin.js:2
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Authentication failed"
 msgstr "Xác thực thất bại"
 
 #: build/admin.js:2
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Please return to the SureCookie dashboard and try again."
 msgstr "Vui lòng quay lại bảng điều khiển SureCookie và thử lại."
 
@@ -1231,7 +1208,7 @@ msgstr "Bạn đã sử dụng hết các yêu cầu AI trong gói miễn phí. 
 
 #: build/admin.js:2
 #: build/admin.js:6
-#: build/admin.js:49
+#: build/admin.js:50
 msgid "Upgrade Now"
 msgstr "Nâng cấp ngay"
 
@@ -1245,8 +1222,8 @@ msgstr "Nâng cấp lên SureCookie Pro để truy cập tính năng này."
 
 #: build/admin.js:2
 #: build/admin.js:34
-#: build/admin.js:48
-#: build/admin.js:50
+#: build/admin.js:49
+#: build/admin.js:51
 #: build/onboarding.js:7
 msgid "Upgrade to Pro"
 msgstr "Nâng cấp lên Pro"
@@ -1318,8 +1295,8 @@ msgstr "Cấu hình nội dung văn bản xuất hiện trong biểu ngữ đồ
 #: build/admin.js:2
 #: build/admin.js:24
 #: build/admin.js:34
-#: build/admin.js:50
-#: build/admin.js:59
+#: build/admin.js:51
+#: build/admin.js:60
 msgid "An error occurred while loading settings. Please refresh the page to try again."
 msgstr "Đã xảy ra lỗi khi tải cài đặt. Vui lòng làm mới trang để thử lại."
 
@@ -1495,7 +1472,7 @@ msgstr "Chi tiết Đồng ý"
 
 #: build/admin.js:4
 #: build/admin.js:21
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Unknown"
 msgstr "Không rõ"
 
@@ -1604,7 +1581,7 @@ msgstr "Cài đặt đồng ý"
 #: build/admin.js:4
 #: build/admin.js:5
 #: build/admin.js:21
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Category"
 msgstr "Danh mục"
 
@@ -1703,7 +1680,6 @@ msgstr "Không thể xóa sự đồng ý %s"
 msgid "log"
 msgid_plural "logs"
 msgstr[0] "nhật ký"
-msgstr[1] ""
 
 #. translators: %s: log/logs
 #: build/admin.js:12
@@ -1828,7 +1804,7 @@ msgid "Help shape the future of SureCookie. Share how you use the plugin so we c
 msgstr "Giúp định hình tương lai của SureCookie. Chia sẻ cách bạn sử dụng plugin để chúng tôi có thể xây dựng các tính năng quan trọng, sửa lỗi nhanh hơn và đưa ra quyết định thông minh hơn."
 
 #: build/admin.js:34
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Learn More"
 msgstr "Tìm hiểu thêm"
 
@@ -1857,12 +1833,12 @@ msgid "Duration (Days)"
 msgstr "Thời gian (Ngày)"
 
 #: build/admin.js:21
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Type"
 msgstr "Loại"
 
 #: build/admin.js:21
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Uncategorized"
 msgstr "Chưa phân loại"
 
@@ -1977,7 +1953,6 @@ msgstr "Bạn có chắc chắn muốn xóa danh mục cookie này không? <br/>
 msgid "cookie"
 msgid_plural "cookies"
 msgstr[0] "cookie"
-msgstr[1] ""
 
 #: build/admin.js:24
 msgid "Are you sure you want to delete this cookie category? This action cannot be undone."
@@ -2001,7 +1976,6 @@ msgstr "Các cookie được gán sẽ được chuyển sang \"Chưa phân lo�
 
 #: build/admin.js:24
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Please enter a category name"
 msgstr "Vui lòng nhập tên danh mục"
 
@@ -2031,13 +2005,11 @@ msgstr "Thêm danh mục"
 
 #: build/admin.js:24
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Please enter a cookie name"
 msgstr "Vui lòng nhập tên cookie"
 
 #: build/admin.js:24
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Please select a category"
 msgstr "Vui lòng chọn một danh mục"
 
@@ -2221,7 +2193,6 @@ msgstr "Cấu hình"
 
 #: build/admin.js:25
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Launch Setup Wizard"
 msgstr "Khởi chạy Trình hướng dẫn thiết lập"
 
@@ -2430,6 +2401,7 @@ msgstr "Xác nhận lựa chọn của tôi"
 msgid "Powered by SureCookie (opens in new tab)"
 msgstr "Được cung cấp bởi SureCookie (mở trong tab mới)"
 
+#: inc/utils/localize-data.php:205
 #: build/admin.js:34
 #: build/public.js:4
 msgid "Powered by"
@@ -2575,7 +2547,7 @@ msgid "Possible causes: scan server under heavy load, your site is unreachable f
 msgstr "Nguyên nhân có thể: máy chủ quét bị tải nặng, trang web của bạn không thể truy cập từ trình quét của chúng tôi, hoặc một trang gây ra hết thời gian trình duyệt."
 
 #: build/admin.js:40
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cancelling…"
 msgstr "Đang hủy…"
 
@@ -2620,7 +2592,7 @@ msgid "contact our support team"
 msgstr "liên hệ với đội hỗ trợ của chúng tôi"
 
 #: build/admin.js:40
-#: build/admin.js:50
+#: build/admin.js:51
 #: build/onboarding.js:1
 msgid "(no title)"
 msgstr "(không có tiêu đề)"
@@ -2631,7 +2603,7 @@ msgid "Failed to initiate scan"
 msgstr "Không thể khởi động quét"
 
 #: build/admin.js:40
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Scan your website to detect all cookies being used."
 msgstr "Quét trang web của bạn để phát hiện tất cả cookie đang được sử dụng."
 
@@ -2644,732 +2616,718 @@ msgstr "Bạn còn %1$d trong tổng số %2$d lượt quét hàng ngày"
 
 #. translators: %s: time until reset (e.g. "4h 22m")
 #: build/admin.js:42
+#: build/admin.js:44
 #, js-format
 msgid "Resets in %s"
 msgstr "Đặt lại sau %s"
 
-#: build/admin.js:43
+#: build/admin.js:44
 #: build/onboarding.js:2
 msgid "Limits refreshed."
 msgstr "Giới hạn đã được làm mới."
 
-#: build/admin.js:43
+#: build/admin.js:44
 #: build/onboarding.js:2
 msgid "Failed to refresh limits."
 msgstr "Không thể làm mới giới hạn."
 
-#: build/admin.js:43
+#: build/admin.js:44
 msgid "Your session expired. Please reload to reconnect."
 msgstr "Phiên làm việc của bạn đã hết hạn. Vui lòng tải lại để kết nối lại."
 
-#: build/admin.js:43
+#: build/admin.js:44
 #: build/onboarding.js:2
 msgid "We couldn't fetch your limits right now. Please try again in a moment."
 msgstr "Chúng tôi không thể lấy giới hạn của bạn ngay bây giờ. Vui lòng thử lại sau một lúc."
 
-#: build/admin.js:43
+#: build/admin.js:44
 #: build/onboarding.js:2
 msgid "Refreshing…"
 msgstr "Đang làm mới…"
 
-#: build/admin.js:43
+#: build/admin.js:44
 #: build/onboarding.js:2
 msgid "Refresh limits"
 msgstr "Làm mới giới hạn"
 
 #. translators: %d: maximum pages
-#: build/admin.js:44
+#: build/admin.js:45
 #: build/onboarding.js:3
 #, js-format
 msgid "Select up to %d pages to scan…"
 msgstr "Chọn tối đa %d trang để quét…"
 
-#: build/admin.js:44
+#: build/admin.js:45
 #: build/onboarding.js:3
 msgid "Select Pages"
 msgstr "Chọn Trang"
 
 #. translators: %d: maximum pages
-#: build/admin.js:45
+#: build/admin.js:46
 #: build/onboarding.js:4
 #, js-format
 msgid "You have selected more than %d pages"
 msgstr "Bạn đã chọn hơn %d trang"
 
-#: build/admin.js:45
+#: build/admin.js:46
 #: build/onboarding.js:4
 msgid "Select the pages you want to scan."
 msgstr "Chọn các trang bạn muốn quét."
 
 #. translators: %d: maximum pages
-#: build/admin.js:46
+#: build/admin.js:47
 #: build/onboarding.js:5
 #, js-format
 msgid "Your plan supports scanning up to %d pages. Please remove extra pages to continue."
 msgstr "Gói của bạn hỗ trợ quét tối đa %d trang. Vui lòng loại bỏ các trang thừa để tiếp tục."
 
 #. translators: %d: maximum pages
-#: build/admin.js:47
+#: build/admin.js:48
 #: build/onboarding.js:6
 #, js-format
 msgid "The free plan supports scanning up to %d pages. To scan additional pages and keep your cookie list updated automatically, join the waitlist."
 msgstr "Gói miễn phí hỗ trợ quét tối đa %d trang. Để quét thêm trang và giữ danh sách cookie của bạn được cập nhật tự động, hãy tham gia danh sách chờ."
 
 #. translators: %d: maximum pages
-#: build/admin.js:48
+#: build/admin.js:49
 #, js-format
 msgid "We'll visit these pages to detect all cookies in use. Allowed %d pages per scan due to resource constraints."
 msgstr "Chúng tôi sẽ truy cập các trang này để phát hiện tất cả cookie đang sử dụng. Giới hạn %d trang mỗi lần quét do hạn chế tài nguyên."
 
-#: build/admin.js:48
 #: build/admin.js:49
-#: build/onboarding.js:7
-msgid "Get the Scan Booster add-on"
-msgstr "Nhận tiện ích bổ sung Scan Booster"
-
-#: build/admin.js:48
 msgid "Daily Limit Reached"
 msgstr "Đã đạt giới hạn hàng ngày"
 
 #. translators: 1: scans used, 2: scan limit
-#: build/admin.js:49
+#: build/admin.js:50
 #, js-format
 msgid "You've used %1$d of %2$d daily scans. Your credits will refresh automatically tomorrow."
 msgstr "Bạn đã sử dụng %1$d trong tổng số %2$d lượt quét hàng ngày. Tín dụng của bạn sẽ được làm mới tự động vào ngày mai."
 
-#: build/admin.js:49
+#: build/admin.js:50
 msgid "You've used all your scan credits for today. Your credits will refresh automatically tomorrow."
 msgstr "Bạn đã sử dụng hết tín dụng quét trong ngày hôm nay. Tín dụng của bạn sẽ được làm mới tự động vào ngày mai."
 
-#: build/admin.js:49
+#: build/admin.js:50
 #: build/onboarding.js:7
 msgid "Scan Started!"
 msgstr "Bắt đầu quét!"
 
-#: build/admin.js:49
+#: build/admin.js:50
 msgid "Scanning your pages for cookies. This may take a few minutes."
 msgstr "Đang quét các trang của bạn để tìm cookie. Việc này có thể mất vài phút."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Network error occurred"
 msgstr "Đã xảy ra lỗi mạng"
 
-#: build/admin.js:50
+#: build/admin.js:51
 #: build/onboarding.js:7
 msgid "Scanning…"
 msgstr "Đang quét…"
 
-#: build/admin.js:50
+#: build/admin.js:51
 #: build/onboarding.js:7
 msgid "Start Scan"
 msgstr "Bắt đầu quét"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "View Scanning Logs"
 msgstr "Xem nhật ký quét"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cancel Stuck Scan"
 msgstr "Hủy quét bị kẹt"
 
-#: build/admin.js:50
-msgid "<p>By scanning you accept our <a>terms, conditions, and policy</a>.</p>"
-msgstr "<p>Bằng cách quét, bạn đồng ý với <a>điều khoản, điều kiện và chính sách</a> của chúng tôi.</p>"
-
-#: build/admin.js:50
-#: build/onboarding.js:7
-msgid "Privacy Policy"
-msgstr "Chính sách bảo mật"
-
-#: build/admin.js:50
-#: build/onboarding.js:7
+#: build/admin.js:51
+#: build/onboarding.js:1
 msgid "WordPress Cron is Disabled"
 msgstr "Cron WordPress bị vô hiệu hóa"
 
-#: build/admin.js:50
-#: build/onboarding.js:7
+#: build/admin.js:51
+#: build/onboarding.js:1
 msgid "The WordPress cron system is not working on your site. Cookie scanning may not work as expected. Please enable WP-Cron or set up a server cron job to ensure proper functionality."
 msgstr "Hệ thống cron WordPress không hoạt động trên trang web của bạn. Việc quét cookie có thể không hoạt động như mong đợi. Vui lòng bật WP-Cron hoặc thiết lập công việc cron trên máy chủ để đảm bảo chức năng hoạt động đúng."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Select"
 msgstr "Chọn"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Configure how the \"Cookie Preferences\" button appears on your site, allowing users to update their consent at any time."
 msgstr "Cấu hình cách nút \"Tùy chọn Cookie\" hiển thị trên trang web của bạn, cho phép người dùng cập nhật sự đồng ý của họ bất cứ lúc nào."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "No re-consent method active"
 msgstr "Không có phương pháp đồng ý lại nào đang hoạt động"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Visitors won't be able to update their cookie preferences unless you add a menu item or place the shortcode on a page. You can safely ignore this if the shortcode is already added."
 msgstr "Khách truy cập sẽ không thể cập nhật tùy chọn cookie của họ trừ khi bạn thêm một mục menu hoặc đặt shortcode trên một trang. Bạn có thể yên tâm bỏ qua điều này nếu shortcode đã được thêm."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Button Label"
 msgstr "Nhãn nút"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "The label shown on the Cookie Preferences link."
 msgstr "Nhãn hiển thị trên liên kết Tùy chọn Cookie."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Menu Level"
 msgstr "Cấp độ Menu"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Shortcode"
 msgstr "Shortcode"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Floating Widget"
 msgstr "Tiện ích nổi"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Select a WordPress menu to automatically add the Cookie Preferences link to it. When clicked, it opens the consent preferences modal directly."
 msgstr "Chọn một menu WordPress để tự động thêm liên kết Tùy chọn Cookie vào đó. Khi nhấp, nó sẽ mở trực tiếp hộp thoại tùy chọn đồng ý."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "No WordPress menus found."
 msgstr "Không tìm thấy menu WordPress nào."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Create a menu in Appearance > Menus."
 msgstr "Tạo một menu trong Giao diện > Menu."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Select Menu"
 msgstr "Chọn Menu"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Use this shortcode to display the Cookie Preferences link anywhere on your site. When clicked, it opens the consent preferences modal directly."
 msgstr "Sử dụng shortcode này để hiển thị liên kết Tùy chọn Cookie ở bất kỳ đâu trên trang web của bạn. Khi nhấp, nó sẽ mở trực tiếp hộp thoại tùy chọn đồng ý."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Shortcode Copied!"
 msgstr "Đã sao chép shortcode!"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Could not copy to clipboard. Please copy the shortcode manually."
 msgstr "Không thể sao chép vào clipboard. Vui lòng sao chép shortcode thủ công."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Copied!"
 msgstr "Đã sao chép!"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Copy shortcode"
 msgstr "Sao chép shortcode"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Enable Floating Widget"
 msgstr "Bật Tiện ích nổi"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "to show a floating cookie preferences button on every page."
 msgstr "để hiển thị nút tùy chọn cookie nổi trên mọi trang."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Failed to deactivate plugin."
 msgstr "Không thể vô hiệu hóa plugin."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Conflicting Plugins Detected."
 msgstr "Phát hiện plugin xung đột."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "It's recommended to deactivate them to avoid issues."
 msgstr "Khuyến nghị vô hiệu hóa chúng để tránh sự cố."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Deactivate Plugin"
 msgstr "Vô hiệu hóa Plugin"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Conflicting Plugins Detected"
 msgstr "Phát hiện plugin xung đột"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "The following plugins may conflict with SureCookie. It's recommended to deactivate them to avoid issues."
 msgstr "Các plugin sau có thể xung đột với SureCookie. Khuyến nghị vô hiệu hóa chúng để tránh sự cố."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Version:"
 msgstr "Phiên bản:"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Deactivation successful. Reloading the page in 3 seconds."
 msgstr "Vô hiệu hóa thành công. Tải lại trang trong 3 giây."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "The plugin could not be deactivated. Please try again."
 msgstr "Không thể vô hiệu hóa plugin. Vui lòng thử lại."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Deactivating…"
 msgstr "Đang vô hiệu hóa…"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Deactivate"
 msgstr "Vô hiệu hóa"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Close"
 msgstr "Đóng"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Preview:"
 msgstr "Xem trước:"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "ON"
 msgstr "BẬT"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "OFF"
 msgstr "TẮT"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Upgrade to Pro to unlock advanced features like Geo Rules, Advanced Scanning, and more."
 msgstr "Nâng cấp lên Pro để mở khóa các tính năng nâng cao như Quy tắc Địa lý, Quét Nâng cao và nhiều hơn nữa."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "What's New?"
 msgstr "Có gì mới?"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Free version"
 msgstr "Phiên bản miễn phí"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Pro version"
 msgstr "Phiên bản Pro"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Knowledge Base"
 msgstr "Cơ sở Kiến thức"
 
-#: build/admin.js:50
-#: build/admin.js:55
+#: build/admin.js:51
+#: build/admin.js:56
 msgid "Analytics"
 msgstr "Phân tích"
 
-#: build/admin.js:50
-#: build/admin.js:55
+#: build/admin.js:51
+#: build/admin.js:56
 msgid "Marketing"
 msgstr "Tiếp thị"
 
-#: build/admin.js:50
-#: build/admin.js:55
+#: build/admin.js:51
+#: build/admin.js:56
 msgid "Functional"
 msgstr "Chức năng"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Essential"
 msgstr "Cơ bản"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Detected Resources"
 msgstr "Tài nguyên được phát hiện"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "No scan data available. Run a scan to detect third-party resources."
 msgstr "Không có dữ liệu quét. Chạy quét để phát hiện tài nguyên bên thứ ba."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "detected by scanner"
 msgstr "được phát hiện bởi trình quét"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Replace data on next scan"
 msgstr "Thay thế dữ liệu trong lần quét tiếp theo"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Resource"
 msgstr "Tài nguyên"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Block"
 msgstr "Chặn"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Script"
 msgstr "Kịch bản"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Iframe"
 msgstr "Iframe"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Block non-essential resources until user consent is given"
 msgstr "Chặn tài nguyên không cần thiết cho đến khi người dùng đồng ý"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Enable Script and Content Blocking Switch"
 msgstr "Bật công tắc chặn Kịch bản và Nội dung"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Enable Script and Content Blocking"
 msgstr "Bật chặn Kịch bản và Nội dung"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Prevent non-essential scripts and embedded content from loading until user consent is given. Supported services are listed <a>here</a>."
 msgstr "Ngăn các kịch bản và nội dung nhúng không cần thiết tải cho đến khi người dùng đồng ý. Các dịch vụ được hỗ trợ được liệt kê <a>ở đây</a>."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "here"
 msgstr "ở đây"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Control where your cookie banner appears on your site."
 msgstr "Kiểm soát vị trí hiển thị biểu ngữ cookie trên trang web của bạn."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Want More Control over Your Cookie Banner?"
 msgstr "Muốn kiểm soát nhiều hơn biểu ngữ cookie của bạn?"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Upgrade to hide it on selected pages, posts, archives, or on specific user roles."
 msgstr "Nâng cấp để ẩn nó trên các trang, bài viết, lưu trữ được chọn hoặc trên các vai trò người dùng cụ thể."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "The previously selected page no longer exists or could not be loaded."
 msgstr "Trang đã chọn trước đó không còn tồn tại hoặc không thể tải được."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "The selected page is not published and will not appear to visitors."
 msgstr "Trang được chọn chưa được xuất bản và sẽ không hiển thị với khách truy cập."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Generate a cookie policy page or use a shortcode to display your cookie policy anywhere on your site."
 msgstr "Tạo trang chính sách cookie hoặc sử dụng shortcode để hiển thị chính sách cookie của bạn ở bất kỳ đâu trên trang web."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cookie Policy Page"
 msgstr "Trang Chính sách Cookie"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Clear selected page"
 msgstr "Xóa trang đã chọn"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Select a Page"
 msgstr "Chọn một Trang"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "A link to this page will appear in the consent preferences modal footer."
 msgstr "Một liên kết đến trang này sẽ xuất hiện trong phần chân trang của cửa sổ tùy chọn đồng ý."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Auto Generate"
 msgstr "Tự động tạo"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Automatically create a published Cookie Policy page containing a dynamically generated cookie table that always stays up to date."
 msgstr "Tự động tạo một trang Chính sách Cookie đã xuất bản chứa bảng cookie được tạo động luôn được cập nhật."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cookie Policy page created successfully!"
 msgstr "Tạo trang Chính sách Cookie thành công!"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Failed to generate page. Please try again."
 msgstr "Tạo trang thất bại. Vui lòng thử lại."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "An error occurred while generating the page. Please try again."
 msgstr "Đã xảy ra lỗi khi tạo trang. Vui lòng thử lại."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Page Already Linked"
 msgstr "Trang đã được liên kết"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Generate Cookie Policy Page"
 msgstr "Tạo trang Chính sách Cookie"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Edit Page"
 msgstr "Chỉnh sửa Trang"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "View Page"
 msgstr "Xem Trang"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Use this shortcode to display the cookie policy with a dynamically generated cookie table on any page or post. The table always reflects the latest scanned and custom cookies."
 msgstr "Sử dụng shortcode này để hiển thị chính sách cookie với bảng cookie được tạo động trên bất kỳ trang hoặc bài viết nào. Bảng luôn phản ánh các cookie được quét và tùy chỉnh mới nhất."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Please enter at least one region code"
 msgstr "Vui lòng nhập ít nhất một mã vùng"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Invalid region code format. Use ISO 3166 codes like EU, US, US-CA, or GB."
 msgstr "Định dạng mã vùng không hợp lệ. Sử dụng mã ISO 3166 như EU, US, US-CA hoặc GB."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "EU/EEA (GDPR)"
 msgstr "EU/EEA (GDPR)"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "California (CCPA)"
 msgstr "California (CCPA)"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "United Kingdom"
 msgstr "Vương quốc Anh"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Brazil (LGPD)"
 msgstr "Brazil (LGPD)"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Edit Regional Rule"
 msgstr "Chỉnh sửa Quy tắc Khu vực"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Add Regional Rule"
 msgstr "Thêm Quy tắc Khu vực"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Set default consent state for visitors from this region. Google uses the most specific match."
 msgstr "Đặt trạng thái đồng ý mặc định cho khách truy cập từ khu vực này. Google sử dụng kết quả khớp cụ thể nhất."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Add Rule"
 msgstr "Thêm Quy tắc"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Quick Presets"
 msgstr "Cài đặt nhanh"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Apply preset:"
 msgstr "Áp dụng cài đặt sẵn:"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Region Codes"
 msgstr "Mã Vùng"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Comma-separated ISO 3166 codes: EU, US, US-CA, GB, BR, etc."
 msgstr "Mã ISO 3166 cách nhau bằng dấu phẩy: EU, US, US-CA, GB, BR, v.v."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Default Consent State"
 msgstr "Trạng thái Đồng ý Mặc định"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Choose which categories are granted by default for visitors from this region before they interact with the banner."
 msgstr "Chọn các danh mục được cấp mặc định cho khách truy cập từ khu vực này trước khi họ tương tác với biểu ngữ."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Functional Storage"
 msgstr "Lưu trữ Chức năng"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Enables storage for site functionality like preferences and language."
 msgstr "Cho phép lưu trữ cho các chức năng trang web như tùy chọn và ngôn ngữ."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Functional storage default"
 msgstr "Lưu trữ chức năng mặc định"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Analytics Storage"
 msgstr "Lưu trữ Phân tích"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Enables storage for analytics purposes like visit duration and page views."
 msgstr "Cho phép lưu trữ cho mục đích phân tích như thời gian truy cập và lượt xem trang."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Analytics storage default"
 msgstr "Lưu trữ phân tích mặc định"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Marketing / Ads Storage"
 msgstr "Lưu trữ Tiếp thị / Quảng cáo"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Enables storage for advertising purposes including ad personalization and user data."
 msgstr "Cho phép lưu trữ cho mục đích quảng cáo bao gồm cá nhân hóa quảng cáo và dữ liệu người dùng."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Marketing storage default"
 msgstr "Lưu trữ tiếp thị mặc định"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Essential cookies (security_storage) are always granted. These defaults apply before the visitor interacts with the consent banner."
 msgstr "Cookie thiết yếu (security_storage) luôn được cấp. Các mặc định này áp dụng trước khi khách truy cập tương tác với biểu ngữ đồng ý."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Granted"
 msgstr "Được cấp"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Denied"
 msgstr "Bị từ chối"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Active Regional Rules"
 msgstr "Quy tắc Khu vực Đang hoạt động"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Set different default consent states per region. Google uses the most specific match (e.g., US-CA overrides US)."
 msgstr "Đặt trạng thái đồng ý mặc định khác nhau theo khu vực. Google sử dụng kết quả khớp cụ thể nhất (ví dụ, US-CA ghi đè US)."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Edit rule for"
 msgstr "Chỉnh sửa quy tắc cho"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Delete rule for"
 msgstr "Xóa quy tắc cho"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "No regional rules configured. The global default (deny all except essential) applies to all visitors."
 msgstr "Chưa có quy tắc vùng nào được cấu hình. Mặc định toàn cầu (từ chối tất cả ngoại trừ những thứ thiết yếu) áp dụng cho tất cả khách truy cập."
 
 #. translators: %s: comma-separated duplicate region codes
-#: build/admin.js:56
+#: build/admin.js:57
 #, js-format
 msgid "These region codes already exist in another rule: %s"
 msgstr "Các mã vùng này đã tồn tại trong một quy tắc khác: %s"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Delete Regional Rule"
 msgstr "Xóa Quy tắc Vùng"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Are you sure you want to delete this regional consent rule? Visitors from this region will use the global default."
 msgstr "Bạn có chắc chắn muốn xóa quy tắc đồng ý vùng này không? Khách truy cập từ vùng này sẽ sử dụng mặc định toàn cầu."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Google Consent Mode v2"
 msgstr "Chế độ Đồng ý Google v2"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Automatically communicate user consent preferences to Google services."
 msgstr "Tự động truyền đạt sở thích đồng ý của người dùng tới các dịch vụ của Google."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Enable Google Consent Mode Switch"
 msgstr "Bật công tắc Chế độ Đồng ý Google"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Enable Google Consent Mode"
 msgstr "Bật Chế độ Đồng ý Google"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Supported services: Analytics 4, Google Ads, Tag Manager, Campaign Manager 360, Ad Manager, Floodlight, and DV360"
 msgstr "Các dịch vụ được hỗ trợ: Analytics 4, Google Ads, Tag Manager, Campaign Manager 360, Ad Manager, Floodlight và DV360"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Wait Time (milliseconds)"
 msgstr "Thời gian chờ (mili giây)"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "How long Google services wait for consent before making requests. Default: 500ms. Range: 0–2000ms."
 msgstr "Thời gian các dịch vụ Google chờ đồng ý trước khi thực hiện yêu cầu. Mặc định: 500ms. Phạm vi: 0–2000ms."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Mandatory for EU/EEA as of March 2024"
 msgstr "Bắt buộc cho EU/EEA từ tháng 3 năm 2024"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Google now requires Consent Mode v2 for all websites using Google services in the European Economic Area."
 msgstr "Google hiện yêu cầu Chế độ Đồng ý v2 cho tất cả các trang web sử dụng dịch vụ Google trong Khu vực Kinh tế Châu Âu."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Learn more about Google Consent Mode v2 →"
 msgstr "Tìm hiểu thêm về Chế độ Đồng ý Google v2 →"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Show the cookie banner only where you want, based on visitor location."
 msgstr "Chỉ hiển thị biểu ngữ cookie ở nơi bạn muốn, dựa trên vị trí khách truy cập."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Where should the banner appear?"
 msgstr "Biểu ngữ nên xuất hiện ở đâu?"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Choose where the banner is shown. Visitors outside selected regions will not see it."
 msgstr "Chọn nơi biểu ngữ được hiển thị. Khách truy cập ngoài các vùng đã chọn sẽ không thấy nó."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Show to all visitors worldwide"
 msgstr "Hiển thị cho tất cả khách truy cập trên toàn thế giới"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Use the same experience for everyone, regardless of location."
 msgstr "Sử dụng trải nghiệm giống nhau cho mọi người, bất kể vị trí."
 
-#: build/admin.js:50
-#: build/admin.js:56
+#: build/admin.js:51
+#: build/admin.js:57
 msgid "Pro"
 msgstr "Pro"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Show only where required by law"
 msgstr "Chỉ hiển thị nơi luật pháp yêu cầu"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Target specific regions with tailored consent experiences."
 msgstr "Nhắm mục tiêu các vùng cụ thể với trải nghiệm đồng ý được tùy chỉnh."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Mode: Show to all visitors worldwide"
 msgstr "Chế độ: Hiển thị cho tất cả khách truy cập trên toàn thế giới"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Your existing banner settings apply to all visitors. No geographic targeting is active."
 msgstr "Cài đặt biểu ngữ hiện tại của bạn áp dụng cho tất cả khách truy cập. Không có nhắm mục tiêu địa lý nào đang hoạt động."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Unlock Regional Targeting"
 msgstr "Mở khóa Nhắm mục tiêu Vùng"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Show banner only in selected regions, create custom regional rules, and control fallback behavior."
 msgstr "Chỉ hiển thị biểu ngữ ở các vùng đã chọn, tạo quy tắc vùng tùy chỉnh và kiểm soát hành vi dự phòng."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Location detection uses GeoLite2 data by MaxMind, available from <link>https://www.maxmind.com</link>."
 msgstr "Phát hiện vị trí sử dụng dữ liệu GeoLite2 của MaxMind, có sẵn từ <link>https://www.maxmind.com</link>."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "IAB Transparency & Consent Framework"
 msgstr "Khung Minh bạch & Đồng ý IAB"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Make your consent banner compliant with IAB TCF 2.3 and integrate with the Global Vendor List."
 msgstr "Làm cho biểu ngữ đồng ý của bạn tuân thủ IAB TCF 2.3 và tích hợp với Danh sách Nhà cung cấp Toàn cầu."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Unlock IAB TCF 2.3 Compliance - Coming Soon"
 msgstr "Mở khóa Tuân thủ IAB TCF 2.3 - Sắp ra mắt"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Enable full TCF mode, generate TC strings, and display the IAB vendor list to your visitors."
 msgstr "Bật chế độ TCF đầy đủ, tạo chuỗi TC và hiển thị danh sách nhà cung cấp IAB cho khách truy cập của bạn."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Google Additional Consent (AC)"
 msgstr "Đồng ý Bổ sung của Google (AC)"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Add Google Additional Consent alongside IAB TCF to handle ad-tech vendors not on the IAB Global Vendor List."
 msgstr "Thêm Đồng ý Bổ sung của Google cùng với IAB TCF để xử lý các nhà cung cấp công nghệ quảng cáo không có trong Danh sách Nhà cung cấp Toàn cầu của IAB."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Unlock Google Additional Consent - Coming Soon"
 msgstr "Mở khóa Google Đồng ý Bổ sung - Sắp ra mắt"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Generate the AC string, mirror the addtl_consent cookie, and display Google's Additional Consent provider list to your visitors - required for full Google Ads / GAM monetization."
 msgstr "Tạo chuỗi AC, sao chép cookie addtl_consent và hiển thị danh sách nhà cung cấp Đồng ý Bổ sung của Google cho khách truy cập của bạn - yêu cầu để kiếm tiền đầy đủ với Google Ads / GAM."
 
@@ -3480,10 +3438,6 @@ msgid "Your session expired. Please reconnect to continue."
 msgstr "Phiên làm việc của bạn đã hết hạn. Vui lòng kết nối lại để tiếp tục."
 
 #: build/onboarding.js:7
-msgid "<p>By scanning you accept our <a>terms conditions & policy</a>.</p>"
-msgstr "<p>Bằng cách quét, bạn đồng ý với <a>điều khoản & chính sách</a> của chúng tôi.</p>"
-
-#: build/onboarding.js:7
 msgid "Connect Required"
 msgstr "Yêu cầu Kết nối"
 
@@ -3528,10 +3482,6 @@ msgid "Enter your email address"
 msgstr "Nhập địa chỉ email của bạn"
 
 #: build/onboarding.js:7
-msgid "Stay in the loop and help shape SureCookie! Get feature updates, and help us build a better SureCookie by sharing how you use the plugin. <a>Privacy Policy</a>"
-msgstr "Luôn cập nhật và giúp định hình SureCookie! Nhận các cập nhật tính năng và giúp chúng tôi xây dựng SureCookie tốt hơn bằng cách chia sẻ cách bạn sử dụng plugin. <a>Chính sách Quyền riêng tư</a>"
-
-#: build/onboarding.js:7
 msgid "Finish"
 msgstr "Hoàn tất"
 
@@ -3563,7 +3513,7 @@ msgstr "Đây là những gì SureCookie sẽ làm cho bạn ngay bây giờ:"
 msgid "SureCookie Features"
 msgstr "Tính năng của SureCookie"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:1
 msgid "Exit Setup"
 msgstr "Thoát thiết lập"
 
@@ -3598,14 +3548,10 @@ msgstr "Chấp nhận tất cả cookie"
 
 #: build/admin.js:2
 #: build/admin.js:31
-#: build/admin.js:56
+#: build/admin.js:57
 #: build/public.js:1
 msgid "Consent Forwarding"
 msgstr "Chuyển tiếp sự đồng ý"
-
-#: build/admin.js:2
-msgid "Custom colors upgrade"
-msgstr "Nâng cấp màu tùy chỉnh"
 
 #: build/admin.js:2
 msgid "Want custom brand colors?"
@@ -3623,7 +3569,6 @@ msgstr "Nhận từ"
 #: build/admin.js:3
 #: build/admin.js:4
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Received"
 msgstr "Đã nhận"
 
@@ -3647,7 +3592,6 @@ msgstr "Thông tin thêm về các danh mục này"
 
 #: build/admin.js:4
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Shared"
 msgstr "Đã chia sẻ"
 
@@ -3670,10 +3614,6 @@ msgstr "Nâng cấp xuất nhật ký sự đồng ý"
 #: build/admin.js:6
 msgid "Export consent logs"
 msgstr "Xuất nhật ký sự đồng ý"
-
-#: build/admin.js:6
-msgid "Upgrade to Pro to download CSV, JSON, and PDF reports for legal audits and GDPR Article 7 documentation."
-msgstr "Nâng cấp lên Pro để tải xuống báo cáo CSV, JSON và PDF cho kiểm toán pháp lý và tài liệu Điều 7 GDPR."
 
 #: build/admin.js:31
 #: build/public.js:1
@@ -3706,15 +3646,15 @@ msgstr "Không có trang đối tác nào được cấu hình."
 msgid "Cookie Notice"
 msgstr "Thông báo Cookie"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Share visitor consent across multiple sites so users do not have to consent again."
 msgstr "Chia sẻ sự đồng ý của khách truy cập trên nhiều trang web để người dùng không phải đồng ý lại."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Unlock Consent Forwarding"
 msgstr "Mở khóa Chuyển tiếp sự đồng ý"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Automatically sync cookie consent across multiple domains and forward consent choices to connected services, without asking visitors to consent again."
 msgstr "Tự động đồng bộ sự đồng ý cookie trên nhiều miền và chuyển tiếp lựa chọn sự đồng ý đến các dịch vụ được kết nối, mà không yêu cầu khách truy cập đồng ý lại."
 
@@ -3778,7 +3718,6 @@ msgstr "Không áp dụng"
 msgid "This consent was shared with %d connected site. Deleting it here will also erase the copy from that site (GDPR Art. 17)."
 msgid_plural "This consent was shared with %d connected sites. Deleting it here will also erase the copies from those sites (GDPR Art. 17)."
 msgstr[0] "Sự đồng ý này đã được chia sẻ với %d trang kết nối. Xóa nó ở đây cũng sẽ xóa bản sao từ trang đó (GDPR Điều 17)."
-msgstr[1] ""
 
 #. translators: %d: number of selected logs that were forwarded to partner sites.
 #: build/admin.js:21
@@ -3786,7 +3725,6 @@ msgstr[1] ""
 msgid "%d of these logs was shared with connected partner sites. Deleting will also erase those forwarded copies (GDPR Art. 17)."
 msgid_plural "%d of these logs were shared with connected partner sites. Deleting will also erase those forwarded copies (GDPR Art. 17)."
 msgstr[0] "%d trong số các nhật ký này đã được chia sẻ với các trang đối tác kết nối. Xóa cũng sẽ xóa các bản sao đã chuyển tiếp đó (GDPR Điều 17)."
-msgstr[1] ""
 
 #: build/admin.js:34
 msgid "Admin and plugin preferences for SureCookie."
@@ -3800,142 +3738,138 @@ msgstr "Menu Quản trị SureCookie"
 msgid "Toggle to show SureCookie in the main menu or under Settings → SureCookie."
 msgstr "Chuyển đổi để hiển thị SureCookie trong menu chính hoặc dưới Cài đặt → SureCookie."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Connect Your AI Client"
 msgstr "Kết nối Khách hàng AI của bạn"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Create an Application Password"
 msgstr "Tạo Mật khẩu Ứng dụng"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Open Application Passwords"
 msgstr "Mở Mật khẩu Ứng dụng"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Add to your AI client:"
 msgstr "Thêm vào khách hàng AI của bạn:"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Learn more about the WordPress MCP Adapter"
 msgstr "Tìm hiểu thêm về Bộ điều hợp MCP của WordPress"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Claude Code"
 msgstr "Claude Code"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Claude Desktop"
 msgstr "Claude Desktop"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Cursor"
 msgstr "Cursor"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "VS Code"
 msgstr "VS Code"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "ChatGPT"
 msgstr "ChatGPT"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "go to Settings → Connectors → Add Connector, paste the endpoint URL, and use your WordPress username + Application Password."
 msgstr "đi tới Cài đặt → Bộ kết nối → Thêm Bộ kết nối, dán URL điểm cuối và sử dụng tên người dùng WordPress + Mật khẩu Ứng dụng của bạn."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Learn more about ChatGPT connectors"
 msgstr "Tìm hiểu thêm về các bộ kết nối ChatGPT"
 
-#: build/admin.js:56
-msgid "Replace \"your-application-password\" in the JSON with the password from Step 1."
-msgstr "Thay thế \"your-application-password\" trong JSON bằng mật khẩu từ Bước 1."
-
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "SureCookie Only"
 msgstr "Chỉ SureCookie"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Global"
 msgstr "Toàn cầu"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Copy setup prompt for AI client"
 msgstr "Sao chép lời nhắc thiết lập cho khách hàng AI"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Prompt copied! Paste it into your AI client."
 msgstr "Lời nhắc đã được sao chép! Dán nó vào khách hàng AI của bạn."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Failed to copy prompt to clipboard"
 msgstr "Không thể sao chép lời nhắc vào bảng tạm"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Copy JSON config"
 msgstr "Sao chép cấu hình JSON"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Copied to clipboard"
 msgstr "Đã sao chép vào bảng tạm"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Failed to copy to clipboard"
 msgstr "Không thể sao chép vào bảng tạm"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "MCP Adapter plugin not detected"
 msgstr "Không phát hiện plugin MCP Adapter"
 
 #. translators: %s: WP MCP Adapter plugin name.
-#: build/admin.js:59
+#: build/admin.js:60
 #, js-format
 msgid "To connect AI clients to your site, the %s plugin is required. Download the latest release from GitHub, upload it via Plugins > Add New > Upload Plugin, and activate."
 msgstr "Để kết nối khách hàng AI với trang của bạn, cần có plugin %s. Tải bản phát hành mới nhất từ GitHub, tải lên qua Plugins > Thêm mới > Tải plugin lên, và kích hoạt."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Download from GitHub"
 msgstr "Tải xuống từ GitHub"
 
 #: build/admin.js:2
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "MCP"
 msgstr "MCP"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Configure AI client access to SureCookie through the Model Context Protocol."
 msgstr "Cấu hình quyền truy cập khách hàng AI vào SureCookie thông qua Giao thức Ngữ cảnh Mô hình."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Enable MCP"
 msgstr "Bật MCP"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Allow AI clients like Claude, ChatGPT, and Cursor to manage your cookie banner, scanner, and consent settings through SureCookie. When disabled, no abilities are registered and AI clients cannot connect."
 msgstr "Cho phép các khách hàng AI như Claude, ChatGPT và Cursor quản lý biểu ngữ cookie, trình quét và cài đặt đồng ý của bạn qua SureCookie. Khi tắt, không có quyền nào được đăng ký và khách hàng AI không thể kết nối."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "WordPress Abilities API not available"
 msgstr "API Khả năng WordPress không khả dụng"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "MCP requires the WordPress Abilities API (WordPress 6.9 or later). Update WordPress to use this feature."
 msgstr "MCP yêu cầu API Khả năng của WordPress (WordPress 6.9 trở lên). Cập nhật WordPress để sử dụng tính năng này."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Unsaved changes"
 msgstr "Các thay đổi chưa được lưu"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "The MCP endpoint becomes active only after you save your settings."
 msgstr "Điểm cuối MCP chỉ hoạt động sau khi bạn lưu cài đặt của mình."
 
-#: inc/api/consent-logs.php:339
+#: inc/api/consent-logs.php:493
 msgid "Unable to determine the current user."
 msgstr "Không thể xác định người dùng hiện tại."
 
-#: inc/api/consent-logs.php:350
+#: inc/api/consent-logs.php:504
 msgid "Consent logs marked as viewed."
 msgstr "Nhật ký đồng ý đã được đánh dấu là đã xem."
 
@@ -3967,31 +3901,31 @@ msgstr "Quét đã được kích hoạt."
 msgid "Automatic scan deferred: daily page budget reached. Retrying in ~24 hours."
 msgstr "Quét tự động bị hoãn: đã đạt hạn mức trang hàng ngày. Thử lại sau ~24 giờ."
 
-#: inc/modules/automatic-scanning/runner.php:115
+#: inc/modules/automatic-scanning/runner.php:123
 msgid "Automatic scan skipped: a scan is already in progress."
 msgstr "Quét tự động bị bỏ qua: một lần quét đang được tiến hành."
 
-#: inc/modules/automatic-scanning/runner.php:128
+#: inc/modules/automatic-scanning/runner.php:136
 msgid "Starting automatic (scheduled) scan."
 msgstr "Bắt đầu quét tự động (theo lịch)."
 
-#: inc/modules/automatic-scanning/scheduler.php:80
+#: inc/modules/automatic-scanning/scheduler.php:85
 msgid "Once Monthly (SureCookie)"
 msgstr "Một lần mỗi tháng (SureCookie)"
 
-#: inc/modules/automatic-scanning/scheduler.php:87
+#: inc/modules/automatic-scanning/scheduler.php:92
 msgid "Once Weekly (SureCookie)"
 msgstr "Một lần mỗi tuần (SureCookie)"
 
-#: inc/modules/script-blocking/blocker.php:1032
+#: inc/modules/script-blocking/blocker.php:1040
 msgid "This content is currently blocked."
 msgstr "Nội dung này hiện đang bị chặn."
 
-#: inc/modules/site-scanner/saas-client.php:358
+#: inc/modules/site-scanner/saas-client.php:370
 msgid "Scan deferred by server: daily page budget reached. It will retry automatically."
 msgstr "Quét bị hoãn bởi máy chủ: đã đạt hạn mức trang hàng ngày. Nó sẽ tự động thử lại."
 
-#: inc/modules/site-scanner/saas-client.php:363
+#: inc/modules/site-scanner/saas-client.php:375
 msgid "Daily page budget reached. The scheduled scan will retry automatically."
 msgstr "Đã đạt hạn mức trang hàng ngày. Quét theo lịch sẽ tự động thử lại."
 
@@ -4000,7 +3934,7 @@ msgid "Cookie Scanning"
 msgstr "Quét Cookie"
 
 #: build/admin.js:2
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Manual"
 msgstr "Thủ công"
 
@@ -4068,7 +4002,7 @@ msgid "New"
 msgstr "Mới"
 
 #: build/admin.js:24
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Automatic Scanning"
 msgstr "Quét tự động"
 
@@ -4084,7 +4018,6 @@ msgstr "Kể từ lần quét cuối:"
 msgid "new cookie"
 msgid_plural "new cookies"
 msgstr[0] "cookie mới"
-msgstr[1] ""
 
 #: build/admin.js:24
 msgid "removed"
@@ -4094,7 +4027,6 @@ msgstr "đã gỡ bỏ"
 msgid "new tracker domain"
 msgid_plural "new tracker domains"
 msgstr[0] "miền trình theo dõi mới"
-msgstr[1] ""
 
 #: build/admin.js:24
 msgid "No scans yet. Schedule automatic scans to track changes over time."
@@ -4110,189 +4042,177 @@ msgstr "Lần quét tiếp theo: %s"
 msgid "Scheduling is off"
 msgstr "Lên lịch đã tắt"
 
-#. translators: 1: remaining pages, 2: total daily page budget
-#: build/admin.js:43
-#, js-format
-msgid "%1$d of %2$d daily pages remaining · shared across your connected sites"
-msgstr "%1$d trong %2$d trang hàng ngày còn lại · chia sẻ trên các trang kết nối của bạn"
-
-#. translators: 1: pages scanned, 2: pages submitted
-#: build/admin.js:50
-#, js-format
-msgid "Scanned %1$d of %2$d pages — your daily page budget is used up. The remaining pages will scan after it resets."
-msgstr "Đã quét %1$d trong %2$d trang — hạn mức trang hàng ngày của bạn đã sử dụng hết. Các trang còn lại sẽ được quét sau khi hạn mức được đặt lại."
-
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Network-activated"
 msgstr "Kích hoạt trên mạng"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Manage in Network Admin"
 msgstr "Quản lý trong Quản trị Mạng"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Google Consent Mode is enabled, so SureCookie allows Google's Consent Mode scripts to function correctly. As a result, this script cannot be blocked."
 msgstr "Chế độ Đồng ý của Google được bật, vì vậy SureCookie cho phép các script Chế độ Đồng ý của Google hoạt động đúng. Do đó, script này không thể bị chặn."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Necessary"
 msgstr "Cần thiết"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "What Changed in the Last Scan"
 msgstr "Những thay đổi trong lần quét cuối cùng"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cookies and tracker domains that changed compared to the previous scan."
 msgstr "Cookie và tên miền theo dõi đã thay đổi so với lần quét trước."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "No differences were detected compared to the previous scan."
 msgstr "Không phát hiện sự khác biệt so với lần quét trước."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "New Cookies"
 msgstr "Cookie mới"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "No Longer Detected"
 msgstr "Không còn được phát hiện"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Recategorized"
 msgstr "Phân loại lại"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "New Tracker Domains"
 msgstr "Tên miền theo dõi mới"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Third-party"
 msgstr "Bên thứ ba"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Monthly"
 msgstr "Hàng tháng"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Re-scan your site once a month."
 msgstr "Quét lại trang của bạn mỗi tháng một lần."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Weekly"
 msgstr "Hàng tuần"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Re-scan every week for faster drift detection."
 msgstr "Quét lại mỗi tuần để phát hiện thay đổi nhanh hơn."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Pages from Manual Scan"
 msgstr "Trang từ Quét thủ công"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Reuse the pages selected on the Cookie Scanner."
 msgstr "Tái sử dụng các trang đã chọn trên Trình quét Cookie."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "All Published Content"
 msgstr "Tất cả nội dung đã xuất bản"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Scan published posts and pages, as per plan limit."
 msgstr "Quét các bài đăng và trang đã xuất bản, theo giới hạn kế hoạch."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Selected Pages"
 msgstr "Trang đã chọn"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Choose specific pages to scan below."
 msgstr "Chọn các trang cụ thể để quét bên dưới."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Re-scan your site on a schedule and get notified when cookies or trackers change."
 msgstr "Quét lại trang của bạn theo lịch và nhận thông báo khi cookie hoặc trình theo dõi thay đổi."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Enable Automatic Scanning"
 msgstr "Bật Quét Tự động"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Run scheduled scans in the background and detect changes automatically."
 msgstr "Chạy các lần quét theo lịch trong nền và tự động phát hiện thay đổi."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Scan Frequency"
 msgstr "Tần suất quét"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Pages to Scan"
 msgstr "Trang để quét"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Select pages to scan…"
 msgstr "Chọn trang để quét…"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "WordPress cron is disabled"
 msgstr "Cron của WordPress bị vô hiệu hóa"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Scheduled scans rely on cron. Ask your host to set up a real server cron job so automatic scans run on time."
 msgstr "Các lần quét theo lịch dựa vào cron. Hãy yêu cầu nhà cung cấp lưu trữ thiết lập một công việc cron thực trên máy chủ để các lần quét tự động chạy đúng giờ."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Last Scan"
 msgstr "Lần quét cuối"
 
 #. translators: %s: last scan date-time
-#: build/admin.js:51
+#: build/admin.js:52
 #, js-format
 msgid "Scanned on %s"
 msgstr "Đã quét vào %s"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Scheduled"
 msgstr "Đã lên lịch"
 
 #. translators: %d: number of new cookies
-#: build/admin.js:52
+#: build/admin.js:53
 #, js-format
 msgid "%d New Cookies"
 msgstr "%d Cookie mới"
 
 #. translators: %d: number of cookies no longer detected
-#: build/admin.js:53
+#: build/admin.js:54
 #, js-format
 msgid "%d Removed"
 msgstr "%d Đã loại bỏ"
 
 #. translators: %d: number of recategorized cookies
-#: build/admin.js:54
+#: build/admin.js:55
 #, js-format
 msgid "%d Recategorized"
 msgstr "%d Đã phân loại lại"
 
 #. translators: %d: number of new tracker domains
-#: build/admin.js:55
+#: build/admin.js:56
 #, js-format
 msgid "%d New Tracker Domains"
 msgstr "%d Tên miền theo dõi mới"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "View Changes"
 msgstr "Xem thay đổi"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "No scans yet - run your first scan to start monitoring changes."
 msgstr "Chưa có lần quét nào - hãy chạy lần quét đầu tiên để bắt đầu theo dõi thay đổi."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Stay Compliant Automatically"
 msgstr "Tuân thủ tự động"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Get weekly scans, instant alerts, smart classification, and automatic protection from new trackers."
 msgstr "Nhận quét hàng tuần, cảnh báo ngay lập tức, phân loại thông minh và bảo vệ tự động khỏi các trình theo dõi mới."
 
@@ -4301,3 +4221,119 @@ msgstr "Nhận quét hàng tuần, cảnh báo ngay lập tức, phân loại th
 #, js-format
 msgid "SureCookie agent will visit them like real users to detect all cookies in use. Allowed %d pages per scan due to resource constraints."
 msgstr "Đại lý SureCookie sẽ truy cập chúng như người dùng thực để phát hiện tất cả cookie đang sử dụng. Cho phép %d trang mỗi lần quét do giới hạn tài nguyên."
+
+#: build/admin.js:6
+msgid "Upgrade to Pro to download CSV report for legal audits and GDPR Article 7 documentation."
+msgstr "Nâng cấp lên Pro để tải báo cáo CSV cho kiểm toán pháp lý và tài liệu Điều 7 GDPR."
+
+#. translators: 1: remaining pages, 2: total daily page budget
+#: build/admin.js:43
+#, js-format
+msgid "%1$d of %2$d daily pages remaining on this site"
+msgstr "%1$d trong %2$d trang hàng ngày còn lại trên trang này"
+
+#: build/admin.js:51
+#: build/onboarding.js:7
+msgid "<p>By scanning you accept our <a>terms and conditions</a>.</p>"
+msgstr "<p>Bằng cách quét, bạn đồng ý với <a>điều khoản và điều kiện</a> của chúng tôi.</p>"
+
+#: build/admin.js:51
+#: build/onboarding.js:7
+msgid "Terms and Conditions"
+msgstr "Điều khoản và Điều kiện"
+
+#: build/admin.js:51
+#: build/onboarding.js:1
+msgid "Cookie Scanning Not Available on Local Sites"
+msgstr "Quét Cookie không khả dụng trên các trang cục bộ"
+
+#: build/admin.js:51
+#: build/onboarding.js:1
+msgid "This site is running on a local or development environment that our cloud scanner cannot reach. Cookie scanning will be available once your site is live on a publicly accessible domain."
+msgstr "Trang này đang chạy trên môi trường cục bộ hoặc phát triển mà trình quét đám mây của chúng tôi không thể truy cập. Quét cookie sẽ khả dụng khi trang của bạn hoạt động trên tên miền có thể truy cập công khai."
+
+#: build/onboarding.js:7
+msgid "Skip for Now"
+msgstr "Bỏ qua trước"
+
+#: build/onboarding.js:7
+msgid "Stay in the loop and help shape SureCookie! Get feature updates, and help us build a better SureCookie by sharing how you use the plugin. <a>Terms and Conditions</a>"
+msgstr "Luôn cập nhật và giúp định hình SureCookie! Nhận các cập nhật tính năng, và giúp chúng tôi xây dựng SureCookie tốt hơn bằng cách chia sẻ cách bạn sử dụng plugin. <a>Điều khoản và Điều kiện</a>"
+
+#: admin/product-promotion.php:104
+msgid "Grow traffic of your website with SureRank - a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity."
+msgstr "Tăng lưu lượng truy cập cho trang web của bạn với SureRank - một plugin bộ công cụ SEO gọn nhẹ dành cho người dùng WordPress muốn có thứ hạng tốt hơn mà không cần sự phức tạp."
+
+#: admin/rating-notice.php:131
+msgid "Amazing! SureCookie discovered cookies on your site - let's keep growing together!"
+msgstr "Tuyệt vời! SureCookie đã phát hiện cookie trên trang web của bạn - hãy cùng nhau tiếp tục phát triển!"
+
+#. translators: 1: page URL, 2: error message
+#: inc/modules/site-scanner/saas-client.php:801
+#, php-format
+msgid "Page failed: %1$s - %2$s"
+msgstr "Trang thất bại: %1$s - %2$s"
+
+#: inc/modules/site-scanner/saas-client.php:1371
+msgid "Domain verification failed - please retry the scan."
+msgstr "Xác minh miền thất bại - vui lòng thử quét lại."
+
+#: build/admin.js:24
+msgid "WP-Cron disabled - scans won’t run automatically"
+msgstr "WP-Cron bị tắt - quét sẽ không tự động chạy"
+
+#: build/admin.js:49
+#: build/admin.js:50
+#: build/onboarding.js:7
+msgid "Consider Plan Upgrade"
+msgstr "Cân nhắc nâng cấp gói"
+
+#. translators: 1: pages scanned, 2: pages submitted
+#: build/admin.js:51
+#, js-format
+msgid "Scanned %1$d of %2$d pages - your daily page budget is used up. The remaining pages will scan after it resets."
+msgstr "Đã quét %1$d trong số %2$d trang - hạn mức trang hàng ngày của bạn đã hết. Các trang còn lại sẽ được quét sau khi hạn mức được đặt lại."
+
+#: build/admin.js:57
+msgid "Update the environment variables"
+msgstr "Cập nhật các biến môi trường"
+
+#: build/admin.js:57
+msgid "WP_API_USERNAME"
+msgstr "WP_API_USERNAME"
+
+#: build/admin.js:57
+msgid "Your WordPress username (prefilled)."
+msgstr "Tên người dùng WordPress của bạn (đã điền sẵn)."
+
+#: build/admin.js:57
+msgid "WP_API_PASSWORD"
+msgstr "WP_API_PASSWORD"
+
+#: build/admin.js:57
+msgid "Replace \"your-application-password\" with the password from Step 1."
+msgstr "Thay thế \"your-application-password\" bằng mật khẩu từ Bước 1."
+
+#: build/admin.js:57
+msgid "Verify Node.js version"
+msgstr "Xác minh phiên bản Node.js"
+
+#: build/admin.js:57
+msgid "In your terminal, run:"
+msgstr "Trong terminal của bạn, hãy chạy:"
+
+#: build/admin.js:57
+msgid "The version must be 20.1 or higher."
+msgstr "Phiên bản phải là 20.1 trở lên."
+
+#: build/admin.js:57
+msgid "If it is lower, run:"
+msgstr "Nếu thấp hơn, hãy chạy:"
+
+#: build/admin.js:57
+msgid "Restart your AI client and paste the copied prompt again into your AI client."
+msgstr "Khởi động lại khách hàng AI của bạn và dán lại lời nhắc đã sao chép vào khách hàng AI của bạn."
+
+#: build/admin.js:57
+msgid "Enjoy your AI client connected to your WordPress site!"
+msgstr "Tận hưởng khách hàng AI của bạn đã được kết nối với trang WordPress của bạn!"

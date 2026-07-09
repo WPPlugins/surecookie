@@ -188,7 +188,7 @@ class Menu {
 			'surecookie-jodit-library',
 			SURECOOKIE_URL . 'assets/css/' . Get::jodit_style_css(),
 			[],
-			SURECOOKIE_VERSION
+			SURECOOKIE_VERSION . '-jodit-4.12.18'
 		);
 
 		wp_enqueue_style(
@@ -282,7 +282,7 @@ class Menu {
 	 * pricing URL is then swapped into the `$submenu` global so WordPress
 	 * renders the item as an external link. The JS click handler printed in
 	 * `print_upgrade_submenu_assets()` intercepts the click and opens it in a
-	 * new tab, so the page is never actually navigated to — `'__return_null'`
+	 * new tab, so the page is never actually navigated to - `'__return_null'`
 	 * is therefore a safe no-op callback.
 	 *
 	 * @since 1.0.0

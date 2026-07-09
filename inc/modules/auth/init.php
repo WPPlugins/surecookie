@@ -52,7 +52,7 @@ class Init {
 	}
 
 	/**
-	 * Delegate to Api::handle_inbound_callback() — kept here so the hook
+	 * Delegate to Api::handle_inbound_callback() - kept here so the hook
 	 * registers on every request, not just rest_api_init.
 	 *
 	 * @since 0.0.1-beta.3

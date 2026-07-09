@@ -111,7 +111,7 @@ class Api extends Base {
 			]
 		);
 
-		// Quota endpoint — returns the cached daily scan quota; ?refresh=1 forces a SaaS round-trip.
+		// Quota endpoint - returns the cached daily scan quota; ?refresh=1 forces a SaaS round-trip.
 		register_rest_route(
 			$this->get_api_namespace(),
 			self::QUOTA,
@@ -157,7 +157,7 @@ class Api extends Base {
 	}
 
 	/**
-	 * Get the daily scan quota — cache-first, with `?refresh=1` busting the cache.
+	 * Get the daily scan quota - cache-first, with `?refresh=1` busting the cache.
 	 *
 	 * @param \WP_REST_Request<array<string, mixed>> $request REST API request object.
 	 * @since 0.0.1-beta.2

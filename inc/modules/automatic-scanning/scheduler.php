@@ -56,7 +56,7 @@ class Scheduler {
 	private function __construct() {
 		add_filter( 'cron_schedules', [ $this, 'register_schedules' ] ); // phpcs:ignore WordPress.WP.CronInterval.ChangeDetected -- Weekly/monthly cadences are well above the 15-minute floor.
 
-		// Reschedule the moment settings are saved — this fires after the option is
+		// Reschedule the moment settings are saved - this fires after the option is
 		// written, so it reconciles against the new frequency. admin_init is a
 		// self-heal fallback (re-creates a lost event); scheduling is admin-driven,
 		// so no front-end reconcile is needed.
@@ -106,7 +106,7 @@ class Scheduler {
 		/**
 		 * Filters the scan frequencies available for Automatic Scanning.
 		 *
-		 * Free exposes only Monthly. Pro adds 'weekly' (when licensed) — the
+		 * Free exposes only Monthly. Pro adds 'weekly' (when licensed) - the
 		 * Weekly option is otherwise locked in the UI and rejected on save.
 		 *
 		 * @since 1.2.0
@@ -153,7 +153,7 @@ class Scheduler {
 			return; // Already scheduled with the correct recurrence.
 		}
 
-		// Recurrence changed (or not scheduled) — reset to the desired cadence,
+		// Recurrence changed (or not scheduled) - reset to the desired cadence,
 		// anchored to an off-peak night slot in the site's timezone.
 		$this->unschedule();
 		wp_schedule_event( $this->first_run_timestamp(), $desired, self::RUN_HOOK );

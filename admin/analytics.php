@@ -1,6 +1,6 @@
 <?php
 /**
- * SureCookie Analytics — BSF Analytics Integration
+ * SureCookie Analytics - BSF Analytics Integration
  *
  * @package SureCookie\Admin
  * @since 0.0.1-beta.1
@@ -33,7 +33,6 @@ class Analytics {
 	 * v1 = original schema.
 	 *
 	 * @since 1.2.0
-	 * @var int
 	 */
 	private const ANALYTICS_EVENTS_VERSION = 2;
 
@@ -41,10 +40,9 @@ class Analytics {
 	 * Events reshaped in each schema version, keyed by the version that introduced
 	 * the change. The migration re-emits the events for every version a site is
 	 * newly crossing, so each entry fires exactly once per site and older entries
-	 * are never replayed — nothing here needs to be removed on a future bump.
+	 * are never replayed - nothing here needs to be removed on a future bump.
 	 *
 	 * @since 1.2.0
-	 * @var array<int, array<int, string>>
 	 */
 	private const RESHAPED_EVENTS_BY_VERSION = [
 		2 => [ 'banner_configured' ],
@@ -105,7 +103,7 @@ class Analytics {
 
 		/** @var \BSF_Analytics_Loader $loader */
 		$loader = \BSF_Analytics_Loader::get_instance();
-		// Upstream docblock types $data as string, but the implementation pushes it onto an array of entity configs — see class-bsf-analytics-loader.php::set_entity().
+		// Upstream docblock types $data as string, but the implementation pushes it onto an array of entity configs - see class-bsf-analytics-loader.php::set_entity().
 
 		$deactivation_surveys = [
 			[
@@ -141,7 +139,7 @@ class Analytics {
 					'path'                => SURECOOKIE_DIR . 'inc/lib/bsf-analytics',
 					'author'              => 'Brainstorm Force',
 					'time_to_display'     => '+24 hours',
-					// IMPORTANT: Must be array of arrays — library iterates and passes each to show_feedback_form().
+					// IMPORTANT: Must be array of arrays - library iterates and passes each to show_feedback_form().
 					'deactivation_survey' => apply_filters( 'surecookie_deactivation_survey_data', $deactivation_surveys ),
 				],
 			]
@@ -150,7 +148,7 @@ class Analytics {
 		// Detect version change vs `surecookie_saved_version` (owned by Maintenance).
 		// Runs before the daily throttle gate so an update is never missed between checks.
 		// Note: on frontend-first upgrades or BSF_Analytics_Events load failure, the
-		// `plugin_updated` event may be skipped — accepted tradeoff for key consolidation.
+		// `plugin_updated` event may be skipped - accepted tradeoff for key consolidation.
 		$saved_version             = get_option( 'surecookie_saved_version', '' );
 		$this->pre_upgrade_version = is_string( $saved_version ) ? $saved_version : '';
 		if ( ! empty( $saved_version ) && $saved_version !== SURECOOKIE_VERSION ) {
@@ -161,7 +159,7 @@ class Analytics {
 		// the throttle gate so it can bust the transient and re-queue this load).
 		$this->maybe_migrate_events_schema();
 
-		// State-based events — throttled to once per day. Deferred to `admin_init`
+		// State-based events - throttled to once per day. Deferred to `admin_init`
 		// (rather than run inline on `plugins_loaded`) so add-ons that register a
 		// `surecookie_detect_state_events` listener while loading on `init` are
 		// attached before detection fires its extension hook.
@@ -256,7 +254,7 @@ class Analytics {
 		$stored = (int) get_option( 'surecookie_analytics_events_version', 0 );
 
 		// Collect events reshaped in every version newer than the stored one.
-		// Already-migrated versions are skipped, so an event never replays — there
+		// Already-migrated versions are skipped, so an event never replays - there
 		// is nothing to prune from the map on a future bump.
 		$to_flush = [];
 		foreach ( self::RESHAPED_EVENTS_BY_VERSION as $version => $event_names ) {
@@ -265,14 +263,14 @@ class Analytics {
 			}
 		}
 
-		if ( [] === $to_flush ) {
-			return; // Already up to date — nothing to re-emit.
+		if ( $to_flush === [] ) {
+			return; // Already up to date - nothing to re-emit.
 		}
 
 		$events = self::events();
 
 		if ( $events === null ) {
-			// Tracker class not loaded yet — retry next load without bumping.
+			// Tracker class not loaded yet - retry next load without bumping.
 			return;
 		}
 
@@ -297,11 +295,11 @@ class Analytics {
 		$events = self::events();
 
 		if ( $events === null ) {
-			// BSF_Analytics_Events class not loaded — do NOT set transient; retry next load.
+			// BSF_Analytics_Events class not loaded - do NOT set transient; retry next load.
 			return;
 		}
 
-		// Class is available — set throttle transient so we don't re-run for 24h.
+		// Class is available - set throttle transient so we don't re-run for 24h.
 		set_transient( 'surecookie_state_events_checked', 1, DAY_IN_SECONDS );
 
 		// ── 1. plugin_activated ──────────────────────────────────────────
@@ -434,7 +432,7 @@ class Analytics {
 		}
 
 		// ── 13. consent_log_report_nudge_dismissed ───────────────────────
-		// Symmetric to the upgrade nudge — the second registered nudge type.
+		// Symmetric to the upgrade nudge - the second registered nudge type.
 		if ( ! empty( $nudges['consent_log_report']['count'] ) ) {
 			$events->track(
 				'consent_log_report_nudge_dismissed',
@@ -469,7 +467,7 @@ class Analytics {
 
 		// ── 17. first_auto_scan_started ──────────────────────────────────
 		// Fires once the scheduler has actually run an automatic scan (the
-		// realized-value milestone — vs auto_scanning_enabled, which is intent).
+		// realized-value milestone - vs auto_scanning_enabled, which is intent).
 		if ( get_option( 'surecookie_first_auto_scan_started_flag', false ) ) {
 			$events->track(
 				'first_auto_scan_started',
@@ -495,20 +493,20 @@ class Analytics {
 		}
 
 		// ── 21. custom_css_applied ───────────────────────────────────────
-		if ( '' !== trim( (string) Settings::get( 'custom_css' ) ) ) {
+		if ( trim( (string) Settings::get( 'custom_css' ) ) !== '' ) {
 			$events->track( 'custom_css_applied', 'applied' );
 		}
 
 		// ── 22. reconsent_button_configured ──────────────────────────────
-		// Keyed off the assigned menu — the button label is always defaulted.
-		if ( '' !== (string) Settings::get( 'reconsent_menu_id' ) ) {
+		// Keyed off the assigned menu - the button label is always defaulted.
+		if ( (string) Settings::get( 'reconsent_menu_id' ) !== '' ) {
 			$events->track( 'reconsent_button_configured', 'configured' );
 		}
 
 		// ── 23. banner_customized ────────────────────────────────────────
 		// Fires when the banner's visual configuration diverges from defaults.
 		$banner_signals = [];
-		if ( '' !== (string) Settings::get( 'banner_logo' ) ) {
+		if ( (string) Settings::get( 'banner_logo' ) !== '' ) {
 			$banner_signals[] = 'logo';
 		}
 		if ( Settings::get( 'banner_animation' ) !== 'fade' ) {

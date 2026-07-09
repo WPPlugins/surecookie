@@ -103,14 +103,28 @@ class Frontend {
 		$public_dependencies = apply_filters( 'surecookie_public_script_dependencies', $assets_info['dependencies'] ?? [] );
 		$public_dependencies = is_array( $public_dependencies ) ? $public_dependencies : ( $assets_info['dependencies'] ?? [] );
 
-		// Enqueue the JavaScript file.
+		// Enqueue the JavaScript file. Never use 'async' here: the pro/third-party
+		// filter scripts are dependencies of this handle and must execute first, which 'defer' preserves (DOM order) and 'async' does not.
 		wp_enqueue_script(
 			'surecookie-public',
 			SURECOOKIE_URL . 'build/public.js',
 			$public_dependencies,
 			$assets_info['version'] ?? SURECOOKIE_VERSION,
-			true
+			[
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			]
 		);
+
+		// A script chain only gets `defer` when every handle in it declares the intent, so opt the shared core dependencies in as well. WordPress
+		// auto-downgrades any of them to blocking if another plugin enqueues a non-deferred dependent - graceful degradation, never breakage.
+		// wp-i18n is deliberately excluded: wp_set_script_translations() injects a parse-time inline script that requires the wp.i18n global. Since core
+		// wp-i18n depends on wp-hooks, wp-hooks is auto-downgraded to blocking for now - the intent below starts working once wp-i18n leaves the chain.
+		foreach ( [ 'react', 'react-dom', 'react-jsx-runtime', 'wp-element', 'wp-escape-html', 'wp-hooks' ] as $core_handle ) {
+			if ( wp_script_is( $core_handle, 'registered' ) ) {
+				wp_script_add_data( $core_handle, 'strategy', 'defer' );
+			}
+		}
 		wp_set_script_translations( 'surecookie-public', 'surecookie', SURECOOKIE_DIR . 'languages' );
 
 		// Localize frontend data using utility.

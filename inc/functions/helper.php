@@ -77,13 +77,13 @@ class Helper {
 		}
 
 		// DISABLE_WP_CRON is commonly set by hosting panels (Plesk, cPanel, etc.)
-		// that replace WP-Cron with a real server cron job — this is actually a
+		// that replace WP-Cron with a real server cron job - this is actually a
 		// better setup than default WP-Cron. Treat it as available.
 		if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
 			return 'server_cron';
 		}
 
-		// ALTERNATE_WP_CRON uses a redirect-based approach — still functional.
+		// ALTERNATE_WP_CRON uses a redirect-based approach - still functional.
 		if ( defined( 'ALTERNATE_WP_CRON' ) && ALTERNATE_WP_CRON ) {
 			return 'wp_cron';
 		}
@@ -188,7 +188,7 @@ class Helper {
 			$url = \BSF_UTM_Analytics::get_utm_ready_link( $url, 'surecookie', $utm_args );
 		}
 
-		// BSF_UTM_Analytics returns the URL unchanged when no referer has been recorded for the product slug yet — which would drop the caller's utm_medium/utm_campaign.
+		// BSF_UTM_Analytics returns the URL unchanged when no referer has been recorded for the product slug yet - which would drop the caller's utm_medium/utm_campaign.
 		// Fall back to appending them directly so attribution works from day one.
 		if ( ! empty( $utm_args ) && strpos( $url, 'utm_' ) === false ) {
 			$url = add_query_arg( $utm_args, $url );
@@ -206,12 +206,12 @@ class Helper {
 	 * supply the path and an edge identifier for `utm_content`.
 	 *
 	 * Unlike {@see Helper::get_website_url()}, this does NOT route through
-	 * BSF_UTM_Analytics — we need a deterministic `utm_source` even when the
+	 * BSF_UTM_Analytics - we need a deterministic `utm_source` even when the
 	 * install referer is recorded, since marketing reports key off
 	 * `utm_source=surecookie_plugin`.
 	 *
 	 * Uses `esc_url_raw()` instead of `esc_url()`: values returned here are exposed
-	 * to JS via wp_localize_script and set as `href` attributes by React — which
+	 * to JS via wp_localize_script and set as `href` attributes by React - which
 	 * doesn't HTML-decode, so `esc_url()`'s `&#038;` entities would break query
 	 * strings carrying multiple utm params.
 	 *

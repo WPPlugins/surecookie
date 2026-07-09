@@ -533,7 +533,7 @@ class Get {
 			'title' => '',
 		];
 
-		$policy_page_id = absint( Settings::get( 'cookie_policy_page_id' ) );
+		$policy_page_id = self::resolve_translated_policy_page_id( absint( Settings::get( 'cookie_policy_page_id' ) ) );
 
 		if ( $policy_page_id > 0 ) {
 			$page = get_post( $policy_page_id );
@@ -554,5 +554,35 @@ class Get {
 		}
 
 		return $data;
+	}
+
+	/**
+	 * Resolve cookie policy page ID for the current language.
+	 *
+	 * Supports WPML and Polylang translation APIs when available.
+	 *
+	 * @param int $page_id Source page ID from settings.
+	 * @return int
+	 * @since 1.2.1
+	 */
+	private static function resolve_translated_policy_page_id( int $page_id ): int {
+		if ( $page_id <= 0 ) {
+			return 0;
+		}
+
+		$wpml_page_id = apply_filters( 'wpml_object_id', $page_id, 'page', true );
+
+		if ( is_numeric( $wpml_page_id ) && (int) $wpml_page_id > 0 && (int) $wpml_page_id !== $page_id ) {
+			return (int) $wpml_page_id;
+		}
+
+		if ( function_exists( 'pll_get_post' ) ) {
+			$polylang_page_id = pll_get_post( $page_id );
+			if ( is_numeric( $polylang_page_id ) && (int) $polylang_page_id > 0 ) {
+				return (int) $polylang_page_id;
+			}
+		}
+
+		return $page_id;
 	}
 }

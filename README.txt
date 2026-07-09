@@ -1,270 +1,542 @@
-=== SureCookie - Smarter Cookie Consent solution ===
+=== SureCookie - Cookie Consent Banner, Cookie Scanner & Script Blocking ===
 Contributors: brainstormforce
-Tags: cookie consent, gdpr, ccpa, privacy, cookie banner
+Tags: cookie consent, cookie banner, gdpr, ccpa, privacy
 Requires at least: 6.7
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://www.paypal.me/BrainstormForce
 
-Real cookie consent for WordPress. Browser-based scanning, smart categorization, strict script blocking, and consent logs stored in your database.
+Cookie consent banner with real browser scanning, script blocking, local consent logs, GDPR/CCPA support, and no visitor limits.
 
 == Description ==
 
-Most cookie plugins either:
+SureCookie is a WordPress cookie consent plugin that helps you scan cookies, display a customizable cookie banner, block non-essential scripts before consent, and store consent logs inside your WordPress database.
 
-* Just show a banner
-* Or make setup feel like preparing for a law exam
+It is built for site owners, E-commerce stores, agencies, bloggers, and WordPress professionals who want more than a basic cookie notice. SureCookie helps you understand what cookies and third-party services are running on your site, lets visitors manage their choices, and gives you a practical consent workflow without visitor-based pricing.
 
-SureCookie exists because there should be something better.
+<a href="https://app.zipwp.com/blueprint/surecookie-n9i" target="_blank" rel="noopener">Try the live demo of SureCookie.</a>
 
-Something accurate.
-Something simple.
-Something modern.
-Something built properly for WordPress.
+= Not Just a Cookie Banner =
 
-SureCookie automatically detects the cookies running on your website, categorizes them intelligently, blocks non-essential scripts before consent, and stores consent logs directly inside your WordPress database.
+A cookie notice can tell visitors that your site uses cookies, but that alone does not manage consent properly. If analytics scripts, marketing pixels, video embeds, maps, or tag manager scripts run before visitors choose, the banner is only cosmetic.
 
-No traffic limits.
-No SaaS visitor caps.
-No complicated configuration maze.
+SureCookie is built to connect the banner with the rest of the consent workflow. It helps you scan your WordPress site, review detected cookies, block non-essential scripts before consent, store consent logs locally, and keep your cookie policy easier to maintain.
 
-Just clean, real enforcement.
+= How SureCookie Works =
 
-<a href="https://app.zipwp.com/blueprint/surecookie-n9i" target="_blank" rel="">Try the live demo of SureCookie.</a>
+SureCookie follows a simple WordPress cookie consent workflow:
 
-== How SureCookie Actually Works ==
+1. Scan selected pages with the real browser cookie scanner.
+2. Review detected cookies, scripts, resources, and third-party domains.
+3. Organize cookies into consent categories such as Essential, Functional, Analytics, and Marketing.
+4. Enable script blocking so non-essential scripts wait for consent.
+5. Show the cookie consent banner and preference modal to visitors.
+6. Store consent logs locally in WordPress for review and export.
+7. Generate or connect a cookie policy page that reflects your cookie setup.
 
-There are 4 things that matter when it comes to consent:
+This makes SureCookie more than a WordPress cookie banner. It works as a practical consent management plugin for cookie scanning, cookie blocking, consent records, and policy support.
 
-1. **Detection has to be accurate:** If you do not know what cookies are actually running on your site, everything else falls apart. SureCookie scans with a real browser, not guesswork.
-2. **Enforcement has to be technical:** A banner asking for permission means nothing if scripts are already firing. SureCookie blocks non-essential scripts at the code level before consent is given.
-3. **Data has to stay under your control:** Consent logs belong on your server. Not locked inside a third-party SaaS dashboard you cannot fully control.
-4. **Setup has to be simple:** Compliance should not require a weekend of configuration. SureCookie gets you from install to enforcement in minutes.
+= Why SureCookie? =
 
-Everything in SureCookie revolves around that.
+Many cookie banner plugins focus only on the visitor-facing notice. SureCookie focuses on what happens before and after that notice: cookie detection, script blocking, consent management, local consent logs, and policy support.
 
-== Real Browser Cookie Detection ==
+It covers the full cookie consent workflow:
 
-This is important.
+* Scan selected pages to detect cookies, scripts, and third-party services
+* Review cookies by category, with scan history, before publishing them to visitors
+* Block scripts, iframes, embeds, and objects before consent
+* Show a customizable cookie banner and preference modal
+* Let visitors accept all, decline, or choose specific categories
+* Support GDPR and CCPA cookie consent workflows
+* Store consent logs locally in WordPress
+* Generate a cookie policy page with dynamic cookie tables
+* Re-request consent when your policy or setup changes
+* Support Google Consent Mode and WP Consent API
+* Run without visitor-based limits
 
-Most tools try to guess cookies by scanning HTML.
+= Free Features Included =
 
-That is not accurate.
+The WordPress.org version of SureCookie includes the core consent workflow:
 
-SureCookie uses a Playwright-powered scanning engine at [https://library.surecookie.com/](https://library.surecookie.com/).
+* Cookie consent banner: Show a clean banner or notice for visitors.
+* Preference modal: Let visitors review and manage cookie categories.
+* Accept, Accept All, Decline, and Preferences buttons: Control the button text and order.
+* Real browser cookie scanner: Scan selected pages using a browser-based scanning service.
+* Cookie categories: Use Essential, Functional, Analytics, Marketing, and Uncategorized categories.
+* Custom cookies: Add and manage cookies manually when needed.
+* Script blocking: Block non-essential scripts before consent is given.
+* Resource blocking: Manage scripts, iframes, embeds, and objects found during scans.
+* Consent logs: Store visitor choices inside your WordPress database.
+* Consent log filters: Search and filter logs by action, country, IP, and session ID.
+* Consent PDF export: Export individual consent records for documentation.
+* Consent retention settings: Control how long consent logs are kept.
+* Monthly automatic scanning: Schedule recurring scans on the free plan.
+* Scan history and change detection: See what changed between scans, including newly detected cookies and domains.
+* Rule-based category suggestions: Get suggested categories for newly detected cookies.
+* Cookie policy page: Generate a page with dynamic cookie tables.
+* Re-consent controls: Add a Cookie Preferences link through a shortcode or menu item.
+* Re-request consent: Ask all visitors to review choices again when needed.
+* Google Consent Mode support: Send consent states to supported Google services.
+* WP Consent API support: Share consent state with compatible WordPress plugins.
+* Multilingual support: Work with WPML and Polylang for banner and admin text.
+* RTL support: Display frontend cookie policy content correctly for RTL languages.
+* MCP and WordPress Abilities support: Enable AI assistant access to SureCookie management actions when supported.
+* No visitor-based limits: SureCookie does not charge by traffic or monthly visitors.
 
-When you run a scan, it loads your website in a real browser environment. Not static source code. An actual browser session.
+= Free vs Pro Clarity =
 
-That means it detects:
+This WordPress.org listing focuses on the free SureCookie plugin. The free plugin includes the core banner, scanner, blocking, consent logs, cookie policy page, monthly automatic scanning, Google Consent Mode, WP Consent API, and multilingual support.
 
-* Cookies injected dynamically
-* Scripts loaded after interaction
-* Conditional third-party trackers
-* Tag manager injected scripts
-* Things that only appear after page load
+Some advanced workflows are reserved for SureCookie Pro, such as weekly automatic scans, email scan digests, auto-apply behavior, compliance guard workflows, regional targeting, and consent forwarding. This keeps the free feature list clear and avoids confusion for WordPress.org users.
 
-It visits your website like a real user would.
+[Learn more about SureCookie Pro](https://surecookie.com)
 
-That is the difference.
+= Real Browser Cookie Scanner =
 
-Once detected, cookies are categorized intelligently and automatically.
+SureCookie uses a browser-based scanning service at [https://library.surecookie.com/](https://library.surecookie.com/) to inspect selected pages.
 
-== Smart Categorization ==
+Instead of only reading static HTML, the scanner loads your pages in a real browser environment. This helps detect cookies and resources that appear after page load, through tag managers, or through third-party scripts.
 
-After detection, SureCookie categorizes cookies into:
+The scanner can help identify:
 
-* Essential
-* Functional
-* Analytics
-* Marketing
+* Cookies added by analytics tools
+* Marketing and advertising cookies
+* Functional and preference cookies
+* WooCommerce and WordPress session cookies
+* Third-party domains and resources
+* Tag manager loaded scripts
+* Dynamically injected scripts and cookies
 
-Most cookies are categorized automatically using a continuously improving detection database.
+SureCookie keeps scanning separate from visitor traffic, so your cookie banner and consent logs are not affected by how many people visit your site.
 
-Everything is editable.
+= Monthly Automatic Scanning =
 
-The goal is simple:
+SureCookie includes a free automatic scanning base.
 
-Nobody should have to manually research every random cookie string just to get compliant.
+When enabled, it can run scheduled monthly scans through WP-Cron. The scan uses the same scanner engine, respects the configured scan scope, and records the latest scan history.
 
-== Script Blocking Before Consent ==
+The scan history can show:
 
-This part is critical.
+* Newly detected cookies
+* Removed cookies
+* Recategorized cookies
+* Newly detected third-party domains
+* Whether the scan was manual or automatic
+* The last scan date and cookie count
 
-Showing a banner is not compliance.
+Weekly automatic scans, email digests, auto-apply, and compliance guard behavior are extension points for the Pro version. They are not described here as free features.
 
-Before consent:
+= Script Blocking Before Consent =
 
-* Analytics does not run
-* Marketing pixels do not fire
-* Tag managers do not execute
-* Embedded videos do not load tracking
-* Social widgets are paused
+SureCookie can block non-essential scripts before the visitor gives consent.
 
-Consent is enforced at execution level.
+When blocking is enabled, SureCookie processes the frontend HTML and converts matching resources so they do not execute until the relevant cookie category is allowed. It can handle scripts as well as embedded content such as iframes, embeds, and objects.
 
-Not just visually.
+This matters because a banner alone does not stop tracking. SureCookie is designed to connect consent choices with technical enforcement.
 
-== Consent Logs Stored Locally ==
+The script blocker also includes safeguards so it skips admin pages, REST requests, AJAX requests, feeds, JSON responses, XML responses, and scanner bypass requests.
 
-All consent logs are stored inside your WordPress database in a dedicated custom table.
+= Customizable Banner and Preferences =
 
-* View logs from the admin dashboard
-* Export for compliance documentation
-* Delete anytime
-* Control retention periods
+SureCookie gives you control over the visitor-facing consent experience.
 
-Compliance data stays on your server. Not in an external SaaS dashboard.
+You can customize:
 
-== Performance by Design ==
+* Banner message and description
+* Rich text banner content
+* Accept, Accept All, Decline, and Preferences button labels
+* Button order
+* Banner position and width
+* Banner logo
+* Banner animation
+* Background overlay
+* Preference modal heading and description
+* Cookie category labels and descriptions
+* Custom CSS
 
-SureCookie is lightweight from the ground up.
+Visitors can accept all cookies, decline non-essential cookies, or open the preferences modal and choose specific categories.
 
-* No jQuery dependency
-* Minimal frontend footprint
-* Dedicated database table for logs
-* No heavy background processing
+= Consent Logs Stored Locally =
 
-Blocking non-essential scripts before consent also reduces unnecessary third-party requests, which improves page load performance as a side effect.
+SureCookie stores consent records inside your WordPress database.
 
-== Designed in 2026, Not 2019 ==
+This is different from many SaaS consent management platforms where consent records live on an external platform. With SureCookie, your consent logs stay on your WordPress site and can be reviewed from the admin area.
 
-Many WordPress plugins are outdated.
+Consent logs can include:
 
-Too many toggles.
-Too much legal jargon.
-Too much friction.
+* User session ID
+* Consent action, such as accepted, declined, or partially accepted
+* Cookie category preferences
+* Masked IP address
+* Timestamp
+* Country
 
-SureCookie is designed to feel modern.
+Admins can view, search, filter, delete, and export logs from WordPress. SureCookie also includes retention settings so you can control how long logs are kept.
 
-The onboarding is structured:
+= Cookie Policy Page and Cookie Policy Generator =
 
-1. Scan your site
-2. Review detected cookies
-3. Confirm categories
-4. Activate enforcement
+SureCookie includes a cookie policy generator that can create a Cookie Policy page for your website.
 
-That is it.
+The generated page uses native WordPress blocks and includes a dynamic shortcode that displays cookie tables grouped by category and provider. The cookie policy content can include:
 
-Setup should feel good, not overwhelming.
+* Cookie categories
+* Cookie names
+* Purpose or description
+* Duration
+* Domain
+* Last updated timestamp
+* A table of contents when multiple categories are available
 
-== No Visitor-Based Limits ==
+You can edit the generated policy page in the WordPress editor and keep the dynamic cookie table connected to your scanned and manually added cookies.
 
-Whether a site has 1,000 visitors or 1,000,000 visitors, SureCookie works the same way.
+= Re-Consent and Re-Request Consent =
 
-No caps.
-No surprises.
-No usage-based pricing tiers.
+Visitors should be able to change their choices later.
 
-== Built for the WordPress Ecosystem ==
+SureCookie includes a re-consent shortcode:
 
-SureCookie works with:
+`[surecookie_reconsent_button]`
 
-* SureCart
-* WooCommerce
-* Easy Digital Downloads
-* Page builders
-* Analytics tools
-* Marketing integrations
-* Multisite setups
+You can use it to add a Cookie Preferences button on your site. SureCookie can also add a virtual Cookie Preferences item to a selected WordPress navigation menu.
 
-Consent logic applies across your site.
+Admins can also re-request consent from all visitors. This is useful after updating your cookie policy, adding new tracking tools, changing categories, or making a major consent workflow change.
 
-== Who This Is For ==
+= Google Consent Mode =
 
-* Site owners who want real enforcement, not just a banner
-* eCommerce stores handling customer data
-* Agencies managing multiple client sites
-* Developers who care about clean implementation
-* Businesses operating in regulated regions
+SureCookie includes Google Consent Mode support.
 
-If the goal is just the simplest possible banner without caring about detection accuracy, SureCookie is probably not the right fit.
+When enabled, SureCookie can send consent states for supported Google services and update consent when visitors change their preferences. It maps SureCookie categories to Google consent signals and can detect Google services from enqueued scripts or the page HTML.
 
-If the goal is modern, accurate, performance-conscious consent management, it is.
+SureCookie also avoids showing ineffective block toggles for Google resources that are managed by Google Consent Mode.
 
-== Important Note ==
+= WP Consent API =
 
-SureCookie provides the technical infrastructure for consent management. Legal compliance depends on your policies and jurisdiction. Always consult a qualified legal professional when needed.
+SureCookie supports WP Consent API.
+
+It reads the SureCookie consent cookie and syncs the visitor's consent state so compatible WordPress plugins can check consent using the standardized WordPress consent API flow.
+
+Default category mapping includes:
+
+* Essential to functional
+* Functional to preferences
+* Analytics to statistics
+* Marketing to marketing
+
+Developers can customize mappings through filters.
+
+= Multilingual and RTL Support =
+
+SureCookie includes multilingual compatibility for WPML and Polylang.
+
+It can register and translate banner text, button labels, preference modal text, category labels, and related frontend strings. It also includes RTL support for cookie policy layouts.
+
+= MCP and WordPress Abilities =
+
+SureCookie includes MCP and WordPress Abilities integration for supported setups.
+
+When enabled, AI assistants and compatible tools can use structured SureCookie abilities to manage settings, cookie categories, consent logs, cookie management, and site scanner actions. Scanner start actions still require care because they contact an external scanning service.
+
+= No Visitor-Based Limits =
+
+SureCookie does not charge based on monthly traffic, pageviews, or visitor count.
+
+The cookie banner, consent choices, and consent logs are not priced by how many visitors see the banner.
+
+= Who Should Use SureCookie? =
+
+SureCookie is a good fit for:
+
+* WordPress site owners who need a cookie consent banner
+* E-commerce stores using analytics, ads, pixels, embeds, or marketing tools
+* Agencies managing WordPress cookie consent for client sites
+* Bloggers and publishers using third-party scripts or content embeds
+* Course, membership, and community sites that use analytics or conversion tracking
+* Businesses using tag managers, analytics platforms, marketing pixels, heatmaps, video embeds, maps, forms, or similar third-party services
+* Developers who want a WordPress-native consent workflow with hooks and APIs
+* Teams that want consent logs stored inside WordPress instead of a third-party consent platform
+
+= Works Well For Common WordPress Setups =
+
+SureCookie is designed for everyday WordPress sites that need a cookie consent banner and practical script control. It can help with:
+
+* E-commerce stores that use analytics, checkout tracking, or marketing pixels
+* Agency-managed sites that need repeatable consent settings
+* Publisher sites that use ads, embeds, and analytics tools
+* Lead generation sites that use forms, CRM scripts, and conversion tracking
+* Sites that need a cookie policy page with dynamic cookie tables
+* Sites that want local consent logs for internal records
+
+= Important Legal Note =
+
+SureCookie provides technical tools for cookie scanning, script blocking, consent collection, consent logging, and cookie policy management.
+
+No WordPress plugin can guarantee legal compliance on its own. Privacy and cookie requirements depend on your website, visitors, region, policies, data processing practices, and legal obligations. For legal advice, consult a qualified legal professional.
 
 == External Services ==
 
-**Cookie Scanning:** SureCookie connects to [https://library.surecookie.com/](https://library.surecookie.com/) to provide real browser-based cookie scanning and smart categorization.
+SureCookie uses external services for cookie scanning, site verification, and geolocation.
 
-When you run a cookie scan, SureCookie sends the URLs of your selected pages to the scanner. A real Playwright-powered browser visits those pages, just like an actual user would, and detects every cookie, tracking script, and third-party service running on your site. Detected cookies are then automatically categorized using a continuously improving detection database.
+= Cookie Scanning =
 
-**Scanner Registration & Authentication:** Before your first scan, SureCookie performs a one-time registration handshake with `library.surecookie.com/api/register`. The request includes your site URL, the WordPress administrator email, and the SureCookie plugin version so the SaaS can associate scan results with your site. The SaaS issues a per-site credential which is stored locally in your WordPress database (the `surecookie_site_credentials` option) and used to sign every subsequent scan request with HMAC-SHA256. To prove that the registration is initiated by an admin who actually controls the domain, the SaaS makes a single follow-up GET request to `https://yoursite.example/wp-json/surecookie/v1/site-verify/{token}` and confirms the token matches before issuing the credential. No user content or personal data is sent during this handshake — only the site URL, the administrator email, and the plugin version. Credentials are automatically invalidated and re-issued if the site moves to a new domain.
+SureCookie connects to [https://library.surecookie.com/](https://library.surecookie.com/) to provide real browser-based cookie scanning and smart categorization.
 
-**Consent IP Logs:** For region-aware consent, visitor IP addresses are processed through MaxMind integration to determine country-level location, so the correct Country gets into the consent log.
+When you run a scan, SureCookie sends the selected page URLs to the scanning service. A browser-based scanner visits those pages and detects cookies, scripts, resources, and third-party domains.
 
-**PDF Export (PDFObject):** SureCookie allows administrators to download consent logs as PDF files. This feature uses the [PDFObject](https://pdfobject.com/) library, loaded from the cdnjs Cloudflare CDN: `https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.1.1/pdfobject.min.js`. PDFObject is used solely to render the consent log data as a PDF in the browser. No user data is sent to the CDN — the library file itself is fetched and executed locally in the browser. PDFObject is MIT-licensed and GPL-compatible.
+= Scanner Registration and Authentication =
+
+Before the first scan, SureCookie performs a one-time registration handshake with `library.surecookie.com/api/register`.
+
+The request sends:
+
+* Site URL
+* WordPress admin email
+* SureCookie version
+* A temporary installation nonce (one-time, random)
+
+The scanning service verifies the site through a temporary REST endpoint, then returns site-specific credentials and a verification token. These credentials are stored locally in a non-autoloaded WordPress option and are used for authenticated scan requests.
+
+= Consent IP Logs and Region Detection =
+
+For consent logging and country detection, visitor IP addresses may be processed through MaxMind-backed region detection through SureCookie's service. This helps SureCookie record the country in the consent log.
+
+IP addresses are masked before being stored in your WordPress database.
+
+MaxMind attribution: [https://www.maxmind.com](https://www.maxmind.com)
+
+= Service URLs =
+
+* SureCookie scanning and geolocation service: [https://library.surecookie.com/](https://library.surecookie.com/)
+* SureCookie privacy policy: [https://surecookie.com/privacy-policy/](https://surecookie.com/privacy-policy/)
+* MaxMind: [https://www.maxmind.com](https://www.maxmind.com)
 
 == Data Stored Locally ==
 
-All consent data is stored inside your WordPress database:
+SureCookie stores plugin settings and consent data in your WordPress database.
 
-* User consent choices (categories accepted or rejected)
-* Timestamps of consent actions
-* Masked IP address, country and user session ID
-* Cookie scan results
-* Plugin configuration settings
+This can include:
+
+* Banner and preference modal settings
+* Cookie categories
+* Custom cookies
+* Scanned cookies
+* Scanned resources
+* Scan history
+* Consent logs
+* Cookie policy page ID
+* Automatic scan settings
+* Scanner credentials
+
+Consent logs and scan results can be viewed, exported, or deleted from the WordPress admin.
+
+== Privacy and Data Processing ==
+
+SureCookie processes data through its API service at `library.surecookie.com` for cookie scanning, scanner authentication, and region-aware consent logging. Here is what happens and why.
+
+= What We Send to SureCookie Services =
+
+During the one-time scanner registration and site verification flow, SureCookie sends the site URL, the WordPress administrator email, the SureCookie version, and a temporary installation nonce. The scanning service uses these to verify your site and issue credentials, then returns a verification token that SureCookie exposes at a temporary REST endpoint for domain verification.
+
+After registration, scan requests use site-specific credentials stored locally in WordPress and do not resend the admin email.
+
+When a scan runs, SureCookie sends selected page URLs to the scanning service so a real browser can detect cookies, scripts, resources, and third-party domains.
+
+= What Is Processed and Why =
+
+* Cookie scanning: Selected page URLs are scanned in a real browser environment to detect cookies, scripts, resources, and third-party domains.
+* Cookie categorization: Detected cookie details, such as names, domains, and durations, are used to help categorize cookies.
+* Region detection: Visitor IP addresses may be processed through MaxMind-backed region detection to determine country-level location for consent logs. IP addresses are masked before being stored in your WordPress database.
+* Consent records: Consent choices, timestamps, category preferences, and session details are logged locally in your WordPress database.
+
+= Where Data Lives =
+
+* Consent logs, scan results, settings, and scanner credentials are stored in your WordPress database.
+* Data sent to `library.surecookie.com` for scanning and geolocation may be temporarily processed for those features.
+* SureCookie does not sell this data or use it for advertising.
+
+= Data Retention and Control =
+
+* Consent logs and scan results can be viewed, exported, or deleted from your WordPress admin.
+* Consent log retention periods are configurable in plugin settings.
+* Scanner credentials are stored locally in a non-autoloaded WordPress option.
+
+= Security =
+
+* API communication uses HTTPS.
+* Scan requests use authenticated site credentials after the registration flow.
+* Site credentials are used to sign later scan requests.
+
+Because visitor data and selected page URLs can be processed through SureCookie services, you should mention this in your site's privacy policy where appropriate.
+
+Full details: [https://surecookie.com/privacy-policy/](https://surecookie.com/privacy-policy/)
+
+For questions about data processing, visit [https://surecookie.com/support/](https://surecookie.com/support/).
 
 == Installation ==
 
-1. Go to Plugins → Add New
-2. Search for "SureCookie"
-3. Click Install
-4. Activate
-5. Complete onboarding
+1. Upload the plugin files to the `/wp-content/plugins/surecookie` directory, or install the plugin through the WordPress Plugins screen.
+2. Activate SureCookie from the Plugins screen.
+3. Go to the SureCookie dashboard in WordPress.
+4. Configure your banner content, cookie categories, and consent settings.
+5. Select pages and run a cookie scan.
+6. Review detected cookies and resources.
+7. Enable script blocking if you want non-essential scripts blocked before consent.
+8. Generate or connect your Cookie Policy page.
+9. Test the banner and preference modal on the frontend.
 
 == Frequently Asked Questions ==
 
-= Will this slow down my website? =
+= Is SureCookie a consent management platform? =
 
-No. SureCookie is designed to be lightweight. Blocking unnecessary scripts before consent can actually improve initial page load performance.
+SureCookie provides consent management features inside WordPress, including a cookie banner, preference modal, cookie scanner, script blocking, consent logs, and cookie policy support. It is not a SaaS platform that charges by visitor count.
+
+= Can SureCookie be used as a cookie blocker? =
+
+Yes. When script blocking is enabled, SureCookie can act as a cookie blocker for non-essential scripts and embedded resources until the visitor gives consent for the related category.
+
+= Does SureCookie help with cookie compliance? =
+
+SureCookie helps with the technical parts of cookie compliance, such as scanning cookies, showing a consent banner, blocking non-essential scripts, storing consent logs, and maintaining a cookie policy page. It does not replace legal advice or guarantee compliance by itself.
+
+= Is SureCookie just a cookie banner plugin? =
+
+No. SureCookie includes a cookie banner, but it also includes cookie scanning, script blocking, consent logs, cookie policy page support, re-consent controls, Google Consent Mode, WP Consent API, and monthly automatic scanning in the free plugin.
+
+= What features are included in the free plugin? =
+
+The free plugin includes the banner, preference modal, real browser cookie scanner, custom cookies, script blocking, consent logs, consent log export, cookie policy page generation, re-consent button, re-request consent, monthly automatic scanning, scan history, Google Consent Mode, WP Consent API, multilingual support, and no visitor-based limits.
 
 = How does the cookie scanner work? =
 
-SureCookie uses a Playwright-powered browser engine at library.surecookie.com. It loads your site like a real visitor, detecting cookies that static HTML scanning would miss, including dynamically injected cookies, conditional trackers, and tag manager scripts.
+SureCookie sends selected page URLs to `library.surecookie.com`, where a browser-based scanner loads the pages and detects cookies, third-party domains, scripts, and resources. This helps detect cookies that may not appear in static HTML.
 
-= What data is sent to external servers? =
+= Does SureCookie support automatic scanning? =
 
-When running a cookie scan, page URLs are sent to library.surecookie.com for real browser-based analysis. For consent logging, visitor IP addresses are processed for geolocation via MaxMind. All data is transmitted over HTTPS. Full details are in the External Services section above.
+Yes. The free plugin includes monthly automatic scanning through WP-Cron. Weekly scanning, email digests, auto-apply, and compliance guard behavior are Pro extensions.
 
-= Can users change their consent choices? =
+= Can SureCookie show what changed between scans? =
 
-Yes. SureCookie provides a preferences panel that visitors can access at any time to review and modify their consent choices.
+Yes. SureCookie records the latest scan history and can show newly detected cookies, removed cookies, recategorized cookies, and new third-party domains.
 
-= Does this guarantee compliance? =
+= Can SureCookie block scripts before consent? =
 
-No plugin can guarantee compliance on its own. SureCookie enforces consent technically. Legal documentation and jurisdiction-specific requirements are the responsibility of the website owner.
+Yes. SureCookie can block non-essential scripts and embedded resources before consent is given. It can process scripts, iframes, embeds, and objects when blocking is enabled.
+
+= Does SureCookie support Google Consent Mode? =
+
+Yes. SureCookie includes Google Consent Mode support and can update Google consent signals based on visitor choices.
+
+= Does SureCookie support WP Consent API? =
+
+Yes. SureCookie can sync consent state with WP Consent API so compatible plugins can read consent through the standardized API.
+
+= Can visitors change their consent choices later? =
+
+Yes. Visitors can reopen the preferences modal through the settings button, a shortcode, or a configured menu item.
+
+= What shortcode opens Cookie Preferences? =
+
+You can use this shortcode:
+
+`[surecookie_reconsent_button]`
+
+It renders a Cookie Preferences button that opens the preferences modal.
+
+= Can I re-request consent from all visitors? =
+
+Yes. SureCookie includes a Re-request Consent option. When used, existing consent is treated as stale and visitors are asked to make a new choice.
+
+= Are consent logs stored locally? =
+
+Yes. Consent logs are stored in your WordPress database. Logs can include the action, preferences, timestamp, masked IP address, country, and session ID.
 
 = Can I export consent logs? =
 
-Yes. Consent logs can be exported for compliance documentation purposes.
+Yes. SureCookie supports consent log PDF export for individual records.
+
+= Does SureCookie generate a cookie policy page? =
+
+Yes. SureCookie can generate a WordPress page with editable policy content and a dynamic cookie table shortcode.
+
+= Does SureCookie work with WooCommerce? =
+
+Yes. SureCookie is designed for WordPress sites, including E-commerce stores. It can recognize common WooCommerce session cookies as essential during classification.
+
+= Does SureCookie work with multilingual websites? =
+
+Yes. SureCookie includes WPML and Polylang compatibility for banner text, preference modal text, category labels, and other frontend strings.
+
+= Does SureCookie support RTL languages? =
+
+Yes. SureCookie includes RTL styling support, including for the cookie policy page.
+
+= Does SureCookie include AI assistant support? =
+
+SureCookie includes MCP and WordPress Abilities integration for supported setups. When enabled, compatible AI assistants can interact with structured SureCookie management actions.
+
+= Will SureCookie slow down my website? =
+
+SureCookie is designed to stay lightweight on the frontend. Script blocking runs only where needed and skips admin, AJAX, REST, feeds, JSON, and XML responses.
 
 = Are there visitor limits? =
 
-No. SureCookie works the same whether a site receives 1,000 or 1,000,000 visitors.
+No. SureCookie does not charge by visitors, traffic, or pageviews.
+
+= Does SureCookie guarantee GDPR or CCPA compliance? =
+
+No. SureCookie provides tools for cookie consent workflows, but no plugin can guarantee legal compliance by itself. Your compliance depends on your site, region, policies, and data practices. Please consult a legal professional for legal advice.
+
+= What data is sent to external services? =
+
+For cookie scanning, selected page URLs and site verification details are sent to `library.surecookie.com`. For country detection in consent logs, visitor IP addresses may be processed through the SureCookie service using MaxMind-backed data.
 
 == Screenshots ==
 
-1. SureCookie Dashboard: Overview of consent activity and recent logs
-2. Cookie Scanner: Scan selected pages to detect cookies and services in use
-3. All Cookies: Review detected cookies and organize them by category
-4. Cookie Policy: Generate or link a policy page for your website
-5. Banner Content: Customize the cookie banner text and actions
-6. Banner Layout: Control the banner type, position, and animation
-7. Consent Logs: View and manage recorded user consent choices
+1. SureCookie dashboard overview.
+2. Cookie scan and detected cookies.
+3. Cookie banner customization.
+4. Preference modal customization.
+5. Resource blocking settings.
+6. Consent logs.
+7. Cookie policy page.
+
+== Upgrade Notice ==
+
+= 1.2.0 =
+Adds Re-request Consent, monthly automatic scanning foundation, scan history change detection, background overlay controls, consent log improvements, and better Google script handling.
+
+= 1.1.0 =
+Adds AI Assistants integration, HTML support in banner content fields, improved settings organization, multilingual improvements, and cookie policy timestamp support.
+
+= 1.0.0 =
+Initial public release of SureCookie.
 
 == Changelog ==
+= 1.2.1 - 09-July-2026 =
+- Improvement: Reduced the consent banner script (public.js) by over 96% — from ~1.4 MB to ~50 KB minified — by removing admin-only code that was bundled into the public page.
+- Improvement: Frontend scripts now load with the defer strategy and no longer pull in WordPress's api-fetch library, shrinking the script dependency chain and improving LCP / Lighthouse scores.
+- Improvement: Consent-log delivery failures now log a console warning instead of failing silently.
+- Improvement: A misbehaving surecookie-pro's floating widget can no longer prevent the consent banner from rendering.
+- Improvement: On local and development sites (localhost, .local, .localhost, and private/loopback IP ranges), cookie scanning is now blocked up front with a clear notice — instead of appearing to start and then failing — since the SureCookie agent app cannot reach a local site.
+- Compatibility: The consent banner now renders reliably alongside JS-delay/optimization plugins (e.g. WP Rocket, Perfmatters) that run scripts after the page has loaded.
+- Compatibility: The Cookie Policy page link, cookie category names and descriptions, and the Re-request Consent button label now translate via WPML and Polylang to match the active language.
+- Fix: Consent-log entries are no longer silently lost on pages served from a long-lived page cache — the banner now automatically refreshes its security token and retries.
+- Fix: Added .site, .test domain support to the SureCookie agent app for staging development environments for further testing and scanning.
+- Fix: The bullet-number lists in the messages editor now renders correctly when the description text includes HTML.
+- Fix: Deleting a core cookie category unable to process and stuck in the deleting state.
+- Fix: SureCookie agent's auth details not getting deleted when the plugin's "Delete Data on Uninstall" option is enabled.
+- Fix: "Powered by" label from the banner is not being translated with provided translation files.
+- Developer note: `window.surecookieManager` is available from DOMContentLoaded (never at HTML parse time). Integrations should use the `surecookie_*` events, and third-party scripts registering `surecookie.*` filters should be enqueued with the defer strategy.
+
 = 1.2.0 - 25-June-2026 =
+- New: Introducing "Automatic Scanning" feature to keep your site compliant with regular interval scheduled scan.
 - New: Introducing "Re-request Consent" feature to allow admins to trigger a new consent request for all visitors.
 - New: Introducing "Background Overlay" option to the banner layout settings, which dims the page behind the banner until a choice is made.
 - New: Added highlighting logs count to the SureCookie admin menu > Logs, to show the number of new consent logs since the last visit.
 - Improvement: Added "Reset to Default" button for the Banner Content and Preference Modal Description fields, allowing admins to revert to default text easily.
-- Improvement: Upgraded pages scanning limit and total scanning limit are now synced with the SureCookie agent app, ensuring consistent scanning limits across platforms.
+- Improvement: Updated scanning capacity sync with the SureCookie agent app for a more consistent scanning experience.
 - Fix: The content blocker scanner showed a block toggle for Google scripts managed by Google Consent Mode, even though the toggle had no effect. These resources now display an explanatory note instead, clarifying that Consent Mode manages them.
 - Fix: Deactivation conflict with other plugins resolved on network setup level.
 - Compatibility - Synced up Resource blocked scripts with Google consent mode scripts, so that the toggle is not shown for Google scripts managed by Consent Mode.
@@ -294,7 +566,7 @@ No. SureCookie works the same whether a site receives 1,000 or 1,000,000 visitor
 - New: Type-module script blocking until user grants consent.
 - New: Dynamic script detection and blocking when consent is previously given or denied.
 - New: Block and manage `<embed>` and `<object>` tags via the resource blocking system.
-- New: Scan quota API, client, and UI support for the cookie scanner.
+- New: Scanner capacity API, client, and UI support for the cookie scanner.
 - New: 1-hour page visitor token to maintain blocking state before consent is given.
 - New: Editable preference modal text with translation support and live preview in the banner.
 - Improvement: UTM-tagged upgrade links across the plugin via helper functions for better attribution.
@@ -337,52 +609,14 @@ No. SureCookie works the same whether a site receives 1,000 or 1,000,000 visitor
 = 0.0.0-alpha.1 =
 Alpha public release of SureCookie.
 
-== Upgrade Notice ==
 
-= 0.0.0-alpha.1 =
-Alpha public release of SureCookie.
+== Useful Links ==
 
-== Privacy Policy ==
-
-SureCookie processes data through its API service at library.surecookie.com to empower cookie scanning and region-aware consent. Here is exactly what happens and why.
-
-**What we send to surecookie.com:**
-
-When your site is connected to the billing portal, the plugin sends only:
-
-* An opaque account identifier (UUID) — never your email address.
-* The site URL, plugin version, and the URLs you're scanning.
-* For Pro users: an HMAC signature derived from your license key (the license key itself never crosses the wire after activation).
-
-Your admin email is never transmitted on scan requests, scan polling, or any other recurring call after authentication completes.
-
-
-
-**What Is Processed and Why:**
-
-* **Cookie Scanning:** When you run a scan, page URLs are sent to the scanning service where a real browser detects cookies and scripts. Detected cookie information (names, domains, durations) is used to categorize cookies and improve detection accuracy across all SureCookie installations.
-* **Region Detection:** Visitor IP addresses are processed through MaxMind to determine country-level location for applying the correct Country into logs. IP addresses are masked before being stored in your database.
-* **Consent Records:** Consent choices, timestamps, and user session ID details are logged locally in your WordPress database for compliance documentation.
-
-**Where Data Lives:**
-
-* All consent logs, scan results, and settings are stored in your WordPress database
-* Data sent to library.surecookie.com for scanning and geolocation may be temporarily stored for processing
-* Nothing is sold, shared with third parties, or used for advertising
-
-Since visitor data is processed through SureCookie's services, this should be mentioned in your site's privacy policy. Full details: [https://surecookie.com/privacy-policy/](https://surecookie.com/privacy-policy/)
-
-**Data Retention and Control:**
-
-* Consent logs and scan results can be viewed, exported, or deleted anytime from your WordPress admin
-* Retention periods are configurable in plugin settings
-
-**Security:**
-
-* All data transmission uses HTTPS encryption
-* API communications are secured with authentication tokens
-
-For questions about data processing, visit [https://surecookie.com/support/](https://surecookie.com/support/)
+* [SureCookie Website](https://surecookie.com/)
+* [Documentation](https://surecookie.com/docs/)
+* [Support Forum](https://wordpress.org/support/plugin/surecookie/)
+* [Privacy Policy](https://surecookie.com/privacy-policy/)
+* [Live Demo](https://app.zipwp.com/blueprint/surecookie-n9i)
 
 == About Brainstorm Force ==
 

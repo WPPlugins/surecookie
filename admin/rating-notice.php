@@ -128,7 +128,7 @@ class Rating_Notice {
 		</div>
 		<div class="notice-content">
 			<div class="notice-heading">
-				<?php esc_html_e( 'Amazing! SureCookie discovered cookies on your site — let\'s keep growing together!', 'surecookie' ); ?>
+				<?php esc_html_e( 'Amazing! SureCookie discovered cookies on your site - let\'s keep growing together!', 'surecookie' ); ?>
 			</div>
 			<?php esc_html_e( 'If SureCookie has been helpful, would you mind taking a moment to leave a 5-star review on WordPress.org?', 'surecookie' ); ?>
 			<br />

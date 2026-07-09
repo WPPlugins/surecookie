@@ -53,7 +53,7 @@ class Api extends Base {
 	}
 
 	/**
-	 * GET /surecookie/v1/auth — returns the form payload the frontend POSTs
+	 * GET /surecookie/v1/auth - returns the form payload the frontend POSTs
 	 * to the billing portal (issue #466). Replaces the URL-string response.
 	 *
 	 * @since 0.0.1-beta.3
@@ -89,13 +89,13 @@ class Api extends Base {
 	 *
 	 * Receives `{action, flow_id, access_key}` as form fields, runs save_auth,
 	 * and redirects the popup to /wp-admin/admin.php?page=surecookie with a
-	 * benign `?auth=success|fail` query — the ciphertext never lands in the
+	 * benign `?auth=success|fail` query - the ciphertext never lands in the
 	 * post-OAuth URL.
 	 *
 	 * @since 0.0.1-beta.3
 	 */
 	public function handle_inbound_callback(): void {
-		// Cast to string up front — array-typed $_POST values would trigger
+		// Cast to string up front - array-typed $_POST values would trigger
 		// sanitize_text_field warnings. flow_id is then validated as UUID v4
 		// inside save_auth(); access_key is base64-URL-safe ciphertext that
 		// sanitization would corrupt, validated by decrypt.

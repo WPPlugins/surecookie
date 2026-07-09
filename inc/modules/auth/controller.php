@@ -133,7 +133,7 @@ class Controller {
 	}
 
 	/**
-	 * Get the opaque billing-portal account reference (UUID v4) — issue #469.
+	 * Get the opaque billing-portal account reference (UUID v4) - issue #469.
 	 *
 	 * The only identifier sent to the SaaS alongside HMAC site auth.
 	 * Returns null for corrupted/non-v4 stored values.
@@ -162,7 +162,7 @@ class Controller {
 	 * Decrypts the access key using the per-flow transient key and random IV.
 	 * Expected input format: base64( iv + ciphertext )
 	 *
-	 * Issue #466: keyed by flow_id (UUID), not user_id — eliminates multi-tab
+	 * Issue #466: keyed by flow_id (UUID), not user_id - eliminates multi-tab
 	 * key reuse. The WP nonce was removed from the payload (cross-origin nonce
 	 * is meaningless; replay protection survives via one-time transient + TTL).
 	 *
@@ -226,7 +226,7 @@ class Controller {
 		}
 
 		// Strip any stray nonce field the billing portal might still echo for
-		// pre-#466 clients — not validated, just not persisted.
+		// pre-#466 clients - not validated, just not persisted.
 		unset( $decrypted_data_array['nonce'] );
 
 		update_option( self::SETTINGS_KEY, $decrypted_data_array );

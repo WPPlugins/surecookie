@@ -286,7 +286,7 @@ class Consent_Handler {
 		 *
 		 * Return an array of consent-state arrays (not raw JS strings). Each element
 		 * has the same shape as a gtag consent default call. The return value is
-		 * JSON-encoded here with XSS flags — do NOT return JS strings.
+		 * JSON-encoded here with XSS flags - do NOT return JS strings.
 		 *
 		 * @param array<int, array<string, mixed>> $region_configs Array of per-region consent configs.
 		 * @param int                              $wait_time      Validated wait time in ms.

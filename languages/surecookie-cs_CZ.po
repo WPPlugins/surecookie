@@ -10,6 +10,7 @@ msgstr ""
 "POT-Creation-Date: 2026-05-19T05:50:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: surecookie\n"
 
@@ -81,10 +82,6 @@ msgstr "Úvodní nastavení"
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Nemáte dostatečná oprávnění pro přístup na tuto stránku."
 
-#: admin/product-promotion.php:104
-msgid "Grow traffic of your website with SureRank — a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity."
-msgstr "Zvyšte návštěvnost svého webu s SureRank — lehkým SEO nástrojem pro uživatele WordPressu, kteří chtějí lepší pozice bez složitosti."
-
 #: admin/product-promotion.php:110
 msgid "A simple yet powerful way to create modern forms for your website."
 msgstr "Jednoduchý, ale výkonný způsob, jak vytvářet moderní formuláře pro váš web."
@@ -96,10 +93,6 @@ msgstr "E-maily z WordPressu často mizí nebo končí ve spamu, protože webhos
 #: admin/product-promotion.php:122
 msgid "The Spectra extends the Gutenberg functionality with several unique and feature-rich blocks that help build websites faster."
 msgstr "Spectra rozšiřuje funkce Gutenberg o několik unikátních a bohatých bloků, které pomáhají rychleji stavět weby."
-
-#: admin/rating-notice.php:131
-msgid "Amazing! SureCookie discovered cookies on your site — let's keep growing together!"
-msgstr "Úžasné! SureCookie na vašem webu našel cookies — pojďme společně růst dál!"
 
 #: admin/rating-notice.php:133
 msgid "If SureCookie has been helpful, would you mind taking a moment to leave a 5-star review on WordPress.org?"
@@ -129,97 +122,99 @@ msgstr "Kontrola zabezpečení selhala. Prosím obnovte stránku a zkuste to zno
 msgid "Your session expired. Please refresh the page and try again."
 msgstr "Vaše relace vypršela. Prosím obnovte stránku a zkuste to znovu."
 
-#: inc/api/consent-logs.php:126
+#: inc/api/consent-logs.php:146
 msgid "Search by IP address or Session ID"
 msgstr "Hledat podle IP adresy nebo ID relace"
 
-#: inc/api/consent-logs.php:266
+#: inc/api/consent-logs.php:318
+#: inc/api/consent-logs.php:345
 msgid "Request origin could not be verified."
 msgstr "Původ požadavku nelze ověřit."
 
-#: inc/api/consent-logs.php:274
+#: inc/api/consent-logs.php:368
 msgid "Request origin is not allowed."
 msgstr "Původ požadavku není povolen."
 
-#: inc/api/consent-logs.php:383
+#: inc/api/consent-logs.php:537
 msgid "Consent logs retrieved successfully."
 msgstr "Záznamy o souhlasu byly úspěšně načteny."
 
-#: inc/api/consent-logs.php:420
+#: inc/api/consent-logs.php:574
 msgid "Consent processed successfully (logging disabled)"
 msgstr "Souhlas byl úspěšně zpracován (záznamování zakázáno)"
 
 #: inc/api/consent-logs.php:443
+#: inc/api/consent-logs.php:599
 msgid "Too many requests. Please try again later."
 msgstr "Příliš mnoho požadavků. Zkuste to prosím později."
 
-#: inc/api/consent-logs.php:463
+#: inc/api/consent-logs.php:619
 msgid "Preferences should not be empty."
 msgstr "Preference nesmí být prázdné."
 
-#: inc/api/consent-logs.php:472
+#: inc/api/consent-logs.php:628
 msgid "Preferences data is too large."
 msgstr "Data preferencí jsou příliš velká."
 
-#: inc/api/consent-logs.php:483
-#: inc/api/consent-logs.php:494
+#: inc/api/consent-logs.php:639
+#: inc/api/consent-logs.php:650
 msgid "Invalid preferences format."
 msgstr "Neplatný formát preferencí."
 
-#: inc/api/consent-logs.php:503
+#: inc/api/consent-logs.php:659
 msgid "Session ID is required."
 msgstr "ID relace je povinné."
 
-#: inc/api/consent-logs.php:542
+#: inc/api/consent-logs.php:698
 msgid "Accept All is not enabled for this site."
 msgstr "Funkce „Přijmout vše“ není pro tento web povolena."
 
-#: inc/api/consent-logs.php:564
+#: inc/api/consent-logs.php:720
 msgid "Consent saved successfully."
 msgstr "Souhlas byl úspěšně uložen."
 
-#: inc/api/consent-logs.php:574
+#: inc/api/consent-logs.php:730
 msgid "Failed to save consent."
 msgstr "Nepodařilo se uložit souhlas."
 
-#: inc/api/consent-logs.php:592
-#: inc/api/consent-logs.php:724
+#: inc/api/consent-logs.php:748
+#: inc/api/consent-logs.php:880
 msgid "Invalid log ID"
 msgstr "Neplatné ID záznamu"
 
-#: inc/api/consent-logs.php:604
+#: inc/api/consent-logs.php:760
 msgid "Log not found."
 msgstr "Záznam nebyl nalezen."
 
-#: inc/api/consent-logs.php:640
-#: inc/api/consent-logs.php:667
+#: inc/api/consent-logs.php:796
+#: inc/api/consent-logs.php:823
 msgid "Log details retrieved successfully."
 msgstr "Detaily záznamu byly úspěšně načteny."
 
-#: inc/api/consent-logs.php:689
+#: inc/api/consent-logs.php:845
 msgid "Invalid log IDs"
 msgstr "Neplatná ID záznamů"
 
-#: inc/api/consent-logs.php:700
-#: inc/api/consent-logs.php:795
+#: inc/api/consent-logs.php:856
+#: inc/api/consent-logs.php:951
 msgid "Failed to delete logs."
 msgstr "Nepodařilo se smazat záznamy."
 
 #. translators: %d: number of logs deleted
-#: inc/api/consent-logs.php:710
+#: inc/api/consent-logs.php:866
 #, php-format
 msgid "%d log(s) deleted successfully."
 msgstr "%d záznam(y) úspěšně smazán(y)."
 
-#: inc/api/consent-logs.php:735
+#: inc/api/consent-logs.php:891
 msgid "Log deleted successfully."
 msgstr "Záznam byl úspěšně smazán."
 
-#: inc/api/consent-logs.php:744
+#: inc/api/consent-logs.php:900
 msgid "Failed to delete log."
 msgstr "Nepodařilo se smazat záznam."
 
-#: inc/api/consent-logs.php:786
+#: inc/api/consent-logs.php:942
 msgid "All logs deleted successfully."
 msgstr "Všechny záznamy byly úspěšně smazány."
 
@@ -290,7 +285,7 @@ msgid "Plugin is already inactive."
 msgstr "Plugin je již neaktivní."
 
 #: inc/api/plugin.php:228
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Plugin deactivated successfully."
 msgstr "Plugin byl úspěšně deaktivován."
 
@@ -411,14 +406,14 @@ msgid "No user email found in the decrypted data."
 msgstr "V dešifrovaných datech nebyl nalezen e-mail uživatele."
 
 #: inc/modules/cookie-policy/api.php:76
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cookie Policy page already exists."
 msgstr "Stránka s pravidly pro cookies již existuje."
 
 #: inc/modules/cookie-policy/api.php:90
 #: build/admin.js:2
 #: build/admin.js:31
-#: build/admin.js:50
+#: build/admin.js:51
 #: build/public.js:1
 msgid "Cookie Policy"
 msgstr "Pravidla pro cookies"
@@ -521,39 +516,39 @@ msgstr "Pokud máte jakékoli dotazy nebo obavy ohledně této politiky cookies 
 msgid "[Your Company Name], [Your Address], [your-email@example.com]"
 msgstr "[Název vaší společnosti], [Vaše adresa], [your-email@example.com]"
 
-#: inc/modules/cookie-policy/shortcode.php:141
-#: inc/modules/cookie-policy/shortcode.php:142
+#: inc/modules/cookie-policy/shortcode.php:143
+#: inc/modules/cookie-policy/shortcode.php:144
 msgid "Table of Contents"
 msgstr "Obsah"
 
-#: inc/modules/cookie-policy/shortcode.php:201
+#: inc/modules/cookie-policy/shortcode.php:203
 #: build/admin.js:21
 msgid "Cookie Name"
 msgstr "Název cookie"
 
-#: inc/modules/cookie-policy/shortcode.php:202
+#: inc/modules/cookie-policy/shortcode.php:204
 #: build/admin.js:21
 msgid "Purpose"
 msgstr "Účel"
 
-#: inc/modules/cookie-policy/shortcode.php:203
+#: inc/modules/cookie-policy/shortcode.php:205
 #: build/admin.js:34
 #: build/public.js:4
 msgid "Duration"
 msgstr "Doba trvání"
 
-#: inc/modules/cookie-policy/shortcode.php:204
+#: inc/modules/cookie-policy/shortcode.php:206
 #: build/admin.js:21
 msgid "Domain"
 msgstr "Doména"
 
 #. translators: %s: formatted date string.
-#: inc/modules/cookie-policy/shortcode.php:268
+#: inc/modules/cookie-policy/shortcode.php:270
 #, php-format
 msgid "Last updated: %s"
 msgstr "Naposledy aktualizováno: %s"
 
-#: inc/modules/cookie-policy/shortcode.php:354
+#: inc/modules/cookie-policy/shortcode.php:356
 msgid "This website"
 msgstr "Tento web"
 
@@ -580,12 +575,12 @@ msgid "\"%s\" has been disabled."
 msgstr "\"%s\" bylo zakázáno."
 
 #. translators: %s: Service name (e.g., YouTube, Google Maps)
-#: inc/modules/script-blocking/blocker.php:1036
+#: inc/modules/script-blocking/blocker.php:1044
 #, php-format
 msgid "This content is blocked because it requires %s cookies."
 msgstr "Tento obsah je blokován, protože vyžaduje cookies %s."
 
-#: inc/modules/script-blocking/blocker.php:1043
+#: inc/modules/script-blocking/blocker.php:1051
 msgid "Accept & Load"
 msgstr "Přijmout a načíst"
 
@@ -598,13 +593,13 @@ msgid "No active scan to cancel."
 msgstr "Žádné aktivní skenování k zrušení."
 
 #: inc/modules/site-scanner/api.php:257
-#: inc/modules/site-scanner/saas-client.php:240
+#: inc/modules/site-scanner/saas-client.php:252
 msgid "A scan is already in progress. Please wait for it to complete."
 msgstr "Skenování již probíhá. Počkejte prosím na jeho dokončení."
 
 #: inc/modules/site-scanner/api.php:273
-#: inc/modules/site-scanner/cron.php:68
-#: inc/modules/site-scanner/saas-client.php:247
+#: inc/modules/site-scanner/cron.php:75
+#: inc/modules/site-scanner/saas-client.php:259
 msgid "No pages selected for scanning."
 msgstr "Nebyly vybrány žádné stránky ke skenování."
 
@@ -626,57 +621,57 @@ msgstr "Skenování probíhá. Budete informováni po jeho dokončení."
 msgid "Failed to start site scanner: %s"
 msgstr "Nepodařilo se spustit skener stránek: %s"
 
-#: inc/modules/site-scanner/cron.php:62
+#: inc/modules/site-scanner/cron.php:69
 msgid "Starting site scan (triggered by user)."
 msgstr "Spouští se skenování stránek (aktivováno uživatelem)."
 
 #. translators: %s: Plan name
-#: inc/modules/site-scanner/cron.php:79
+#: inc/modules/site-scanner/cron.php:91
 #, php-format
 msgid "Plan: %s."
 msgstr "Plán: %s."
 
 #. translators: %d: Number of pages
-#: inc/modules/site-scanner/cron.php:80
+#: inc/modules/site-scanner/cron.php:92
 #, php-format
 msgid "Pages selected: %d."
 msgstr "Vybrané stránky: %d."
 
-#: inc/modules/site-scanner/cron.php:82
+#: inc/modules/site-scanner/cron.php:94
 msgid "Sending scan request…"
 msgstr "Odesílá se požadavek na skenování…"
 
-#: inc/modules/site-scanner/cron.php:88
+#: inc/modules/site-scanner/cron.php:100
 msgid "Scan already in progress. Skipping."
 msgstr "Skenování již probíhá. Přeskakuje se."
 
-#: inc/modules/site-scanner/cron.php:96
+#: inc/modules/site-scanner/cron.php:113
 msgid "Scan started successfully."
 msgstr "Skenování bylo úspěšně zahájeno."
 
 #. translators: %s: Group ID
-#: inc/modules/site-scanner/cron.php:97
+#: inc/modules/site-scanner/cron.php:114
 #, php-format
 msgid "Group ID: %s"
 msgstr "ID skupiny: %s"
 
-#: inc/modules/site-scanner/cron.php:99
+#: inc/modules/site-scanner/cron.php:116
 msgid "Checking scan progress…"
 msgstr "Kontrola průběhu skenování…"
 
-#: inc/modules/site-scanner/cron.php:104
+#: inc/modules/site-scanner/cron.php:121
 msgid "Scan failed."
 msgstr "Skenování selhalo."
 
-#: inc/modules/site-scanner/cron.php:122
+#: inc/modules/site-scanner/cron.php:141
 msgid "No active scan."
 msgstr "Žádné aktivní skenování."
 
-#: inc/modules/site-scanner/cron.php:139
+#: inc/modules/site-scanner/cron.php:158
 msgid "Scan in progress..."
 msgstr "Skenování probíhá..."
 
-#: inc/modules/site-scanner/cron.php:159
+#: inc/modules/site-scanner/cron.php:178
 msgid "Scan cancelled by user."
 msgstr "Skenování zrušeno uživatelem."
 
@@ -684,133 +679,123 @@ msgstr "Skenování zrušeno uživatelem."
 msgid "Every 1 Minute (SureCookie Polling)"
 msgstr "Každou 1 minutu (SureCookie dotazování)"
 
-#: inc/modules/site-scanner/saas-client.php:231
+#: inc/modules/site-scanner/saas-client.php:243
 msgid "Cookie scanning is not available for localhost or development sites. Please use a live domain."
 msgstr "Skenování cookies není dostupné pro localhost nebo vývojové stránky. Použijte prosím živou doménu."
 
-#: inc/modules/site-scanner/saas-client.php:262
+#: inc/modules/site-scanner/saas-client.php:274
 msgid "Could not generate a secure scan token. Please retry."
 msgstr "Nepodařilo se vygenerovat bezpečný token pro skenování. Zkuste to prosím znovu."
 
-#: inc/modules/site-scanner/saas-client.php:284
+#: inc/modules/site-scanner/saas-client.php:296
 msgid "Failed to encode scan request."
 msgstr "Nepodařilo se zakódovat požadavek na skenování."
 
 #. translators: %s: Error message
-#: inc/modules/site-scanner/saas-client.php:331
+#: inc/modules/site-scanner/saas-client.php:343
 #, php-format
 msgid "Failed to start scan: %s"
 msgstr "Nepodařilo se spustit skenování: %s"
 
-#: inc/modules/site-scanner/saas-client.php:370
+#: inc/modules/site-scanner/saas-client.php:382
 msgid "Unknown error occurred."
 msgstr "Došlo k neznámé chybě."
 
-#: inc/modules/site-scanner/saas-client.php:438
+#: inc/modules/site-scanner/saas-client.php:450
 msgid "Scan has been started. You will be notified when it completes."
 msgstr "Skenování bylo zahájeno. Budete informováni po jeho dokončení."
 
-#: inc/modules/site-scanner/saas-client.php:480
+#: inc/modules/site-scanner/saas-client.php:492
 msgid "Failed to check scan status."
 msgstr "Nepodařilo se zkontrolovat stav skenování."
 
-#: inc/modules/site-scanner/saas-client.php:616
+#: inc/modules/site-scanner/saas-client.php:628
 msgid "Failed to get scan group."
 msgstr "Nepodařilo se získat skupinu skenování."
 
-#: inc/modules/site-scanner/saas-client.php:706
+#: inc/modules/site-scanner/saas-client.php:718
 msgid "Scan timed out. Please try again."
 msgstr "Skenování vypršelo. Zkuste to prosím znovu."
 
 #. translators: 1: completed pages count, 2: total pages count
-#: inc/modules/site-scanner/saas-client.php:744
+#: inc/modules/site-scanner/saas-client.php:756
 #, php-format
 msgid "Progress: %1$d of %2$d pages scanned."
 msgstr "Průběh: %1$d z %2$d stránek bylo naskenováno."
 
 #. translators: %d: number of failed pages
-#: inc/modules/site-scanner/saas-client.php:754
+#: inc/modules/site-scanner/saas-client.php:766
 #, php-format
 msgid "%d page(s) failed to scan."
 msgstr "%d stránka(y) se nepodařilo naskenovat."
 
-#: inc/modules/site-scanner/saas-client.php:777
+#: inc/modules/site-scanner/saas-client.php:789
 msgid "Scan completed!"
 msgstr "Skenování dokončeno!"
 
-#. translators: 1: page URL, 2: error message
-#: inc/modules/site-scanner/saas-client.php:789
-#, php-format
-msgid "Page failed: %1$s — %2$s"
-msgstr "Stránka selhala: %1$s — %2$s"
-
-#: inc/modules/site-scanner/saas-client.php:796
+#: inc/modules/site-scanner/saas-client.php:808
 msgid "Scan failed on server."
 msgstr "Skenování na serveru selhalo."
 
-#: inc/modules/site-scanner/saas-client.php:802
+#: inc/modules/site-scanner/saas-client.php:814
 msgid "Scan is in progress. Checking again…"
 msgstr "Skenování probíhá. Kontrola znovu…"
 
-#: inc/modules/site-scanner/saas-client.php:844
+#: inc/modules/site-scanner/saas-client.php:856
 msgid "Quota is not available on localhost or development sites."
 msgstr "Kvóta není dostupná na localhost nebo vývojových stránkách."
 
-#: inc/modules/site-scanner/saas-client.php:858
+#: inc/modules/site-scanner/saas-client.php:870
 msgid "Scanner credentials are not yet issued. Run your first scan to register."
 msgstr "Přihlašovací údaje skeneru ještě nebyly vydány. Pro registraci spusťte první skenování."
 
-#: inc/modules/site-scanner/saas-client.php:904
+#: inc/modules/site-scanner/saas-client.php:916
 msgid "Unexpected response from server."
 msgstr "Neočekávaná odpověď ze serveru."
 
-#: inc/modules/site-scanner/saas-client.php:952
+#: inc/modules/site-scanner/saas-client.php:964
 msgid "Authentication required."
 msgstr "Vyžaduje se ověření."
 
-#: inc/modules/site-scanner/saas-client.php:962
+#: inc/modules/site-scanner/saas-client.php:974
 msgid "Failed to fetch quota."
 msgstr "Nepodařilo se získat kvótu."
 
-#: inc/modules/site-scanner/saas-client.php:1184
+#: inc/modules/site-scanner/saas-client.php:1196
 msgid "Another registration is already in progress. Please try again in a moment."
 msgstr "Jiná registrace již probíhá. Zkuste to prosím za chvíli znovu."
 
-#: inc/modules/site-scanner/saas-client.php:1214
+#: inc/modules/site-scanner/saas-client.php:1226
 msgid "Could not determine site domain."
 msgstr "Nepodařilo se určit doménu stránky."
 
-#: inc/modules/site-scanner/saas-client.php:1226
+#: inc/modules/site-scanner/saas-client.php:1238
 msgid "Could not generate a secure registration nonce. Please retry."
 msgstr "Nepodařilo se vygenerovat bezpečný registrační nonce. Zkuste to prosím znovu."
 
-#: inc/modules/site-scanner/saas-client.php:1254
+#: inc/modules/site-scanner/saas-client.php:1266
 msgid "Failed to encode registration request."
 msgstr "Nepodařilo se zakódovat registrační požadavek."
 
 #. translators: %s: error message from the network call
-#: inc/modules/site-scanner/saas-client.php:1276
+#: inc/modules/site-scanner/saas-client.php:1288
 #, php-format
 msgid "Could not reach the SureCookie service: %s"
 msgstr "Nepodařilo se kontaktovat službu SureCookie: %s"
 
-#: inc/modules/site-scanner/saas-client.php:1290
+#: inc/modules/site-scanner/saas-client.php:1302
 msgid "Registration could not be initiated."
 msgstr "Registrace nemohla být zahájena."
 
-#: inc/modules/site-scanner/saas-client.php:1306
+#: inc/modules/site-scanner/saas-client.php:1318
 msgid "Received an invalid verification token. Please retry."
 msgstr "Byl přijat neplatný ověřovací token. Zkuste to prosím znovu."
 
-#: inc/modules/site-scanner/saas-client.php:1324
+#: inc/modules/site-scanner/saas-client.php:1336
 msgid "Failed to encode verification completion."
 msgstr "Nepodařilo se zakódovat dokončení ověření."
 
-#: inc/modules/site-scanner/saas-client.php:1359
-msgid "Domain verification failed — please retry the scan."
-msgstr "Ověření domény selhalo — zkuste prosím skenování znovu."
-
-#: inc/modules/site-scanner/saas-client.php:1598
+#: inc/modules/site-scanner/saas-client.php:1610
 msgid "Failed to fetch results."
 msgstr "Nepodařilo se získat výsledky."
 
@@ -971,7 +956,7 @@ msgstr "Používáme cookies a podobné technologie, abychom pomohli personalizo
 #: inc/utils/options.php:174
 #: build/admin.js:4
 #: build/admin.js:5
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cookie Preferences"
 msgstr "Předvolby cookies"
 
@@ -979,14 +964,12 @@ msgstr "Předvolby cookies"
 #: build/admin.js:4
 #: build/admin.js:5
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Accepted"
 msgstr "Přijato"
 
 #: build/admin.js:1
 #: build/admin.js:4
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Partially Accepted"
 msgstr "Částečně přijato"
 
@@ -994,7 +977,6 @@ msgstr "Částečně přijato"
 #: build/admin.js:4
 #: build/admin.js:5
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Declined"
 msgstr "Odmítnuto"
 
@@ -1022,8 +1004,8 @@ msgstr "Nepodařilo se zrušit skenování."
 #: build/admin.js:2
 #: build/admin.js:24
 #: build/admin.js:34
-#: build/admin.js:50
-#: build/admin.js:59
+#: build/admin.js:51
+#: build/admin.js:60
 msgid "Failed to load settings"
 msgstr "Nepodařilo se načíst nastavení"
 
@@ -1063,7 +1045,7 @@ msgid "Never"
 msgstr "Nikdy"
 
 #: build/admin.js:40
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cookie Scanner"
 msgstr "Skenování cookies"
 
@@ -1085,12 +1067,12 @@ msgid "Layout"
 msgstr "Rozvržení"
 
 #: build/admin.js:2
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Visibility"
 msgstr "Viditelnost"
 
 #: build/admin.js:2
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Re-Consent"
 msgstr "Znovu souhlasit"
 
@@ -1100,12 +1082,12 @@ msgid "Custom CSS"
 msgstr "Vlastní CSS"
 
 #: build/admin.js:2
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Geographic Targeting"
 msgstr "Geografické cílení"
 
 #: build/admin.js:2
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Resource Blocking"
 msgstr "Blokování zdrojů"
 
@@ -1158,37 +1140,32 @@ msgstr "Smazat"
 
 #: build/admin.js:2
 #: build/admin.js:24
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Save"
 msgstr "Uložit"
 
 #: build/admin.js:2
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "No options available"
 msgstr "Žádné dostupné možnosti"
 
 #: build/admin.js:2
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Authentication successful"
 msgstr "Ověření bylo úspěšné"
 
 #: build/admin.js:2
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Authentication completed successfully. Closing tab in 3 seconds…"
 msgstr "Ověření bylo úspěšně dokončeno. Zavírám kartu za 3 sekundy…"
 
 #: build/admin.js:2
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Authentication failed"
 msgstr "Ověření selhalo"
 
 #: build/admin.js:2
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Please return to the SureCookie dashboard and try again."
 msgstr "Vraťte se prosím na panel SureCookie a zkuste to znovu."
 
@@ -1231,7 +1208,7 @@ msgstr "Vyčerpali jste všechny dostupné AI požadavky ve vašem bezplatném p
 
 #: build/admin.js:2
 #: build/admin.js:6
-#: build/admin.js:49
+#: build/admin.js:50
 msgid "Upgrade Now"
 msgstr "Upgradovat nyní"
 
@@ -1245,8 +1222,8 @@ msgstr "Upgradujte na SureCookie Pro pro přístup k této funkci."
 
 #: build/admin.js:2
 #: build/admin.js:34
-#: build/admin.js:48
-#: build/admin.js:50
+#: build/admin.js:49
+#: build/admin.js:51
 #: build/onboarding.js:7
 msgid "Upgrade to Pro"
 msgstr "Upgradovat na Pro"
@@ -1318,8 +1295,8 @@ msgstr "Nakonfigurujte textový obsah, který se zobrazí ve vašem banneru souh
 #: build/admin.js:2
 #: build/admin.js:24
 #: build/admin.js:34
-#: build/admin.js:50
-#: build/admin.js:59
+#: build/admin.js:51
+#: build/admin.js:60
 msgid "An error occurred while loading settings. Please refresh the page to try again."
 msgstr "Při načítání nastavení došlo k chybě. Obnovte stránku a zkuste to znovu."
 
@@ -1495,7 +1472,7 @@ msgstr "Detaily souhlasu"
 
 #: build/admin.js:4
 #: build/admin.js:21
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Unknown"
 msgstr "Neznámý"
 
@@ -1604,7 +1581,7 @@ msgstr "Přednastavení souhlasu"
 #: build/admin.js:4
 #: build/admin.js:5
 #: build/admin.js:21
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Category"
 msgstr "Kategorie"
 
@@ -1703,7 +1680,8 @@ msgstr "Nepodařilo se smazat souhlas %s"
 msgid "log"
 msgid_plural "logs"
 msgstr[0] "záznam"
-msgstr[1] ""
+msgstr[1] "záznamy"
+msgstr[2] "záznamů"
 
 #. translators: %s: log/logs
 #: build/admin.js:12
@@ -1828,7 +1806,7 @@ msgid "Help shape the future of SureCookie. Share how you use the plugin so we c
 msgstr "Pomozte utvářet budoucnost SureCookie. Sdílejte, jak používáte plugin, abychom mohli vytvářet důležité funkce, rychleji řešit problémy a dělat chytřejší rozhodnutí."
 
 #: build/admin.js:34
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Learn More"
 msgstr "Zjistit více"
 
@@ -1857,12 +1835,12 @@ msgid "Duration (Days)"
 msgstr "Doba trvání (dny)"
 
 #: build/admin.js:21
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Type"
 msgstr "Typ"
 
 #: build/admin.js:21
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Uncategorized"
 msgstr "Nezařazeno"
 
@@ -1977,7 +1955,8 @@ msgstr "Opravdu chcete smazat tuto kategorii cookie? <br/> Kategorie „%1$s“ 
 msgid "cookie"
 msgid_plural "cookies"
 msgstr[0] "cookie"
-msgstr[1] ""
+msgstr[1] "cookies"
+msgstr[2] "cookies"
 
 #: build/admin.js:24
 msgid "Are you sure you want to delete this cookie category? This action cannot be undone."
@@ -2001,7 +1980,6 @@ msgstr "Přiřazené cookies budou přesunuty do „Nezařazeno“."
 
 #: build/admin.js:24
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Please enter a category name"
 msgstr "Zadejte název kategorie"
 
@@ -2031,13 +2009,11 @@ msgstr "Přidat kategorii"
 
 #: build/admin.js:24
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Please enter a cookie name"
 msgstr "Zadejte název cookie"
 
 #: build/admin.js:24
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Please select a category"
 msgstr "Vyberte kategorii"
 
@@ -2221,7 +2197,6 @@ msgstr "Konfigurovat"
 
 #: build/admin.js:25
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Launch Setup Wizard"
 msgstr "Spustit průvodce nastavením"
 
@@ -2430,6 +2405,7 @@ msgstr "Potvrdit mé volby"
 msgid "Powered by SureCookie (opens in new tab)"
 msgstr "Poháněno SureCookie (otevře se v nové záložce)"
 
+#: inc/utils/localize-data.php:205
 #: build/admin.js:34
 #: build/public.js:4
 msgid "Powered by"
@@ -2575,7 +2551,7 @@ msgid "Possible causes: scan server under heavy load, your site is unreachable f
 msgstr "Možné příčiny: server pro skenování je pod velkým zatížením, váš web není dostupný z našeho skeneru nebo stránka způsobila časový limit prohlížeče."
 
 #: build/admin.js:40
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cancelling…"
 msgstr "Rušení…"
 
@@ -2620,7 +2596,7 @@ msgid "contact our support team"
 msgstr "kontaktujte náš tým podpory"
 
 #: build/admin.js:40
-#: build/admin.js:50
+#: build/admin.js:51
 #: build/onboarding.js:1
 msgid "(no title)"
 msgstr "(bez názvu)"
@@ -2631,7 +2607,7 @@ msgid "Failed to initiate scan"
 msgstr "Nepodařilo se zahájit skenování"
 
 #: build/admin.js:40
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Scan your website to detect all cookies being used."
 msgstr "Proveďte skenování svého webu, abyste zjistili všechny používané cookies."
 
@@ -2644,732 +2620,718 @@ msgstr "Máte %1$d z %2$d denních skenů zbývajících"
 
 #. translators: %s: time until reset (e.g. "4h 22m")
 #: build/admin.js:42
+#: build/admin.js:44
 #, js-format
 msgid "Resets in %s"
 msgstr "Obnoví se za %s"
 
-#: build/admin.js:43
+#: build/admin.js:44
 #: build/onboarding.js:2
 msgid "Limits refreshed."
 msgstr "Limity obnoveny."
 
-#: build/admin.js:43
+#: build/admin.js:44
 #: build/onboarding.js:2
 msgid "Failed to refresh limits."
 msgstr "Nepodařilo se obnovit limity."
 
-#: build/admin.js:43
+#: build/admin.js:44
 msgid "Your session expired. Please reload to reconnect."
 msgstr "Vaše relace vypršela. Prosím, obnovte stránku pro opětovné připojení."
 
-#: build/admin.js:43
+#: build/admin.js:44
 #: build/onboarding.js:2
 msgid "We couldn't fetch your limits right now. Please try again in a moment."
 msgstr "Momentálně se nám nedaří získat vaše limity. Zkuste to prosím za chvíli znovu."
 
-#: build/admin.js:43
+#: build/admin.js:44
 #: build/onboarding.js:2
 msgid "Refreshing…"
 msgstr "Obnovování…"
 
-#: build/admin.js:43
+#: build/admin.js:44
 #: build/onboarding.js:2
 msgid "Refresh limits"
 msgstr "Obnovit limity"
 
 #. translators: %d: maximum pages
-#: build/admin.js:44
+#: build/admin.js:45
 #: build/onboarding.js:3
 #, js-format
 msgid "Select up to %d pages to scan…"
 msgstr "Vyberte až %d stránek ke skenování…"
 
-#: build/admin.js:44
+#: build/admin.js:45
 #: build/onboarding.js:3
 msgid "Select Pages"
 msgstr "Vybrat stránky"
 
 #. translators: %d: maximum pages
-#: build/admin.js:45
+#: build/admin.js:46
 #: build/onboarding.js:4
 #, js-format
 msgid "You have selected more than %d pages"
 msgstr "Vybrali jste více než %d stránek"
 
-#: build/admin.js:45
+#: build/admin.js:46
 #: build/onboarding.js:4
 msgid "Select the pages you want to scan."
 msgstr "Vyberte stránky, které chcete skenovat."
 
 #. translators: %d: maximum pages
-#: build/admin.js:46
+#: build/admin.js:47
 #: build/onboarding.js:5
 #, js-format
 msgid "Your plan supports scanning up to %d pages. Please remove extra pages to continue."
 msgstr "Váš plán podporuje skenování až %d stránek. Pro pokračování odstraňte přebytečné stránky."
 
 #. translators: %d: maximum pages
-#: build/admin.js:47
+#: build/admin.js:48
 #: build/onboarding.js:6
 #, js-format
 msgid "The free plan supports scanning up to %d pages. To scan additional pages and keep your cookie list updated automatically, join the waitlist."
 msgstr "Bezplatný plán podporuje skenování až %d stránek. Pro skenování dalších stránek a automatickou aktualizaci seznamu cookies se přihlaste na čekací listinu."
 
 #. translators: %d: maximum pages
-#: build/admin.js:48
+#: build/admin.js:49
 #, js-format
 msgid "We'll visit these pages to detect all cookies in use. Allowed %d pages per scan due to resource constraints."
 msgstr "Navštívíme tyto stránky, abychom zjistili všechny používané cookies. Kvůli omezením zdrojů je povoleno %d stránek na skenování."
 
-#: build/admin.js:48
 #: build/admin.js:49
-#: build/onboarding.js:7
-msgid "Get the Scan Booster add-on"
-msgstr "Získejte doplněk Scan Booster"
-
-#: build/admin.js:48
 msgid "Daily Limit Reached"
 msgstr "Denní limit dosažen"
 
 #. translators: 1: scans used, 2: scan limit
-#: build/admin.js:49
+#: build/admin.js:50
 #, js-format
 msgid "You've used %1$d of %2$d daily scans. Your credits will refresh automatically tomorrow."
 msgstr "Využili jste %1$d z %2$d denních skenů. Vaše kredity se automaticky obnoví zítra."
 
-#: build/admin.js:49
+#: build/admin.js:50
 msgid "You've used all your scan credits for today. Your credits will refresh automatically tomorrow."
 msgstr "Vyčerpali jste všechny své skenovací kredity na dnešek. Vaše kredity se automaticky obnoví zítra."
 
-#: build/admin.js:49
+#: build/admin.js:50
 #: build/onboarding.js:7
 msgid "Scan Started!"
 msgstr "Skenování zahájeno!"
 
-#: build/admin.js:49
+#: build/admin.js:50
 msgid "Scanning your pages for cookies. This may take a few minutes."
 msgstr "Skenujeme vaše stránky na cookies. Může to chvíli trvat."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Network error occurred"
 msgstr "Došlo k chybě sítě"
 
-#: build/admin.js:50
+#: build/admin.js:51
 #: build/onboarding.js:7
 msgid "Scanning…"
 msgstr "Skenování…"
 
-#: build/admin.js:50
+#: build/admin.js:51
 #: build/onboarding.js:7
 msgid "Start Scan"
 msgstr "Spustit skenování"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "View Scanning Logs"
 msgstr "Zobrazit protokoly skenování"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cancel Stuck Scan"
 msgstr "Zrušit zaseknuté skenování"
 
-#: build/admin.js:50
-msgid "<p>By scanning you accept our <a>terms, conditions, and policy</a>.</p>"
-msgstr "<p>Skenováním souhlasíte s našimi <a>podmínkami, pravidly a zásadami</a>.</p>"
-
-#: build/admin.js:50
-#: build/onboarding.js:7
-msgid "Privacy Policy"
-msgstr "Zásady ochrany osobních údajů"
-
-#: build/admin.js:50
-#: build/onboarding.js:7
+#: build/admin.js:51
+#: build/onboarding.js:1
 msgid "WordPress Cron is Disabled"
 msgstr "WordPress Cron je zakázán"
 
-#: build/admin.js:50
-#: build/onboarding.js:7
+#: build/admin.js:51
+#: build/onboarding.js:1
 msgid "The WordPress cron system is not working on your site. Cookie scanning may not work as expected. Please enable WP-Cron or set up a server cron job to ensure proper functionality."
 msgstr "Systém WordPress cron na vašem webu nefunguje. Skenování cookies nemusí fungovat správně. Prosím, povolte WP-Cron nebo nastavte serverový cron úkol pro zajištění správné funkčnosti."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Select"
 msgstr "Vybrat"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Configure how the \"Cookie Preferences\" button appears on your site, allowing users to update their consent at any time."
 msgstr "Nakonfigurujte, jak se tlačítko „Předvolby cookies“ zobrazí na vašem webu, aby uživatelé mohli kdykoli aktualizovat svůj souhlas."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "No re-consent method active"
 msgstr "Žádná metoda opětovného souhlasu není aktivní"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Visitors won't be able to update their cookie preferences unless you add a menu item or place the shortcode on a page. You can safely ignore this if the shortcode is already added."
 msgstr "Návštěvníci nebudou moci aktualizovat své preference cookies, pokud nepřidáte položku do menu nebo nezadáte shortcode na stránku. Pokud je shortcode již přidán, můžete to bezpečně ignorovat."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Button Label"
 msgstr "Popisek tlačítka"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "The label shown on the Cookie Preferences link."
 msgstr "Popisek zobrazený na odkazu Nastavení cookies."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Menu Level"
 msgstr "Úroveň menu"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Shortcode"
 msgstr "Shortcode"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Floating Widget"
 msgstr "Plovoucí widget"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Select a WordPress menu to automatically add the Cookie Preferences link to it. When clicked, it opens the consent preferences modal directly."
 msgstr "Vyberte WordPress menu, do kterého se automaticky přidá odkaz Nastavení cookies. Po kliknutí se přímo otevře modální okno s nastavením souhlasu."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "No WordPress menus found."
 msgstr "Nebylo nalezeno žádné WordPress menu."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Create a menu in Appearance > Menus."
 msgstr "Vytvořte menu v sekci Vzhled > Menu."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Select Menu"
 msgstr "Vybrat menu"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Use this shortcode to display the Cookie Preferences link anywhere on your site. When clicked, it opens the consent preferences modal directly."
 msgstr "Použijte tento shortcode k zobrazení odkazu Nastavení cookies kdekoli na vašem webu. Po kliknutí se přímo otevře modální okno s nastavením souhlasu."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Shortcode Copied!"
 msgstr "Shortcode zkopírován!"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Could not copy to clipboard. Please copy the shortcode manually."
 msgstr "Nepodařilo se zkopírovat do schránky. Prosím, zkopírujte shortcode ručně."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Copied!"
 msgstr "Zkopírováno!"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Copy shortcode"
 msgstr "Zkopírovat shortcode"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Enable Floating Widget"
 msgstr "Povolit plovoucí widget"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "to show a floating cookie preferences button on every page."
 msgstr "pro zobrazení plovoucího tlačítka nastavení cookies na každé stránce."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Failed to deactivate plugin."
 msgstr "Nepodařilo se deaktivovat plugin."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Conflicting Plugins Detected."
 msgstr "Byly zjištěny konfliktní pluginy."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "It's recommended to deactivate them to avoid issues."
 msgstr "Doporučuje se je deaktivovat, aby se předešlo problémům."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Deactivate Plugin"
 msgstr "Deaktivovat plugin"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Conflicting Plugins Detected"
 msgstr "Byly zjištěny konfliktní pluginy"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "The following plugins may conflict with SureCookie. It's recommended to deactivate them to avoid issues."
 msgstr "Následující pluginy mohou být v konfliktu se SureCookie. Doporučuje se je deaktivovat, aby se předešlo problémům."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Version:"
 msgstr "Verze:"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Deactivation successful. Reloading the page in 3 seconds."
 msgstr "Deaktivace byla úspěšná. Stránka se znovu načte za 3 sekundy."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "The plugin could not be deactivated. Please try again."
 msgstr "Plugin se nepodařilo deaktivovat. Zkuste to prosím znovu."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Deactivating…"
 msgstr "Deaktivace…"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Deactivate"
 msgstr "Deaktivovat"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Close"
 msgstr "Zavřít"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Preview:"
 msgstr "Náhled:"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "ON"
 msgstr "ZAPNUTO"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "OFF"
 msgstr "VYPNUTO"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Upgrade to Pro to unlock advanced features like Geo Rules, Advanced Scanning, and more."
 msgstr "Upgradujte na Pro a odemkněte pokročilé funkce jako Geo pravidla, pokročilé skenování a další."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "What's New?"
 msgstr "Co je nového?"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Free version"
 msgstr "Bezplatná verze"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Pro version"
 msgstr "Pro verze"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Knowledge Base"
 msgstr "Databáze znalostí"
 
-#: build/admin.js:50
-#: build/admin.js:55
+#: build/admin.js:51
+#: build/admin.js:56
 msgid "Analytics"
 msgstr "Analytika"
 
-#: build/admin.js:50
-#: build/admin.js:55
+#: build/admin.js:51
+#: build/admin.js:56
 msgid "Marketing"
 msgstr "Marketing"
 
-#: build/admin.js:50
-#: build/admin.js:55
+#: build/admin.js:51
+#: build/admin.js:56
 msgid "Functional"
 msgstr "Funkční"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Essential"
 msgstr "Základní"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Detected Resources"
 msgstr "Zjištěné zdroje"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "No scan data available. Run a scan to detect third-party resources."
 msgstr "Není k dispozici žádný skenovací data. Pro zjištění zdrojů třetích stran spusťte skenování."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "detected by scanner"
 msgstr "zjištěno skenerem"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Replace data on next scan"
 msgstr "Nahradit data při dalším skenování"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Resource"
 msgstr "Zdroj"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Block"
 msgstr "Blokovat"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Script"
 msgstr "Skript"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Iframe"
 msgstr "Iframe"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Block non-essential resources until user consent is given"
 msgstr "Blokovat nezbytné zdroje, dokud uživatel nedá souhlas"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Enable Script and Content Blocking Switch"
 msgstr "Povolit přepínač blokování skriptů a obsahu"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Enable Script and Content Blocking"
 msgstr "Povolit blokování skriptů a obsahu"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Prevent non-essential scripts and embedded content from loading until user consent is given. Supported services are listed <a>here</a>."
 msgstr "Zabraňte načítání nezbytných skriptů a vloženého obsahu, dokud uživatel nedá souhlas. Podporované služby jsou uvedeny <a>zde</a>."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "here"
 msgstr "zde"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Control where your cookie banner appears on your site."
 msgstr "Ovládejte, kde se na vašem webu zobrazí banner cookies."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Want More Control over Your Cookie Banner?"
 msgstr "Chcete mít větší kontrolu nad svým bannerem cookies?"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Upgrade to hide it on selected pages, posts, archives, or on specific user roles."
 msgstr "Upgradujte a skryjte ho na vybraných stránkách, příspěvcích, archivech nebo pro konkrétní uživatelské role."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "The previously selected page no longer exists or could not be loaded."
 msgstr "Dříve vybraná stránka již neexistuje nebo ji nelze načíst."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "The selected page is not published and will not appear to visitors."
 msgstr "Vybraná stránka není publikována a návštěvníci ji neuvidí."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Generate a cookie policy page or use a shortcode to display your cookie policy anywhere on your site."
 msgstr "Vygenerujte stránku s pravidly pro cookies nebo použijte shortcode pro zobrazení pravidel pro cookies kdekoli na vašem webu."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cookie Policy Page"
 msgstr "Stránka s pravidly pro cookies"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Clear selected page"
 msgstr "Vymazat vybranou stránku"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Select a Page"
 msgstr "Vybrat stránku"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "A link to this page will appear in the consent preferences modal footer."
 msgstr "Odkaz na tuto stránku se zobrazí v patičce modálního okna s preferencemi souhlasu."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Auto Generate"
 msgstr "Automaticky generovat"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Automatically create a published Cookie Policy page containing a dynamically generated cookie table that always stays up to date."
 msgstr "Automaticky vytvořit publikovanou stránku s pravidly pro cookies obsahující dynamicky generovanou tabulku cookies, která je vždy aktuální."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cookie Policy page created successfully!"
 msgstr "Stránka s pravidly pro cookies byla úspěšně vytvořena!"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Failed to generate page. Please try again."
 msgstr "Nepodařilo se vygenerovat stránku. Zkuste to prosím znovu."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "An error occurred while generating the page. Please try again."
 msgstr "Při generování stránky došlo k chybě. Zkuste to prosím znovu."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Page Already Linked"
 msgstr "Stránka již je propojena"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Generate Cookie Policy Page"
 msgstr "Vygenerovat stránku s pravidly pro cookies"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Edit Page"
 msgstr "Upravit stránku"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "View Page"
 msgstr "Zobrazit stránku"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Use this shortcode to display the cookie policy with a dynamically generated cookie table on any page or post. The table always reflects the latest scanned and custom cookies."
 msgstr "Použijte tento shortcode pro zobrazení pravidel pro cookies s dynamicky generovanou tabulkou cookies na jakékoli stránce nebo příspěvku. Tabulka vždy odráží nejnovější naskenované a vlastní cookies."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Please enter at least one region code"
 msgstr "Zadejte prosím alespoň jeden kód regionu"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Invalid region code format. Use ISO 3166 codes like EU, US, US-CA, or GB."
 msgstr "Neplatný formát kódu regionu. Použijte kódy ISO 3166 jako EU, US, US-CA nebo GB."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "EU/EEA (GDPR)"
 msgstr "EU/EEA (GDPR)"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "California (CCPA)"
 msgstr "Kalifornie (CCPA)"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "United Kingdom"
 msgstr "Spojené království"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Brazil (LGPD)"
 msgstr "Brazílie (LGPD)"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Edit Regional Rule"
 msgstr "Upravit regionální pravidlo"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Add Regional Rule"
 msgstr "Přidat regionální pravidlo"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Set default consent state for visitors from this region. Google uses the most specific match."
 msgstr "Nastavte výchozí stav souhlasu pro návštěvníky z tohoto regionu. Google používá nejpřesnější shodu."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Add Rule"
 msgstr "Přidat pravidlo"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Quick Presets"
 msgstr "Rychlé přednastavení"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Apply preset:"
 msgstr "Použít přednastavení:"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Region Codes"
 msgstr "Kódy regionů"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Comma-separated ISO 3166 codes: EU, US, US-CA, GB, BR, etc."
 msgstr "Kódy ISO 3166 oddělené čárkami: EU, US, US-CA, GB, BR atd."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Default Consent State"
 msgstr "Výchozí stav souhlasu"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Choose which categories are granted by default for visitors from this region before they interact with the banner."
 msgstr "Vyberte, které kategorie jsou návštěvníkům z tohoto regionu uděleny ve výchozím nastavení před interakcí s bannerem."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Functional Storage"
 msgstr "Funkční úložiště"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Enables storage for site functionality like preferences and language."
 msgstr "Umožňuje ukládání pro funkčnost webu, jako jsou preference a jazyk."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Functional storage default"
 msgstr "Výchozí funkční úložiště"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Analytics Storage"
 msgstr "Úložiště pro analytiku"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Enables storage for analytics purposes like visit duration and page views."
 msgstr "Umožňuje ukládání pro analytické účely, jako je doba návštěvy a zobrazení stránek."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Analytics storage default"
 msgstr "Výchozí úložiště pro analytiku"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Marketing / Ads Storage"
 msgstr "Úložiště pro marketing / reklamy"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Enables storage for advertising purposes including ad personalization and user data."
 msgstr "Umožňuje ukládání pro reklamní účely včetně personalizace reklam a uživatelských dat."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Marketing storage default"
 msgstr "Výchozí úložiště pro marketing"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Essential cookies (security_storage) are always granted. These defaults apply before the visitor interacts with the consent banner."
 msgstr "Základní cookies (security_storage) jsou vždy povoleny. Tyto výchozí hodnoty platí před interakcí návštěvníka s bannerem souhlasu."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Granted"
 msgstr "Povoleno"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Denied"
 msgstr "Odepřeno"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Active Regional Rules"
 msgstr "Aktivní regionální pravidla"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Set different default consent states per region. Google uses the most specific match (e.g., US-CA overrides US)."
 msgstr "Nastavte různé výchozí stavy souhlasu podle regionu. Google používá nejpřesnější shodu (např. US-CA přepisuje US)."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Edit rule for"
 msgstr "Upravit pravidlo pro"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Delete rule for"
 msgstr "Smazat pravidlo pro"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "No regional rules configured. The global default (deny all except essential) applies to all visitors."
 msgstr "Nejsou nakonfigurována žádná regionální pravidla. Globální výchozí nastavení (zakázat vše kromě nezbytného) platí pro všechny návštěvníky."
 
 #. translators: %s: comma-separated duplicate region codes
-#: build/admin.js:56
+#: build/admin.js:57
 #, js-format
 msgid "These region codes already exist in another rule: %s"
 msgstr "Tyto kódy regionů již existují v jiném pravidle: %s"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Delete Regional Rule"
 msgstr "Smazat regionální pravidlo"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Are you sure you want to delete this regional consent rule? Visitors from this region will use the global default."
 msgstr "Opravdu chcete smazat toto pravidlo souhlasu pro region? Návštěvníci z tohoto regionu budou používat globální výchozí nastavení."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Google Consent Mode v2"
 msgstr "Google Consent Mode v2"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Automatically communicate user consent preferences to Google services."
 msgstr "Automaticky komunikovat preference souhlasu uživatele službám Google."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Enable Google Consent Mode Switch"
 msgstr "Povolit přepínač Google Consent Mode"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Enable Google Consent Mode"
 msgstr "Povolit Google Consent Mode"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Supported services: Analytics 4, Google Ads, Tag Manager, Campaign Manager 360, Ad Manager, Floodlight, and DV360"
 msgstr "Podporované služby: Analytics 4, Google Ads, Tag Manager, Campaign Manager 360, Ad Manager, Floodlight a DV360"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Wait Time (milliseconds)"
 msgstr "Čas čekání (milisekundy)"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "How long Google services wait for consent before making requests. Default: 500ms. Range: 0–2000ms."
 msgstr "Jak dlouho služby Google čekají na souhlas před odesláním požadavků. Výchozí: 500 ms. Rozsah: 0–2000 ms."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Mandatory for EU/EEA as of March 2024"
 msgstr "Povinné pro EU/EHP od března 2024"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Google now requires Consent Mode v2 for all websites using Google services in the European Economic Area."
 msgstr "Google nyní vyžaduje Consent Mode v2 pro všechny weby používající služby Google v Evropském hospodářském prostoru."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Learn more about Google Consent Mode v2 →"
 msgstr "Zjistit více o Google Consent Mode v2 →"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Show the cookie banner only where you want, based on visitor location."
 msgstr "Zobrazte banner cookies pouze tam, kde chcete, podle umístění návštěvníka."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Where should the banner appear?"
 msgstr "Kde by se měl banner zobrazit?"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Choose where the banner is shown. Visitors outside selected regions will not see it."
 msgstr "Vyberte, kde se banner zobrazí. Návštěvníci mimo vybrané regiony jej neuvidí."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Show to all visitors worldwide"
 msgstr "Zobrazit všem návštěvníkům po celém světě"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Use the same experience for everyone, regardless of location."
 msgstr "Použít stejný zážitek pro všechny bez ohledu na umístění."
 
-#: build/admin.js:50
-#: build/admin.js:56
+#: build/admin.js:51
+#: build/admin.js:57
 msgid "Pro"
 msgstr "Pro"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Show only where required by law"
 msgstr "Zobrazit pouze tam, kde to vyžaduje zákon"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Target specific regions with tailored consent experiences."
 msgstr "Cílit na konkrétní regiony s přizpůsobenými zkušenostmi se souhlasem."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Mode: Show to all visitors worldwide"
 msgstr "Režim: Zobrazit všem návštěvníkům po celém světě"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Your existing banner settings apply to all visitors. No geographic targeting is active."
 msgstr "Vaše stávající nastavení banneru platí pro všechny návštěvníky. Geografické cílení není aktivní."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Unlock Regional Targeting"
 msgstr "Odemknout regionální cílení"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Show banner only in selected regions, create custom regional rules, and control fallback behavior."
 msgstr "Zobrazovat banner pouze ve vybraných regionech, vytvářet vlastní regionální pravidla a ovládat chování při záložním řešení."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Location detection uses GeoLite2 data by MaxMind, available from <link>https://www.maxmind.com</link>."
 msgstr "Detekce polohy používá data GeoLite2 od MaxMind, dostupná na <link>https://www.maxmind.com</link>."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "IAB Transparency & Consent Framework"
 msgstr "IAB Transparency & Consent Framework"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Make your consent banner compliant with IAB TCF 2.3 and integrate with the Global Vendor List."
 msgstr "Udělejte svůj banner souhlasu v souladu s IAB TCF 2.3 a integrujte jej s Globálním seznamem dodavatelů."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Unlock IAB TCF 2.3 Compliance - Coming Soon"
 msgstr "Odemknout soulad s IAB TCF 2.3 – brzy k dispozici"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Enable full TCF mode, generate TC strings, and display the IAB vendor list to your visitors."
 msgstr "Povolit plný režim TCF, generovat TC řetězce a zobrazovat návštěvníkům seznam dodavatelů IAB."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Google Additional Consent (AC)"
 msgstr "Google Additional Consent (AC)"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Add Google Additional Consent alongside IAB TCF to handle ad-tech vendors not on the IAB Global Vendor List."
 msgstr "Přidat Google Additional Consent vedle IAB TCF pro správu reklamních technologií, které nejsou na globálním seznamu dodavatelů IAB."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Unlock Google Additional Consent - Coming Soon"
 msgstr "Odemknout Google Dodatečný souhlas - brzy k dispozici"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Generate the AC string, mirror the addtl_consent cookie, and display Google's Additional Consent provider list to your visitors - required for full Google Ads / GAM monetization."
 msgstr "Vygenerujte řetězec AC, zrcadlete cookie addtl_consent a zobrazte návštěvníkům seznam poskytovatelů Dodatečného souhlasu Google - vyžadováno pro plnou monetizaci Google Ads / GAM."
 
@@ -3480,10 +3442,6 @@ msgid "Your session expired. Please reconnect to continue."
 msgstr "Vaše relace vypršela. Pro pokračování se prosím znovu připojte."
 
 #: build/onboarding.js:7
-msgid "<p>By scanning you accept our <a>terms conditions & policy</a>.</p>"
-msgstr "<p>Skenováním souhlasíte s našimi <a>podmínkami a zásadami</a>.</p>"
-
-#: build/onboarding.js:7
 msgid "Connect Required"
 msgstr "Vyžaduje se připojení"
 
@@ -3528,10 +3486,6 @@ msgid "Enter your email address"
 msgstr "Zadejte svou e-mailovou adresu"
 
 #: build/onboarding.js:7
-msgid "Stay in the loop and help shape SureCookie! Get feature updates, and help us build a better SureCookie by sharing how you use the plugin. <a>Privacy Policy</a>"
-msgstr "Zůstaňte v obraze a pomozte formovat SureCookie! Získejte aktualizace funkcí a pomozte nám vytvořit lepší SureCookie sdílením, jak plugin používáte. <a>Zásady ochrany soukromí</a>"
-
-#: build/onboarding.js:7
 msgid "Finish"
 msgstr "Dokončit"
 
@@ -3563,7 +3517,7 @@ msgstr "Toto vám SureCookie nyní nabídne:"
 msgid "SureCookie Features"
 msgstr "Funkce SureCookie"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:1
 msgid "Exit Setup"
 msgstr "Ukončit nastavení"
 
@@ -3598,14 +3552,10 @@ msgstr "Přijmout všechny cookies"
 
 #: build/admin.js:2
 #: build/admin.js:31
-#: build/admin.js:56
+#: build/admin.js:57
 #: build/public.js:1
 msgid "Consent Forwarding"
 msgstr "Přeposílání souhlasu"
-
-#: build/admin.js:2
-msgid "Custom colors upgrade"
-msgstr "Vylepšení vlastních barev"
 
 #: build/admin.js:2
 msgid "Want custom brand colors?"
@@ -3623,7 +3573,6 @@ msgstr "Přijato od"
 #: build/admin.js:3
 #: build/admin.js:4
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Received"
 msgstr "Přijato"
 
@@ -3647,7 +3596,6 @@ msgstr "Více informací o těchto kategoriích"
 
 #: build/admin.js:4
 #: build/onboarding.js:1
-#: build/public.js:1
 msgid "Shared"
 msgstr "Sdíleno"
 
@@ -3670,10 +3618,6 @@ msgstr "Vylepšení exportu protokolů souhlasu"
 #: build/admin.js:6
 msgid "Export consent logs"
 msgstr "Exportovat protokoly souhlasu"
-
-#: build/admin.js:6
-msgid "Upgrade to Pro to download CSV, JSON, and PDF reports for legal audits and GDPR Article 7 documentation."
-msgstr "Přejděte na Pro pro stažení zpráv ve formátech CSV, JSON a PDF pro právní audity a dokumentaci GDPR článek 7."
 
 #: build/admin.js:31
 #: build/public.js:1
@@ -3706,15 +3650,15 @@ msgstr "Žádné partnerské weby nejsou nastaveny."
 msgid "Cookie Notice"
 msgstr "Oznámení o cookies"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Share visitor consent across multiple sites so users do not have to consent again."
 msgstr "Sdílejte souhlas návštěvníka napříč více weby, aby uživatelé nemuseli souhlasit znovu."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Unlock Consent Forwarding"
 msgstr "Odemknout přeposílání souhlasu"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Automatically sync cookie consent across multiple domains and forward consent choices to connected services, without asking visitors to consent again."
 msgstr "Automaticky synchronizujte souhlas s cookies napříč více doménami a přeposílejte volby souhlasu připojeným službám, aniž byste návštěvníky znovu žádali o souhlas."
 
@@ -3778,15 +3722,17 @@ msgstr "Není k dispozici"
 msgid "This consent was shared with %d connected site. Deleting it here will also erase the copy from that site (GDPR Art. 17)."
 msgid_plural "This consent was shared with %d connected sites. Deleting it here will also erase the copies from those sites (GDPR Art. 17)."
 msgstr[0] "Tento souhlas byl sdílen s %d připojenou stránkou. Jeho smazáním zde se také vymaže kopie z této stránky (GDPR čl. 17)."
-msgstr[1] ""
+msgstr[1] "Tento souhlas byl sdílen s %d připojenými stránkami. Jeho smazáním zde se také vymažou kopie z těchto stránek (GDPR čl. 17)."
+msgstr[2] "Tento souhlas byl sdílen s %d připojenými stránkami. Jeho smazáním zde se také vymažou kopie z těchto stránek (GDPR čl. 17)."
 
 #. translators: %d: number of selected logs that were forwarded to partner sites.
 #: build/admin.js:21
 #, js-format
 msgid "%d of these logs was shared with connected partner sites. Deleting will also erase those forwarded copies (GDPR Art. 17)."
 msgid_plural "%d of these logs were shared with connected partner sites. Deleting will also erase those forwarded copies (GDPR Art. 17)."
-msgstr[0] "%d z těchto záznamů bylo sdíleno s připojenými partnerskými stránkami. Smazáním se také vymažou tyto přeposlané kopie (GDPR čl. 17)."
-msgstr[1] ""
+msgstr[0] "%d z těchto záznamů byl sdílen s připojenými partnerskými stránkami. Smazáním se také vymaže tato přeposlaná kopie (GDPR čl. 17)."
+msgstr[1] "%d z těchto záznamů byly sdíleny s připojenými partnerskými stránkami. Smazáním se také vymažou tyto přeposlané kopie (GDPR čl. 17)."
+msgstr[2] "%d z těchto záznamů bylo sdíleno s připojenými partnerskými stránkami. Smazáním se také vymažou tyto přeposlané kopie (GDPR čl. 17)."
 
 #: build/admin.js:34
 msgid "Admin and plugin preferences for SureCookie."
@@ -3800,142 +3746,138 @@ msgstr "Správce SureCookie Menu"
 msgid "Toggle to show SureCookie in the main menu or under Settings → SureCookie."
 msgstr "Přepínač pro zobrazení SureCookie v hlavním menu nebo pod Nastavení → SureCookie."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Connect Your AI Client"
 msgstr "Připojte svého AI klienta"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Create an Application Password"
 msgstr "Vytvořit aplikační heslo"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Open Application Passwords"
 msgstr "Otevřít aplikační hesla"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Add to your AI client:"
 msgstr "Přidejte do svého AI klienta:"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Learn more about the WordPress MCP Adapter"
 msgstr "Zjistěte více o WordPress MCP adaptéru"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Claude Code"
 msgstr "Claude Code"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Claude Desktop"
 msgstr "Claude Desktop"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Cursor"
 msgstr "Cursor"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "VS Code"
 msgstr "VS Code"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "ChatGPT"
 msgstr "ChatGPT"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "go to Settings → Connectors → Add Connector, paste the endpoint URL, and use your WordPress username + Application Password."
 msgstr "Přejděte do Nastavení → Konektory → Přidat konektor, vložte URL koncového bodu a použijte své uživatelské jméno WordPress + aplikační heslo."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Learn more about ChatGPT connectors"
 msgstr "Zjistěte více o konektorech ChatGPT"
 
-#: build/admin.js:56
-msgid "Replace \"your-application-password\" in the JSON with the password from Step 1."
-msgstr "Nahraďte \"your-application-password\" v JSON heslem z kroku 1."
-
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "SureCookie Only"
 msgstr "Pouze SureCookie"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Global"
 msgstr "Globální"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Copy setup prompt for AI client"
 msgstr "Zkopírovat výzvu pro AI klienta"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Prompt copied! Paste it into your AI client."
 msgstr "Výzva zkopírována! Vložte ji do svého AI klienta."
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Failed to copy prompt to clipboard"
 msgstr "Nepodařilo se zkopírovat výzvu do schránky"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Copy JSON config"
 msgstr "Zkopírovat JSON konfiguraci"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Copied to clipboard"
 msgstr "Zkopírováno do schránky"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "Failed to copy to clipboard"
 msgstr "Nepodařilo se zkopírovat do schránky"
 
-#: build/admin.js:56
+#: build/admin.js:57
 msgid "MCP Adapter plugin not detected"
 msgstr "Plugin MCP Adaptér nebyl detekován"
 
 #. translators: %s: WP MCP Adapter plugin name.
-#: build/admin.js:59
+#: build/admin.js:60
 #, js-format
 msgid "To connect AI clients to your site, the %s plugin is required. Download the latest release from GitHub, upload it via Plugins > Add New > Upload Plugin, and activate."
 msgstr "Pro připojení AI klientů k vašemu webu je vyžadován plugin %s. Stáhněte si nejnovější verzi z GitHubu, nahrajte ji přes Pluginy > Přidat nový > Nahrát plugin a aktivujte."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Download from GitHub"
 msgstr "Stáhnout z GitHubu"
 
 #: build/admin.js:2
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "MCP"
 msgstr "MCP"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Configure AI client access to SureCookie through the Model Context Protocol."
 msgstr "Konfigurujte přístup AI klientů k SureCookie přes Model Context Protocol."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Enable MCP"
 msgstr "Povolit MCP"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Allow AI clients like Claude, ChatGPT, and Cursor to manage your cookie banner, scanner, and consent settings through SureCookie. When disabled, no abilities are registered and AI clients cannot connect."
 msgstr "Umožněte AI klientům jako Claude, ChatGPT a Cursor spravovat váš cookie banner, skener a nastavení souhlasu přes SureCookie. Pokud je vypnuto, nejsou registrovány žádné schopnosti a AI klienti se nemohou připojit."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "WordPress Abilities API not available"
 msgstr "API schopností WordPress není dostupné"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "MCP requires the WordPress Abilities API (WordPress 6.9 or later). Update WordPress to use this feature."
 msgstr "MCP vyžaduje WordPress Abilities API (WordPress 6.9 nebo novější). Aktualizujte WordPress, abyste mohli tuto funkci používat."
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "Unsaved changes"
 msgstr "Neuložené změny"
 
-#: build/admin.js:59
+#: build/admin.js:60
 msgid "The MCP endpoint becomes active only after you save your settings."
 msgstr "Koncový bod MCP se aktivuje až po uložení vašich nastavení."
 
-#: inc/api/consent-logs.php:339
+#: inc/api/consent-logs.php:493
 msgid "Unable to determine the current user."
 msgstr "Nelze určit aktuálního uživatele."
 
-#: inc/api/consent-logs.php:350
+#: inc/api/consent-logs.php:504
 msgid "Consent logs marked as viewed."
 msgstr "Záznamy o souhlasu označeny jako zobrazené."
 
@@ -3967,31 +3909,31 @@ msgstr "Skenování spuštěno."
 msgid "Automatic scan deferred: daily page budget reached. Retrying in ~24 hours."
 msgstr "Automatické skenování odloženo: dosažen denní limit stránek. Opětovné spuštění za ~24 hodin."
 
-#: inc/modules/automatic-scanning/runner.php:115
+#: inc/modules/automatic-scanning/runner.php:123
 msgid "Automatic scan skipped: a scan is already in progress."
 msgstr "Automatické skenování přeskočeno: skenování již probíhá."
 
-#: inc/modules/automatic-scanning/runner.php:128
+#: inc/modules/automatic-scanning/runner.php:136
 msgid "Starting automatic (scheduled) scan."
 msgstr "Spouští se automatické (plánované) skenování."
 
-#: inc/modules/automatic-scanning/scheduler.php:80
+#: inc/modules/automatic-scanning/scheduler.php:85
 msgid "Once Monthly (SureCookie)"
 msgstr "Jednou měsíčně (SureCookie)"
 
-#: inc/modules/automatic-scanning/scheduler.php:87
+#: inc/modules/automatic-scanning/scheduler.php:92
 msgid "Once Weekly (SureCookie)"
 msgstr "Jednou týdně (SureCookie)"
 
-#: inc/modules/script-blocking/blocker.php:1032
+#: inc/modules/script-blocking/blocker.php:1040
 msgid "This content is currently blocked."
 msgstr "Tento obsah je momentálně blokován."
 
-#: inc/modules/site-scanner/saas-client.php:358
+#: inc/modules/site-scanner/saas-client.php:370
 msgid "Scan deferred by server: daily page budget reached. It will retry automatically."
 msgstr "Skenování odloženo serverem: dosažen denní limit stránek. Bude automaticky opakováno."
 
-#: inc/modules/site-scanner/saas-client.php:363
+#: inc/modules/site-scanner/saas-client.php:375
 msgid "Daily page budget reached. The scheduled scan will retry automatically."
 msgstr "Dosažen denní limit stránek. Plánované skenování bude automaticky opakováno."
 
@@ -4000,7 +3942,7 @@ msgid "Cookie Scanning"
 msgstr "Skenování cookies"
 
 #: build/admin.js:2
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Manual"
 msgstr "Ruční"
 
@@ -4068,7 +4010,7 @@ msgid "New"
 msgstr "Nový"
 
 #: build/admin.js:24
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Automatic Scanning"
 msgstr "Automatické skenování"
 
@@ -4084,7 +4026,8 @@ msgstr "Od posledního skenování:"
 msgid "new cookie"
 msgid_plural "new cookies"
 msgstr[0] "nová cookie"
-msgstr[1] ""
+msgstr[1] "nové cookies"
+msgstr[2] "nových cookies"
 
 #: build/admin.js:24
 msgid "removed"
@@ -4094,7 +4037,8 @@ msgstr "odebráno"
 msgid "new tracker domain"
 msgid_plural "new tracker domains"
 msgstr[0] "nová doména sledovače"
-msgstr[1] ""
+msgstr[1] "nové domény sledovačů"
+msgstr[2] "nových domén sledovačů"
 
 #: build/admin.js:24
 msgid "No scans yet. Schedule automatic scans to track changes over time."
@@ -4110,189 +4054,177 @@ msgstr "Další skenování: %s"
 msgid "Scheduling is off"
 msgstr "Plánování je vypnuto"
 
-#. translators: 1: remaining pages, 2: total daily page budget
-#: build/admin.js:43
-#, js-format
-msgid "%1$d of %2$d daily pages remaining · shared across your connected sites"
-msgstr "%1$d z %2$d denních stránek zbývá · sdíleno mezi vašimi připojenými weby"
-
-#. translators: 1: pages scanned, 2: pages submitted
-#: build/admin.js:50
-#, js-format
-msgid "Scanned %1$d of %2$d pages — your daily page budget is used up. The remaining pages will scan after it resets."
-msgstr "Prohledáno %1$d z %2$d stránek — váš denní limit stránek je vyčerpán. Zbývající stránky budou prohledány po obnovení limitu."
-
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Network-activated"
 msgstr "Aktivováno v síti"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Manage in Network Admin"
 msgstr "Spravovat v síťové správě"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Google Consent Mode is enabled, so SureCookie allows Google's Consent Mode scripts to function correctly. As a result, this script cannot be blocked."
 msgstr "Režim souhlasu Google je povolen, takže SureCookie umožňuje správnou funkci skriptů režimu souhlasu Google. Tento skript proto nelze blokovat."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Necessary"
 msgstr "Nutné"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "What Changed in the Last Scan"
 msgstr "Co se změnilo při posledním skenování"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Cookies and tracker domains that changed compared to the previous scan."
 msgstr "Cookies a domény sledovačů, které se změnily oproti předchozímu skenování."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "No differences were detected compared to the previous scan."
 msgstr "Ve srovnání s předchozím skenováním nebyly zjištěny žádné rozdíly."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "New Cookies"
 msgstr "Nové cookies"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "No Longer Detected"
 msgstr "Už nejsou detekovány"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Recategorized"
 msgstr "Překategorizováno"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "New Tracker Domains"
 msgstr "Nové domény sledovačů"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Third-party"
 msgstr "Třetí strana"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Monthly"
 msgstr "Měsíčně"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Re-scan your site once a month."
 msgstr "Znovu prohledejte svůj web jednou za měsíc."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Weekly"
 msgstr "Týdně"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Re-scan every week for faster drift detection."
 msgstr "Znovu prohledejte každý týden pro rychlejší detekci změn."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Pages from Manual Scan"
 msgstr "Stránky z manuálního skenování"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Reuse the pages selected on the Cookie Scanner."
 msgstr "Znovu použijte stránky vybrané v Cookie Scanneru."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "All Published Content"
 msgstr "Veškerý publikovaný obsah"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Scan published posts and pages, as per plan limit."
 msgstr "Prohledejte publikované příspěvky a stránky podle limitu plánu."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Selected Pages"
 msgstr "Vybrané stránky"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Choose specific pages to scan below."
 msgstr "Níže vyberte konkrétní stránky ke skenování."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Re-scan your site on a schedule and get notified when cookies or trackers change."
 msgstr "Naplánujte opakované skenování svého webu a dostávejte upozornění, když se změní cookies nebo sledovače."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Enable Automatic Scanning"
 msgstr "Povolit automatické skenování"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Run scheduled scans in the background and detect changes automatically."
 msgstr "Spouštějte naplánovaná skenování na pozadí a automaticky detekujte změny."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Scan Frequency"
 msgstr "Frekvence skenování"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Pages to Scan"
 msgstr "Stránky ke skenování"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Select pages to scan…"
 msgstr "Vyberte stránky ke skenování…"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "WordPress cron is disabled"
 msgstr "WordPress cron je zakázán"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Scheduled scans rely on cron. Ask your host to set up a real server cron job so automatic scans run on time."
 msgstr "Naplánovaná skenování závisí na cron. Požádejte svého poskytovatele hostingu o nastavení skutečného serverového cron úkolu, aby automatická skenování probíhala včas."
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "Last Scan"
 msgstr "Poslední skenování"
 
 #. translators: %s: last scan date-time
-#: build/admin.js:51
+#: build/admin.js:52
 #, js-format
 msgid "Scanned on %s"
 msgstr "Skenováno %s"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Scheduled"
 msgstr "Naplánováno"
 
 #. translators: %d: number of new cookies
-#: build/admin.js:52
+#: build/admin.js:53
 #, js-format
 msgid "%d New Cookies"
 msgstr "%d Nových cookies"
 
 #. translators: %d: number of cookies no longer detected
-#: build/admin.js:53
+#: build/admin.js:54
 #, js-format
 msgid "%d Removed"
 msgstr "%d Odebráno"
 
 #. translators: %d: number of recategorized cookies
-#: build/admin.js:54
+#: build/admin.js:55
 #, js-format
 msgid "%d Recategorized"
 msgstr "%d Překategorizováno"
 
 #. translators: %d: number of new tracker domains
-#: build/admin.js:55
+#: build/admin.js:56
 #, js-format
 msgid "%d New Tracker Domains"
 msgstr "%d Nových domén sledovačů"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "View Changes"
 msgstr "Zobrazit změny"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "No scans yet - run your first scan to start monitoring changes."
 msgstr "Zatím žádná skenování – spusťte první skenování a začněte sledovat změny."
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Stay Compliant Automatically"
 msgstr "Zůstaňte automaticky v souladu"
 
-#: build/admin.js:55
+#: build/admin.js:56
 msgid "Get weekly scans, instant alerts, smart classification, and automatic protection from new trackers."
 msgstr "Získejte týdenní skenování, okamžité upozornění, chytrou klasifikaci a automatickou ochranu před novými sledovači."
 
@@ -4301,3 +4233,119 @@ msgstr "Získejte týdenní skenování, okamžité upozornění, chytrou klasif
 #, js-format
 msgid "SureCookie agent will visit them like real users to detect all cookies in use. Allowed %d pages per scan due to resource constraints."
 msgstr "Agent SureCookie je navštíví jako skuteční uživatelé, aby detekoval všechny používané cookies. Kvůli omezením zdrojů je povoleno %d stránek na skenování."
+
+#: build/admin.js:6
+msgid "Upgrade to Pro to download CSV report for legal audits and GDPR Article 7 documentation."
+msgstr "Přejděte na Pro, abyste mohli stáhnout CSV zprávu pro právní audity a dokumentaci článku 7 GDPR."
+
+#. translators: 1: remaining pages, 2: total daily page budget
+#: build/admin.js:43
+#, js-format
+msgid "%1$d of %2$d daily pages remaining on this site"
+msgstr "%1$d z %2$d denních stránek zbývá na tomto webu"
+
+#: build/admin.js:51
+#: build/onboarding.js:7
+msgid "<p>By scanning you accept our <a>terms and conditions</a>.</p>"
+msgstr "<p>Prostřednictvím skenování souhlasíte s našimi <a>podmínkami</a>.</p>"
+
+#: build/admin.js:51
+#: build/onboarding.js:7
+msgid "Terms and Conditions"
+msgstr "Podmínky"
+
+#: build/admin.js:51
+#: build/onboarding.js:1
+msgid "Cookie Scanning Not Available on Local Sites"
+msgstr "Skenování cookies není dostupné na lokálních webech"
+
+#: build/admin.js:51
+#: build/onboarding.js:1
+msgid "This site is running on a local or development environment that our cloud scanner cannot reach. Cookie scanning will be available once your site is live on a publicly accessible domain."
+msgstr "Tento web běží v lokálním nebo vývojovém prostředí, ke kterému náš cloudový skener nemá přístup. Skenování cookies bude dostupné, jakmile bude váš web živý na veřejně přístupné doméně."
+
+#: build/onboarding.js:7
+msgid "Skip for Now"
+msgstr "Přeskočit nyní"
+
+#: build/onboarding.js:7
+msgid "Stay in the loop and help shape SureCookie! Get feature updates, and help us build a better SureCookie by sharing how you use the plugin. <a>Terms and Conditions</a>"
+msgstr "Zůstaňte v obraze a pomozte formovat SureCookie! Získejte aktualizace funkcí a pomozte nám vytvořit lepší SureCookie tím, že sdílíte, jak plugin používáte. <a>Podmínky</a>"
+
+#: admin/product-promotion.php:104
+msgid "Grow traffic of your website with SureRank - a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity."
+msgstr "Zvyšte návštěvnost svého webu se SureRank - odlehčeným SEO pluginem pro uživatele WordPressu, kteří chtějí lepší pozice ve vyhledávání bez zbytečné složitosti."
+
+#: admin/rating-notice.php:131
+msgid "Amazing! SureCookie discovered cookies on your site - let's keep growing together!"
+msgstr "Skvělé! SureCookie objevil na vašem webu cookies - pojďme společně růst dál!"
+
+#. translators: 1: page URL, 2: error message
+#: inc/modules/site-scanner/saas-client.php:801
+#, php-format
+msgid "Page failed: %1$s - %2$s"
+msgstr "Stránka selhala: %1$s - %2$s"
+
+#: inc/modules/site-scanner/saas-client.php:1371
+msgid "Domain verification failed - please retry the scan."
+msgstr "Ověření domény selhalo - zopakujte prosím skenování."
+
+#: build/admin.js:24
+msgid "WP-Cron disabled - scans won’t run automatically"
+msgstr "WP-Cron je zakázán - skenování nebude probíhat automaticky"
+
+#: build/admin.js:49
+#: build/admin.js:50
+#: build/onboarding.js:7
+msgid "Consider Plan Upgrade"
+msgstr "Zvažte upgrade plánu"
+
+#. translators: 1: pages scanned, 2: pages submitted
+#: build/admin.js:51
+#, js-format
+msgid "Scanned %1$d of %2$d pages - your daily page budget is used up. The remaining pages will scan after it resets."
+msgstr "Naskenováno %1$d z %2$d stránek - váš denní limit stránek je vyčerpán. Zbývající stránky budou naskenovány po jeho obnovení."
+
+#: build/admin.js:57
+msgid "Update the environment variables"
+msgstr "Aktualizujte proměnné prostředí"
+
+#: build/admin.js:57
+msgid "WP_API_USERNAME"
+msgstr "WP_API_USERNAME"
+
+#: build/admin.js:57
+msgid "Your WordPress username (prefilled)."
+msgstr "Vaše uživatelské jméno WordPress (předvyplněno)."
+
+#: build/admin.js:57
+msgid "WP_API_PASSWORD"
+msgstr "WP_API_PASSWORD"
+
+#: build/admin.js:57
+msgid "Replace \"your-application-password\" with the password from Step 1."
+msgstr "Nahraďte \"your-application-password\" heslem z kroku 1."
+
+#: build/admin.js:57
+msgid "Verify Node.js version"
+msgstr "Ověřte verzi Node.js"
+
+#: build/admin.js:57
+msgid "In your terminal, run:"
+msgstr "Ve svém terminálu spusťte:"
+
+#: build/admin.js:57
+msgid "The version must be 20.1 or higher."
+msgstr "Verze musí být 20.1 nebo vyšší."
+
+#: build/admin.js:57
+msgid "If it is lower, run:"
+msgstr "Pokud je nižší, spusťte:"
+
+#: build/admin.js:57
+msgid "Restart your AI client and paste the copied prompt again into your AI client."
+msgstr "Restartujte svého AI klienta a vložte zkopírovanou výzvu znovu do svého AI klienta."
+
+#: build/admin.js:57
+msgid "Enjoy your AI client connected to your WordPress site!"
+msgstr "Užijte si svého AI klienta připojeného k vašemu webu WordPress!"

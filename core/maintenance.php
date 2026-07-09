@@ -107,12 +107,12 @@ class Maintenance {
 		try {
 			DB_Init::create_db_tables();
 
-			// dbDelta() swallows SQL errors (e.g. a failed ALTER on a locked table) — verify the column landed before storing the version, otherwise the upgrade would never retry.
+			// dbDelta() swallows SQL errors (e.g. a failed ALTER on a locked table) - verify the column landed before storing the version, otherwise the upgrade would never retry.
 			if ( self::schema_upgrade_applied() ) {
 				self::store_db_version();
 			}
 		} catch ( \Throwable $e ) {
-			error_log( 'SureCookie: schema upgrade failed — ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			error_log( 'SureCookie: schema upgrade failed - ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 		}
 	}
 
@@ -152,12 +152,12 @@ class Maintenance {
 	 * trigger it. Without this step, existing installs would run the
 	 * `INSERT … ON DUPLICATE KEY UPDATE` in {@see ConsentLog::upsert()}
 	 * without the `UNIQUE KEY (session_id, timestamp)` the atomic upsert
-	 * relies on — silently degrading to plain `INSERT` and leaving the race
+	 * relies on - silently degrading to plain `INSERT` and leaving the race
 	 * condition in place.
 	 *
 	 * Flow:
 	 *   1. Exit fast if the migration flag is already set (idempotent).
-	 *   2. Drop existing duplicate `(session_id, timestamp)` rows — `dbDelta`
+	 *   2. Drop existing duplicate `(session_id, timestamp)` rows - `dbDelta`
 	 *      silently skips `ALTER TABLE ADD UNIQUE KEY` on duplicates.
 	 *   3. Re-run the table DDL via `DB_Init::create_db_tables()`.
 	 *   4. Verify `SHOW INDEX` reports `session_unique`; log a warning

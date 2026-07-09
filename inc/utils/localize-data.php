@@ -16,6 +16,7 @@ use SureCookie\Inc\Functions\Helper;
 use SureCookie\Inc\Functions\Settings;
 use SureCookie\Inc\Integrations\WpConsentApi\Consent_Handler;
 use SureCookie\Inc\Modules\Nudges\Utils;
+use SureCookie\Inc\Modules\SiteScanner\SaasClient;
 use SureCookie\Inc\Modules\SiteScanner\Utils as SiteScannerUtils;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -28,6 +29,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Handles all localized script data for admin and frontend
  */
 class LocalizeData {
+
+	/**
+	 * Maximum age, in hourly buckets, for which an expired token may be
+	 * exchanged for a fresh one (~30 days). Covers long page-cache TTLs
+	 * (WP Rocket's 10-day default lifespan, long CDN edge caches) while
+	 * still requiring the caller to hold a token genuinely issued by this
+	 * site - a forged token matches no bucket at any age.
+	 *
+	 * @since 1.2.1
+	 */
+	private const STALE_TOKEN_MAX_AGE_BUCKETS = 720;
 	/**
 	 * Get keyed map of UTM-tagged outbound marketing links.
 	 *
@@ -51,8 +63,8 @@ class LocalizeData {
 			'quick_access_help_center'       => [ 'docs/', 'quick_access_help_center' ],
 			'whats_new'                      => [ 'whats-new/', 'whats_new' ],
 			'whats_new_rss'                  => [ 'whats-new/feed/', 'whats_new_rss' ],
-			'admin_privacy_policy'           => [ 'privacy-policy/', 'admin_privacy_policy' ],
-			'onboarding_privacy_policy'      => [ 'privacy-policy/', 'onboarding_privacy_policy' ],
+			'admin_privacy_policy'           => [ 'terms-and-conditions/', 'admin_terms_conditions' ],
+			'onboarding_privacy_policy'      => [ 'terms-and-conditions/', 'onboarding_terms_conditions' ],
 			'banner_branding'                => [ '', 'banner_branding' ],
 			'preferences_modal_branding'     => [ '', 'preferences_modal_branding' ],
 			'resource_blocking_docs'         => [ 'docs/resource-blocking/', 'resource_blocking_docs' ],
@@ -61,9 +73,9 @@ class LocalizeData {
 			'scanning_logs_support'          => [ 'support/', 'scanning_logs_support' ],
 			'deactivation_survey_support'    => [ 'contact/', 'deactivation_survey_support' ],
 			'usage_optin'                    => [ 'share-usage-data/', 'usage_optin' ],
-			'scan_booster'                   => [ 'pricing/scan-booster/', 'plugin_limit_banner' ],
+			'scan_booster'                   => [ 'pricing/', 'plugin_limit_banner' ],
 
-			// Pro upgrade CTAs — all point at /pricing/, attributed by `utm_content`.
+			// Pro upgrade CTAs - all point at /pricing/, attributed by `utm_content`.
 			'pricing_submenu_link_upgrade'   => [ 'pricing/', 'pricing_submenu_link_upgrade' ],
 			'pricing_admin_toolbar_upgrade'  => [ 'pricing/', 'pricing_admin_toolbar_upgrade' ],
 			'pricing_scan_cookies_banner'    => [ 'pricing/', 'pricing_scan_cookies_banner' ],
@@ -159,10 +171,11 @@ class LocalizeData {
 				'defaults'                   => self::get_translatable_defaults(),
 				'helpLink'                   => Helper::get_marketing_link( 'docs/', 'help_center' ),
 				'whatsNewLink'               => Helper::get_marketing_link( 'whats-new/', 'whats_new' ),
-				'privacyPolicyURL'           => Helper::get_marketing_link( 'privacy-policy/', 'admin_privacy_policy' ),
+				'termsConditionsURL'         => Helper::get_marketing_link( 'terms-and-conditions/', 'admin_terms_conditions' ),
 				'maxScanPages'               => SiteScannerUtils::get_max_scan_pages(),
 				'isCronAvailable'            => (bool) $cron_status,
 				'cronType'                   => $cron_status ? $cron_status : 'unavailable',
+				'is_local_site'              => SaasClient::is_local_site(),
 				'show_upgrade_notice'        => $should_show_upgrade_notice,
 
 				// Admin & user data.
@@ -191,8 +204,16 @@ class LocalizeData {
 				'siteTimezone'             => wp_timezone_string(),
 				'gmtOffset'                => (float) get_option( 'gmt_offset' ),
 				'consent_log_token'        => self::get_consent_log_token(),
+				// Full endpoint URLs (not a root to join) so the frontend fetch() works on plain-permalink sites too.
+				'api'                      => [
+					'create_log' => esc_url_raw( rest_url( 'surecookie/v1/consent-logs/create-log' ) ),
+					'token'      => esc_url_raw( rest_url( 'surecookie/v1/consent-logs/token' ) ),
+				],
 				// Exposed so frontend banner / preferences modal branding links carry UTM attribution.
 				'website_links'            => self::get_website_links(),
+				// Static UI chrome localized server-side - the public bundle
+				// ships without wp-i18n, so it cannot translate at runtime.
+				'branding_powered_by'      => __( 'Powered by', 'surecookie' ),
 			]
 		);
 
@@ -243,6 +264,36 @@ class LocalizeData {
 	}
 
 	/**
+	 * Whether a token was genuinely issued by this site within the last
+	 * ~30 days - including tokens that are still valid.
+	 *
+	 * Used by the fresh-token exchange endpoint: HTML served from a
+	 * long-lived page cache carries an expired token, which would silently
+	 * drop the consent-log audit trail. Exchanging it preserves the
+	 * "came from a real page load" property without shortening cacheability.
+	 *
+	 * @since 1.2.1
+	 * @param string $token Token from the inbound request.
+	 * @return bool
+	 */
+	public static function is_recently_issued_consent_log_token( string $token ): bool {
+		// Tokens are 64-char lowercase-hex HMACs. Reject anything else (empty,
+		// wrong length, non-hex) before the ~720-iteration comparison loop so
+		// malformed input costs O(1) instead of a full bucket sweep.
+		if ( strlen( $token ) !== 64 || ! ctype_xdigit( $token ) ) {
+			return false;
+		}
+
+		$bucket = self::current_consent_log_bucket();
+		for ( $i = 0; $i <= self::STALE_TOKEN_MAX_AGE_BUCKETS; $i++ ) {
+			if ( hash_equals( self::consent_log_token_for_bucket( $bucket - $i ), $token ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Get onboarding localized data
 	 *
 	 * @return array<string, mixed> Onboarding localized data.
@@ -253,12 +304,13 @@ class LocalizeData {
 		$current_user = wp_get_current_user();
 
 		return [
-			'privacyPolicyURL'   => Helper::get_marketing_link( 'privacy-policy/', 'onboarding_privacy_policy' ),
+			'termsConditionsURL' => Helper::get_marketing_link( 'terms-and-conditions/', 'onboarding_terms_conditions' ),
 			'is_pro_active'      => Helper::is_pro_active(),
 			'website_links'      => self::get_website_links(),
 			'maxScanPages'       => SiteScannerUtils::get_max_scan_pages(),
 			'isCronAvailable'    => (bool) $cron_status,
 			'cronType'           => $cron_status ? $cron_status : 'unavailable',
+			'is_local_site'      => SaasClient::is_local_site(),
 			'websiteLeadDetails' => [
 				'firstName' => sanitize_text_field( $current_user->first_name ?? '' ),
 				'lastName'  => sanitize_text_field( $current_user->last_name ?? '' ),

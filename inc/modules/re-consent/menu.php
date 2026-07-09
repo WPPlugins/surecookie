@@ -83,7 +83,7 @@ class Menu {
 		$item->object           = 'custom';
 		$item->type             = 'custom';
 		$item->type_label       = '';
-		$item->title            = Settings::get( 'reconsent_button_label' );
+		$item->title            = Helper::translated_reconsent_label();
 		$item->url              = '#surecookie-reconsent';
 		$item->target           = '';
 		$item->attr_title       = '';

@@ -46,7 +46,7 @@ class Actions {
 	 * Register SureCookie's own cookies with WP Consent API.
 	 *
 	 * This tells the WP Consent API what cookies SureCookie sets,
-	 * their purpose, and expiry — visible in consent API dashboards.
+	 * their purpose, and expiry - visible in consent API dashboards.
 	 *
 	 * @return void
 	 * @since 0.0.1-beta.1

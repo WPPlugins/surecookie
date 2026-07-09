@@ -4,7 +4,7 @@
  *
  * Rule-based suggestion of a category (Necessary / Analytics / Marketing /
  * Preferences) for newly-detected cookies, with a confidence score. Pure
- * functions — they only suggest; applying the category (auto-apply) is a Pro
+ * functions - they only suggest; applying the category (auto-apply) is a Pro
  * feature. The `surecookie_auto_scan_classify` filter is the AI extension hook.
  *
  * @package SureCookie\Inc\Modules\AutomaticScanning

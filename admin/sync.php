@@ -114,7 +114,7 @@ class Sync {
 		 * compare this scan's reported set against the previous scan and record
 		 * a scan-history entry. Cookies are merged "sticky" into the option (a
 		 * cookie absent from this scan is never auto-removed), so the diff must
-		 * be computed from this reported set — not the accumulated option.
+		 * be computed from this reported set - not the accumulated option.
 		 *
 		 * Not fired when a scan returns no pages (failed/empty), to avoid
 		 * mistaking an empty result for "everything removed".

@@ -72,9 +72,21 @@ function surecookie_get_option_keys() {
 		'surecookie_first_scan_pages_count',
 		'surecookie_first_scan_completed_flag',
 		'surecookie_first_scan_pages_scanned',
-		// Issue #473 — scanner SaaS credentials.
+		// Issue #473 - scanner SaaS credentials.
 		'surecookie_site_credentials',
 		'surecookie_last_known_quota',
+		// Issue #742 - connected billing-portal account (Auth\Controller::SETTINGS_KEY).
+		'surecookie_auth',
+		'surecookie_onboarding_lead',
+		'surecookie_first_successful_scan',
+		'surecookie_db_version',
+		'surecookie_consent_log_unique_key_migrated',
+		// BSF Analytics event queue + schema version.
+		'surecookie_analytics_events_version',
+		'surecookie_usage_events_pending',
+		'surecookie_usage_events_pushed',
+		'surecookie_first_auto_scan_frequency',
+		'surecookie_first_auto_scan_started_flag',
 	];
 }
 
@@ -87,6 +99,19 @@ function surecookie_delete_options(): void {
 	foreach ( surecookie_get_option_keys() as $option ) {
 		delete_option( $option );
 	}
+
+	// Per-user "last viewed consent log" pointers are stored as
+	// surecookie_last_viewed_consent_log_<user_id>, so the user-id suffix
+	// makes them unknowable in advance - delete by prefix. The prefix is
+	// specific enough to never match keys owned by the Pro plugin.
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery
+	$wpdb->query(
+		$wpdb->prepare(
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
+			$wpdb->esc_like( 'surecookie_last_viewed_consent_log_' ) . '%'
+		)
+	);
 }
 
 /**
@@ -98,12 +123,17 @@ function surecookie_delete_transients(): void {
 	delete_transient( 'surecookie_known_scripts' );
 	delete_transient( 'surecookie_geo_cache' );
 	delete_transient( 'surecookie_state_events_checked' );
-	// Issue #473 — scanner registration / verification transients.
+	// Issue #473 - scanner registration / verification transients.
 	delete_transient( 'surecookie_registering_site' );
 	delete_transient( 'surecookie_pending_verification' );
 	// Mirror of SaasClient::SCAN_BYPASS_TRANSIENT_KEY (no autoloader here).
 	delete_transient( 'surecookie_scan_bypass_token' );
 	delete_transient( 'surecookie_scan_quota' );
+	// Automatic-scanning runner state (Runner::ACTIVE_TRANSIENT / LOCK_TRANSIENT).
+	delete_transient( 'surecookie_auto_scan_active' );
+	delete_transient( 'surecookie_auto_scan_lock' );
+	// Google Consent Mode service detection cache (ServiceDetector::TRANSIENT_KEY).
+	delete_transient( 'surecookie_gcm_services_detected' );
 }
 
 /**
@@ -114,6 +144,9 @@ function surecookie_delete_transients(): void {
 function surecookie_unschedule_crons(): void {
 	wp_clear_scheduled_hook( 'surecookie_cleanup_consent_logs' );
 	wp_clear_scheduled_hook( 'surecookie_poll_scan_status' );
+	// Automatic-scanning events (Scheduler::RUN_HOOK / Runner::RETRY_HOOK).
+	wp_clear_scheduled_hook( 'surecookie_auto_scan_run' );
+	wp_clear_scheduled_hook( 'surecookie_auto_scan_retry' );
 }
 
 /**
@@ -144,7 +177,7 @@ function surecookie_delete_cache_files(): void {
 		return;
 	}
 
-	// Use WP_Filesystem_Direct explicitly — WP_Filesystem() can silently
+	// Use WP_Filesystem_Direct explicitly - WP_Filesystem() can silently
 	// fail on FTP/SSH servers where credentials are unavailable at uninstall.
 	if ( ! class_exists( 'WP_Filesystem_Base' ) ) {
 		require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php';
@@ -171,7 +204,7 @@ function surecookie_uninstall_site(): void {
 }
 
 /*
- * Main execution — multisite-aware cleanup.
+ * Main execution - multisite-aware cleanup.
  */
 if ( is_multisite() ) {
 	global $wpdb;

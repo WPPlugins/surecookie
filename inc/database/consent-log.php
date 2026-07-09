@@ -254,7 +254,7 @@ class ConsentLog extends Base {
 		$table_name   = self::get_instance()->get_tablename();
 		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
 
-		// Pre-fetch the rows being deleted — hook listeners need forwarded_to to cascade erasures.
+		// Pre-fetch the rows being deleted - hook listeners need forwarded_to to cascade erasures.
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, session_id, timestamp, forwarded_to, is_forwarded FROM `{$table_name}` WHERE id IN ({$placeholders})", $ids ), ARRAY_A );
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
@@ -462,7 +462,7 @@ class ConsentLog extends Base {
 
 		$days = max( 1, (int) ( $days ?? self::active_site_window_days() ) );
 
-		// Key on $days only — a write bumps the version and the TTL ages the rolling window out.
+		// Key on $days only - a write bumps the version and the TTL ages the rolling window out.
 		$cache_key = self::get_query_cache_key( 'recent-log-count', [ 'days' => $days ] );
 		$cached    = wp_cache_get( $cache_key, self::QUERY_CACHE_GROUP );
 
@@ -624,7 +624,7 @@ class ConsentLog extends Base {
 
 		$latest_log_id = self::get_latest_log_id();
 
-		// Already up to date — treat as a successful no-op.
+		// Already up to date - treat as a successful no-op.
 		if ( self::get_last_viewed_log_id_for_user( $user_id ) === $latest_log_id ) {
 			return true;
 		}
@@ -749,7 +749,7 @@ class ConsentLog extends Base {
 	 *
 	 * @param string      $ip_address    Anonymized IP address.
 	 * @param int         $user_id       WordPress user ID (0 for guests).
-	 * @param string      $session_id    Session UUID — must be unique per visitor session.
+	 * @param string      $session_id    Session UUID - must be unique per visitor session.
 	 * @param string      $preferences   JSON-encoded consent preferences.
 	 * @param string      $action        Consent action (accepted|declined|partially_accepted).
 	 * @param string      $country       Country name derived from IP.
@@ -773,7 +773,7 @@ class ConsentLog extends Base {
 
 		$table_name = self::get_instance()->get_tablename();
 
-		// ON DUPLICATE KEY UPDATE touches only `id = LAST_INSERT_ID(id)` — a forged
+		// ON DUPLICATE KEY UPDATE touches only `id = LAST_INSERT_ID(id)` - a forged
 		// session_id can't overwrite another visitor's stored consent.
 		// geo_preset_id/origin_site bind explicit NULL when empty to preserve DEFAULT NULL.
 		$preset         = ! empty( $geo_preset_id ) ? sanitize_text_field( (string) $geo_preset_id ) : null;
@@ -976,11 +976,11 @@ class ConsentLog extends Base {
 	 * The public REST contract accepts a single $action value that's either a
 	 * consent-action enum (accepted/declined/partially_accepted) OR a
 	 * forwarding-direction filter (received/shared). Internal callers want
-	 * these as two clean axes — this is the one place the overload is unpacked.
+	 * these as two clean axes - this is the one place the overload is unpacked.
 	 *
 	 * @since 1.1.0
 	 * @param string $action Raw $action value from the REST request.
-	 * @return array{0: string, 1: string} [ action_enum, forwarding_type ] — one is always empty.
+	 * @return array{0: string, 1: string} [ action_enum, forwarding_type ] - one is always empty.
 	 */
 	private static function split_action_filter( string $action ): array {
 		if ( $action === 'received' || $action === 'shared' ) {

@@ -4,7 +4,7 @@
  *
  * Pure functions that build a compact per-scan snapshot and compute the
  * change set between two scans. Cookies are sticky in storage, so changes are
- * always derived scan-to-scan from these snapshots — never from the
+ * always derived scan-to-scan from these snapshots - never from the
  * accumulated cookie option. No cookie values are ever stored.
  *
  * @package SureCookie\Inc\Modules\AutomaticScanning

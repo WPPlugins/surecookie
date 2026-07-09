@@ -38,7 +38,7 @@ class SaasClient {
 	 * Transient key storing the temporary scan bypass token.
 	 *
 	 * Referenced by Blocker::is_scan_bypass_request(). Mirrored verbatim in
-	 * uninstall.php (no autoloader there — keep the literal in sync).
+	 * uninstall.php (no autoloader there - keep the literal in sync).
 	 *
 	 * @since 0.0.1-beta.3
 	 */
@@ -97,14 +97,14 @@ class SaasClient {
 	public const PENDING_VERIFICATION_TRANSIENT = 'surecookie_pending_verification';
 
 	/**
-	 * Lock TTL — long enough for the round-trip register → verify → complete.
+	 * Lock TTL - long enough for the round-trip register → verify → complete.
 	 *
 	 * @since 0.0.1-beta.3
 	 */
 	public const REGISTERING_LOCK_TTL = 30;
 
 	/**
-	 * Verification transient TTL — short, single-use after the SaaS hits the REST endpoint.
+	 * Verification transient TTL - short, single-use after the SaaS hits the REST endpoint.
 	 *
 	 * @since 0.0.1-beta.3
 	 */
@@ -150,7 +150,7 @@ class SaasClient {
 	 * Issue #473: replaced the deterministic `md5(base64_encode($domain))` with
 	 * a per-site `sk_*` key issued by the SaaS register flow. Credentials are
 	 * stored in a dedicated non-autoloaded option and bound to the registered
-	 * domain — a clone/migration to a new domain invalidates them automatically.
+	 * domain - a clone/migration to a new domain invalidates them automatically.
 	 *
 	 * @since 0.0.1-beta.3
 	 * @return string The plaintext sk_* key, or empty string when not registered.
@@ -216,18 +216,30 @@ class SaasClient {
 	}
 
 	/**
+	 * Whether the current site runs on a localhost / development host that the
+	 * remote scanner cannot reach. Honors the SURECOOKIE_ALLOW_LOCAL_SCAN
+	 * constant and the `surecookie_bypass_local_url_check` filter.
+	 *
+	 * @since 1.2.1
+	 * @return bool
+	 */
+	public static function is_local_site(): bool {
+		return self::is_local_url( Utils::get_site_url() );
+	}
+
+	/**
 	 * Start a new scan.
 	 *
 	 * @param array<int, string> $pages Array of page URLs to scan.
 	 * @since 0.0.1
-	 * @return array{success: bool, message?: string, group_id?: string}
+	 * @return array{success: bool, message?: string, code?: string, group_id?: string, deferred?: bool, limit?: int|null, used?: int|null, remaining?: int|null, plan?: string|null, pages_scanned?: int|null, pages_dropped?: int}
 	 */
 	public function start_scan( array $pages ): array {
-		$site_url = Utils::get_site_url();
-		if ( self::is_local_url( $site_url ) ) {
+		if ( self::is_local_site() ) {
 			Logger::get_instance()->save_log( 'Scanning blocked: localhost sites are not supported.' );
 			return [
 				'success' => false,
+				'code'    => 'local_site',
 				'message' => __( 'Cookie scanning is not available for localhost or development sites. Please use a live domain.', 'surecookie' ),
 			];
 		}
@@ -340,8 +352,8 @@ class SaasClient {
 
 		// SaaS API returns group_id instead of scan_id (group-based scanning system).
 		if ( $response_code !== 201 || empty( $data['group_id'] ) ) {
-			// Scheduled scan the SaaS deferred because the shared daily page budget
-			// is exhausted (see X-Scan-Trigger). Not a hard failure — signal the
+			// Scheduled scan the SaaS deferred because this site's daily page budget
+			// is exhausted (see X-Scan-Trigger). Not a hard failure - signal the
 			// automatic-scanning runner to retry in ~24h instead of waiting for the
 			// next weekly/monthly cycle.
 			if ( is_array( $data ) && ( $data['reason'] ?? null ) === 'defer' ) {
@@ -422,8 +434,8 @@ class SaasClient {
 		update_option( self::SCAN_OPTION_KEY, $scan_data );
 
 		// Analytics: flag the first scan as started for the state-based tracker
-		// (`first_scan_started`). Written here — the single entry point both the
-		// manual REST scan and the scheduled cron handler funnel through — so the
+		// (`first_scan_started`). Written here - the single entry point both the
+		// manual REST scan and the scheduled cron handler funnel through - so the
 		// flag is set regardless of how the scan was triggered.
 		if ( ! get_option( 'surecookie_first_scan_started_flag', false ) ) {
 			update_option( 'surecookie_first_scan_started_flag', true, false );
@@ -437,7 +449,7 @@ class SaasClient {
 			'success'       => true,
 			'message'       => __( 'Scan has been started. You will be notified when it completes.', 'surecookie' ),
 			'group_id'      => $data['group_id'],
-			// Auto-trim feedback: when the license's shared daily page budget was
+			// Auto-trim feedback: when this site's daily page budget was
 			// short, the SaaS scans what fits and reports how many pages it dropped.
 			'pages_scanned' => $data['pages_scanned'] ?? null,
 			'pages_dropped' => $data['pages_dropped'] ?? 0,
@@ -485,7 +497,7 @@ class SaasClient {
 		$status  = (string) ( $data['status'] ?? 'unknown' );
 		$summary = $data['summary'] ?? [];
 
-		// Persist quota snapshot if the SaaS included one (PR 4 — quota cache stays warm during polling).
+		// Persist quota snapshot if the SaaS included one (PR 4 - quota cache stays warm during polling).
 		if ( ! empty( $data['quota'] ) && is_array( $data['quota'] ) ) {
 			$this->persist_quota( $data['quota'] );
 		}
@@ -786,7 +798,7 @@ class SaasClient {
 						Logger::get_instance()->save_log(
 							sprintf(
 								/* translators: 1: page URL, 2: error message */
-								__( 'Page failed: %1$s — %2$s', 'surecookie' ),
+								__( 'Page failed: %1$s - %2$s', 'surecookie' ),
 								$detail['url'],
 								$detail['error']
 							)
@@ -834,7 +846,7 @@ class SaasClient {
 	public function get_quota(): array {
 		$site_url = Utils::get_site_url();
 
-		// Localhost / dev sites can't reach the SaaS — the request would 404 on
+		// Localhost / dev sites can't reach the SaaS - the request would 404 on
 		// every poll and spam the log. Surface a dedicated error_code so the UI
 		// can show an appropriate message.
 		if ( self::is_local_url( $site_url ) ) {
@@ -850,7 +862,7 @@ class SaasClient {
 		// Issue #473: a fresh install with no scan history has no credentials
 		// yet. Surface a typed error_code so the UI can render a "register
 		// first" state instead of an unhelpful 401. We deliberately do NOT
-		// auto-register here — registration is initiated by an explicit user
+		// auto-register here - registration is initiated by an explicit user
 		// action (clicking Scan), not by a passive quota fetch on page load.
 		if ( $this->get_api_key() === '' ) {
 			return [
@@ -879,7 +891,7 @@ class SaasClient {
 			]
 		);
 
-		// Genuine network error — keep the cached value so the user can keep working.
+		// Genuine network error - keep the cached value so the user can keep working.
 		if ( is_wp_error( $response ) ) {
 			Logger::get_instance()->log( 'Quota fetch failed (network): ' . $response->get_error_message(), 'error' );
 			return [
@@ -930,7 +942,7 @@ class SaasClient {
 			);
 
 			// Distinguish auth failures (the user's plan / connection actually changed
-			// — bust cache so we don't keep showing stale tier numbers) from transient
+			// - bust cache so we don't keep showing stale tier numbers) from transient
 			// HTTP errors like 5xx / 429 / JSON parse failures (cache stays so the
 			// banner doesn't flicker during a backend hiccup).
 			$is_auth_error = in_array( $response_code, [ 401, 403 ], true )
@@ -997,7 +1009,7 @@ class SaasClient {
 	 * local `surecookie_plan_type` filter default.
 	 *
 	 * @param array<string, mixed> $quota Quota snapshot from SaaS.
-	 * @param string|null          $plan  Plan tier reported by SaaS (e.g. 'free', 'pro').
+	 * @param string|null          $plan  Plan tier reported by SaaS (e.g. 'free', 'team', 'agency', 'solo').
 	 * @since 0.0.1-beta.3
 	 * @return void
 	 */
@@ -1046,14 +1058,14 @@ class SaasClient {
 	/**
 	 * Push the billing-account / license linkage to the SaaS (issue #469).
 	 *
-	 * Fire-and-forget — SaaS queues a tier-refresh job from this and the next
+	 * Fire-and-forget - SaaS queues a tier-refresh job from this and the next
 	 * scan resolves tier from there. We don't block the OAuth callback page.
 	 *
 	 * @since 0.0.1-beta.3
 	 *
 	 * @param string      $account_ref Opaque UUID from billing portal OAuth.
 	 * @param string|null $license_id  SureCart license UUID (Pro path only).
-	 * @param string|null $license_key SureCart license key — one-time only.
+	 * @param string|null $license_key SureCart license key - one-time only.
 	 */
 	public function link_billing_account( string $account_ref, ?string $license_id = null, ?string $license_key = null ): void {
 
@@ -1198,7 +1210,7 @@ class SaasClient {
 	 *  Step 1: POST /api/register with site_url + admin_email + install_nonce.
 	 *          SaaS returns a verification_token and the path it expects to find it at.
 	 *  Step 2: Stash the token in a transient that the REST verification handler reads.
-	 *  Step 3: POST /api/register/complete — SaaS HTTP-GETs the REST handler, verifies
+	 *  Step 3: POST /api/register/complete - SaaS HTTP-GETs the REST handler, verifies
 	 *          the response matches, then issues the sk_* key.
 	 *  Step 4: Persist the issued key to the dedicated wp_option.
 	 *
@@ -1215,7 +1227,7 @@ class SaasClient {
 			];
 		}
 
-		// random_bytes() throws on CSPRNG unavailability — fail gracefully
+		// random_bytes() throws on CSPRNG unavailability - fail gracefully
 		// instead of fataling the whole scan-start flow.
 		try {
 			$install_nonce = bin2hex( random_bytes( 32 ) );
@@ -1239,7 +1251,7 @@ class SaasClient {
 		 * Filter the registration request body.
 		 *
 		 * Allows Pro (or third parties) to inject additional metadata.
-		 * Does NOT permit short-circuiting the key — only augmenting the request.
+		 * Does NOT permit short-circuiting the key - only augmenting the request.
 		 *
 		 * @since 0.0.1-beta.3
 		 * @param array<string, mixed> $register_body Body sent to /api/register.
@@ -1296,7 +1308,7 @@ class SaasClient {
 
 		// The REST verification route only matches 64-char lowercase hex
 		// (see VerificationHandler::register_routes). If the SaaS ever returns
-		// a token that doesn't conform — uppercase, wrong length, base64 — the
+		// a token that doesn't conform - uppercase, wrong length, base64 - the
 		// callback would never find the route and registration would silently
 		// hang for the full 5s timeout. Surface the mismatch immediately.
 		if ( ! preg_match( '/^[a-f0-9]{64}$/', $verification_token ) ) {
@@ -1356,11 +1368,11 @@ class SaasClient {
 				'success' => false,
 				'message' => is_array( $step2_data ) && ! empty( $step2_data['message'] )
 					? (string) $step2_data['message']
-					: __( 'Domain verification failed — please retry the scan.', 'surecookie' ),
+					: __( 'Domain verification failed - please retry the scan.', 'surecookie' ),
 			];
 		}
 
-		// install_nonce is intentionally NOT persisted — it's only meaningful
+		// install_nonce is intentionally NOT persisted - it's only meaningful
 		// during the in-flight handshake (idempotency window on the SaaS side).
 		// Keeping it out of wp_options reduces the long-lived sensitive surface.
 		$payload = [
@@ -1394,7 +1406,7 @@ class SaasClient {
 	 * Build the HMAC-signed headers for an outgoing scan request.
 	 *
 	 * Signs the canonical request: METHOD\nPATH\nTIMESTAMP\nNONCE\nsha256(body).
-	 * PATH is signed without query string — CDN/proxy normalization in transit
+	 * PATH is signed without query string - CDN/proxy normalization in transit
 	 * would otherwise diverge from what the SaaS reconstructs. Matches the
 	 * verification performed in AuthenticateScanRequest on the SaaS.
 	 *
@@ -1497,7 +1509,7 @@ class SaasClient {
 	 *
 	 * Issue #473: the deterministic `X-API-Key` header is replaced by a
 	 * timestamped/nonced HMAC signature. The Pro plugin's filter
-	 * (`surecookie_saas_request_args`) composes cleanly — Pro adds X-License-Id
+	 * (`surecookie_saas_request_args`) composes cleanly - Pro adds X-License-Id
 	 * + X-License-Sig (HMAC over the same canonical request), proving
 	 * possession of the license key without ever transmitting it.
 	 *
@@ -1519,7 +1531,7 @@ class SaasClient {
 		];
 
 		if ( $url !== '' && $this->get_api_key() !== '' ) {
-			// Sign path only — query strings get normalized in transit (Cloudflare reorders/re-encodes), breaking signatures. Replay/forgery protection comes from the api_key secret, nonce, and body hash in canonical.
+			// Sign path only - query strings get normalized in transit (Cloudflare reorders/re-encodes), breaking signatures. Replay/forgery protection comes from the api_key secret, nonce, and body hash in canonical.
 			$path = (string) wp_parse_url( $url, PHP_URL_PATH );
 
 			$headers = array_merge( $headers, $this->sign_request( $method, $path, $body ) );

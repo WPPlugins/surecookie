@@ -49,7 +49,7 @@ class Consent_Handler {
 	 */
 	private function __construct() {
 		// Set default consent state on page load from the existing cookie.
-		// Priority 15 on 'init' — runs after WP Consent API has loaded.
+		// Priority 15 on 'init' - runs after WP Consent API has loaded.
 		add_action( 'init', [ $this, 'sync_consent_state' ], 15 );
 	}
 
@@ -78,7 +78,7 @@ class Consent_Handler {
 			// Opt-out (CCPA): allow everything by default until user explicitly declines.
 			$default_value = $consent_model === 'opt-out' ? 'allow' : 'deny';
 
-			// De-duplicate WP types — custom categories may share the same WP type.
+			// De-duplicate WP types - custom categories may share the same WP type.
 			$unique_wp_types = array_unique( array_values( $category_map ) );
 
 			foreach ( $unique_wp_types as $wp_type ) {
@@ -92,7 +92,7 @@ class Consent_Handler {
 		}
 
 		foreach ( $category_map as $surecookie_cat => $wp_type ) {
-			// Essential is always allowed — ignore tampered cookie values.
+			// Essential is always allowed - ignore tampered cookie values.
 			$value = $surecookie_cat === 'essential'
 				? 'allow'
 				: ( ! empty( $preferences[ $surecookie_cat ] ) ? 'allow' : 'deny' );

@@ -101,7 +101,7 @@ class Product_Promotion {
 		return [
 			'surerank/surerank.php'   => [
 				'name'        => 'SureRank SEO',
-				'description' => __( 'Grow traffic of your website with SureRank — a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity.', 'surecookie' ),
+				'description' => __( 'Grow traffic of your website with SureRank - a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity.', 'surecookie' ),
 				'priority'    => 1,
 				'bannerImage' => 'https://ps.w.org/surerank/assets/banner-1544x500.jpg',
 			],

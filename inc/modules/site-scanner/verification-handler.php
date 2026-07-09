@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Issue #473 — HTTP-token domain verification challenge.
+ * Issue #473 - HTTP-token domain verification challenge.
  *
  * During /api/register, the SureCookie SaaS issues a verification_token and
  * then GETs `https://{site}/wp-json/surecookie/v1/site-verify/{token}` to
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * pending token from the transient set by SaasClient::register_site() and
  * echoes it back when the path token matches.
  *
- * The endpoint is intentionally public (no nonce / no auth) — the SaaS calls
+ * The endpoint is intentionally public (no nonce / no auth) - the SaaS calls
  * it from a different origin without WordPress credentials. The shared secret
  * is the verification_token itself, which is single-use, time-limited, and
  * only valid while the matching install_nonce is also in flight on the SaaS.
@@ -37,7 +37,7 @@ class VerificationHandler {
 	use GetInstance;
 
 	/**
-	 * Constructor — hook the route registration onto rest_api_init.
+	 * Constructor - hook the route registration onto rest_api_init.
 	 *
 	 * @since 0.0.1-beta.3
 	 */
@@ -87,7 +87,7 @@ class VerificationHandler {
 		$pending    = get_transient( SaasClient::PENDING_VERIFICATION_TRANSIENT );
 
 		// All failure paths return an identical 404 body so an external observer can't distinguish "no registration in flight" from "wrong
-		// token" — minimizes the state information leaked by this public endpoint (issue #473 review feedback).
+		// token" - minimizes the state information leaked by this public endpoint (issue #473 review feedback).
 		$ok = is_string( $pending ) && $pending !== '' && hash_equals( $pending, $path_token );
 
 		if ( ! $ok ) {

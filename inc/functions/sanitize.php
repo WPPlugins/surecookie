@@ -66,7 +66,7 @@ class Sanitize {
 	 *
 	 * Blocklist-based. All neutralizing passes run inside a single stabilize
 	 * loop so that stripping one class of token (comment, escape, url(...))
-	 * cannot reveal another. The loop is required — CSS permits comments and
+	 * cannot reveal another. The loop is required - CSS permits comments and
 	 * unicode escapes between any two chars of a keyword (e.g. u/**\/rl(,
 	 * \75rl(), so a single pass is always bypassable.
 	 *
@@ -85,7 +85,7 @@ class Sanitize {
 			return '';
 		};
 
-		// Strip control characters once — not part of the stabilize loop.
+		// Strip control characters once - not part of the stabilize loop.
 		$stylesheet = (string) preg_replace_callback(
 			'/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u',
 			$strip_to_empty,
@@ -97,7 +97,7 @@ class Sanitize {
 		do {
 			$prev = $stylesheet;
 
-			// Strip CSS block comments — parsers drop them during tokenization,
+			// Strip CSS block comments - parsers drop them during tokenization,
 			// so "u/**/rl(" reads as "url(" to the browser. Match unterminated
 			// trailing comments too; truncating at an unclosed /* is safer than
 			// leaving content the browser might still parse.
@@ -107,8 +107,8 @@ class Sanitize {
 			// whitespace terminator per CSS spec) to prevent \75rl( bypasses.
 			$stylesheet = (string) preg_replace_callback( '/\\\\[0-9a-fA-F]{1,6}\s?/u', $strip_to_empty, $stylesheet );
 
-			// Strip whole url()/image-set()/image() expressions — including
-			// args and closing paren — so no orphaned data: / //host / string
+			// Strip whole url()/image-set()/image() expressions - including
+			// args and closing paren - so no orphaned data: / //host / string
 			// leaks through. These are the CSS URL sinks that can trigger
 			// network fetches or XSS. Uses [^()]* (no nested parens) which
 			// matches CSS spec: url() args cannot contain unescaped parens.
@@ -159,7 +159,7 @@ class Sanitize {
 		 * Leaf keys whose string values hold rich text and should be sanitized
 		 * with wp_kses_post (basic formatting preserved) instead of being
 		 * flattened by sanitize_text_field. Extensions register their keys here
-		 * — e.g. SureCookie Pro's per-region banner copy (`custom_text`).
+		 * - e.g. SureCookie Pro's per-region banner copy (`custom_text`).
 		 *
 		 * @since 0.0.1
 		 * @param array<int, string> $rich_keys Leaf keys treated as rich text.

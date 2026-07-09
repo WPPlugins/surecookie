@@ -25,7 +25,7 @@ abstract class Base extends WP_REST_Controller {
 	/**
 	 * Endpoint namespace.
 	 *
-	 * @var string
+	 * @var non-falsy-string
 	 */
 	protected $namespace = 'surecookie/v1';
 
@@ -40,7 +40,7 @@ abstract class Base extends WP_REST_Controller {
 	 * Get API namespace.
 	 *
 	 * @since 0.0.1
-	 * @return string
+	 * @return non-falsy-string
 	 */
 	public function get_api_namespace() {
 		return $this->namespace;

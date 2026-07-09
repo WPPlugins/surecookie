@@ -104,7 +104,7 @@ abstract class Base {
 	 */
 	public function get_tablename() {
 		// Derive from the current $wpdb->prefix so switch_to_blog() is
-		// respected — the cached $table_name is stale after a blog switch.
+		// respected - the cached $table_name is stale after a blog switch.
 		return $this->wpdb->prefix . $this->table_suffix;
 	}
 
@@ -711,7 +711,7 @@ abstract class Base {
 		$results = [];
 		foreach ( $blog_ids as $blog_id ) {
 			switch_to_blog( intval( $blog_id ) );
-			// get_tablename() is dynamic — it reads $wpdb->prefix, which
+			// get_tablename() is dynamic - it reads $wpdb->prefix, which
 			// switch_to_blog() has already updated to the target blog.
 			$results[] = $this->create_table( $this->get_tablename(), $columns );
 			restore_current_blog();

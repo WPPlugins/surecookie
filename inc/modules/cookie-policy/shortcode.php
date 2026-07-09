@@ -13,6 +13,7 @@ namespace SureCookie\Inc\Modules\CookiePolicy;
 
 use SureCookie\Inc\Functions\Get;
 use SureCookie\Inc\Functions\Settings;
+use SureCookie\Inc\Integrations\Multilingual\Translation_Filter;
 use SureCookie\Inc\Traits\GetInstance;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -106,7 +107,8 @@ class Shortcode {
 				continue;
 			}
 
-			$category_id = $category['id'];
+			$category_id = (string) $category['id'];
+			$cat_key     = sanitize_key( $category_id );
 			$cookies     = self::get_merged_cookies( $category_id, $scanned_raw, $custom_grouped );
 
 			if ( empty( $cookies ) ) {
@@ -115,8 +117,8 @@ class Shortcode {
 
 			$data[] = [
 				'id'          => $category_id,
-				'name'        => $category['name'] ?? '',
-				'description' => $category['description'] ?? '',
+				'name'        => Translation_Filter::translate_string( (string) ( $category['name'] ?? '' ), 'surecookie_cat_' . $cat_key . '_name' ),
+				'description' => Translation_Filter::translate_string( (string) ( $category['description'] ?? '' ), 'surecookie_cat_' . $cat_key . '_description' ),
 				'cookies'     => $cookies,
 			];
 		}

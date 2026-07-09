@@ -11,7 +11,6 @@
 
 namespace SureCookie\Inc\Modules\ReConsent;
 
-use SureCookie\Inc\Functions\Settings;
 use SureCookie\Inc\Traits\GetInstance;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -66,7 +65,9 @@ class Shortcode {
 			return '';
 		}
 
-		$label = ! empty( $atts['label'] ) ? sanitize_text_field( $atts['label'] ) : Settings::get( 'reconsent_button_label' );
+		$label = ! empty( $atts['label'] )
+			? sanitize_text_field( $atts['label'] )
+			: Helper::translated_reconsent_label();
 
 		$extra_class = ! empty( $atts['class'] )
 			? ' ' . implode( ' ', array_map( 'sanitize_html_class', explode( ' ', $atts['class'] ) ) )

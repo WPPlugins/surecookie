@@ -48,6 +48,11 @@ class ConsentLogs extends Base {
 	protected const CREATE_LOG = '/consent-logs/create-log';
 
 	/**
+	 * Fresh consent-log token exchange endpoint (see get_fresh_token()).
+	 */
+	protected const GET_TOKEN = '/consent-logs/token';
+
+	/**
 	 * Route generate a pdf
 	 */
 	protected const GENERATE_PDF = '/consent-logs/generate-pdf';
@@ -94,6 +99,21 @@ class ConsentLogs extends Base {
 	 * Transient key prefix for fixed-window consent log rate limiting.
 	 */
 	private const RATE_LIMIT_TRANSIENT_PREFIX = 'surecookie_consent_rate_';
+
+	/**
+	 * Separate rate-limit pool for the token exchange endpoint. Page-cache
+	 * expiry is correlated across visitors, so recovery bursts behind one
+	 * NAT egress IP must not consume the create-log budget and starve the
+	 * very consent POSTs the exchange exists to save.
+	 */
+	private const RATE_LIMIT_TOKEN_TRANSIENT_PREFIX = 'surecookie_token_rate_';
+
+	/**
+	 * Daily ceiling for the rejected-token counter. Once reached, further
+	 * rejections stop writing the transient so an unauthenticated
+	 * forged-token flood cannot drive unbounded wp_options writes.
+	 */
+	private const TOKEN_REJECTION_COUNTER_CAP = 10000;
 
 	/**
 	 * Register API routes.
@@ -181,6 +201,25 @@ class ConsentLogs extends Base {
 			]
 		);
 
+		// POST (not GET): keeps the stale token out of access/proxy logs and
+		// browser history, and the response is uncacheable by design anyway.
+		register_rest_route(
+			$this->get_api_namespace(),
+			self::GET_TOKEN,
+			[
+				'methods'             => WP_REST_Server::CREATABLE, // Public -- POST method.
+				'callback'            => [ $this, 'get_fresh_token' ],
+				'permission_callback' => [ $this, 'validate_token_request' ],
+				'args'                => [
+					'stale_token' => [
+						'required'          => true,
+						'type'              => 'string',
+						'sanitize_callback' => 'sanitize_text_field',
+					],
+				],
+			]
+		);
+
 		register_rest_route(
 			$this->get_api_namespace(),
 			self::GENERATE_PDF,
@@ -261,6 +300,19 @@ class ConsentLogs extends Base {
 	public function validate_origin( $request ) {
 		$token = sanitize_text_field( (string) $request->get_param( 'consent_log_token' ) );
 		if ( ! LocalizeData::is_valid_consent_log_token( $token ) ) {
+			self::record_token_rejection();
+
+			/**
+			 * Fires when a consent-log request is rejected for an invalid or
+			 * expired token - most commonly HTML served from a page cache
+			 * older than the token validity window. The frontend retries once
+			 * with a freshly exchanged token; this hook and the daily counter
+			 * make any remaining silent consent-log loss measurable.
+			 *
+			 * @since 1.2.1
+			 */
+			do_action( 'surecookie_consent_log_token_rejected' );
+
 			return new WP_Error(
 				'surecookie_invalid_token',
 				__( 'Request origin could not be verified.', 'surecookie' ),
@@ -268,59 +320,72 @@ class ConsentLogs extends Base {
 			);
 		}
 
-		$invalid_origin_error = static function () {
+		return $this->check_same_origin_headers( $request );
+	}
+
+	/**
+	 * Permission gate for the fresh-token exchange endpoint.
+	 *
+	 * Requires a token genuinely issued by this site within the last ~30
+	 * days - typically an expired one embedded in long-lived page-cache
+	 * HTML - so the endpoint proves the same "came from a real page load"
+	 * property as validate_origin() without accepting forged tokens. The
+	 * same-origin header check applies on top when headers are present.
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 * @since 1.2.1
+	 * @return bool|WP_Error True when valid, error otherwise.
+	 */
+	public function validate_token_request( $request ) {
+		$stale_token = sanitize_text_field( (string) $request->get_param( 'stale_token' ) );
+
+		if ( ! LocalizeData::is_recently_issued_consent_log_token( $stale_token ) ) {
 			return new WP_Error(
-				'surecookie_invalid_origin',
-				__( 'Request origin is not allowed.', 'surecookie' ),
+				'surecookie_invalid_stale_token',
+				__( 'Request origin could not be verified.', 'surecookie' ),
 				[ 'status' => 403 ]
 			);
-		};
-
-		$referer = $request->get_header( 'referer' );
-		$origin  = $request->get_header( 'origin' );
-
-		$request_url = '';
-		if ( ! empty( $referer ) && is_string( $referer ) ) {
-			$request_url = $referer;
-		} elseif ( ! empty( $origin ) && is_string( $origin ) ) {
-			$request_url = $origin;
 		}
 
-		// No headers — token already validated above is sufficient.
-		if ( $request_url === '' ) {
-			return true;
+		return $this->check_same_origin_headers( $request );
+	}
+
+	/**
+	 * Issue a fresh consent-log token in exchange for a genuinely-issued
+	 * stale one (permission gate: validate_token_request()).
+	 *
+	 * Explicitly uncacheable: the whole point is recovering when cached page
+	 * HTML carries an expired token, so this response must never be served
+	 * from a page/CDN cache itself.
+	 *
+	 * @param \WP_REST_Request<array<string, mixed>> $request Request object.
+	 * @since 1.2.1
+	 * @return void
+	 */
+	public function get_fresh_token( $request ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Required REST callback signature.
+		// Set the uncacheable headers first so every response - including the
+		// 429 below - carries them; this endpoint must never be cached.
+		if ( ! headers_sent() ) {
+			nocache_headers();
+			header( 'Cache-Control: no-store, no-cache, must-revalidate, max-age=0' );
 		}
 
-		$site_url  = get_site_url();
-		$site_host = wp_parse_url( $site_url, PHP_URL_HOST );
-		$site_port = wp_parse_url( $site_url, PHP_URL_PORT );
-		$site_ssl  = wp_parse_url( $site_url, PHP_URL_SCHEME );
-
-		$request_host = wp_parse_url( $request_url, PHP_URL_HOST );
-		$request_port = wp_parse_url( $request_url, PHP_URL_PORT );
-		$request_ssl  = wp_parse_url( $request_url, PHP_URL_SCHEME );
-
-		// Reject malformed URLs or cross-origin hosts.
-		if ( empty( $site_host ) || empty( $request_host ) ) {
-			return $invalid_origin_error();
+		if ( $this->is_rate_limited( self::get_client_ip(), self::RATE_LIMIT_TOKEN_TRANSIENT_PREFIX ) ) {
+			SendJson::error(
+				[
+					'message' => __( 'Too many requests. Please try again later.', 'surecookie' ),
+					'code'    => 'too_many_requests',
+				],
+				429
+			);
+			return;
 		}
 
-		if ( strtolower( $site_host ) !== strtolower( $request_host ) ) {
-			return $invalid_origin_error();
-		}
-
-		// If request has explicit scheme, enforce same scheme.
-		if ( ! empty( $site_ssl ) && ! empty( $request_ssl ) && strtolower( $site_ssl ) !== strtolower( $request_ssl ) ) {
-			return $invalid_origin_error();
-		}
-
-		// If either side has explicit port, enforce same port.
-		if ( ( ! empty( $site_port ) || ! empty( $request_port ) ) && (int) $site_port !== (int) $request_port ) {
-			return $invalid_origin_error();
-		}
-
-		// Same origin.
-		return true;
+		SendJson::success(
+			[
+				'token' => LocalizeData::get_consent_log_token(),
+			]
+		);
 	}
 
 	/**
@@ -429,7 +494,9 @@ class ConsentLogs extends Base {
 			SendJson::error(
 				[
 					'message' => $origin_check->get_error_message(),
-					'code'    => 'invalid_origin',
+					// Preserve the real error code: the frontend's stale-token
+					// retry discriminates on `surecookie_invalid_token`.
+					'code'    => $origin_check->get_error_code(),
 				],
 				403
 			);
@@ -525,7 +592,7 @@ class ConsentLogs extends Base {
 			 * Filter whether the Accept All action is permitted for the current request.
 			 *
 			 * Pro (Geographic Targeting) narrows this per region. Free plugin defaults
-			 * to the global toggle. Never broaden the value — only narrow.
+			 * to the global toggle. Never broaden the value - only narrow.
 			 *
 			 * @param bool             $accept_all_allowed Effective Accept All state.
 			 * @param \WP_REST_Request $request            The inbound REST request.
@@ -626,7 +693,7 @@ class ConsentLogs extends Base {
 					'preferences'   => is_array( $preferences ) ? $preferences : [],
 					'session_id'    => Sanitize::text( $entry['session_id'] ?? '' ),
 					'geo_preset_id' => Sanitize::text( $entry['geo_preset_id'] ?? '' ),
-					// Consent-forwarding fields — needed by the JS PDF generator.
+					// Consent-forwarding fields - needed by the JS PDF generator.
 					'is_forwarded'  => (int) ( $entry['is_forwarded'] ?? 0 ),
 					'origin_site'   => Sanitize::text( $entry['origin_site'] ?? '' ),
 					'forwarded_to'  => is_array( $forwarded_to ) ? array_map( 'esc_url_raw', array_values( array_filter( $forwarded_to, 'is_string' ) ) ) : [],
@@ -798,24 +865,114 @@ class ConsentLogs extends Base {
 	}
 
 	/**
+	 * Enforce same-origin when Referer or Origin headers are present.
+	 *
+	 * With neither header present this passes - the token gates in the
+	 * permission callbacks above are the primary defense; the host check
+	 * defends against a leaked token being replayed cross-origin.
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 * @since 1.2.1
+	 * @return bool|WP_Error True when same-origin (or headerless), error otherwise.
+	 */
+	private function check_same_origin_headers( $request ) {
+		$invalid_origin_error = static function () {
+			return new WP_Error(
+				'surecookie_invalid_origin',
+				__( 'Request origin is not allowed.', 'surecookie' ),
+				[ 'status' => 403 ]
+			);
+		};
+
+		$referer = $request->get_header( 'referer' );
+		$origin  = $request->get_header( 'origin' );
+
+		$request_url = '';
+		if ( ! empty( $referer ) && is_string( $referer ) ) {
+			$request_url = $referer;
+		} elseif ( ! empty( $origin ) && is_string( $origin ) ) {
+			$request_url = $origin;
+		}
+
+		// No headers - token already validated above is sufficient.
+		if ( $request_url === '' ) {
+			return true;
+		}
+
+		$site_url  = get_site_url();
+		$site_host = wp_parse_url( $site_url, PHP_URL_HOST );
+		$site_port = wp_parse_url( $site_url, PHP_URL_PORT );
+		$site_ssl  = wp_parse_url( $site_url, PHP_URL_SCHEME );
+
+		$request_host = wp_parse_url( $request_url, PHP_URL_HOST );
+		$request_port = wp_parse_url( $request_url, PHP_URL_PORT );
+		$request_ssl  = wp_parse_url( $request_url, PHP_URL_SCHEME );
+
+		// Reject malformed URLs or cross-origin hosts.
+		if ( empty( $site_host ) || empty( $request_host ) ) {
+			return $invalid_origin_error();
+		}
+
+		if ( strtolower( $site_host ) !== strtolower( $request_host ) ) {
+			return $invalid_origin_error();
+		}
+
+		// If request has explicit scheme, enforce same scheme.
+		if ( ! empty( $site_ssl ) && ! empty( $request_ssl ) && strtolower( $site_ssl ) !== strtolower( $request_ssl ) ) {
+			return $invalid_origin_error();
+		}
+
+		// If either side has explicit port, enforce same port.
+		if ( ( ! empty( $site_port ) || ! empty( $request_port ) ) && (int) $site_port !== (int) $request_port ) {
+			return $invalid_origin_error();
+		}
+
+		// Same origin.
+		return true;
+	}
+
+	/**
+	 * Count rejected-token requests in a daily (UTC-day-keyed) transient so
+	 * silent consent-log loss is measurable. Kept for two days so
+	 * day-over-day reads survive the midnight rollover. Increments stop at
+	 * TOKEN_REJECTION_COUNTER_CAP: this runs in an unauthenticated
+	 * permission callback before any rate limiter, so the cap is what
+	 * bounds wp_options writes under a forged-token flood.
+	 *
+	 * @since 1.2.1
+	 * @return void
+	 */
+	private static function record_token_rejection(): void {
+		$key   = 'surecookie_token_rejections_' . gmdate( 'Ymd' );
+		$count = (int) get_transient( $key );
+
+		if ( $count >= self::TOKEN_REJECTION_COUNTER_CAP ) {
+			return;
+		}
+
+		set_transient( $key, $count + 1, 2 * DAY_IN_SECONDS );
+	}
+
+	/**
 	 * Check and increment per-IP consent log submission counters.
 	 *
 	 * Fixed-window + 64-shard transient strategy: bounds wp_options row count
 	 * (≤128 active rows across two overlapping windows) regardless of IP cardinality.
 	 * Race note: get/set is non-atomic so concurrent bursts may exceed the limit
-	 * by a handful of requests — acceptable for an abuse-prevention control.
+	 * by a handful of requests - acceptable for an abuse-prevention control.
 	 *
-	 * @param string $raw_ip Client IP address.
+	 * @param string $raw_ip           Client IP address.
+	 * @param string $transient_prefix Rate-limit pool (transient key prefix).
 	 * @return bool True when the request should be blocked.
 	 * @since 0.0.1-beta.3
 	 */
-	private function is_rate_limited( string $raw_ip ): bool {
+	private function is_rate_limited( string $raw_ip, string $transient_prefix = self::RATE_LIMIT_TRANSIENT_PREFIX ): bool {
 		$ip_hash      = wp_hash( $raw_ip );
 		$window_index = (int) floor( time() / self::RATE_LIMIT_WINDOW_SECONDS );
 		// crc32() can return signed ints; cast via unsigned string for stable,
 		// non-negative shard assignment across 32-bit/64-bit PHP runtimes.
 		$shard       = (int) ( sprintf( '%u', crc32( $ip_hash ) ) % self::RATE_LIMIT_SHARDS );
-		$transient   = self::RATE_LIMIT_TRANSIENT_PREFIX . $window_index . '_' . $shard;
+		$transient   = $transient_prefix . $window_index . '_' . $shard;
 		$window_data = get_transient( $transient );
 		$window_data = is_array( $window_data ) ? $window_data : [];
 

@@ -84,7 +84,7 @@ class Runner {
 	 *
 	 * The SaaS defers (rather than partial-runs) a scheduled scan when the
 	 * license's shared daily page budget can't fit it today. Retrying daily —
-	 * instead of waiting for the next weekly/monthly cycle — means the scan runs
+	 * instead of waiting for the next weekly/monthly cycle - means the scan runs
 	 * as soon as the budget resets. Nothing actually scanned, so drop the
 	 * auto-run marker to avoid mislabeling a later manual scan.
 	 *
@@ -108,6 +108,14 @@ class Runner {
 	 */
 	public function run_scheduled_scan(): void {
 		if ( ! (bool) Settings::get( 'auto_scan_enabled' ) ) {
+			return;
+		}
+
+		// Local/dev hosts can't be reached by the cloud scanner - skip before
+		// touching transients, analytics flags, or logs so a local site doesn't
+		// churn failure entries on every scheduled tick. SaasClient::start_scan()
+		// re-checks this as the last line of defense.
+		if ( SaasClient::is_local_site() ) {
 			return;
 		}
 
@@ -143,7 +151,7 @@ class Runner {
 		try {
 			do_action( 'surecookie_start_site_scanning' );
 		} catch ( \Throwable $e ) {
-			// Scan never started — drop the active marker so a later manual scan isn't mislabeled.
+			// Scan never started - drop the active marker so a later manual scan isn't mislabeled.
 			delete_transient( self::ACTIVE_TRANSIENT );
 			Logger::get_instance()->save_log( 'Automatic scan failed to start: ' . $e->getMessage() );
 		} finally {

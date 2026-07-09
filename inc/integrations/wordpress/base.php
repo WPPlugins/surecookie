@@ -90,7 +90,7 @@ abstract class Base {
 	 * Must follow the "namespace/ability-name" format.
 	 * Example: 'surecookie/manage-settings'.
 	 *
-	 * @return string
+	 * @return lowercase-string&non-falsy-string
 	 * @since 0.0.1-alpha.1
 	 */
 	abstract protected function get_name(): string;

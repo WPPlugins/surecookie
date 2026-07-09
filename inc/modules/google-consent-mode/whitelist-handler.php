@@ -136,7 +136,7 @@ class Whitelist_Handler {
 	/**
 	 * Maybe whitelist an <embed> from being blocked.
 	 *
-	 * Parity with maybe_whitelist_iframe() — <embed> uses the same src URL
+	 * Parity with maybe_whitelist_iframe() - <embed> uses the same src URL
 	 * semantics, so the whitelist logic delegates to the same helper.
 	 *
 	 * @param bool   $skip     Whether to skip blocking (default false).
@@ -174,7 +174,7 @@ class Whitelist_Handler {
 	/**
 	 * Maybe whitelist an <object> from being blocked.
 	 *
-	 * Parity with maybe_whitelist_iframe() — for <object>, the resource URL
+	 * Parity with maybe_whitelist_iframe() - for <object>, the resource URL
 	 * arrives via the `data=` attribute but the matching logic against
 	 * gcm_compatible patterns is identical.
 	 *
@@ -248,7 +248,7 @@ class Whitelist_Handler {
 
 				// `gcmCompatible` is static (does the resource match a GCM-compatible Google service) so the admin UI can derive the managed state live
 				// from the in-flight gcm_enabled toggle. `gcmManaged` is that same flag gated by the saved GCM/blocking state.
-				$compatible = '' !== $identifier && $this->is_google_service( $identifier, '' );
+				$compatible = $identifier !== '' && $this->is_google_service( $identifier, '' );
 
 				$resources[ $type ][ $index ]['gcmCompatible'] = $compatible;
 				$resources[ $type ][ $index ]['gcmManaged']    = $compatible && $managed_state;
@@ -277,6 +277,18 @@ class Whitelist_Handler {
 	}
 
 	/**
+	 * Filter callback: report whether GCM manages the given resource.
+	 *
+	 * @param bool   $managed Incoming value (unused; we decide from the URL).
+	 * @param string $src     Resource URL.
+	 * @return bool
+	 * @since 1.2.0
+	 */
+	public function filter_is_gcm_managed( $managed, $src ) {
+		return $this->is_gcm_managed( (string) $src );
+	}
+
+	/**
 	 * Register WordPress hooks.
 	 *
 	 * @return void
@@ -294,18 +306,6 @@ class Whitelist_Handler {
 
 		// Let other modules (e.g. the Pro auto-scan guard) ask whether GCM manages a resource, without hard-depending on this class.
 		add_filter( 'surecookie_is_gcm_managed', [ $this, 'filter_is_gcm_managed' ], 10, 2 );
-	}
-
-	/**
-	 * Filter callback: report whether GCM manages the given resource.
-	 *
-	 * @param bool   $managed Incoming value (unused; we decide from the URL).
-	 * @param string $src     Resource URL.
-	 * @return bool
-	 * @since 1.2.0
-	 */
-	public function filter_is_gcm_managed( $managed, $src ) {
-		return $this->is_gcm_managed( (string) $src );
 	}
 
 	/**
