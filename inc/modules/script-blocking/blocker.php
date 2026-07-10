@@ -68,10 +68,14 @@ class Blocker {
 	}
 
 	/**
-	 * Capture the resolved template, process it, and return a blank template.
+	 * Open a full-page output buffer for the resolved template so the finished
+	 * HTML can be post-processed, then return the template unchanged so
+	 * WordPress renders it normally.
 	 *
 	 * @param string|null $template Resolved template path.
 	 * @since 0.0.1
+	 * @since 1.2.2 Buffer the real template output instead of pre-rendering it,
+	 *              so WordPress 7.0's on-demand block-style hoisting is preserved.
 	 * @return string
 	 */
 	public function intercept_template( ?string $template ): string {
@@ -79,12 +83,28 @@ class Blocker {
 			return $template ?? '';
 		}
 
-		$buffer = $this->capture_template_output( $template );
+		/*
+		 * Open a full-page output buffer and let WordPress include the *real*
+		 * template normally, then post-process the finished HTML in the buffer
+		 * callback.
+		 *
+		 * We must NOT render the template ourselves here. Rendering the page
+		 * inside this filter (and returning a blank template) runs ahead of
+		 * WordPress 7.0's own template-enhancement output buffer, which is
+		 * started later at the `wp_before_include_template` action and hoists
+		 * on-demand block styles from the body back up into the <head>. Doing
+		 * our own early render bypassed that hoisting, leaving classic-theme
+		 * block/global styles stranded in the <body> in the wrong cascade order
+		 * (e.g. the theme's `body .is-layout-grid{display:grid}` then overrode a
+		 * block's responsive `display:flex`, collapsing multi-column layouts).
+		 *
+		 * By opening our buffer first and returning the real template, WordPress
+		 * renders and enhances the page as usual - its buffer nests inside ours -
+		 * and our callback processes the already-corrected HTML.
+		 */
+		ob_start( [ $this, 'process_buffer' ] );
 
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Full page HTML needs to be output after processing.
-		echo $this->process_buffer( $buffer );
-
-		return SURECOOKIE_DIR . 'inc/modules/script-blocking/empty-template.php';
+		return $template;
 	}
 
 	/**
@@ -190,28 +210,6 @@ class Blocker {
 		 * @param bool $should_process Whether to process the output.
 		 */
 		return apply_filters( 'surecookie_should_block_scripts', true );
-	}
-
-	/**
-	 * Capture template output and close the buffer in the same scope.
-	 *
-	 * @param string $template Template path.
-	 * @throws \Throwable When template loading fails.
-	 * @since 0.0.1
-	 * @return string
-	 */
-	private function capture_template_output( string $template ): string {
-		ob_start();
-
-		try {
-			load_template( $template, true );
-			return (string) ob_get_clean();
-		} catch ( \Throwable $throwable ) {
-			// The buffer opened above is still active on this path; discard it before re-throwing.
-			ob_end_clean();
-
-			throw $throwable;
-		}
 	}
 
 	/**

@@ -1153,6 +1153,20 @@
 	border: 0;
 	font-family: Figtree, sans-serif;
 }
+/*
+ * WordPress responsive embeds (.wp-has-aspect-ratio) reserve their height with a
+ * ::before aspect-ratio spacer and absolutely position the iframe to fill it. A
+ * blocked placeholder must overlay that spacer the same way. Left in flow, its
+ * own height stacks on top of the spacer and roughly doubles the embed height,
+ * leaving a large empty gap around Vimeo/YouTube/etc. embeds. `!important` is
+ * required here to beat the inline `height` the blocker (and JS sizing) sets on
+ * the placeholder - specificity alone cannot override an inline style.
+ */
+.wp-has-aspect-ratio .wp-block-embed__wrapper > .surecookie-placeholder {
+	position: absolute;
+	inset: 0;
+	height: auto !important;
+}
 .surecookie-placeholder.surecookie-placeholder .surecookie-placeholder-content {
 	position: absolute;
 	inset: 0;
