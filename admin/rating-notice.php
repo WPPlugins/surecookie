@@ -49,6 +49,7 @@ class Rating_Notice {
 	 */
 	public function __construct() {
 		add_action( 'admin_notices', [ $this, 'display_notice' ] );
+		add_action( 'wp_ajax_surecookie_rating_notice_track', [ $this, 'handle_notice_response' ] );
 	}
 
 	/**
@@ -92,11 +93,17 @@ class Rating_Notice {
 				'id'                         => self::NOTICE_ID,
 				'type'                       => '',
 				'message'                    => $this->build_message(),
-				'repeat-notice-after'        => 2 * WEEK_IN_SECONDS,
+				'repeat-notice-after'        => WEEK_IN_SECONDS,
 				'display-with-other-notices' => true,
 				'capability'                 => SURECOOKIE_CAPABILITY,
+				// Suppress WordPress core's native "×": it only snoozes (reading the wrapper's repeat interval) instead of dismissing permanently, and it
+				// escapes click tracking. The three CTA links are the intended exits.
+				'is_dismissible'             => false,
 			]
 		);
+
+		// Load the click-tracking script only when the notice actually renders.
+		add_action( 'astra_notice_after_markup_' . self::NOTICE_ID, [ $this, 'enqueue_tracking_script' ] );
 	}
 
 	/**
@@ -115,7 +122,7 @@ class Rating_Notice {
 	 */
 	private function build_message(): string {
 		$logo_url = SURECOOKIE_URL . 'assets/images/surecookie--brand-colored.svg';
-		$snooze   = (string) ( 2 * WEEK_IN_SECONDS );
+		$snooze   = (string) WEEK_IN_SECONDS;
 
 		ob_start();
 		?>
@@ -157,5 +164,76 @@ class Rating_Notice {
 		</div>
 		<?php
 		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Enqueue the click-tracking script and localize the AJAX endpoint + nonce.
+	 *
+	 * Hooked to `astra_notice_after_markup_{id}` so it loads only when the
+	 * notice is actually rendered. Mirrors the SureForms review flow.
+	 *
+	 * @since 1.2.3
+	 * @return void
+	 */
+	public function enqueue_tracking_script(): void {
+		if ( wp_script_is( 'surecookie-rating-notice-track', 'enqueued' ) ) {
+			return;
+		}
+
+		wp_enqueue_script(
+			'surecookie-rating-notice-track',
+			SURECOOKIE_URL . 'assets/js/rating-notice-track.js',
+			[],
+			SURECOOKIE_VERSION,
+			true
+		);
+
+		wp_localize_script(
+			'surecookie-rating-notice-track',
+			'surecookieRatingNotice',
+			[
+				'ajaxurl' => admin_url( 'admin-ajax.php' ),
+				'nonce'   => wp_create_nonce( 'surecookie_rating_notice' ),
+			]
+		);
+	}
+
+	/**
+	 * Record which notice button the user clicked.
+	 *
+	 * Validates nonce + capability, maps the posted `button` to a canonical
+	 * event name, and records it via the shared BSF analytics tracker. Unknown
+	 * buttons are rejected so only the three expected events are ever stored.
+	 *
+	 * @since 1.2.3
+	 * @return void
+	 */
+	public function handle_notice_response(): void {
+		if ( ! check_ajax_referer( 'surecookie_rating_notice', 'nonce', false ) ) {
+			wp_send_json_error( [ 'message' => __( 'Invalid nonce.', 'surecookie' ) ], 403 );
+		} elseif ( ! current_user_can( SURECOOKIE_CAPABILITY ) ) {
+			wp_send_json_error( [ 'message' => __( 'Unauthorized user.', 'surecookie' ) ], 403 );
+		} else {
+			// Nonce is verified above via check_ajax_referer.
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$button = isset( $_POST['button'] ) ? sanitize_text_field( wp_unslash( $_POST['button'] ) ) : '';
+
+			$event_map = [
+				'rate_surecookie' => 'rating_notice_cta',
+				'maybe_later'     => 'rating_notice_snooze',
+				'dismissed'       => 'rating_notice_dismiss',
+			];
+
+			if ( ! isset( $event_map[ $button ] ) ) {
+				wp_send_json_error( [ 'message' => __( 'Invalid parameters.', 'surecookie' ) ], 400 );
+			} else {
+				$events = Analytics::events();
+				if ( $events instanceof \BSF_Analytics_Events ) {
+					$events->track( $event_map[ $button ], $button );
+				}
+
+				wp_send_json_success();
+			}
+		}
 	}
 }

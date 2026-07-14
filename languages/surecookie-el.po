@@ -37,39 +37,39 @@ msgstr "Πραγματική συγκατάθεση cookie για το WordPress
 msgid "https://surecookie.com/"
 msgstr "https://surecookie.com/"
 
-#: admin/menu.php:70
+#: admin/menu.php:74
 #: build/admin.js:2
 msgid "Dashboard"
 msgstr "Πίνακας ελέγχου"
 
-#: admin/menu.php:74
+#: admin/menu.php:78
 #: build/admin.js:2
 msgid "Cookie Manager"
 msgstr "Διαχείριση Cookie"
 
-#: admin/menu.php:83
-#: admin/menu.php:270
+#: admin/menu.php:87
+#: admin/menu.php:274
 #: build/admin.js:2
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
-#: admin/menu.php:78
-#: admin/menu.php:354
+#: admin/menu.php:82
+#: admin/menu.php:400
 #: build/admin.js:2
 msgid "Logs"
 msgstr "Αρχεία καταγραφής"
 
-#: admin/menu.php:87
+#: admin/menu.php:91
 #: build/admin.js:2
 msgid "Learn"
 msgstr "Μάθετε"
 
-#: admin/menu.php:126
+#: admin/menu.php:130
 msgid "You don't have access to this page."
 msgstr "Δεν έχετε πρόσβαση σε αυτή τη σελίδα."
 
-#: admin/menu.php:296
-#: admin/menu.php:297
+#: admin/menu.php:300
+#: admin/menu.php:301
 msgid "Upgrade"
 msgstr "Αναβάθμιση"
 
@@ -94,19 +94,19 @@ msgstr "Τα email του WordPress συχνά χάνονται ή καταλή�
 msgid "The Spectra extends the Gutenberg functionality with several unique and feature-rich blocks that help build websites faster."
 msgstr "Το Spectra επεκτείνει τη λειτουργικότητα του Gutenberg με αρκετά μοναδικά και πλούσια σε χαρακτηριστικά μπλοκ που βοηθούν στην ταχύτερη κατασκευή ιστοσελίδων."
 
-#: admin/rating-notice.php:133
+#: admin/rating-notice.php:140
 msgid "If SureCookie has been helpful, would you mind taking a moment to leave a 5-star review on WordPress.org?"
 msgstr "Αν το SureCookie σας έχει βοηθήσει, θα μπορούσατε να αφιερώσετε λίγο χρόνο για να αφήσετε μια κριτική 5 αστέρων στο WordPress.org;"
 
-#: admin/rating-notice.php:142
+#: admin/rating-notice.php:149
 msgid "Rate SureCookie"
 msgstr "Αξιολογήστε το SureCookie"
 
-#: admin/rating-notice.php:150
+#: admin/rating-notice.php:157
 msgid "Maybe later"
 msgstr "Ίσως αργότερα"
 
-#: admin/rating-notice.php:154
+#: admin/rating-notice.php:161
 msgid "I already did"
 msgstr "Το έχω ήδη κάνει"
 
@@ -131,90 +131,90 @@ msgstr "Αναζήτηση με διεύθυνση IP ή αναγνωριστι�
 msgid "Request origin could not be verified."
 msgstr "Η προέλευση του αιτήματος δεν μπόρεσε να επαληθευτεί."
 
-#: inc/api/consent-logs.php:368
+#: inc/api/consent-logs.php:882
 msgid "Request origin is not allowed."
 msgstr "Η προέλευση του αιτήματος δεν επιτρέπεται."
 
-#: inc/api/consent-logs.php:537
+#: inc/api/consent-logs.php:448
 msgid "Consent logs retrieved successfully."
 msgstr "Τα αρχεία καταγραφής συγκατάθεσης ανακτήθηκαν με επιτυχία."
 
-#: inc/api/consent-logs.php:574
+#: inc/api/consent-logs.php:485
 msgid "Consent processed successfully (logging disabled)"
 msgstr "Η συγκατάθεση επεξεργάστηκε με επιτυχία (η καταγραφή απενεργοποιήθηκε)"
 
-#: inc/api/consent-logs.php:443
-#: inc/api/consent-logs.php:599
+#: inc/api/consent-logs.php:376
+#: inc/api/consent-logs.php:510
 msgid "Too many requests. Please try again later."
 msgstr "Πάρα πολλά αιτήματα. Παρακαλώ δοκιμάστε ξανά αργότερα."
 
-#: inc/api/consent-logs.php:619
+#: inc/api/consent-logs.php:530
 msgid "Preferences should not be empty."
 msgstr "Οι προτιμήσεις δεν πρέπει να είναι κενές."
 
-#: inc/api/consent-logs.php:628
+#: inc/api/consent-logs.php:539
 msgid "Preferences data is too large."
 msgstr "Τα δεδομένα προτιμήσεων είναι πολύ μεγάλα."
 
-#: inc/api/consent-logs.php:639
-#: inc/api/consent-logs.php:650
+#: inc/api/consent-logs.php:550
+#: inc/api/consent-logs.php:561
 msgid "Invalid preferences format."
 msgstr "Μη έγκυρη μορφή προτιμήσεων."
 
-#: inc/api/consent-logs.php:659
+#: inc/api/consent-logs.php:570
 msgid "Session ID is required."
 msgstr "Απαιτείται αναγνωριστικό συνεδρίας."
 
-#: inc/api/consent-logs.php:698
+#: inc/api/consent-logs.php:609
 msgid "Accept All is not enabled for this site."
 msgstr "Η επιλογή \"Αποδοχή όλων\" δεν είναι ενεργοποιημένη για αυτόν τον ιστότοπο."
 
-#: inc/api/consent-logs.php:720
+#: inc/api/consent-logs.php:631
 msgid "Consent saved successfully."
 msgstr "Η συγκατάθεση αποθηκεύτηκε με επιτυχία."
 
-#: inc/api/consent-logs.php:730
+#: inc/api/consent-logs.php:641
 msgid "Failed to save consent."
 msgstr "Αποτυχία αποθήκευσης της συγκατάθεσης."
 
-#: inc/api/consent-logs.php:748
-#: inc/api/consent-logs.php:880
+#: inc/api/consent-logs.php:659
+#: inc/api/consent-logs.php:791
 msgid "Invalid log ID"
 msgstr "Μη έγκυρο αναγνωριστικό αρχείου καταγραφής"
 
-#: inc/api/consent-logs.php:760
+#: inc/api/consent-logs.php:671
 msgid "Log not found."
 msgstr "Το αρχείο καταγραφής δεν βρέθηκε."
 
-#: inc/api/consent-logs.php:796
-#: inc/api/consent-logs.php:823
+#: inc/api/consent-logs.php:707
+#: inc/api/consent-logs.php:734
 msgid "Log details retrieved successfully."
 msgstr "Οι λεπτομέρειες του αρχείου καταγραφής ανακτήθηκαν με επιτυχία."
 
-#: inc/api/consent-logs.php:845
+#: inc/api/consent-logs.php:756
 msgid "Invalid log IDs"
 msgstr "Μη έγκυρα αναγνωριστικά αρχείων καταγραφής"
 
-#: inc/api/consent-logs.php:856
-#: inc/api/consent-logs.php:951
+#: inc/api/consent-logs.php:767
+#: inc/api/consent-logs.php:862
 msgid "Failed to delete logs."
 msgstr "Αποτυχία διαγραφής αρχείων καταγραφής."
 
 #. translators: %d: number of logs deleted
-#: inc/api/consent-logs.php:866
+#: inc/api/consent-logs.php:777
 #, php-format
 msgid "%d log(s) deleted successfully."
 msgstr "%d αρχείο(α) καταγραφής διαγράφηκαν με επιτυχία."
 
-#: inc/api/consent-logs.php:891
+#: inc/api/consent-logs.php:802
 msgid "Log deleted successfully."
 msgstr "Το αρχείο καταγραφής διαγράφηκε με επιτυχία."
 
-#: inc/api/consent-logs.php:900
+#: inc/api/consent-logs.php:811
 msgid "Failed to delete log."
 msgstr "Αποτυχία διαγραφής αρχείου καταγραφής."
 
-#: inc/api/consent-logs.php:942
+#: inc/api/consent-logs.php:853
 msgid "All logs deleted successfully."
 msgstr "Όλα τα αρχεία καταγραφής διαγράφηκαν με επιτυχία."
 
@@ -575,12 +575,12 @@ msgid "\"%s\" has been disabled."
 msgstr "\"%s\" έχει απενεργοποιηθεί."
 
 #. translators: %s: Service name (e.g., YouTube, Google Maps)
-#: inc/modules/script-blocking/blocker.php:1044
+#: inc/modules/script-blocking/blocker.php:1041
 #, php-format
 msgid "This content is blocked because it requires %s cookies."
 msgstr "Αυτό το περιεχόμενο είναι αποκλεισμένο επειδή απαιτεί cookies %s."
 
-#: inc/modules/script-blocking/blocker.php:1051
+#: inc/modules/script-blocking/blocker.php:1048
 msgid "Accept & Load"
 msgstr "Αποδοχή & Φόρτωση"
 
@@ -1221,6 +1221,7 @@ msgid "Upgrade to SureCookie Pro to access this feature."
 msgstr "Αναβαθμίστε στο SureCookie Pro για να αποκτήσετε πρόσβαση σε αυτή τη λειτουργία."
 
 #: build/admin.js:2
+#: build/admin.js:28
 #: build/admin.js:34
 #: build/admin.js:49
 #: build/admin.js:51
@@ -2403,7 +2404,7 @@ msgstr "Επιβεβαίωση Επιλογών Μου"
 msgid "Powered by SureCookie (opens in new tab)"
 msgstr "Υποστηρίζεται από το SureCookie (ανοίγει σε νέα καρτέλα)"
 
-#: inc/utils/localize-data.php:205
+#: inc/utils/localize-data.php:217
 #: build/admin.js:34
 #: build/public.js:4
 msgid "Powered by"
@@ -3869,11 +3870,11 @@ msgstr "Μη αποθηκευμένες αλλαγές"
 msgid "The MCP endpoint becomes active only after you save your settings."
 msgstr "Το σημείο τερματισμού MCP ενεργοποιείται μόνο αφού αποθηκεύσετε τις ρυθμίσεις σας."
 
-#: inc/api/consent-logs.php:493
+#: inc/api/consent-logs.php:404
 msgid "Unable to determine the current user."
 msgstr "Αδυναμία προσδιορισμού του τρέχοντος χρήστη."
 
-#: inc/api/consent-logs.php:504
+#: inc/api/consent-logs.php:415
 msgid "Consent logs marked as viewed."
 msgstr "Τα αρχεία καταγραφής συγκατάθεσης σημειώθηκαν ως προβεβλημένα."
 
@@ -3921,7 +3922,7 @@ msgstr "Μία φορά το μήνα (SureCookie)"
 msgid "Once Weekly (SureCookie)"
 msgstr "Μία φορά την εβδομάδα (SureCookie)"
 
-#: inc/modules/script-blocking/blocker.php:1040
+#: inc/modules/script-blocking/blocker.php:1037
 msgid "This content is currently blocked."
 msgstr "Αυτό το περιεχόμενο είναι αυτή τη στιγμή αποκλεισμένο."
 
@@ -4270,7 +4271,7 @@ msgstr "Μείνετε ενημερωμένοι και βοηθήστε να δ�
 msgid "Grow traffic of your website with SureRank - a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity."
 msgstr "Αυξήστε την επισκεψιμότητα του ιστότοπού σας με το SureRank - ένα ελαφρύ πρόσθετο εργαλείων SEO για χρήστες WordPress που θέλουν καλύτερες κατατάξεις χωρίς πολυπλοκότητα."
 
-#: admin/rating-notice.php:131
+#: admin/rating-notice.php:138
 msgid "Amazing! SureCookie discovered cookies on your site - let's keep growing together!"
 msgstr "Καταπληκτικά! Το SureCookie εντόπισε cookies στον ιστότοπό σας - ας συνεχίσουμε να αναπτυσσόμαστε μαζί!"
 
@@ -4343,3 +4344,23 @@ msgstr "Επανεκκινήστε τον πελάτη AI σας και επικ
 #: build/admin.js:57
 msgid "Enjoy your AI client connected to your WordPress site!"
 msgstr "Απολαύστε τον πελάτη AI σας συνδεδεμένο με τον ιστότοπό σας WordPress!"
+
+#: admin/rating-notice.php:213
+msgid "Invalid nonce."
+msgstr "Μη έγκυρο nonce."
+
+#: admin/rating-notice.php:215
+msgid "Unauthorized user."
+msgstr "Μη εξουσιοδοτημένος χρήστης."
+
+#: admin/rating-notice.php:228
+msgid "Invalid parameters."
+msgstr "Μη έγκυρες παράμετροι."
+
+#: build/admin.js:28
+msgid "Do More with SureCookie Pro"
+msgstr "Κάντε περισσότερα με το SureCookie Pro"
+
+#: build/admin.js:28
+msgid "More scan limits, geographic targeting, re-consent widget, and more."
+msgstr "Περισσότερα όρια σάρωσης, γεωγραφικός στόχος, widget επανέγκρισης και άλλα."

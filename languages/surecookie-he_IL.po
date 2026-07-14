@@ -37,39 +37,39 @@ msgstr "הסכמה אמיתית לעוגיות עבור וורדפרס. סריק
 msgid "https://surecookie.com/"
 msgstr "https://surecookie.com/"
 
-#: admin/menu.php:70
+#: admin/menu.php:74
 #: build/admin.js:2
 msgid "Dashboard"
 msgstr "לוח בקרה"
 
-#: admin/menu.php:74
+#: admin/menu.php:78
 #: build/admin.js:2
 msgid "Cookie Manager"
 msgstr "מנהל עוגיות"
 
-#: admin/menu.php:83
-#: admin/menu.php:270
+#: admin/menu.php:87
+#: admin/menu.php:274
 #: build/admin.js:2
 msgid "Settings"
 msgstr "הגדרות"
 
-#: admin/menu.php:78
-#: admin/menu.php:354
+#: admin/menu.php:82
+#: admin/menu.php:400
 #: build/admin.js:2
 msgid "Logs"
 msgstr "יומנים"
 
-#: admin/menu.php:87
+#: admin/menu.php:91
 #: build/admin.js:2
 msgid "Learn"
 msgstr "ללמוד"
 
-#: admin/menu.php:126
+#: admin/menu.php:130
 msgid "You don't have access to this page."
 msgstr "אין לך גישה לעמוד זה."
 
-#: admin/menu.php:296
-#: admin/menu.php:297
+#: admin/menu.php:300
+#: admin/menu.php:301
 msgid "Upgrade"
 msgstr "שדרוג"
 
@@ -94,19 +94,19 @@ msgstr "אימיילים מוורדפרס לעיתים נעלמים או מגי�
 msgid "The Spectra extends the Gutenberg functionality with several unique and feature-rich blocks that help build websites faster."
 msgstr "Spectra מרחיב את פונקציונליות Gutenberg עם מספר בלוקים ייחודיים ועשירים בתכונות שעוזרים לבנות אתרים מהר יותר."
 
-#: admin/rating-notice.php:133
+#: admin/rating-notice.php:140
 msgid "If SureCookie has been helpful, would you mind taking a moment to leave a 5-star review on WordPress.org?"
 msgstr "אם SureCookie היה מועיל, האם תוכל להקדיש רגע להשאיר דירוג של 5 כוכבים ב-WordPress.org?"
 
-#: admin/rating-notice.php:142
+#: admin/rating-notice.php:149
 msgid "Rate SureCookie"
 msgstr "דרג את SureCookie"
 
-#: admin/rating-notice.php:150
+#: admin/rating-notice.php:157
 msgid "Maybe later"
 msgstr "אולי מאוחר יותר"
 
-#: admin/rating-notice.php:154
+#: admin/rating-notice.php:161
 msgid "I already did"
 msgstr "כבר עשיתי זאת"
 
@@ -131,90 +131,90 @@ msgstr "חפש לפי כתובת IP או מזהה סשן"
 msgid "Request origin could not be verified."
 msgstr "לא ניתן לאמת את מקור הבקשה."
 
-#: inc/api/consent-logs.php:368
+#: inc/api/consent-logs.php:882
 msgid "Request origin is not allowed."
 msgstr "מקור הבקשה אינו מורשה."
 
-#: inc/api/consent-logs.php:537
+#: inc/api/consent-logs.php:448
 msgid "Consent logs retrieved successfully."
 msgstr "רישומי ההסכמה התקבלו בהצלחה."
 
-#: inc/api/consent-logs.php:574
+#: inc/api/consent-logs.php:485
 msgid "Consent processed successfully (logging disabled)"
 msgstr "ההסכמה עובדה בהצלחה (רישום מושבת)"
 
-#: inc/api/consent-logs.php:443
-#: inc/api/consent-logs.php:599
+#: inc/api/consent-logs.php:376
+#: inc/api/consent-logs.php:510
 msgid "Too many requests. Please try again later."
 msgstr "יותר מדי בקשות. נא נסה שוב מאוחר יותר."
 
-#: inc/api/consent-logs.php:619
+#: inc/api/consent-logs.php:530
 msgid "Preferences should not be empty."
 msgstr "העדפות לא צריכות להיות ריקות."
 
-#: inc/api/consent-logs.php:628
+#: inc/api/consent-logs.php:539
 msgid "Preferences data is too large."
 msgstr "נתוני ההעדפות גדולים מדי."
 
-#: inc/api/consent-logs.php:639
-#: inc/api/consent-logs.php:650
+#: inc/api/consent-logs.php:550
+#: inc/api/consent-logs.php:561
 msgid "Invalid preferences format."
 msgstr "פורמט העדפות לא חוקי."
 
-#: inc/api/consent-logs.php:659
+#: inc/api/consent-logs.php:570
 msgid "Session ID is required."
 msgstr "נדרש מזהה סשן."
 
-#: inc/api/consent-logs.php:698
+#: inc/api/consent-logs.php:609
 msgid "Accept All is not enabled for this site."
 msgstr "אפשרות \"קבל הכל\" אינה מופעלת לאתר זה."
 
-#: inc/api/consent-logs.php:720
+#: inc/api/consent-logs.php:631
 msgid "Consent saved successfully."
 msgstr "ההסכמה נשמרה בהצלחה."
 
-#: inc/api/consent-logs.php:730
+#: inc/api/consent-logs.php:641
 msgid "Failed to save consent."
 msgstr "שמירת ההסכמה נכשלה."
 
-#: inc/api/consent-logs.php:748
-#: inc/api/consent-logs.php:880
+#: inc/api/consent-logs.php:659
+#: inc/api/consent-logs.php:791
 msgid "Invalid log ID"
 msgstr "מזהה יומן לא חוקי"
 
-#: inc/api/consent-logs.php:760
+#: inc/api/consent-logs.php:671
 msgid "Log not found."
 msgstr "יומן לא נמצא."
 
-#: inc/api/consent-logs.php:796
-#: inc/api/consent-logs.php:823
+#: inc/api/consent-logs.php:707
+#: inc/api/consent-logs.php:734
 msgid "Log details retrieved successfully."
 msgstr "פרטי היומן התקבלו בהצלחה."
 
-#: inc/api/consent-logs.php:845
+#: inc/api/consent-logs.php:756
 msgid "Invalid log IDs"
 msgstr "מזהי יומן לא חוקיים"
 
-#: inc/api/consent-logs.php:856
-#: inc/api/consent-logs.php:951
+#: inc/api/consent-logs.php:767
+#: inc/api/consent-logs.php:862
 msgid "Failed to delete logs."
 msgstr "נכשל המחיקה של היומנים."
 
 #. translators: %d: number of logs deleted
-#: inc/api/consent-logs.php:866
+#: inc/api/consent-logs.php:777
 #, php-format
 msgid "%d log(s) deleted successfully."
 msgstr "%d יומן(ים) נמחקו בהצלחה."
 
-#: inc/api/consent-logs.php:891
+#: inc/api/consent-logs.php:802
 msgid "Log deleted successfully."
 msgstr "היומן נמחק בהצלחה."
 
-#: inc/api/consent-logs.php:900
+#: inc/api/consent-logs.php:811
 msgid "Failed to delete log."
 msgstr "נכשל המחיקה של היומן."
 
-#: inc/api/consent-logs.php:942
+#: inc/api/consent-logs.php:853
 msgid "All logs deleted successfully."
 msgstr "כל היומנים נמחקו בהצלחה."
 
@@ -575,12 +575,12 @@ msgid "\"%s\" has been disabled."
 msgstr "\"%s\" הושבת."
 
 #. translators: %s: Service name (e.g., YouTube, Google Maps)
-#: inc/modules/script-blocking/blocker.php:1044
+#: inc/modules/script-blocking/blocker.php:1041
 #, php-format
 msgid "This content is blocked because it requires %s cookies."
 msgstr "תוכן זה חסום כי הוא דורש עוגיות %s."
 
-#: inc/modules/script-blocking/blocker.php:1051
+#: inc/modules/script-blocking/blocker.php:1048
 msgid "Accept & Load"
 msgstr "קבל וטעון"
 
@@ -1221,6 +1221,7 @@ msgid "Upgrade to SureCookie Pro to access this feature."
 msgstr "שדרג ל-SureCookie Pro כדי לגשת לתכונה זו."
 
 #: build/admin.js:2
+#: build/admin.js:28
 #: build/admin.js:34
 #: build/admin.js:49
 #: build/admin.js:51
@@ -2403,7 +2404,7 @@ msgstr "אשר את הבחירות שלי"
 msgid "Powered by SureCookie (opens in new tab)"
 msgstr "מופעל על ידי SureCookie (נפתח בכרטיסייה חדשה)"
 
-#: inc/utils/localize-data.php:205
+#: inc/utils/localize-data.php:217
 #: build/admin.js:34
 #: build/public.js:4
 msgid "Powered by"
@@ -3869,11 +3870,11 @@ msgstr "שינויים שלא נשמרו"
 msgid "The MCP endpoint becomes active only after you save your settings."
 msgstr "נקודת הקצה של MCP הופכת לפעילה רק לאחר ששמרת את ההגדרות שלך."
 
-#: inc/api/consent-logs.php:493
+#: inc/api/consent-logs.php:404
 msgid "Unable to determine the current user."
 msgstr "לא ניתן לקבוע את המשתמש הנוכחי."
 
-#: inc/api/consent-logs.php:504
+#: inc/api/consent-logs.php:415
 msgid "Consent logs marked as viewed."
 msgstr "יומני ההסכמה סומנו כנצפים."
 
@@ -3921,7 +3922,7 @@ msgstr "פעם בחודש (SureCookie)"
 msgid "Once Weekly (SureCookie)"
 msgstr "פעם בשבוע (SureCookie)"
 
-#: inc/modules/script-blocking/blocker.php:1040
+#: inc/modules/script-blocking/blocker.php:1037
 msgid "This content is currently blocked."
 msgstr "תוכן זה חסום כרגע."
 
@@ -4270,7 +4271,7 @@ msgstr "הישאר מעודכן ועזור לעצב את SureCookie! קבל עד
 msgid "Grow traffic of your website with SureRank - a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity."
 msgstr "הגדל את התנועה לאתר שלך עם SureRank - תוסף SEO קל משקל למשתמשי וורדפרס שרוצים דירוגים טובים יותר ללא מורכבות."
 
-#: admin/rating-notice.php:131
+#: admin/rating-notice.php:138
 msgid "Amazing! SureCookie discovered cookies on your site - let's keep growing together!"
 msgstr "מדהים! SureCookie גילה עוגיות באתר שלך - בואו נמשיך לצמוח יחד!"
 
@@ -4343,3 +4344,23 @@ msgstr "הפעל מחדש את לקוח ה-AI שלך והדבק שוב את הה
 #: build/admin.js:57
 msgid "Enjoy your AI client connected to your WordPress site!"
 msgstr "תיהנה מלקוח ה-AI שלך המחובר לאתר הוורדפרס שלך!"
+
+#: admin/rating-notice.php:213
+msgid "Invalid nonce."
+msgstr "נונס לא חוקי."
+
+#: admin/rating-notice.php:215
+msgid "Unauthorized user."
+msgstr "משתמש לא מורשה."
+
+#: admin/rating-notice.php:228
+msgid "Invalid parameters."
+msgstr "פרמטרים לא חוקיים."
+
+#: build/admin.js:28
+msgid "Do More with SureCookie Pro"
+msgstr "עשה יותר עם SureCookie Pro"
+
+#: build/admin.js:28
+msgid "More scan limits, geographic targeting, re-consent widget, and more."
+msgstr "יותר מגבלות סריקה, מיקוד גיאוגרפי, ווידג'ט לאישור מחדש, ועוד."

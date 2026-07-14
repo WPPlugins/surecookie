@@ -36,8 +36,8 @@ msgstr "https://surecookie.com/"
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Nie masz wystarczających uprawnień, aby uzyskać dostęp do tej strony."
 
-#: admin/menu.php:83
-#: admin/menu.php:270
+#: admin/menu.php:87
+#: admin/menu.php:274
 #: build/admin.js:2
 msgid "Settings"
 msgstr "Ustawienia"
@@ -50,64 +50,64 @@ msgstr "Prosty, ale potężny sposób na tworzenie nowoczesnych formularzy na Tw
 msgid "The Spectra extends the Gutenberg functionality with several unique and feature-rich blocks that help build websites faster."
 msgstr "Spectra rozszerza funkcjonalność Gutenberga o kilka unikalnych i bogatych w funkcje bloków, które pomagają szybciej budować strony internetowe."
 
-#: inc/api/consent-logs.php:537
+#: inc/api/consent-logs.php:448
 msgid "Consent logs retrieved successfully."
 msgstr "Zapis zgody został pomyślnie pobrany."
 
-#: inc/api/consent-logs.php:574
+#: inc/api/consent-logs.php:485
 msgid "Consent processed successfully (logging disabled)"
 msgstr "Zgoda została pomyślnie przetworzona (wyłączono logowanie)"
 
-#: inc/api/consent-logs.php:619
+#: inc/api/consent-logs.php:530
 msgid "Preferences should not be empty."
 msgstr "Preferencje nie mogą być puste."
 
-#: inc/api/consent-logs.php:720
+#: inc/api/consent-logs.php:631
 msgid "Consent saved successfully."
 msgstr "Zgoda została pomyślnie zapisana."
 
-#: inc/api/consent-logs.php:730
+#: inc/api/consent-logs.php:641
 msgid "Failed to save consent."
 msgstr "Nie udało się zapisać zgody."
 
-#: inc/api/consent-logs.php:748
-#: inc/api/consent-logs.php:880
+#: inc/api/consent-logs.php:659
+#: inc/api/consent-logs.php:791
 msgid "Invalid log ID"
 msgstr "Nieprawidłowy identyfikator logu"
 
-#: inc/api/consent-logs.php:760
+#: inc/api/consent-logs.php:671
 msgid "Log not found."
 msgstr "Nie znaleziono logu."
 
-#: inc/api/consent-logs.php:796
-#: inc/api/consent-logs.php:823
+#: inc/api/consent-logs.php:707
+#: inc/api/consent-logs.php:734
 msgid "Log details retrieved successfully."
 msgstr "Szczegóły logu zostały pomyślnie pobrane."
 
-#: inc/api/consent-logs.php:845
+#: inc/api/consent-logs.php:756
 msgid "Invalid log IDs"
 msgstr "Nieprawidłowe identyfikatory logów"
 
 #. translators: %d: number of logs deleted
-#: inc/api/consent-logs.php:866
+#: inc/api/consent-logs.php:777
 #, php-format
 msgid "%d log(s) deleted successfully."
 msgstr "%d log(i) zostało/zostały pomyślnie usunięte."
 
-#: inc/api/consent-logs.php:856
-#: inc/api/consent-logs.php:951
+#: inc/api/consent-logs.php:767
+#: inc/api/consent-logs.php:862
 msgid "Failed to delete logs."
 msgstr "Nie udało się usunąć logów."
 
-#: inc/api/consent-logs.php:891
+#: inc/api/consent-logs.php:802
 msgid "Log deleted successfully."
 msgstr "Log został pomyślnie usunięty."
 
-#: inc/api/consent-logs.php:900
+#: inc/api/consent-logs.php:811
 msgid "Failed to delete log."
 msgstr "Nie udało się usunąć logu."
 
-#: inc/api/consent-logs.php:942
+#: inc/api/consent-logs.php:853
 msgid "All logs deleted successfully."
 msgstr "Wszystkie logi zostały pomyślnie usunięte."
 
@@ -354,12 +354,12 @@ msgid "\"%s\" has been disabled."
 msgstr "\"%s\" został wyłączony."
 
 #. translators: %s: Service name (e.g., YouTube, Google Maps)
-#: inc/modules/script-blocking/blocker.php:1044
+#: inc/modules/script-blocking/blocker.php:1041
 #, php-format
 msgid "This content is blocked because it requires %s cookies."
 msgstr "Ta zawartość jest zablokowana, ponieważ wymaga ciasteczek %s."
 
-#: inc/modules/script-blocking/blocker.php:1051
+#: inc/modules/script-blocking/blocker.php:1048
 msgid "Accept & Load"
 msgstr "Akceptuj i ładuj"
 
@@ -563,12 +563,12 @@ msgstr "30 dni"
 msgid "60 days"
 msgstr "60 dni"
 
-#: admin/menu.php:70
+#: admin/menu.php:74
 #: build/admin.js:2
 msgid "Dashboard"
 msgstr "Panel kontrolny"
 
-#: admin/menu.php:74
+#: admin/menu.php:78
 #: build/admin.js:2
 msgid "Cookie Manager"
 msgstr "Menedżer plików cookie"
@@ -600,8 +600,8 @@ msgstr "Układ"
 msgid "Custom CSS"
 msgstr "Niestandardowy CSS"
 
-#: admin/menu.php:78
-#: admin/menu.php:354
+#: admin/menu.php:82
+#: admin/menu.php:400
 #: build/admin.js:2
 msgid "Logs"
 msgstr "Dzienniki"
@@ -1421,7 +1421,7 @@ msgstr "Odrzuć wszystko"
 msgid "Confirm My Choices"
 msgstr "Potwierdź moje wybory"
 
-#: inc/utils/localize-data.php:205
+#: inc/utils/localize-data.php:217
 #: build/admin.js:34
 #: build/public.js:4
 msgid "Powered by"
@@ -1697,7 +1697,7 @@ msgstr "Przejdź do Panelu"
 msgid "Exit Setup"
 msgstr "Zakończ konfigurację"
 
-#: admin/menu.php:126
+#: admin/menu.php:130
 msgid "You don't have access to this page."
 msgstr "Nie masz dostępu do tej strony."
 
@@ -1722,11 +1722,11 @@ msgstr "Twoja sesja wygasła. Odśwież stronę i spróbuj ponownie."
 msgid "Search by IP address or Session ID"
 msgstr "Wyszukaj według adresu IP lub identyfikatora sesji"
 
-#: inc/api/consent-logs.php:368
+#: inc/api/consent-logs.php:882
 msgid "Request origin is not allowed."
 msgstr "Pochodzenie żądania nie jest dozwolone."
 
-#: inc/api/consent-logs.php:659
+#: inc/api/consent-logs.php:570
 msgid "Session ID is required."
 msgstr "Wymagany jest identyfikator sesji."
 
@@ -2088,6 +2088,7 @@ msgid "Upgrade to SureCookie Pro to access this feature."
 msgstr "Uaktualnij do SureCookie Pro, aby uzyskać dostęp do tej funkcji."
 
 #: build/admin.js:2
+#: build/admin.js:28
 #: build/admin.js:34
 #: build/admin.js:49
 #: build/admin.js:51
@@ -2898,8 +2899,8 @@ msgstr "Akceptuj wszystkie pliki cookie"
 msgid "Real cookie consent for WordPress. Browser-based scanning, smart categorization, strict script blocking, and consent logs stored in your database."
 msgstr "Prawdziwa zgoda na pliki cookie dla WordPress. Skanowanie w przeglądarce, inteligentna kategoryzacja, ścisłe blokowanie skryptów i logi zgód przechowywane w Twojej bazie danych."
 
-#: admin/menu.php:296
-#: admin/menu.php:297
+#: admin/menu.php:300
+#: admin/menu.php:301
 msgid "Upgrade"
 msgstr "Uaktualnij"
 
@@ -2907,19 +2908,19 @@ msgstr "Uaktualnij"
 msgid "WordPress emails often go missing or land in spam because web hosts aren’t built for reliable delivery. SureMail fixes this by connecting to trusted SMTP services, so your emails reach inboxes, no more lost messages or frustrated customers."
 msgstr "E-maile WordPress często giną lub trafiają do spamu, ponieważ hostingi nie są przystosowane do niezawodnej dostawy. SureMail rozwiązuje to, łącząc się z zaufanymi usługami SMTP, dzięki czemu Twoje e-maile trafiają do skrzynek odbiorczych, koniec z zagubionymi wiadomościami i sfrustrowanymi klientami."
 
-#: admin/rating-notice.php:133
+#: admin/rating-notice.php:140
 msgid "If SureCookie has been helpful, would you mind taking a moment to leave a 5-star review on WordPress.org?"
 msgstr "Jeśli SureCookie był pomocny, czy mógłbyś poświęcić chwilę na wystawienie 5-gwiazdkowej recenzji na WordPress.org?"
 
-#: admin/rating-notice.php:142
+#: admin/rating-notice.php:149
 msgid "Rate SureCookie"
 msgstr "Oceń SureCookie"
 
-#: admin/rating-notice.php:150
+#: admin/rating-notice.php:157
 msgid "Maybe later"
 msgstr "Może później"
 
-#: admin/rating-notice.php:154
+#: admin/rating-notice.php:161
 msgid "I already did"
 msgstr "Już to zrobiłem"
 
@@ -3154,7 +3155,7 @@ msgstr "Zgoda na pliki cookie"
 msgid "Request origin could not be verified."
 msgstr "Nie można zweryfikować pochodzenia żądania."
 
-#: inc/api/consent-logs.php:698
+#: inc/api/consent-logs.php:609
 msgid "Accept All is not enabled for this site."
 msgstr "Opcja „Akceptuj wszystko” nie jest włączona dla tej witryny."
 
@@ -3327,22 +3328,22 @@ msgstr "Wszystko gotowe. Ruszamy na żywo 🚀"
 msgid "From consent logs to region-based preferences, SureCookie helps you stay compliant while building visitor trust."
 msgstr "Od rejestrów zgód po preferencje oparte na regionie, SureCookie pomaga Ci zachować zgodność i budować zaufanie odwiedzających."
 
-#: admin/menu.php:87
+#: admin/menu.php:91
 #: build/admin.js:2
 msgid "Learn"
 msgstr "Dowiedz się"
 
-#: inc/api/consent-logs.php:443
-#: inc/api/consent-logs.php:599
+#: inc/api/consent-logs.php:376
+#: inc/api/consent-logs.php:510
 msgid "Too many requests. Please try again later."
 msgstr "Zbyt wiele żądań. Proszę spróbuj ponownie później."
 
-#: inc/api/consent-logs.php:628
+#: inc/api/consent-logs.php:539
 msgid "Preferences data is too large."
 msgstr "Dane preferencji są zbyt duże."
 
-#: inc/api/consent-logs.php:639
-#: inc/api/consent-logs.php:650
+#: inc/api/consent-logs.php:550
+#: inc/api/consent-logs.php:561
 msgid "Invalid preferences format."
 msgstr "Nieprawidłowy format preferencji."
 
@@ -3873,11 +3874,11 @@ msgstr "Niezapisane zmiany"
 msgid "The MCP endpoint becomes active only after you save your settings."
 msgstr "Punkt końcowy MCP staje się aktywny dopiero po zapisaniu ustawień."
 
-#: inc/api/consent-logs.php:493
+#: inc/api/consent-logs.php:404
 msgid "Unable to determine the current user."
 msgstr "Nie można określić bieżącego użytkownika."
 
-#: inc/api/consent-logs.php:504
+#: inc/api/consent-logs.php:415
 msgid "Consent logs marked as viewed."
 msgstr "Dzienniki zgód oznaczone jako wyświetlone."
 
@@ -3925,7 +3926,7 @@ msgstr "Raz w miesiącu (SureCookie)"
 msgid "Once Weekly (SureCookie)"
 msgstr "Raz w tygodniu (SureCookie)"
 
-#: inc/modules/script-blocking/blocker.php:1040
+#: inc/modules/script-blocking/blocker.php:1037
 msgid "This content is currently blocked."
 msgstr "Ta zawartość jest obecnie zablokowana."
 
@@ -4276,7 +4277,7 @@ msgstr "Bądź na bieżąco i pomóż kształtować SureCookie! Otrzymuj aktuali
 msgid "Grow traffic of your website with SureRank - a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity."
 msgstr "Zwiększ ruch na swojej stronie dzięki SureRank - lekkiej wtyczce z zestawem narzędzi SEO dla użytkowników WordPress, którzy chcą lepszych pozycji bez zbędnej złożoności."
 
-#: admin/rating-notice.php:131
+#: admin/rating-notice.php:138
 msgid "Amazing! SureCookie discovered cookies on your site - let's keep growing together!"
 msgstr "Wspaniale! SureCookie wykrył pliki cookie na Twojej stronie - rozwijajmy się dalej razem!"
 
@@ -4349,3 +4350,23 @@ msgstr "Uruchom ponownie swojego klienta AI i ponownie wklej skopiowany prompt d
 #: build/admin.js:57
 msgid "Enjoy your AI client connected to your WordPress site!"
 msgstr "Ciesz się klientem AI połączonym z Twoją witryną WordPress!"
+
+#: admin/rating-notice.php:213
+msgid "Invalid nonce."
+msgstr "Nieprawidłowy nonce."
+
+#: admin/rating-notice.php:215
+msgid "Unauthorized user."
+msgstr "Nieautoryzowany użytkownik."
+
+#: admin/rating-notice.php:228
+msgid "Invalid parameters."
+msgstr "Nieprawidłowe parametry."
+
+#: build/admin.js:28
+msgid "Do More with SureCookie Pro"
+msgstr "Zrób więcej z SureCookie Pro"
+
+#: build/admin.js:28
+msgid "More scan limits, geographic targeting, re-consent widget, and more."
+msgstr "Więcej limitów skanowania, targetowanie geograficzne, widget ponownej zgody i więcej."

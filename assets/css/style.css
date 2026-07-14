@@ -7,72 +7,72 @@
 	font-family: Figtree;
 	font-style: normal;
 	font-weight: 100;
-	font-display: fallback;
-	src: url("../font/Figtree/Figtree-Light.ttf") format("truetype");
+	font-display: swap;
+	src: url("../font/Figtree/Figtree-Light.woff2") format("woff2");
 }
 
 @font-face {
 	font-family: Figtree;
 	font-style: normal;
 	font-weight: 200;
-	font-display: fallback;
-	src: url("../font/Figtree/Figtree-Light.ttf") format("truetype");
+	font-display: swap;
+	src: url("../font/Figtree/Figtree-Light.woff2") format("woff2");
 }
 
 @font-face {
 	font-family: Figtree;
 	font-style: normal;
 	font-weight: 300;
-	font-display: fallback;
-	src: url("../font/Figtree/Figtree-Light.ttf") format("truetype");
+	font-display: swap;
+	src: url("../font/Figtree/Figtree-Light.woff2") format("woff2");
 }
 
 @font-face {
 	font-family: Figtree;
 	font-style: normal;
 	font-weight: 400;
-	font-display: fallback;
-	src: url("../font/Figtree/Figtree-Regular.ttf") format("truetype");
+	font-display: swap;
+	src: url("../font/Figtree/Figtree-Regular.woff2") format("woff2");
 }
 
 @font-face {
 	font-family: Figtree;
 	font-style: normal;
 	font-weight: 500;
-	font-display: fallback;
-	src: url("../font/Figtree/Figtree-Medium.ttf") format("truetype");
+	font-display: swap;
+	src: url("../font/Figtree/Figtree-Medium.woff2") format("woff2");
 }
 
 @font-face {
 	font-family: Figtree;
 	font-style: normal;
 	font-weight: 600;
-	font-display: fallback;
-	src: url("../font/Figtree/Figtree-SemiBold.ttf") format("truetype");
+	font-display: swap;
+	src: url("../font/Figtree/Figtree-SemiBold.woff2") format("woff2");
 }
 
 @font-face {
 	font-family: Figtree;
 	font-style: normal;
 	font-weight: 700;
-	font-display: fallback;
-	src: url("../font/Figtree/Figtree-Bold.ttf") format("truetype");
+	font-display: swap;
+	src: url("../font/Figtree/Figtree-Bold.woff2") format("woff2");
 }
 
 @font-face {
 	font-family: Figtree;
 	font-style: normal;
 	font-weight: 800;
-	font-display: fallback;
-	src: url("../font/Figtree/Figtree-ExtraBold.ttf") format("truetype");
+	font-display: swap;
+	src: url("../font/Figtree/Figtree-ExtraBold.woff2") format("woff2");
 }
 
 @font-face {
 	font-family: Figtree;
 	font-style: normal;
 	font-weight: 900;
-	font-display: fallback;
-	src: url("../font/Figtree/Figtree-Black.ttf") format("truetype");
+	font-display: swap;
+	src: url("../font/Figtree/Figtree-Black.woff2") format("woff2");
 }
 
 .surecookie-styles,
@@ -111,16 +111,19 @@
 		0 0 0 2px #fff,
 		0 0 0 4px var(--surecookie-banner-primary-color, #2563eb);
 }
-.surecookie-styles button:focus-visible,
+/* Admin-chrome green focus outline. Scoped with :not(.surecookie-public-banner-wrapper)
+   so it does NOT reach the front-end banner (whose wrapper also carries
+   .surecookie-styles); the banner keeps its palette primary-color focus instead. */
+.surecookie-styles:not(.surecookie-public-banner-wrapper) button:focus-visible,
 #surecookie-admin-root button:focus-visible,
-.surecookie-styles a:focus-visible,
+.surecookie-styles:not(.surecookie-public-banner-wrapper) a:focus-visible,
 #surecookie-admin-root a:focus-visible,
-.surecookie-styles input:focus-visible,
+.surecookie-styles:not(.surecookie-public-banner-wrapper) input:focus-visible,
 #surecookie-admin-root input:focus-visible {
 	outline: 2px solid #377a00 !important;
 	box-shadow: none !important;
 }
-.surecookie-styles a:focus-visible {
+.surecookie-styles:not(.surecookie-public-banner-wrapper) a:focus-visible {
 	color: #377a00;
 }
 .surecookie-styles button:focus,
@@ -493,7 +496,7 @@
 
 /* Accessible focus indicator for banner buttons */
 #surecookie-public-root .surecookie-btn-base:focus-visible {
-	outline: 2px solid var(--surecookie-banner-text-color, #1a1a1a);
+	outline: 2px solid var(--surecookie-banner-primary-color, #2563eb);
 	outline-offset: 2px;
 }
 

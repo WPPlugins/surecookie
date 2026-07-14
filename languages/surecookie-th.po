@@ -37,39 +37,39 @@ msgstr "ความยินยอมคุกกี้จริงสำหร
 msgid "https://surecookie.com/"
 msgstr "https://surecookie.com/"
 
-#: admin/menu.php:70
+#: admin/menu.php:74
 #: build/admin.js:2
 msgid "Dashboard"
 msgstr "แดชบอร์ด"
 
-#: admin/menu.php:74
+#: admin/menu.php:78
 #: build/admin.js:2
 msgid "Cookie Manager"
 msgstr "ผู้จัดการคุกกี้"
 
-#: admin/menu.php:83
-#: admin/menu.php:270
+#: admin/menu.php:87
+#: admin/menu.php:274
 #: build/admin.js:2
 msgid "Settings"
 msgstr "การตั้งค่า"
 
-#: admin/menu.php:78
-#: admin/menu.php:354
+#: admin/menu.php:82
+#: admin/menu.php:400
 #: build/admin.js:2
 msgid "Logs"
 msgstr "บันทึก"
 
-#: admin/menu.php:87
+#: admin/menu.php:91
 #: build/admin.js:2
 msgid "Learn"
 msgstr "เรียนรู้"
 
-#: admin/menu.php:126
+#: admin/menu.php:130
 msgid "You don't have access to this page."
 msgstr "คุณไม่มีสิทธิ์เข้าถึงหน้านี้"
 
-#: admin/menu.php:296
-#: admin/menu.php:297
+#: admin/menu.php:300
+#: admin/menu.php:301
 msgid "Upgrade"
 msgstr "อัปเกรด"
 
@@ -94,19 +94,19 @@ msgstr "อีเมล WordPress มักจะหายไปหรือถ�
 msgid "The Spectra extends the Gutenberg functionality with several unique and feature-rich blocks that help build websites faster."
 msgstr "Spectra ขยายฟังก์ชันของ Gutenberg ด้วยบล็อกที่ไม่เหมือนใครและมีฟีเจอร์ครบครันหลายบล็อกที่ช่วยสร้างเว็บไซต์ได้เร็วขึ้น"
 
-#: admin/rating-notice.php:133
+#: admin/rating-notice.php:140
 msgid "If SureCookie has been helpful, would you mind taking a moment to leave a 5-star review on WordPress.org?"
 msgstr "ถ้า SureCookie มีประโยชน์ คุณช่วยสละเวลาสักครู่เพื่อให้คะแนน 5 ดาวบน WordPress.org ได้ไหม?"
 
-#: admin/rating-notice.php:142
+#: admin/rating-notice.php:149
 msgid "Rate SureCookie"
 msgstr "ให้คะแนน SureCookie"
 
-#: admin/rating-notice.php:150
+#: admin/rating-notice.php:157
 msgid "Maybe later"
 msgstr "อาจจะทีหลัง"
 
-#: admin/rating-notice.php:154
+#: admin/rating-notice.php:161
 msgid "I already did"
 msgstr "ฉันให้คะแนนแล้ว"
 
@@ -131,90 +131,90 @@ msgstr "ค้นหาตามที่อยู่ IP หรือรหั�
 msgid "Request origin could not be verified."
 msgstr "ไม่สามารถตรวจสอบแหล่งที่มาของคำขอได้"
 
-#: inc/api/consent-logs.php:368
+#: inc/api/consent-logs.php:882
 msgid "Request origin is not allowed."
 msgstr "แหล่งที่มาของคำขอไม่อนุญาต"
 
-#: inc/api/consent-logs.php:537
+#: inc/api/consent-logs.php:448
 msgid "Consent logs retrieved successfully."
 msgstr "ดึงบันทึกความยินยอมสำเร็จ"
 
-#: inc/api/consent-logs.php:574
+#: inc/api/consent-logs.php:485
 msgid "Consent processed successfully (logging disabled)"
 msgstr "ประมวลผลความยินยอมสำเร็จ (ปิดการบันทึก)"
 
-#: inc/api/consent-logs.php:443
-#: inc/api/consent-logs.php:599
+#: inc/api/consent-logs.php:376
+#: inc/api/consent-logs.php:510
 msgid "Too many requests. Please try again later."
 msgstr "คำขอมากเกินไป กรุณาลองใหม่ภายหลัง"
 
-#: inc/api/consent-logs.php:619
+#: inc/api/consent-logs.php:530
 msgid "Preferences should not be empty."
 msgstr "ค่ากำหนดไม่ควรว่างเปล่า"
 
-#: inc/api/consent-logs.php:628
+#: inc/api/consent-logs.php:539
 msgid "Preferences data is too large."
 msgstr "ข้อมูลค่ากำหนดมีขนาดใหญ่เกินไป"
 
-#: inc/api/consent-logs.php:639
-#: inc/api/consent-logs.php:650
+#: inc/api/consent-logs.php:550
+#: inc/api/consent-logs.php:561
 msgid "Invalid preferences format."
 msgstr "รูปแบบค่ากำหนดไม่ถูกต้อง"
 
-#: inc/api/consent-logs.php:659
+#: inc/api/consent-logs.php:570
 msgid "Session ID is required."
 msgstr "ต้องระบุรหัสเซสชัน"
 
-#: inc/api/consent-logs.php:698
+#: inc/api/consent-logs.php:609
 msgid "Accept All is not enabled for this site."
 msgstr "ไม่ได้เปิดใช้งาน Accept All สำหรับไซต์นี้"
 
-#: inc/api/consent-logs.php:720
+#: inc/api/consent-logs.php:631
 msgid "Consent saved successfully."
 msgstr "บันทึกความยินยอมสำเร็จ"
 
-#: inc/api/consent-logs.php:730
+#: inc/api/consent-logs.php:641
 msgid "Failed to save consent."
 msgstr "บันทึกความยินยอมล้มเหลว"
 
-#: inc/api/consent-logs.php:748
-#: inc/api/consent-logs.php:880
+#: inc/api/consent-logs.php:659
+#: inc/api/consent-logs.php:791
 msgid "Invalid log ID"
 msgstr "รหัสบันทึกไม่ถูกต้อง"
 
-#: inc/api/consent-logs.php:760
+#: inc/api/consent-logs.php:671
 msgid "Log not found."
 msgstr "ไม่พบบันทึก"
 
-#: inc/api/consent-logs.php:796
-#: inc/api/consent-logs.php:823
+#: inc/api/consent-logs.php:707
+#: inc/api/consent-logs.php:734
 msgid "Log details retrieved successfully."
 msgstr "ดึงรายละเอียดบันทึกสำเร็จ"
 
-#: inc/api/consent-logs.php:845
+#: inc/api/consent-logs.php:756
 msgid "Invalid log IDs"
 msgstr "รหัสบันทึกไม่ถูกต้อง"
 
-#: inc/api/consent-logs.php:856
-#: inc/api/consent-logs.php:951
+#: inc/api/consent-logs.php:767
+#: inc/api/consent-logs.php:862
 msgid "Failed to delete logs."
 msgstr "ลบบันทึกไม่สำเร็จ"
 
 #. translators: %d: number of logs deleted
-#: inc/api/consent-logs.php:866
+#: inc/api/consent-logs.php:777
 #, php-format
 msgid "%d log(s) deleted successfully."
 msgstr "%d บันทึกถูกลบเรียบร้อยแล้ว"
 
-#: inc/api/consent-logs.php:891
+#: inc/api/consent-logs.php:802
 msgid "Log deleted successfully."
 msgstr "ลบบันทึกสำเร็จ"
 
-#: inc/api/consent-logs.php:900
+#: inc/api/consent-logs.php:811
 msgid "Failed to delete log."
 msgstr "ลบบันทึกไม่สำเร็จ"
 
-#: inc/api/consent-logs.php:942
+#: inc/api/consent-logs.php:853
 msgid "All logs deleted successfully."
 msgstr "ลบบันทึกทั้งหมดสำเร็จ"
 
@@ -575,12 +575,12 @@ msgid "\"%s\" has been disabled."
 msgstr "\"%s\" ถูกปิดใช้งานแล้ว"
 
 #. translators: %s: Service name (e.g., YouTube, Google Maps)
-#: inc/modules/script-blocking/blocker.php:1044
+#: inc/modules/script-blocking/blocker.php:1041
 #, php-format
 msgid "This content is blocked because it requires %s cookies."
 msgstr "เนื้อหานี้ถูกบล็อกเนื่องจากต้องการคุกกี้ %s"
 
-#: inc/modules/script-blocking/blocker.php:1051
+#: inc/modules/script-blocking/blocker.php:1048
 msgid "Accept & Load"
 msgstr "ยอมรับและโหลด"
 
@@ -1221,6 +1221,7 @@ msgid "Upgrade to SureCookie Pro to access this feature."
 msgstr "อัปเกรดเป็น SureCookie Pro เพื่อเข้าถึงฟีเจอร์นี้"
 
 #: build/admin.js:2
+#: build/admin.js:28
 #: build/admin.js:34
 #: build/admin.js:49
 #: build/admin.js:51
@@ -1674,17 +1675,12 @@ msgstr "ข้อมูลจะแสดงที่นี่เมื่อผ
 msgid "Failed to delete consent %s"
 msgstr "ลบความยินยอม %s ไม่สำเร็จ"
 
-#: build/admin.js:9
-#: build/admin.js:12
-#: build/admin.js:18
-msgid "log"
-msgid_plural "logs"
-msgstr[0] "บันทึก"
 #. translators: %s: log/logs
 #: build/admin.js:12
 #, js-format
 msgid "Successfully deleted consent %s"
-msgstr "ลบความยินยอม %s สำเร็จ"
+msgid_plural "logs"
+msgstr[0] "ลบความยินยอม %s สำเร็จ"
 
 #: build/admin.js:12
 msgid "Failed to delete consent log"
@@ -1949,12 +1945,9 @@ msgid "Are you sure you want to delete this cookie category? <br/> The category 
 msgstr "คุณแน่ใจหรือไม่ว่าต้องการลบหมวดหมู่คุกกี้นี้? <br/> หมวดหมู่ \"%1$s\" มี %2$s รายการที่ถูกกำหนดไว้:"
 
 #: build/admin.js:24
-msgid "cookie"
-msgid_plural "cookies"
-msgstr[0] "คุกกี้"
-#: build/admin.js:24
 msgid "Are you sure you want to delete this cookie category? This action cannot be undone."
-msgstr "คุณแน่ใจหรือไม่ว่าต้องการลบหมวดหมู่คุกกี้นี้? การกระทำนี้ไม่สามารถย้อนกลับได้"
+msgid_plural "cookies"
+msgstr[0] "คุณแน่ใจหรือไม่ว่าต้องการลบหมวดหมู่คุกกี้นี้? การกระทำนี้ไม่สามารถย้อนกลับได้"
 
 #: build/admin.js:24
 msgid "Delete Cookie Category"
@@ -2399,7 +2392,7 @@ msgstr "ยืนยันตัวเลือกของฉัน"
 msgid "Powered by SureCookie (opens in new tab)"
 msgstr "ขับเคลื่อนโดย SureCookie (เปิดในแท็บใหม่)"
 
-#: inc/utils/localize-data.php:205
+#: inc/utils/localize-data.php:217
 #: build/admin.js:34
 #: build/public.js:4
 msgid "Powered by"
@@ -3863,11 +3856,11 @@ msgstr "การเปลี่ยนแปลงที่ยังไม่ไ
 msgid "The MCP endpoint becomes active only after you save your settings."
 msgstr "จุดเชื่อมต่อ MCP จะเริ่มทำงานก็ต่อเมื่อคุณบันทึกการตั้งค่าของคุณแล้วเท่านั้น"
 
-#: inc/api/consent-logs.php:493
+#: inc/api/consent-logs.php:404
 msgid "Unable to determine the current user."
 msgstr "ไม่สามารถระบุผู้ใช้ปัจจุบันได้"
 
-#: inc/api/consent-logs.php:504
+#: inc/api/consent-logs.php:415
 msgid "Consent logs marked as viewed."
 msgstr "บันทึกความยินยอมถูกทำเครื่องหมายว่าได้ดูแล้ว"
 
@@ -3915,7 +3908,7 @@ msgstr "เดือนละครั้ง (SureCookie)"
 msgid "Once Weekly (SureCookie)"
 msgstr "สัปดาห์ละครั้ง (SureCookie)"
 
-#: inc/modules/script-blocking/blocker.php:1040
+#: inc/modules/script-blocking/blocker.php:1037
 msgid "This content is currently blocked."
 msgstr "เนื้อหานี้ถูกบล็อกในขณะนี้"
 
@@ -4013,20 +4006,14 @@ msgid "Since the last scan:"
 msgstr "ตั้งแต่การสแกนครั้งล่าสุด:"
 
 #: build/admin.js:24
-msgid "new cookie"
-msgid_plural "new cookies"
-msgstr[0] "คุกกี้ใหม่"
-#: build/admin.js:24
 msgid "removed"
-msgstr "ถูกลบ"
+msgid_plural "new cookies"
+msgstr[0] "ถูกลบ"
 
 #: build/admin.js:24
-msgid "new tracker domain"
-msgid_plural "new tracker domains"
-msgstr[0] "โดเมนตัวติดตามใหม่"
-#: build/admin.js:24
 msgid "No scans yet. Schedule automatic scans to track changes over time."
-msgstr "ยังไม่มีการสแกน กำหนดเวลาการสแกนอัตโนมัติเพื่อติดตามการเปลี่ยนแปลงตามเวลา"
+msgid_plural "new tracker domains"
+msgstr[0] "ยังไม่มีการสแกน กำหนดเวลาการสแกนอัตโนมัติเพื่อติดตามการเปลี่ยนแปลงตามเวลา"
 
 #. translators: %s: next scan date
 #: build/admin.js:25
@@ -4260,7 +4247,7 @@ msgstr "ติดตามข่าวสารและช่วยกำหน
 msgid "Grow traffic of your website with SureRank - a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity."
 msgstr "เพิ่มการเข้าชมเว็บไซต์ของคุณด้วย SureRank - ปลั๊กอินชุดเครื่องมือ SEO ที่เบาสำหรับผู้ใช้ WordPress ที่ต้องการอันดับที่ดีขึ้นโดยไม่ยุ่งยากซับซ้อน"
 
-#: admin/rating-notice.php:131
+#: admin/rating-notice.php:138
 msgid "Amazing! SureCookie discovered cookies on your site - let's keep growing together!"
 msgstr "ยอดเยี่ยม! SureCookie ค้นพบคุกกี้บนไซต์ของคุณ - มาเติบโตไปด้วยกันต่อไป!"
 
@@ -4333,3 +4320,45 @@ msgstr "รีสตาร์ทไคลเอนต์ AI ของคุณ �
 #: build/admin.js:57
 msgid "Enjoy your AI client connected to your WordPress site!"
 msgstr "เพลิดเพลินกับไคลเอนต์ AI ที่เชื่อมต่อกับไซต์ WordPress ของคุณ!"
+
+#: admin/rating-notice.php:213
+msgid "Invalid nonce."
+msgstr "nonce ไม่ถูกต้อง."
+
+#: admin/rating-notice.php:215
+msgid "Unauthorized user."
+msgstr "ผู้ใช้ไม่ได้รับอนุญาต."
+
+#: admin/rating-notice.php:228
+msgid "Invalid parameters."
+msgstr "พารามิเตอร์ไม่ถูกต้อง."
+
+#: build/admin.js:9
+#: build/admin.js:12
+#: build/admin.js:18
+msgid "log"
+msgid_plural "logs"
+msgstr[0] "บันทึก"
+
+#: build/admin.js:24
+msgid "cookie"
+msgid_plural "cookies"
+msgstr[0] "คุกกี้"
+
+#: build/admin.js:24
+msgid "new cookie"
+msgid_plural "new cookies"
+msgstr[0] "คุกกี้ใหม่"
+
+#: build/admin.js:24
+msgid "new tracker domain"
+msgid_plural "new tracker domains"
+msgstr[0] "โดเมนตัวติดตามใหม่"
+
+#: build/admin.js:28
+msgid "Do More with SureCookie Pro"
+msgstr "ทำได้มากขึ้นด้วย SureCookie Pro"
+
+#: build/admin.js:28
+msgid "More scan limits, geographic targeting, re-consent widget, and more."
+msgstr "ขีดจำกัดการสแกนมากขึ้น, การกำหนดเป้าหมายทางภูมิศาสตร์, วิดเจ็ตขอความยินยอมใหม่ และอื่นๆ."

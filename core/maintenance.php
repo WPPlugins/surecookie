@@ -157,12 +157,16 @@ class Maintenance {
 	 *
 	 * Flow:
 	 *   1. Exit fast if the migration flag is already set (idempotent).
-	 *   2. Drop existing duplicate `(session_id, timestamp)` rows - `dbDelta`
-	 *      silently skips `ALTER TABLE ADD UNIQUE KEY` on duplicates.
-	 *   3. Re-run the table DDL via `DB_Init::create_db_tables()`.
-	 *   4. Verify `SHOW INDEX` reports `session_unique`; log a warning
-	 *      otherwise so a silently-skipped key is observable.
-	 *   5. Store the flag so subsequent loads short-circuit.
+	 *   2. (MySQL only) Drop duplicate `(session_id, timestamp)` rows - `dbDelta`
+	 *      silently skips `ALTER TABLE ADD UNIQUE KEY` on duplicates. SQLite is a
+	 *      fresh-install-only target with no legacy rows, and its driver does not
+	 *      support multi-table `DELETE ... JOIN`, so this step is skipped there.
+	 *   3. Re-run the table DDL via `ConsentLog::create()`.
+	 *   4. Store the flag only after `session_unique` is confirmed present, so a
+	 *      partially-created table (#381) retries instead of permanently masking
+	 *      a missing key. MySQL confirms via `information_schema.STATISTICS`; on
+	 *      SQLite that view is unreliable (WordPress/sqlite-database-integration#146),
+	 *      so a successful `CREATE TABLE` - which carries the key inline - is the signal.
 	 *
 	 * @since 1.0.0
 	 * @return void
@@ -174,26 +178,48 @@ class Maintenance {
 		}
 
 		global $wpdb;
-		$table = ConsentLog::get_instance()->get_tablename();
 
-		// Step 1: dedupe pre-existing duplicate rows that would make
-		// `dbDelta` silently skip the UNIQUE KEY on ALTER.
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- One-time upgrade dedup; the table name is a server-controlled constant from wpdb prefix + plugin.
-		$dedup_sql = $wpdb->prepare(
-			'DELETE t1 FROM %i AS t1 INNER JOIN %i AS t2 ON t1.session_id = t2.session_id AND t1.timestamp = t2.timestamp AND t1.id < t2.id',
-			$table,
-			$table
-		);
-		if ( is_string( $dedup_sql ) ) {
-			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- $dedup_sql is the output of $wpdb->prepare() above.
-			$wpdb->query( $dedup_sql );
+		$consent_log = ConsentLog::get_instance();
+		$table       = $consent_log->get_tablename();
+		$is_sqlite   = self::is_sqlite();
+
+		// Step 1 (MySQL only): dedupe pre-existing duplicate rows that would make
+		// `dbDelta` silently skip the UNIQUE KEY on ALTER. Multi-table
+		// `DELETE ... JOIN` is MySQL-specific and errors on the SQLite driver.
+		if ( ! $is_sqlite ) {
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- One-time upgrade dedup; the table name is a server-controlled constant from wpdb prefix + plugin.
+			$dedup_sql = $wpdb->prepare(
+				'DELETE t1 FROM %i AS t1 INNER JOIN %i AS t2 ON t1.session_id = t2.session_id AND t1.timestamp = t2.timestamp AND t1.id < t2.id',
+				$table,
+				$table
+			);
+			if ( is_string( $dedup_sql ) ) {
+				// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- $dedup_sql is the output of $wpdb->prepare() above.
+				$wpdb->query( $dedup_sql );
+			}
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 		}
 
-		// Step 2: apply the new schema (idempotent via dbDelta).
-		DB_Init::create_db_tables();
+		// Step 2: (re)apply the schema. `create()` runs the CREATE TABLE DDL
+		// (idempotent via dbDelta), which carries session_unique inline on both
+		// engines and back-fills a partially-created table, and returns whether
+		// the table then exists.
+		$table_ready = $consent_log->create( $consent_log->get_columns_definition() );
 
-		// Step 3: verify the UNIQUE KEY is actually present. `dbDelta` swallows
-		// 1062 errors silently, so a failed migration is otherwise invisible.
+		// Step 3 (SQLite): `information_schema.STATISTICS` is unreliable on the
+		// SQLite driver, so a successful CREATE TABLE - which defines
+		// session_unique inline - is the signal that the key is present.
+		if ( $is_sqlite ) {
+			if ( $table_ready ) {
+				update_option( $flag, time() );
+			}
+			return;
+		}
+
+		// Step 3 (MySQL): verify the UNIQUE KEY actually landed. `dbDelta`
+		// swallows the 1062 duplicate-key error, so a failed migration is
+		// otherwise invisible - leaving the flag unset lets it retry.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder
 		$index_exists = (int) $wpdb->get_var(
 			$wpdb->prepare(
 				'SELECT COUNT(1) FROM information_schema.STATISTICS
@@ -206,10 +232,27 @@ class Maintenance {
 		);
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder
 
-		if ( $index_exists < 1 ) {
-			return;
+		if ( $index_exists >= 1 ) {
+			update_option( $flag, time() );
 		}
+	}
 
-		update_option( $flag, time() );
+	/**
+	 * Whether WordPress is running on the SQLite database driver (WordPress
+	 * Playground / WP Studio) rather than MySQL/MariaDB.
+	 *
+	 * Detects the engine explicitly via the SQLite integration's own signals -
+	 * `DB_ENGINE` (which its drop-in sets to `sqlite`) with the
+	 * `SQLITE_DB_DROPIN_VERSION` constant as a fallback. An `information_schema`
+	 * capability probe is deliberately avoided: the SQLite driver emulates
+	 * `information_schema.TABLES`, so a probe returns true there and cannot tell
+	 * the engines apart (WordPress/sqlite-database-integration#146).
+	 *
+	 * @since 1.2.3
+	 * @return bool
+	 */
+	private static function is_sqlite(): bool {
+		return ( defined( 'DB_ENGINE' ) && 'sqlite' === DB_ENGINE )
+			|| defined( 'SQLITE_DB_DROPIN_VERSION' );
 	}
 }

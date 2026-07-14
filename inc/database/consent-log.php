@@ -160,9 +160,12 @@ class ConsentLog extends Base {
 			'KEY is_forwarded (is_forwarded)',
 			// (session_id, timestamp) dedupes same-second duplicates via upsert()'s ON DUPLICATE KEY
 			// UPDATE, while later re-consents (new second) still create a fresh history row.
+			// This unique index also serves ordered session-history queries
+			// (WHERE session_id = ? ORDER BY timestamp DESC) — the engine scans it
+			// backward — so no separate composite index is needed. A separate index
+			// with a column-level `DESC` also broke SQLite's dbDelta translation, so
+			// it is intentionally omitted here.
 			'UNIQUE KEY session_unique (session_id, timestamp)',
-			// Composite index for ordered session-history queries.
-			'KEY session_timestamp (session_id, timestamp DESC)',
 			// Index for date-based queries and cleanup operations.
 			'KEY timestamp (timestamp)',
 			// Index for logged-in user queries.

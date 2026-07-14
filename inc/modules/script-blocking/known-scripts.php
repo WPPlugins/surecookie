@@ -45,6 +45,14 @@ class Known_Scripts {
 	protected const CACHE_FILE = 'script-blocking/known-scripts.json';
 
 	/**
+	 * Bundled baseline dataset shipped with the plugin. Guarantees blocking has
+	 * patterns to match even when the remote fetch has never succeeded (offline,
+	 * sandboxed, API down, or a brand-new install). The remote list still takes
+	 * precedence when reachable; this is only the floor so blocking never no-ops.
+	 */
+	protected const BUNDLED_FILE = 'inc/modules/script-blocking/data/blocking-scripts.json';
+
+	/**
 	 * Cache duration in seconds (24 hours).
 	 */
 	protected const CACHE_DURATION = DAY_IN_SECONDS;
@@ -77,37 +85,82 @@ class Known_Scripts {
 	 * @return void
 	 */
 	public function load_data(): void {
-		// 1. Try transient cache first.
+		// 1. Try transient cache first; it already holds the merged dataset, so
+		// the hot path returns without reading the bundled file from disk.
 		$cached_data = get_transient( self::CACHE_KEY );
 
-		if ( $cached_data !== false && is_array( $cached_data ) ) {
+		if ( $cached_data !== false && is_array( $cached_data ) && ! empty( $cached_data ) ) {
 			$this->scripts = $cached_data;
 			return;
 		}
 
-		// 2. Try file cache as fallback.
+		// Bundled baseline is the guaranteed floor; remote/cache data is merged
+		// over it (remote wins) so blocking is never left with an empty dataset.
+		$bundled = $this->get_bundled_data();
+
+		// 2. Try file cache next; merge over the bundled baseline.
 		$file_cached_data = $this->get_file_cache();
 
 		if ( $file_cached_data !== null ) {
-			$this->scripts = $file_cached_data;
+			$this->scripts = $this->merge_datasets( $bundled, $file_cached_data );
 			set_transient( self::CACHE_KEY, $this->scripts, self::CACHE_DURATION );
 			return;
 		}
 
-		// 3. Fetch from remote API.
+		// 3. Fetch from remote API. On success merge over the baseline and cache
+		// it; on failure fall back to the bundled baseline so blocking still runs.
 		$api_data = $this->fetch_from_api();
 
 		if ( $api_data !== null ) {
-			// Merge API data with fallback (API takes precedence, but fallback fills gaps).
-			$this->scripts = $api_data;
+			$this->scripts = $this->merge_datasets( $bundled, $api_data );
 			$this->set_file_cache( $this->scripts );
 		} else {
-			// Use fallback data if API fails.
-			$this->scripts = [];
+			$this->scripts = $bundled;
 		}
 
 		// Cache in transient for request-time performance.
 		set_transient( self::CACHE_KEY, $this->scripts, self::CACHE_DURATION );
+	}
+
+	/**
+	 * Load the plugin-bundled baseline dataset.
+	 *
+	 * @since 1.2.3
+	 * @return array<string, array<string, mixed>>
+	 */
+	public function get_bundled_data(): array {
+		$path = SURECOOKIE_DIR . self::BUNDLED_FILE;
+
+		if ( ! file_exists( $path ) ) {
+			return [];
+		}
+
+		$data = wp_json_file_decode( $path, [ 'associative' => true ] );
+
+		return is_array( $data ) ? $data : [];
+	}
+
+	/**
+	 * Merge two datasets, category by category, with `$override` winning per
+	 * service so remote/cached data stays authoritative while the bundled
+	 * baseline fills any categories/services the override does not include.
+	 *
+	 * @param array<string, array<string, mixed>> $base     Baseline dataset (bundled).
+	 * @param array<string, array<string, mixed>> $override Authoritative dataset (remote/cache).
+	 * @since 1.2.3
+	 * @return array<string, array<string, mixed>>
+	 */
+	private function merge_datasets( array $base, array $override ): array {
+		foreach ( $override as $category => $services ) {
+			if ( ! is_array( $services ) || ! isset( $base[ $category ] ) || ! is_array( $base[ $category ] ) ) {
+				$base[ $category ] = $services;
+				continue;
+			}
+
+			$base[ $category ] = array_merge( $base[ $category ], $services );
+		}
+
+		return $base;
 	}
 
 	/**
@@ -147,7 +200,9 @@ class Known_Scripts {
 	public function clear_cache(): void {
 		delete_transient( self::CACHE_KEY );
 		Cache::delete_file( self::CACHE_FILE );
-		$this->scripts = [];
+		// Fall back to the bundled baseline (not empty) so blocking keeps running
+		// until the next request repopulates from cache/remote.
+		$this->scripts = $this->get_bundled_data();
 	}
 
 	/**

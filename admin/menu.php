@@ -54,9 +54,13 @@ class Menu {
 		$show_top_level = Settings::get( 'top_level_menu_enabled' );
 
 		if ( $show_top_level ) {
+			// Resolve the unread-logs count once so the top-level attention dot
+			// and the Logs submenu badge stay in sync from a single lookup.
+			$unread_logs = $this->get_unread_logs_count();
+
 			add_menu_page(
 				'SureCookie',
-				'SureCookie',
+				$this->get_top_level_menu_title( $unread_logs ),
 				SURECOOKIE_CAPABILITY,
 				SURECOOKIE_PREFIX,
 				[ $this, 'render_admin_page' ],
@@ -76,7 +80,7 @@ class Menu {
 				[
 					'id'         => SURECOOKIE_PREFIX . '#/analytics',
 					'page_title' => __( 'Logs', 'surecookie' ),
-					'menu_title' => $this->get_logs_submenu_title(),
+					'menu_title' => $this->get_logs_submenu_title( $unread_logs ),
 				],
 				[
 					'id'         => SURECOOKIE_PREFIX . '#/banner/content',
@@ -342,22 +346,58 @@ class Menu {
 		wp_enqueue_style( 'surecookie-admin-menu-icon' );
 		wp_add_inline_style( 'surecookie-admin-menu-icon', $this->get_admin_menu_icon_css() );
 		wp_add_inline_style( 'surecookie-admin-menu-icon', $this->get_admin_menu_separator_css() );
+		wp_add_inline_style( 'surecookie-admin-menu-icon', $this->get_admin_menu_dot_css() );
+	}
+
+	/**
+	 * Count the current user's unread consent logs.
+	 *
+	 * Centralizes the capability check and count lookup so the top-level menu
+	 * attention dot and the Logs submenu badge are driven by a single query.
+	 *
+	 * @since 1.2.3
+	 * @return int
+	 */
+	private function get_unread_logs_count(): int {
+		if ( ! current_user_can( SURECOOKIE_CAPABILITY ) ) {
+			return 0;
+		}
+
+		return ConsentLog::count_unread_logs_for_user( get_current_user_id() );
+	}
+
+	/**
+	 * Build the top-level menu title, appending an attention dot for unread logs.
+	 *
+	 * The dot mirrors the pattern used across BSF plugins (e.g. SureForms) to
+	 * flag unseen activity on the parent menu item. It is removed client-side
+	 * once the Logs page is viewed (see AdminApp.jsx) and stops rendering on the
+	 * next load once the logs are marked as viewed server-side.
+	 *
+	 * @since 1.2.3
+	 * @param int $unread_count Number of unread consent logs.
+	 * @return string
+	 */
+	private function get_top_level_menu_title( int $unread_count ): string {
+		$label = 'SureCookie';
+
+		if ( $unread_count <= 0 ) {
+			return $label;
+		}
+
+		return $label . ' <span class="surecookie-update-dot" data-surecookie-logs-dot="true" aria-hidden="true"></span>';
 	}
 
 	/**
 	 * Build the Logs submenu title with an unread-count badge when needed.
 	 *
 	 * @since 1.2.0
+	 * @since 1.2.3 Accepts the pre-computed unread count instead of querying it.
+	 * @param int $unread_count Number of unread consent logs.
 	 * @return string
 	 */
-	private function get_logs_submenu_title(): string {
+	private function get_logs_submenu_title( int $unread_count ): string {
 		$label = __( 'Logs', 'surecookie' );
-
-		if ( ! current_user_can( SURECOOKIE_CAPABILITY ) ) {
-			return $label;
-		}
-
-		$unread_count = ConsentLog::count_unread_logs_for_user( get_current_user_id() );
 
 		if ( $unread_count <= 0 ) {
 			return $label;
@@ -392,6 +432,24 @@ class Menu {
 			#toplevel_page_surecookie li:not(:last-child) a[href^="admin.php?page=surecookie#/cookie-manager/scan"]:after,
 			#toplevel_page_surecookie li:not(:last-child) a[href^="admin.php?page=surecookie#/banner/content"]:after {
 				content: none;
+			}';
+	}
+
+	/**
+	 * Build the unread-logs attention dot stylesheet for the top-level menu.
+	 *
+	 * @since 1.2.3
+	 * @return string
+	 */
+	private function get_admin_menu_dot_css(): string {
+		return '#toplevel_page_surecookie .wp-menu-name .surecookie-update-dot {
+				display: inline-block;
+				width: 8px;
+				height: 8px;
+				margin-left: 6px;
+				border-radius: 50%;
+				background: #d63638;
+				vertical-align: middle;
 			}';
 	}
 

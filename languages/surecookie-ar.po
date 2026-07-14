@@ -37,39 +37,39 @@ msgstr "موافقة ملفات تعريف الارتباط الحقيقية ل�
 msgid "https://surecookie.com/"
 msgstr "https://surecookie.com/"
 
-#: admin/menu.php:70
+#: admin/menu.php:74
 #: build/admin.js:2
 msgid "Dashboard"
 msgstr "لوحة التحكم"
 
-#: admin/menu.php:74
+#: admin/menu.php:78
 #: build/admin.js:2
 msgid "Cookie Manager"
 msgstr "مدير ملفات تعريف الارتباط"
 
-#: admin/menu.php:83
-#: admin/menu.php:270
+#: admin/menu.php:87
+#: admin/menu.php:274
 #: build/admin.js:2
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: admin/menu.php:78
-#: admin/menu.php:354
+#: admin/menu.php:82
+#: admin/menu.php:400
 #: build/admin.js:2
 msgid "Logs"
 msgstr "السجلات"
 
-#: admin/menu.php:87
+#: admin/menu.php:91
 #: build/admin.js:2
 msgid "Learn"
 msgstr "تعلم"
 
-#: admin/menu.php:126
+#: admin/menu.php:130
 msgid "You don't have access to this page."
 msgstr "ليس لديك صلاحية الوصول إلى هذه الصفحة."
 
-#: admin/menu.php:296
-#: admin/menu.php:297
+#: admin/menu.php:300
+#: admin/menu.php:301
 msgid "Upgrade"
 msgstr "ترقية"
 
@@ -94,19 +94,19 @@ msgstr "غالبًا ما تختفي رسائل البريد الإلكترون�
 msgid "The Spectra extends the Gutenberg functionality with several unique and feature-rich blocks that help build websites faster."
 msgstr "يضيف Spectra وظائف جوتنبرج مع عدة كتل فريدة وغنية بالميزات تساعد في بناء المواقع بشكل أسرع."
 
-#: admin/rating-notice.php:133
+#: admin/rating-notice.php:140
 msgid "If SureCookie has been helpful, would you mind taking a moment to leave a 5-star review on WordPress.org?"
 msgstr "إذا كان SureCookie مفيدًا، هل تمانع في تخصيص لحظة لترك تقييم 5 نجوم على WordPress.org؟"
 
-#: admin/rating-notice.php:142
+#: admin/rating-notice.php:149
 msgid "Rate SureCookie"
 msgstr "قيم SureCookie"
 
-#: admin/rating-notice.php:150
+#: admin/rating-notice.php:157
 msgid "Maybe later"
 msgstr "ربما لاحقًا"
 
-#: admin/rating-notice.php:154
+#: admin/rating-notice.php:161
 msgid "I already did"
 msgstr "لقد فعلت ذلك بالفعل"
 
@@ -131,90 +131,90 @@ msgstr "البحث بواسطة عنوان IP أو معرف الجلسة"
 msgid "Request origin could not be verified."
 msgstr "تعذر التحقق من مصدر الطلب."
 
-#: inc/api/consent-logs.php:368
+#: inc/api/consent-logs.php:882
 msgid "Request origin is not allowed."
 msgstr "مصدر الطلب غير مسموح به."
 
-#: inc/api/consent-logs.php:537
+#: inc/api/consent-logs.php:448
 msgid "Consent logs retrieved successfully."
 msgstr "تم استرجاع سجلات الموافقة بنجاح."
 
-#: inc/api/consent-logs.php:574
+#: inc/api/consent-logs.php:485
 msgid "Consent processed successfully (logging disabled)"
 msgstr "تمت معالجة الموافقة بنجاح (تم تعطيل التسجيل)"
 
-#: inc/api/consent-logs.php:443
-#: inc/api/consent-logs.php:599
+#: inc/api/consent-logs.php:376
+#: inc/api/consent-logs.php:510
 msgid "Too many requests. Please try again later."
 msgstr "طلبات كثيرة جدًا. يرجى المحاولة لاحقًا."
 
-#: inc/api/consent-logs.php:619
+#: inc/api/consent-logs.php:530
 msgid "Preferences should not be empty."
 msgstr "يجب ألا تكون التفضيلات فارغة."
 
-#: inc/api/consent-logs.php:628
+#: inc/api/consent-logs.php:539
 msgid "Preferences data is too large."
 msgstr "بيانات التفضيلات كبيرة جدًا."
 
-#: inc/api/consent-logs.php:639
-#: inc/api/consent-logs.php:650
+#: inc/api/consent-logs.php:550
+#: inc/api/consent-logs.php:561
 msgid "Invalid preferences format."
 msgstr "تنسيق التفضيلات غير صالح."
 
-#: inc/api/consent-logs.php:659
+#: inc/api/consent-logs.php:570
 msgid "Session ID is required."
 msgstr "معرف الجلسة مطلوب."
 
-#: inc/api/consent-logs.php:698
+#: inc/api/consent-logs.php:609
 msgid "Accept All is not enabled for this site."
 msgstr "ميزة قبول الكل غير مفعلة لهذا الموقع."
 
-#: inc/api/consent-logs.php:720
+#: inc/api/consent-logs.php:631
 msgid "Consent saved successfully."
 msgstr "تم حفظ الموافقة بنجاح."
 
-#: inc/api/consent-logs.php:730
+#: inc/api/consent-logs.php:641
 msgid "Failed to save consent."
 msgstr "فشل في حفظ الموافقة."
 
-#: inc/api/consent-logs.php:748
-#: inc/api/consent-logs.php:880
+#: inc/api/consent-logs.php:659
+#: inc/api/consent-logs.php:791
 msgid "Invalid log ID"
 msgstr "معرف السجل غير صالح"
 
-#: inc/api/consent-logs.php:760
+#: inc/api/consent-logs.php:671
 msgid "Log not found."
 msgstr "السجل غير موجود."
 
-#: inc/api/consent-logs.php:796
-#: inc/api/consent-logs.php:823
+#: inc/api/consent-logs.php:707
+#: inc/api/consent-logs.php:734
 msgid "Log details retrieved successfully."
 msgstr "تم استرجاع تفاصيل السجل بنجاح."
 
-#: inc/api/consent-logs.php:845
+#: inc/api/consent-logs.php:756
 msgid "Invalid log IDs"
 msgstr "معرفات السجل غير صالحة"
 
-#: inc/api/consent-logs.php:856
-#: inc/api/consent-logs.php:951
+#: inc/api/consent-logs.php:767
+#: inc/api/consent-logs.php:862
 msgid "Failed to delete logs."
 msgstr "فشل في حذف السجلات."
 
 #. translators: %d: number of logs deleted
-#: inc/api/consent-logs.php:866
+#: inc/api/consent-logs.php:777
 #, php-format
 msgid "%d log(s) deleted successfully."
 msgstr "%d سجل(سجلات) تم حذفها بنجاح."
 
-#: inc/api/consent-logs.php:891
+#: inc/api/consent-logs.php:802
 msgid "Log deleted successfully."
 msgstr "تم حذف السجل بنجاح."
 
-#: inc/api/consent-logs.php:900
+#: inc/api/consent-logs.php:811
 msgid "Failed to delete log."
 msgstr "فشل في حذف السجل."
 
-#: inc/api/consent-logs.php:942
+#: inc/api/consent-logs.php:853
 msgid "All logs deleted successfully."
 msgstr "تم حذف جميع السجلات بنجاح."
 
@@ -575,12 +575,12 @@ msgid "\"%s\" has been disabled."
 msgstr "\"%s\" تم تعطيله."
 
 #. translators: %s: Service name (e.g., YouTube, Google Maps)
-#: inc/modules/script-blocking/blocker.php:1044
+#: inc/modules/script-blocking/blocker.php:1041
 #, php-format
 msgid "This content is blocked because it requires %s cookies."
 msgstr "تم حظر هذا المحتوى لأنه يتطلب ملفات تعريف ارتباط %s."
 
-#: inc/modules/script-blocking/blocker.php:1051
+#: inc/modules/script-blocking/blocker.php:1048
 msgid "Accept & Load"
 msgstr "قبول وتحميل"
 
@@ -1221,6 +1221,7 @@ msgid "Upgrade to SureCookie Pro to access this feature."
 msgstr "قم بالترقية إلى SureCookie Pro للوصول إلى هذه الميزة."
 
 #: build/admin.js:2
+#: build/admin.js:28
 #: build/admin.js:34
 #: build/admin.js:49
 #: build/admin.js:51
@@ -2411,7 +2412,7 @@ msgstr "تأكيد اختياراتي"
 msgid "Powered by SureCookie (opens in new tab)"
 msgstr "مدعوم من SureCookie (يفتح في تبويب جديد)"
 
-#: inc/utils/localize-data.php:205
+#: inc/utils/localize-data.php:217
 #: build/admin.js:34
 #: build/public.js:4
 msgid "Powered by"
@@ -3885,11 +3886,11 @@ msgstr "تغييرات غير محفوظة"
 msgid "The MCP endpoint becomes active only after you save your settings."
 msgstr "يصبح نقطة نهاية MCP نشطة فقط بعد حفظ إعداداتك."
 
-#: inc/api/consent-logs.php:493
+#: inc/api/consent-logs.php:404
 msgid "Unable to determine the current user."
 msgstr "غير قادر على تحديد المستخدم الحالي."
 
-#: inc/api/consent-logs.php:504
+#: inc/api/consent-logs.php:415
 msgid "Consent logs marked as viewed."
 msgstr "تم وضع علامة على سجلات الموافقة كمشاهدة."
 
@@ -3937,7 +3938,7 @@ msgstr "مرة واحدة شهريًا (SureCookie)"
 msgid "Once Weekly (SureCookie)"
 msgstr "مرة واحدة أسبوعيًا (SureCookie)"
 
-#: inc/modules/script-blocking/blocker.php:1040
+#: inc/modules/script-blocking/blocker.php:1037
 msgid "This content is currently blocked."
 msgstr "هذا المحتوى محظور حاليًا."
 
@@ -4294,7 +4295,7 @@ msgstr "ابقَ على اطلاع وساعد في تشكيل SureCookie! احص
 msgid "Grow traffic of your website with SureRank - a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity."
 msgstr "زد حركة الزوار في موقعك مع SureRank - إضافة خفيفة لأدوات تحسين محركات البحث (SEO) لمستخدمي WordPress الذين يريدون ترتيبًا أفضل دون تعقيد."
 
-#: admin/rating-notice.php:131
+#: admin/rating-notice.php:138
 msgid "Amazing! SureCookie discovered cookies on your site - let's keep growing together!"
 msgstr "رائع! اكتشف SureCookie ملفات تعريف الارتباط على موقعك - لنواصل النمو معًا!"
 
@@ -4367,3 +4368,23 @@ msgstr "أعد تشغيل عميل الذكاء الاصطناعي الخاص ب
 #: build/admin.js:57
 msgid "Enjoy your AI client connected to your WordPress site!"
 msgstr "استمتع بعميل الذكاء الاصطناعي متصلاً بموقع WordPress الخاص بك!"
+
+#: admin/rating-notice.php:213
+msgid "Invalid nonce."
+msgstr "رمز nonce غير صالح."
+
+#: admin/rating-notice.php:215
+msgid "Unauthorized user."
+msgstr "مستخدم غير مصرح له."
+
+#: admin/rating-notice.php:228
+msgid "Invalid parameters."
+msgstr "معلمات غير صالحة."
+
+#: build/admin.js:28
+msgid "Do More with SureCookie Pro"
+msgstr "افعل المزيد مع SureCookie Pro"
+
+#: build/admin.js:28
+msgid "More scan limits, geographic targeting, re-consent widget, and more."
+msgstr "حدود فحص أكثر، استهداف جغرافي، أداة إعادة الموافقة، والمزيد."

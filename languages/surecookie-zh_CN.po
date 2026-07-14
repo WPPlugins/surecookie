@@ -37,39 +37,39 @@ msgstr "适用于WordPress的真实Cookie同意。基于浏览器的扫描、智
 msgid "https://surecookie.com/"
 msgstr "https://surecookie.com/"
 
-#: admin/menu.php:70
+#: admin/menu.php:74
 #: build/admin.js:2
 msgid "Dashboard"
 msgstr "仪表盘"
 
-#: admin/menu.php:74
+#: admin/menu.php:78
 #: build/admin.js:2
 msgid "Cookie Manager"
 msgstr "Cookie管理器"
 
-#: admin/menu.php:83
-#: admin/menu.php:270
+#: admin/menu.php:87
+#: admin/menu.php:274
 #: build/admin.js:2
 msgid "Settings"
 msgstr "设置"
 
-#: admin/menu.php:78
-#: admin/menu.php:354
+#: admin/menu.php:82
+#: admin/menu.php:400
 #: build/admin.js:2
 msgid "Logs"
 msgstr "日志"
 
-#: admin/menu.php:87
+#: admin/menu.php:91
 #: build/admin.js:2
 msgid "Learn"
 msgstr "学习"
 
-#: admin/menu.php:126
+#: admin/menu.php:130
 msgid "You don't have access to this page."
 msgstr "您无权访问此页面。"
 
-#: admin/menu.php:296
-#: admin/menu.php:297
+#: admin/menu.php:300
+#: admin/menu.php:301
 msgid "Upgrade"
 msgstr "升级"
 
@@ -94,19 +94,19 @@ msgstr "WordPress邮件经常丢失或进入垃圾邮件，因为网络主机不
 msgid "The Spectra extends the Gutenberg functionality with several unique and feature-rich blocks that help build websites faster."
 msgstr "Spectra扩展了Gutenberg功能，提供多个独特且功能丰富的区块，帮助更快构建网站。"
 
-#: admin/rating-notice.php:133
+#: admin/rating-notice.php:140
 msgid "If SureCookie has been helpful, would you mind taking a moment to leave a 5-star review on WordPress.org?"
 msgstr "如果SureCookie对您有帮助，您愿意花点时间在WordPress.org上留下五星好评吗？"
 
-#: admin/rating-notice.php:142
+#: admin/rating-notice.php:149
 msgid "Rate SureCookie"
 msgstr "评价SureCookie"
 
-#: admin/rating-notice.php:150
+#: admin/rating-notice.php:157
 msgid "Maybe later"
 msgstr "也许以后"
 
-#: admin/rating-notice.php:154
+#: admin/rating-notice.php:161
 msgid "I already did"
 msgstr "我已经评价过了"
 
@@ -131,90 +131,90 @@ msgstr "按IP地址或会话ID搜索"
 msgid "Request origin could not be verified."
 msgstr "无法验证请求来源。"
 
-#: inc/api/consent-logs.php:368
+#: inc/api/consent-logs.php:882
 msgid "Request origin is not allowed."
 msgstr "请求来源不被允许。"
 
-#: inc/api/consent-logs.php:537
+#: inc/api/consent-logs.php:448
 msgid "Consent logs retrieved successfully."
 msgstr "同意日志检索成功。"
 
-#: inc/api/consent-logs.php:574
+#: inc/api/consent-logs.php:485
 msgid "Consent processed successfully (logging disabled)"
 msgstr "同意处理成功（日志记录已禁用）"
 
-#: inc/api/consent-logs.php:443
-#: inc/api/consent-logs.php:599
+#: inc/api/consent-logs.php:376
+#: inc/api/consent-logs.php:510
 msgid "Too many requests. Please try again later."
 msgstr "请求过多。请稍后再试。"
 
-#: inc/api/consent-logs.php:619
+#: inc/api/consent-logs.php:530
 msgid "Preferences should not be empty."
 msgstr "偏好设置不能为空。"
 
-#: inc/api/consent-logs.php:628
+#: inc/api/consent-logs.php:539
 msgid "Preferences data is too large."
 msgstr "偏好设置数据过大。"
 
-#: inc/api/consent-logs.php:639
-#: inc/api/consent-logs.php:650
+#: inc/api/consent-logs.php:550
+#: inc/api/consent-logs.php:561
 msgid "Invalid preferences format."
 msgstr "偏好设置格式无效。"
 
-#: inc/api/consent-logs.php:659
+#: inc/api/consent-logs.php:570
 msgid "Session ID is required."
 msgstr "需要会话ID。"
 
-#: inc/api/consent-logs.php:698
+#: inc/api/consent-logs.php:609
 msgid "Accept All is not enabled for this site."
 msgstr "此站点未启用“全部接受”。"
 
-#: inc/api/consent-logs.php:720
+#: inc/api/consent-logs.php:631
 msgid "Consent saved successfully."
 msgstr "同意保存成功。"
 
-#: inc/api/consent-logs.php:730
+#: inc/api/consent-logs.php:641
 msgid "Failed to save consent."
 msgstr "保存同意失败。"
 
-#: inc/api/consent-logs.php:748
-#: inc/api/consent-logs.php:880
+#: inc/api/consent-logs.php:659
+#: inc/api/consent-logs.php:791
 msgid "Invalid log ID"
 msgstr "日志ID无效"
 
-#: inc/api/consent-logs.php:760
+#: inc/api/consent-logs.php:671
 msgid "Log not found."
 msgstr "未找到日志。"
 
-#: inc/api/consent-logs.php:796
-#: inc/api/consent-logs.php:823
+#: inc/api/consent-logs.php:707
+#: inc/api/consent-logs.php:734
 msgid "Log details retrieved successfully."
 msgstr "日志详情检索成功。"
 
-#: inc/api/consent-logs.php:845
+#: inc/api/consent-logs.php:756
 msgid "Invalid log IDs"
 msgstr "无效的日志ID"
 
-#: inc/api/consent-logs.php:856
-#: inc/api/consent-logs.php:951
+#: inc/api/consent-logs.php:767
+#: inc/api/consent-logs.php:862
 msgid "Failed to delete logs."
 msgstr "删除日志失败。"
 
 #. translators: %d: number of logs deleted
-#: inc/api/consent-logs.php:866
+#: inc/api/consent-logs.php:777
 #, php-format
 msgid "%d log(s) deleted successfully."
 msgstr "%d 条日志删除成功。"
 
-#: inc/api/consent-logs.php:891
+#: inc/api/consent-logs.php:802
 msgid "Log deleted successfully."
 msgstr "日志删除成功。"
 
-#: inc/api/consent-logs.php:900
+#: inc/api/consent-logs.php:811
 msgid "Failed to delete log."
 msgstr "删除日志失败。"
 
-#: inc/api/consent-logs.php:942
+#: inc/api/consent-logs.php:853
 msgid "All logs deleted successfully."
 msgstr "所有日志删除成功。"
 
@@ -575,12 +575,12 @@ msgid "\"%s\" has been disabled."
 msgstr "\"%s\" 已被禁用。"
 
 #. translators: %s: Service name (e.g., YouTube, Google Maps)
-#: inc/modules/script-blocking/blocker.php:1044
+#: inc/modules/script-blocking/blocker.php:1041
 #, php-format
 msgid "This content is blocked because it requires %s cookies."
 msgstr "此内容被阻止，因为它需要 %s Cookie。"
 
-#: inc/modules/script-blocking/blocker.php:1051
+#: inc/modules/script-blocking/blocker.php:1048
 msgid "Accept & Load"
 msgstr "接受并加载"
 
@@ -1221,6 +1221,7 @@ msgid "Upgrade to SureCookie Pro to access this feature."
 msgstr "升级到 SureCookie Pro 以访问此功能。"
 
 #: build/admin.js:2
+#: build/admin.js:28
 #: build/admin.js:34
 #: build/admin.js:49
 #: build/admin.js:51
@@ -1674,17 +1675,12 @@ msgstr "访客与 Cookie 横幅交互后，数据将显示在此处。"
 msgid "Failed to delete consent %s"
 msgstr "删除同意 %s 失败"
 
-#: build/admin.js:9
-#: build/admin.js:12
-#: build/admin.js:18
-msgid "log"
-msgid_plural "logs"
-msgstr[0] "日志"
 #. translators: %s: log/logs
 #: build/admin.js:12
 #, js-format
 msgid "Successfully deleted consent %s"
-msgstr "成功删除同意 %s"
+msgid_plural "logs"
+msgstr[0] "成功删除同意 %s"
 
 #: build/admin.js:12
 msgid "Failed to delete consent log"
@@ -1949,12 +1945,9 @@ msgid "Are you sure you want to delete this cookie category? <br/> The category 
 msgstr "您确定要删除此 cookie 类别吗？<br/>类别“%1$s”包含 %2$s 个分配的 cookie："
 
 #: build/admin.js:24
-msgid "cookie"
-msgid_plural "cookies"
-msgstr[0] "cookie"
-#: build/admin.js:24
 msgid "Are you sure you want to delete this cookie category? This action cannot be undone."
-msgstr "您确定要删除此 cookie 类别吗？此操作无法撤销。"
+msgid_plural "cookies"
+msgstr[0] "您确定要删除此 cookie 类别吗？此操作无法撤销。"
 
 #: build/admin.js:24
 msgid "Delete Cookie Category"
@@ -2399,7 +2392,7 @@ msgstr "确认我的选择"
 msgid "Powered by SureCookie (opens in new tab)"
 msgstr "由 SureCookie 提供支持（新标签页打开）"
 
-#: inc/utils/localize-data.php:205
+#: inc/utils/localize-data.php:217
 #: build/admin.js:34
 #: build/public.js:4
 msgid "Powered by"
@@ -3710,21 +3703,11 @@ msgstr "控制同意的有效期限以及同意记录的存储方式。"
 msgid "N/A"
 msgstr "不适用"
 
-#. translators: %d: number of partner sites that received the forwarded consent.
-#: build/admin.js:15
-#, js-format
-msgid "This consent was shared with %d connected site. Deleting it here will also erase the copy from that site (GDPR Art. 17)."
-msgid_plural "This consent was shared with %d connected sites. Deleting it here will also erase the copies from those sites (GDPR Art. 17)."
-msgstr[0] "此同意已与 %d 个连接网站共享。在此删除也将删除该网站上的副本（GDPR 第17条）。"
-#. translators: %d: number of selected logs that were forwarded to partner sites.
-#: build/admin.js:21
-#, js-format
-msgid "%d of these logs was shared with connected partner sites. Deleting will also erase those forwarded copies (GDPR Art. 17)."
-msgid_plural "%d of these logs were shared with connected partner sites. Deleting will also erase those forwarded copies (GDPR Art. 17)."
-msgstr[0] "%d 条日志已与连接的合作伙伴网站共享。删除也将删除那些转发的副本（GDPR 第17条）。"
 #: build/admin.js:34
+#, js-format
 msgid "Admin and plugin preferences for SureCookie."
-msgstr "SureCookie 的管理员和插件偏好设置。"
+msgid_plural "%d of these logs were shared with connected partner sites. Deleting will also erase those forwarded copies (GDPR Art. 17)."
+msgstr[0] "SureCookie 的管理员和插件偏好设置。"
 
 #: build/admin.js:34
 msgid "SureCookie Admin Menu"
@@ -3861,11 +3844,11 @@ msgstr "未保存的更改"
 msgid "The MCP endpoint becomes active only after you save your settings."
 msgstr "只有在您保存设置后，MCP 端点才会激活。"
 
-#: inc/api/consent-logs.php:493
+#: inc/api/consent-logs.php:404
 msgid "Unable to determine the current user."
 msgstr "无法确定当前用户。"
 
-#: inc/api/consent-logs.php:504
+#: inc/api/consent-logs.php:415
 msgid "Consent logs marked as viewed."
 msgstr "同意日志已标记为已查看。"
 
@@ -3913,7 +3896,7 @@ msgstr "每月一次（SureCookie）"
 msgid "Once Weekly (SureCookie)"
 msgstr "每周一次（SureCookie）"
 
-#: inc/modules/script-blocking/blocker.php:1040
+#: inc/modules/script-blocking/blocker.php:1037
 msgid "This content is currently blocked."
 msgstr "此内容当前被阻止。"
 
@@ -4011,20 +3994,14 @@ msgid "Since the last scan:"
 msgstr "自上次扫描以来："
 
 #: build/admin.js:24
-msgid "new cookie"
-msgid_plural "new cookies"
-msgstr[0] "新 Cookie"
-#: build/admin.js:24
 msgid "removed"
-msgstr "已移除"
+msgid_plural "new cookies"
+msgstr[0] "已移除"
 
 #: build/admin.js:24
-msgid "new tracker domain"
-msgid_plural "new tracker domains"
-msgstr[0] "新跟踪器域名"
-#: build/admin.js:24
 msgid "No scans yet. Schedule automatic scans to track changes over time."
-msgstr "尚无扫描。安排自动扫描以跟踪随时间的变化。"
+msgid_plural "new tracker domains"
+msgstr[0] "尚无扫描。安排自动扫描以跟踪随时间的变化。"
 
 #. translators: %s: next scan date
 #: build/admin.js:25
@@ -4258,7 +4235,7 @@ msgstr "保持关注并帮助塑造SureCookie！获取功能更新，并通过�
 msgid "Grow traffic of your website with SureRank - a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity."
 msgstr "使用 SureRank 提升您网站的流量 - 一款轻量级的 WordPress SEO 工具包插件，专为希望获得更好排名而无需复杂操作的用户打造。"
 
-#: admin/rating-notice.php:131
+#: admin/rating-notice.php:138
 msgid "Amazing! SureCookie discovered cookies on your site - let's keep growing together!"
 msgstr "太棒了！SureCookie 在您的网站上发现了 Cookie - 让我们一起继续成长！"
 
@@ -4331,3 +4308,59 @@ msgstr "重启您的 AI 客户端，并将复制的提示再次粘贴到您的 A
 #: build/admin.js:57
 msgid "Enjoy your AI client connected to your WordPress site!"
 msgstr "尽情使用已连接到您 WordPress 站点的 AI 客户端吧！"
+
+#: admin/rating-notice.php:213
+msgid "Invalid nonce."
+msgstr "无效的随机数。"
+
+#: admin/rating-notice.php:215
+msgid "Unauthorized user."
+msgstr "未授权的用户。"
+
+#: admin/rating-notice.php:228
+msgid "Invalid parameters."
+msgstr "参数无效。"
+
+#: build/admin.js:9
+#: build/admin.js:12
+#: build/admin.js:18
+msgid "log"
+msgid_plural "logs"
+msgstr[0] "日志"
+
+#. translators: %d: number of partner sites that received the forwarded consent.
+#: build/admin.js:15
+#, js-format
+msgid "This consent was shared with %d connected site. Deleting it here will also erase the copy from that site (GDPR Art. 17)."
+msgid_plural "This consent was shared with %d connected sites. Deleting it here will also erase the copies from those sites (GDPR Art. 17)."
+msgstr[0] "此同意已与 %d 个关联站点共享。在此删除也将删除该站点上的副本（GDPR 第17条）。"
+
+#. translators: %d: number of selected logs that were forwarded to partner sites.
+#: build/admin.js:21
+#, js-format
+msgid "%d of these logs was shared with connected partner sites. Deleting will also erase those forwarded copies (GDPR Art. 17)."
+msgid_plural "%d of these logs were shared with connected partner sites. Deleting will also erase those forwarded copies (GDPR Art. 17)."
+msgstr[0] "%d 个日志已与关联合作站点共享。删除也将删除那些转发的副本（GDPR 第17条）。"
+
+#: build/admin.js:24
+msgid "cookie"
+msgid_plural "cookies"
+msgstr[0] "cookie"
+
+#: build/admin.js:24
+msgid "new cookie"
+msgid_plural "new cookies"
+msgstr[0] "新 cookie"
+
+#: build/admin.js:24
+msgid "new tracker domain"
+msgid_plural "new tracker domains"
+msgstr[0] "新追踪域"
+
+#: build/admin.js:28
+msgid "Do More with SureCookie Pro"
+msgstr "使用 SureCookie Pro 做更多事情"
+
+#: build/admin.js:28
+msgid "More scan limits, geographic targeting, re-consent widget, and more."
+msgstr "更多扫描限制、地理定位、重新同意小部件等功能。"
