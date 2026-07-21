@@ -74,7 +74,7 @@ msgid "Upgrade"
 msgstr "อัปเกรด"
 
 #: admin/onboarding.php:59
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Onboarding"
 msgstr "การเริ่มต้นใช้งาน"
 
@@ -94,19 +94,19 @@ msgstr "อีเมล WordPress มักจะหายไปหรือถ�
 msgid "The Spectra extends the Gutenberg functionality with several unique and feature-rich blocks that help build websites faster."
 msgstr "Spectra ขยายฟังก์ชันของ Gutenberg ด้วยบล็อกที่ไม่เหมือนใครและมีฟีเจอร์ครบครันหลายบล็อกที่ช่วยสร้างเว็บไซต์ได้เร็วขึ้น"
 
-#: admin/rating-notice.php:140
+#: admin/rating-notice.php:234
 msgid "If SureCookie has been helpful, would you mind taking a moment to leave a 5-star review on WordPress.org?"
 msgstr "ถ้า SureCookie มีประโยชน์ คุณช่วยสละเวลาสักครู่เพื่อให้คะแนน 5 ดาวบน WordPress.org ได้ไหม?"
 
-#: admin/rating-notice.php:149
+#: admin/rating-notice.php:243
 msgid "Rate SureCookie"
 msgstr "ให้คะแนน SureCookie"
 
-#: admin/rating-notice.php:157
+#: admin/rating-notice.php:251
 msgid "Maybe later"
 msgstr "อาจจะทีหลัง"
 
-#: admin/rating-notice.php:161
+#: admin/rating-notice.php:255
 msgid "I already did"
 msgstr "ฉันให้คะแนนแล้ว"
 
@@ -285,7 +285,7 @@ msgid "Plugin is already inactive."
 msgstr "ปลั๊กอินถูกปิดใช้งานอยู่แล้ว"
 
 #: inc/api/plugin.php:228
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Plugin deactivated successfully."
 msgstr "ปิดใช้งานปลั๊กอินสำเร็จ"
 
@@ -293,7 +293,7 @@ msgstr "ปิดใช้งานปลั๊กอินสำเร็จ"
 msgid "Conflicting plugins retrieved."
 msgstr "ดึงปลั๊กอินที่ขัดแย้งกันสำเร็จ"
 
-#: inc/api/posts.php:165
+#: inc/api/posts.php:199
 msgid "Post not found."
 msgstr "ไม่พบโพสต์"
 
@@ -313,43 +313,43 @@ msgstr "ไม่พบข้อมูล"
 msgid "Settings updated"
 msgstr "อัปเดตการตั้งค่าแล้ว"
 
-#: inc/functions/get.php:66
+#: inc/functions/get.php:118
 msgid "Essential Cookies"
 msgstr "คุกกี้ที่จำเป็น"
 
-#: inc/functions/get.php:67
+#: inc/functions/get.php:119
 msgid "Required for basic website functionality."
 msgstr "จำเป็นสำหรับการทำงานพื้นฐานของเว็บไซต์"
 
-#: inc/functions/get.php:72
+#: inc/functions/get.php:124
 msgid "Functional Cookies"
 msgstr "คุกกี้ที่ใช้งานได้"
 
-#: inc/functions/get.php:73
+#: inc/functions/get.php:125
 msgid "Enable features like saved preferences and personalized content."
 msgstr "เปิดใช้งานฟีเจอร์เช่นการบันทึกค่าที่ตั้งไว้และเนื้อหาที่ปรับแต่ง"
 
-#: inc/functions/get.php:78
+#: inc/functions/get.php:130
 msgid "Analytics Cookies"
 msgstr "คุกกี้วิเคราะห์"
 
-#: inc/functions/get.php:79
+#: inc/functions/get.php:131
 msgid "Help us understand how visitors use our site so we can improve it."
 msgstr "ช่วยให้เราเข้าใจว่าผู้เยี่ยมชมใช้เว็บไซต์อย่างไรเพื่อปรับปรุงให้ดีขึ้น"
 
-#: inc/functions/get.php:84
+#: inc/functions/get.php:136
 msgid "Marketing Cookies"
 msgstr "คุกกี้การตลาด"
 
-#: inc/functions/get.php:85
+#: inc/functions/get.php:137
 msgid "Used to show you relevant ads based on your interests."
 msgstr "ใช้เพื่อแสดงโฆษณาที่เกี่ยวข้องกับความสนใจของคุณ"
 
-#: inc/functions/get.php:90
+#: inc/functions/get.php:142
 msgid "Uncategorized Cookies"
 msgstr "คุกกี้ที่ไม่ได้จัดหมวดหมู่"
 
-#: inc/functions/get.php:91
+#: inc/functions/get.php:143
 msgid "Cookies that haven't been categorized yet."
 msgstr "คุกกี้ที่ยังไม่ได้จัดหมวดหมู่"
 
@@ -406,14 +406,14 @@ msgid "No user email found in the decrypted data."
 msgstr "ไม่พบอีเมลผู้ใช้ในข้อมูลที่ถอดรหัส"
 
 #: inc/modules/cookie-policy/api.php:76
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Cookie Policy page already exists."
 msgstr "หน้านโยบายคุกกี้มีอยู่แล้ว"
 
 #: inc/modules/cookie-policy/api.php:90
 #: build/admin.js:2
 #: build/admin.js:31
-#: build/admin.js:51
+#: build/admin.js:53
 #: build/public.js:1
 msgid "Cookie Policy"
 msgstr "นโยบายคุกกี้"
@@ -552,11 +552,11 @@ msgstr "อัปเดตล่าสุด: %s"
 msgid "This website"
 msgstr "เว็บไซต์นี้"
 
-#: inc/modules/google-consent-mode/consent-handler.php:123
+#: inc/modules/google-consent-mode/consent-handler.php:124
 msgid "SureCookie:"
 msgstr "SureCookie:"
 
-#: inc/modules/google-consent-mode/consent-handler.php:125
+#: inc/modules/google-consent-mode/consent-handler.php:126
 msgid "Google Site Kit's Consent Mode is active. Please disable it in Site Kit settings to use SureCookie's implementation."
 msgstr "โหมดยินยอมของ Google Site Kit กำลังทำงาน กรุณาปิดใช้งานในการตั้งค่า Site Kit เพื่อใช้การทำงานของ SureCookie"
 
@@ -574,12 +574,15 @@ msgstr "ไม่สามารถปิดการแจ้งเตือน
 msgid "\"%s\" has been disabled."
 msgstr "\"%s\" ถูกปิดใช้งานแล้ว"
 
+#. translators: %s: Service name (e.g., YouTube, Vimeo, Bunny.net).
 #. translators: %s: Service name (e.g., YouTube, Google Maps)
+#: inc/integrations/presto-player/block-handler.php:285
 #: inc/modules/script-blocking/blocker.php:1041
 #, php-format
 msgid "This content is blocked because it requires %s cookies."
 msgstr "เนื้อหานี้ถูกบล็อกเนื่องจากต้องการคุกกี้ %s"
 
+#: inc/integrations/presto-player/block-handler.php:223
 #: inc/modules/script-blocking/blocker.php:1048
 msgid "Accept & Load"
 msgstr "ยอมรับและโหลด"
@@ -761,41 +764,41 @@ msgstr "ต้องมีการตรวจสอบสิทธิ์."
 msgid "Failed to fetch quota."
 msgstr "ไม่สามารถดึงโควต้าได้."
 
-#: inc/modules/site-scanner/saas-client.php:1196
+#: inc/modules/site-scanner/saas-client.php:1201
 msgid "Another registration is already in progress. Please try again in a moment."
 msgstr "มีการลงทะเบียนอื่นกำลังดำเนินอยู่ กรุณาลองใหม่ในอีกสักครู่."
 
-#: inc/modules/site-scanner/saas-client.php:1226
+#: inc/modules/site-scanner/saas-client.php:1231
 msgid "Could not determine site domain."
 msgstr "ไม่สามารถระบุโดเมนไซต์ได้."
 
-#: inc/modules/site-scanner/saas-client.php:1238
+#: inc/modules/site-scanner/saas-client.php:1243
 msgid "Could not generate a secure registration nonce. Please retry."
 msgstr "ไม่สามารถสร้าง nonce การลงทะเบียนที่ปลอดภัยได้ กรุณาลองใหม่อีกครั้ง."
 
-#: inc/modules/site-scanner/saas-client.php:1266
+#: inc/modules/site-scanner/saas-client.php:1271
 msgid "Failed to encode registration request."
 msgstr "ไม่สามารถเข้ารหัสคำขอลงทะเบียนได้."
 
 #. translators: %s: error message from the network call
-#: inc/modules/site-scanner/saas-client.php:1288
+#: inc/modules/site-scanner/saas-client.php:1293
 #, php-format
 msgid "Could not reach the SureCookie service: %s"
 msgstr "ไม่สามารถติดต่อบริการ SureCookie ได้: %s"
 
-#: inc/modules/site-scanner/saas-client.php:1302
+#: inc/modules/site-scanner/saas-client.php:1307
 msgid "Registration could not be initiated."
 msgstr "ไม่สามารถเริ่มการลงทะเบียนได้."
 
-#: inc/modules/site-scanner/saas-client.php:1318
+#: inc/modules/site-scanner/saas-client.php:1323
 msgid "Received an invalid verification token. Please retry."
 msgstr "ได้รับโทเค็นการยืนยันที่ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง."
 
-#: inc/modules/site-scanner/saas-client.php:1336
+#: inc/modules/site-scanner/saas-client.php:1341
 msgid "Failed to encode verification completion."
 msgstr "ไม่สามารถเข้ารหัสการเสร็จสิ้นการยืนยันได้."
 
-#: inc/modules/site-scanner/saas-client.php:1610
+#: inc/modules/site-scanner/saas-client.php:1615
 msgid "Failed to fetch results."
 msgstr "ไม่สามารถดึงผลลัพธ์ได้."
 
@@ -956,7 +959,7 @@ msgstr "เราใช้คุกกี้และเทคโนโลยี
 #: inc/utils/options.php:174
 #: build/admin.js:4
 #: build/admin.js:5
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Cookie Preferences"
 msgstr "การตั้งค่าคุกกี้"
 
@@ -1004,8 +1007,9 @@ msgstr "ไม่สามารถยกเลิกการสแกนได
 #: build/admin.js:2
 #: build/admin.js:24
 #: build/admin.js:34
-#: build/admin.js:51
-#: build/admin.js:60
+#: build/admin.js:52
+#: build/admin.js:53
+#: build/admin.js:62
 msgid "Failed to load settings"
 msgstr "ไม่สามารถโหลดการตั้งค่าได้"
 
@@ -1044,8 +1048,8 @@ msgstr "365 วัน"
 msgid "Never"
 msgstr "ไม่เคย"
 
-#: build/admin.js:40
-#: build/admin.js:51
+#: build/admin.js:44
+#: build/admin.js:52
 msgid "Cookie Scanner"
 msgstr "เครื่องสแกนคุกกี้"
 
@@ -1067,12 +1071,12 @@ msgid "Layout"
 msgstr "เค้าโครง"
 
 #: build/admin.js:2
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Visibility"
 msgstr "การมองเห็น"
 
 #: build/admin.js:2
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Re-Consent"
 msgstr "ขอความยินยอมใหม่"
 
@@ -1082,12 +1086,12 @@ msgid "Custom CSS"
 msgstr "CSS กำหนดเอง"
 
 #: build/admin.js:2
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Geographic Targeting"
 msgstr "การกำหนดเป้าหมายทางภูมิศาสตร์"
 
 #: build/admin.js:2
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Resource Blocking"
 msgstr "การบล็อกทรัพยากร"
 
@@ -1140,7 +1144,7 @@ msgstr "ลบ"
 
 #: build/admin.js:2
 #: build/admin.js:24
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Save"
 msgstr "บันทึก"
 
@@ -1203,31 +1207,18 @@ msgid "Free Plan Limit Reached"
 msgstr "ถึงขีดจำกัดแผนฟรีแล้ว"
 
 #: build/admin.js:2
-msgid "You've used all available AI requests in your Free Plan. Upgrade to SureCookie Pro to keep using AI features."
-msgstr "คุณใช้คำขอ AI ทั้งหมดในแผนฟรีของคุณแล้ว อัปเกรดเป็น SureCookie Pro เพื่อใช้ฟีเจอร์ AI ต่อไป"
-
-#: build/admin.js:2
 #: build/admin.js:6
-#: build/admin.js:50
+#: build/admin.js:28
+#: build/admin.js:34
+#: build/admin.js:40
+#: build/admin.js:52
+#: build/onboarding.js:2
 msgid "Upgrade Now"
 msgstr "อัปเกรดตอนนี้"
 
 #: build/admin.js:2
 msgid "Unlock this feature"
 msgstr "ปลดล็อกฟีเจอร์นี้"
-
-#: build/admin.js:2
-msgid "Upgrade to SureCookie Pro to access this feature."
-msgstr "อัปเกรดเป็น SureCookie Pro เพื่อเข้าถึงฟีเจอร์นี้"
-
-#: build/admin.js:2
-#: build/admin.js:28
-#: build/admin.js:34
-#: build/admin.js:49
-#: build/admin.js:51
-#: build/onboarding.js:7
-msgid "Upgrade to Pro"
-msgstr "อัปเกรดเป็น Pro"
 
 #: build/admin.js:2
 msgid "WordPress updates API not available."
@@ -1296,8 +1287,9 @@ msgstr "กำหนดข้อความที่แสดงในแบน
 #: build/admin.js:2
 #: build/admin.js:24
 #: build/admin.js:34
-#: build/admin.js:51
-#: build/admin.js:60
+#: build/admin.js:52
+#: build/admin.js:53
+#: build/admin.js:62
 msgid "An error occurred while loading settings. Please refresh the page to try again."
 msgstr "เกิดข้อผิดพลาดขณะโหลดการตั้งค่า กรุณารีเฟรชหน้าเพื่อทดลองอีกครั้ง"
 
@@ -1350,10 +1342,6 @@ msgid "Preference Modal Description"
 msgstr "คำอธิบายโมดอลการตั้งค่าความชอบ"
 
 #: build/admin.js:2
-msgid "Shown at the top of the preference modal. Use {cookie_policy_link} anywhere in the text to position the Cookie Policy link inline."
-msgstr "แสดงที่ด้านบนของโมดอลการตั้งค่าความชอบ ใช้ {cookie_policy_link} ที่ใดก็ได้ในข้อความเพื่อวางลิงก์นโยบายคุกกี้ในบรรทัดเดียวกัน"
-
-#: build/admin.js:2
 msgid "Preference modal description cannot be empty."
 msgstr "คำอธิบายโมดอลการตั้งค่าความชอบต้องไม่ว่างเปล่า"
 
@@ -1368,10 +1356,6 @@ msgstr "ลำดับปุ่ม"
 #: build/admin.js:2
 msgid "Drag and drop to reorder buttons. This order can be overridden per Geographic Targeting Rule."
 msgstr "ลากและวางเพื่อจัดลำดับปุ่มใหม่ ลำดับนี้สามารถถูกแทนที่ได้ตามกฎการกำหนดเป้าหมายทางภูมิศาสตร์"
-
-#: build/admin.js:2
-msgid "Drag and drop to reorder buttons."
-msgstr "ลากและวางเพื่อจัดลำดับปุ่มใหม่"
 
 #: build/admin.js:2
 msgid "Banner Layout"
@@ -1473,7 +1457,7 @@ msgstr "รายละเอียดการยินยอม"
 
 #: build/admin.js:4
 #: build/admin.js:21
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Unknown"
 msgstr "ไม่ทราบ"
 
@@ -1518,16 +1502,6 @@ msgstr "ดาวน์โหลด PDF"
 #, js-format
 msgid "Download PDF for consent log from %s"
 msgstr "ดาวน์โหลด PDF สำหรับบันทึกการยินยอมจาก %s"
-
-#: build/admin.js:4
-#: build/admin.js:5
-msgid "PROOF OF CONSENT"
-msgstr "หลักฐานการยินยอม"
-
-#: build/admin.js:4
-#: build/admin.js:5
-msgid "This document serves as legal proof of consent given by the user in accordance with GDPR and other applicable privacy regulations."
-msgstr "เอกสารนี้เป็นหลักฐานทางกฎหมายของการยินยอมที่ผู้ใช้ให้ไว้ตาม GDPR และข้อบังคับความเป็นส่วนตัวที่เกี่ยวข้อง"
 
 #: build/admin.js:5
 msgid "Session Summary"
@@ -1582,7 +1556,7 @@ msgstr "การตั้งค่าความยินยอมล่วง
 #: build/admin.js:4
 #: build/admin.js:5
 #: build/admin.js:21
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Category"
 msgstr "หมวดหมู่"
 
@@ -1597,10 +1571,6 @@ msgstr "วันที่สร้าง"
 #: build/admin.js:4
 msgid "Website"
 msgstr "เว็บไซต์"
-
-#: build/admin.js:4
-msgid "This document is automatically generated by the SureCookie plugin and serves as proof of user consent for cookie usage and data processing in accordance with GDPR and other applicable privacy regulations. The information contained in this document is accurate and complete to the best of our knowledge at the time of generation."
-msgstr "เอกสารนี้ถูกสร้างขึ้นโดยอัตโนมัติโดยปลั๊กอิน SureCookie และทำหน้าที่เป็นหลักฐานการยินยอมของผู้ใช้สำหรับการใช้คุกกี้และการประมวลผลข้อมูลตาม GDPR และข้อบังคับความเป็นส่วนตัวที่เกี่ยวข้อง ข้อมูลที่อยู่ในเอกสารนี้ถูกต้องและครบถ้วนตามความรู้ของเราในเวลาที่สร้าง"
 
 #. translators: %s: consent log timestamp
 #: build/admin.js:6
@@ -1799,7 +1769,7 @@ msgid "Help shape the future of SureCookie. Share how you use the plugin so we c
 msgstr "ช่วยกำหนดอนาคตของ SureCookie แบ่งปันวิธีที่คุณใช้ปลั๊กอินเพื่อให้เราสร้างฟีเจอร์ที่สำคัญ แก้ไขปัญหาได้เร็วขึ้น และตัดสินใจได้อย่างชาญฉลาดยิ่งขึ้น"
 
 #: build/admin.js:34
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Learn More"
 msgstr "เรียนรู้เพิ่มเติม"
 
@@ -1828,12 +1798,12 @@ msgid "Duration (Days)"
 msgstr "ระยะเวลา (วัน)"
 
 #: build/admin.js:21
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Type"
 msgstr "ประเภท"
 
 #: build/admin.js:21
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Uncategorized"
 msgstr "ไม่ได้จัดหมวดหมู่"
 
@@ -2170,14 +2140,6 @@ msgid "Cookie Banner"
 msgstr "แบนเนอร์คุกกี้"
 
 #: build/admin.js:24
-msgid "Your website is compliant with cookie consent regulations"
-msgstr "เว็บไซต์ของคุณเป็นไปตามข้อกำหนดการยินยอมคุกกี้"
-
-#: build/admin.js:24
-msgid "Your website is not compliant with cookie consent regulations"
-msgstr "เว็บไซต์ของคุณไม่เป็นไปตามข้อกำหนดการยินยอมคุกกี้"
-
-#: build/admin.js:24
 #: build/admin.js:28
 msgid "Configure"
 msgstr "กำหนดค่า"
@@ -2246,7 +2208,7 @@ msgid "You're all set! SureCookie is ready to protect your site."
 msgstr "คุณพร้อมแล้ว! SureCookie พร้อมที่จะปกป้องเว็บไซต์ของคุณ"
 
 #: build/admin.js:28
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Go to Dashboard"
 msgstr "ไปที่แดชบอร์ด"
 
@@ -2392,7 +2354,7 @@ msgstr "ยืนยันตัวเลือกของฉัน"
 msgid "Powered by SureCookie (opens in new tab)"
 msgstr "ขับเคลื่อนโดย SureCookie (เปิดในแท็บใหม่)"
 
-#: inc/utils/localize-data.php:217
+#: inc/utils/localize-data.php:219
 #: build/admin.js:34
 #: build/public.js:4
 msgid "Powered by"
@@ -2538,7 +2500,7 @@ msgid "Possible causes: scan server under heavy load, your site is unreachable f
 msgstr "สาเหตุที่เป็นไปได้: เซิร์ฟเวอร์สแกนมีภาระงานสูง เว็บไซต์ของคุณไม่สามารถเข้าถึงได้จากตัวสแกนของเรา หรือหน้าหนึ่งทำให้เบราว์เซอร์หมดเวลา"
 
 #: build/admin.js:40
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Cancelling…"
 msgstr "กำลังยกเลิก…"
 
@@ -2583,742 +2545,705 @@ msgid "contact our support team"
 msgstr "ติดต่อทีมสนับสนุนของเรา"
 
 #: build/admin.js:40
-#: build/admin.js:51
-#: build/onboarding.js:1
+#: build/admin.js:53
+#: build/onboarding.js:2
 msgid "(no title)"
 msgstr "(ไม่มีชื่อเรื่อง)"
 
 #: build/admin.js:40
-#: build/onboarding.js:1
+#: build/onboarding.js:2
 msgid "Failed to initiate scan"
 msgstr "ไม่สามารถเริ่มต้นการสแกนได้"
 
-#: build/admin.js:40
-#: build/admin.js:51
+#: build/admin.js:44
+#: build/admin.js:52
 msgid "Scan your website to detect all cookies being used."
 msgstr "สแกนเว็บไซต์ของคุณเพื่อตรวจหาคุกกี้ทั้งหมดที่ใช้งานอยู่"
 
 #. translators: 1: remaining scans, 2: total daily scans
-#: build/admin.js:41
-#: build/onboarding.js:2
+#: build/admin.js:45
+#: build/onboarding.js:7
 #, js-format
 msgid "You have %1$d of %2$d daily scans remaining"
 msgstr "คุณมี %1$d จาก %2$d การสแกนรายวันเหลืออยู่"
 
 #. translators: %s: time until reset (e.g. "4h 22m")
-#: build/admin.js:42
-#: build/admin.js:44
+#: build/admin.js:46
+#: build/admin.js:48
 #, js-format
 msgid "Resets in %s"
 msgstr "รีเซ็ตใน %s"
 
-#: build/admin.js:44
-#: build/onboarding.js:2
+#: build/admin.js:48
+#: build/onboarding.js:7
 msgid "Limits refreshed."
 msgstr "รีเฟรชขีดจำกัดเรียบร้อยแล้ว"
 
-#: build/admin.js:44
-#: build/onboarding.js:2
+#: build/admin.js:48
+#: build/onboarding.js:7
 msgid "Failed to refresh limits."
 msgstr "รีเฟรชขีดจำกัดไม่สำเร็จ"
 
-#: build/admin.js:44
+#: build/admin.js:48
 msgid "Your session expired. Please reload to reconnect."
 msgstr "เซสชันของคุณหมดอายุ กรุณารีโหลดเพื่อเชื่อมต่อใหม่"
 
-#: build/admin.js:44
-#: build/onboarding.js:2
+#: build/admin.js:48
+#: build/onboarding.js:7
 msgid "We couldn't fetch your limits right now. Please try again in a moment."
 msgstr "เราไม่สามารถดึงขีดจำกัดของคุณได้ในขณะนี้ กรุณาลองใหม่อีกครั้งในอีกสักครู่"
 
-#: build/admin.js:44
-#: build/onboarding.js:2
+#: build/admin.js:48
+#: build/onboarding.js:7
 msgid "Refreshing…"
 msgstr "กำลังรีเฟรช…"
 
-#: build/admin.js:44
-#: build/onboarding.js:2
+#: build/admin.js:48
+#: build/onboarding.js:7
 msgid "Refresh limits"
 msgstr "รีเฟรชขีดจำกัด"
 
 #. translators: %d: maximum pages
-#: build/admin.js:45
-#: build/onboarding.js:3
-#, js-format
-msgid "Select up to %d pages to scan…"
-msgstr "เลือกได้สูงสุด %d หน้าเพื่อสแกน…"
-
-#: build/admin.js:45
-#: build/onboarding.js:3
-msgid "Select Pages"
-msgstr "เลือกหน้า"
-
-#. translators: %d: maximum pages
-#: build/admin.js:46
-#: build/onboarding.js:4
+#: build/admin.js:50
+#: build/onboarding.js:9
 #, js-format
 msgid "You have selected more than %d pages"
 msgstr "คุณได้เลือกมากกว่า %d หน้า"
 
-#: build/admin.js:46
-#: build/onboarding.js:4
-msgid "Select the pages you want to scan."
-msgstr "เลือกหน้าที่คุณต้องการสแกน"
-
 #. translators: %d: maximum pages
-#: build/admin.js:47
-#: build/onboarding.js:5
+#: build/admin.js:42
+#: build/onboarding.js:4
 #, js-format
 msgid "Your plan supports scanning up to %d pages. Please remove extra pages to continue."
 msgstr "แผนของคุณรองรับการสแกนได้สูงสุด %d หน้า กรุณาลบหน้าที่เกินเพื่อดำเนินการต่อ"
 
-#. translators: %d: maximum pages
-#: build/admin.js:48
-#: build/onboarding.js:6
-#, js-format
-msgid "The free plan supports scanning up to %d pages. To scan additional pages and keep your cookie list updated automatically, join the waitlist."
-msgstr "แผนฟรีรองรับการสแกนได้สูงสุด %d หน้า เพื่อสแกนหน้าเพิ่มเติมและอัปเดตรายการคุกกี้ของคุณโดยอัตโนมัติ กรุณาเข้าร่วมรายการรอ"
-
-#. translators: %d: maximum pages
-#: build/admin.js:49
-#, js-format
-msgid "We'll visit these pages to detect all cookies in use. Allowed %d pages per scan due to resource constraints."
-msgstr "เราจะเยี่ยมชมหน้าเหล่านี้เพื่อตรวจหาคุกกี้ทั้งหมดที่ใช้งาน อนุญาตให้สแกนได้ %d หน้าเนื่องจากข้อจำกัดของทรัพยากร"
-
-#: build/admin.js:49
+#: build/admin.js:50
 msgid "Daily Limit Reached"
 msgstr "ถึงขีดจำกัดรายวันแล้ว"
 
 #. translators: 1: scans used, 2: scan limit
-#: build/admin.js:50
+#: build/admin.js:51
 #, js-format
 msgid "You've used %1$d of %2$d daily scans. Your credits will refresh automatically tomorrow."
 msgstr "คุณใช้ %1$d จาก %2$d การสแกนรายวัน เครดิตของคุณจะรีเฟรชโดยอัตโนมัติในวันพรุ่งนี้"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "You've used all your scan credits for today. Your credits will refresh automatically tomorrow."
 msgstr "คุณใช้เครดิตสแกนทั้งหมดสำหรับวันนี้ เครดิตของคุณจะรีเฟรชโดยอัตโนมัติในวันพรุ่งนี้"
 
-#: build/admin.js:50
-#: build/onboarding.js:7
+#: build/admin.js:51
+#: build/onboarding.js:9
 msgid "Scan Started!"
 msgstr "เริ่มการสแกนแล้ว!"
 
-#: build/admin.js:50
-msgid "Scanning your pages for cookies. This may take a few minutes."
-msgstr "กำลังสแกนหน้าของคุณเพื่อตรวจหาคุกกี้ อาจใช้เวลาสักครู่"
-
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Network error occurred"
 msgstr "เกิดข้อผิดพลาดเครือข่าย"
 
-#: build/admin.js:51
-#: build/onboarding.js:7
+#: build/admin.js:52
+#: build/onboarding.js:9
 msgid "Scanning…"
 msgstr "กำลังสแกน…"
 
-#: build/admin.js:51
-#: build/onboarding.js:7
+#: build/admin.js:52
+#: build/onboarding.js:9
 msgid "Start Scan"
 msgstr "เริ่มสแกน"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "View Scanning Logs"
 msgstr "ดูบันทึกการสแกน"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Cancel Stuck Scan"
 msgstr "ยกเลิกการสแกนที่ติดค้าง"
 
-#: build/admin.js:51
+#: build/admin.js:52
 #: build/onboarding.js:1
 msgid "WordPress Cron is Disabled"
 msgstr "ระบบ WordPress Cron ถูกปิดใช้งาน"
 
-#: build/admin.js:51
+#: build/admin.js:52
 #: build/onboarding.js:1
 msgid "The WordPress cron system is not working on your site. Cookie scanning may not work as expected. Please enable WP-Cron or set up a server cron job to ensure proper functionality."
 msgstr "ระบบ WordPress cron ไม่ทำงานบนเว็บไซต์ของคุณ การสแกนคุกกี้อาจไม่ทำงานตามที่คาดไว้ กรุณาเปิดใช้งาน WP-Cron หรือตั้งค่า cron job บนเซิร์ฟเวอร์เพื่อให้ทำงานได้อย่างถูกต้อง"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Select"
 msgstr "เลือก"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Configure how the \"Cookie Preferences\" button appears on your site, allowing users to update their consent at any time."
 msgstr "กำหนดวิธีที่ปุ่ม \"การตั้งค่าคุกกี้\" ปรากฏบนเว็บไซต์ของคุณ เพื่อให้ผู้ใช้สามารถอัปเดตความยินยอมได้ตลอดเวลา"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "No re-consent method active"
 msgstr "ไม่มีวิธีขอความยินยอมซ้ำที่เปิดใช้งาน"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Visitors won't be able to update their cookie preferences unless you add a menu item or place the shortcode on a page. You can safely ignore this if the shortcode is already added."
 msgstr "ผู้เยี่ยมชมจะไม่สามารถอัปเดตการตั้งค่าคุกกี้ได้ เว้นแต่คุณจะเพิ่มเมนูหรือวาง shortcode บนหน้า คุณสามารถละเว้นได้อย่างปลอดภัยหากได้เพิ่ม shortcode แล้ว"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Button Label"
 msgstr "ป้ายปุ่ม"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "The label shown on the Cookie Preferences link."
 msgstr "ป้ายที่แสดงบนลิงก์การตั้งค่าคุกกี้"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Menu Level"
 msgstr "ระดับเมนู"
 
-#: build/admin.js:51
+#: build/admin.js:52
+#: build/admin.js:53
 msgid "Shortcode"
 msgstr "รหัสย่อ"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Floating Widget"
 msgstr "วิดเจ็ตลอย"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Select a WordPress menu to automatically add the Cookie Preferences link to it. When clicked, it opens the consent preferences modal directly."
 msgstr "เลือกเมนู WordPress เพื่อเพิ่มลิงก์การตั้งค่าคุกกี้โดยอัตโนมัติ เมื่อคลิกจะเปิดหน้าต่างการตั้งค่าความยินยอมโดยตรง"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "No WordPress menus found."
 msgstr "ไม่พบเมนู WordPress"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Create a menu in Appearance > Menus."
 msgstr "สร้างเมนูใน รูปลักษณ์ > เมนู"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Select Menu"
 msgstr "เลือกเมนู"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Use this shortcode to display the Cookie Preferences link anywhere on your site. When clicked, it opens the consent preferences modal directly."
 msgstr "ใช้รหัสย่อนี้เพื่อแสดงลิงก์การตั้งค่าคุกกี้ที่ใดก็ได้บนเว็บไซต์ของคุณ เมื่อคลิกจะเปิดหน้าต่างการตั้งค่าความยินยอมโดยตรง"
 
-#: build/admin.js:51
+#: build/admin.js:52
+#: build/admin.js:53
 msgid "Shortcode Copied!"
 msgstr "คัดลอกรหัสย่อแล้ว!"
 
-#: build/admin.js:51
+#: build/admin.js:52
+#: build/admin.js:53
 msgid "Could not copy to clipboard. Please copy the shortcode manually."
 msgstr "ไม่สามารถคัดลอกไปยังคลิปบอร์ดได้ กรุณาคัดลอกรหัสย่อด้วยตนเอง"
 
-#: build/admin.js:51
+#: build/admin.js:52
+#: build/admin.js:53
 msgid "Copied!"
 msgstr "คัดลอกแล้ว!"
 
-#: build/admin.js:51
+#: build/admin.js:52
+#: build/admin.js:53
 msgid "Copy shortcode"
 msgstr "คัดลอกรหัสย่อ"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Enable Floating Widget"
 msgstr "เปิดใช้งานวิดเจ็ตลอย"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "to show a floating cookie preferences button on every page."
 msgstr "เพื่อแสดงปุ่มตั้งค่าคุกกี้ลอยบนทุกหน้า"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Failed to deactivate plugin."
 msgstr "ไม่สามารถปิดใช้งานปลั๊กอินได้"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Conflicting Plugins Detected."
 msgstr "ตรวจพบปลั๊กอินที่ขัดแย้งกัน"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "It's recommended to deactivate them to avoid issues."
 msgstr "แนะนำให้ปิดใช้งานเพื่อหลีกเลี่ยงปัญหา"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Deactivate Plugin"
 msgstr "ปิดใช้งานปลั๊กอิน"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Conflicting Plugins Detected"
 msgstr "ตรวจพบปลั๊กอินที่ขัดแย้งกัน"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "The following plugins may conflict with SureCookie. It's recommended to deactivate them to avoid issues."
 msgstr "ปลั๊กอินต่อไปนี้อาจขัดแย้งกับ SureCookie แนะนำให้ปิดใช้งานเพื่อหลีกเลี่ยงปัญหา"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Version:"
 msgstr "เวอร์ชัน:"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Deactivation successful. Reloading the page in 3 seconds."
 msgstr "ปิดใช้งานสำเร็จ กำลังโหลดหน้าซ้ำใน 3 วินาที"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "The plugin could not be deactivated. Please try again."
 msgstr "ไม่สามารถปิดใช้งานปลั๊กอินได้ กรุณาลองอีกครั้ง"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Deactivating…"
 msgstr "กำลังปิดใช้งาน…"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Deactivate"
 msgstr "ปิดใช้งาน"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Close"
 msgstr "ปิด"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Preview:"
 msgstr "ตัวอย่าง:"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "ON"
 msgstr "เปิด"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "OFF"
 msgstr "ปิด"
 
-#: build/admin.js:51
-msgid "Upgrade to Pro to unlock advanced features like Geo Rules, Advanced Scanning, and more."
-msgstr "อัปเกรดเป็น Pro เพื่อปลดล็อกฟีเจอร์ขั้นสูง เช่น กฎภูมิศาสตร์, การสแกนขั้นสูง และอื่นๆ"
-
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "What's New?"
 msgstr "มีอะไรใหม่?"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Free version"
 msgstr "เวอร์ชันฟรี"
 
-#: build/admin.js:51
-msgid "Pro version"
-msgstr "เวอร์ชัน Pro"
-
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Knowledge Base"
 msgstr "ฐานความรู้"
 
-#: build/admin.js:51
-#: build/admin.js:56
+#: build/admin.js:53
+#: build/admin.js:58
 msgid "Analytics"
 msgstr "การวิเคราะห์"
 
-#: build/admin.js:51
-#: build/admin.js:56
+#: build/admin.js:53
+#: build/admin.js:58
 msgid "Marketing"
 msgstr "การตลาด"
 
-#: build/admin.js:51
-#: build/admin.js:56
+#: build/admin.js:53
+#: build/admin.js:58
 msgid "Functional"
 msgstr "ฟังก์ชัน"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Essential"
 msgstr "จำเป็น"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Detected Resources"
 msgstr "ทรัพยากรที่ตรวจพบ"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "No scan data available. Run a scan to detect third-party resources."
 msgstr "ไม่มีข้อมูลการสแกน กรุณารันการสแกนเพื่อตรวจจับทรัพยากรของบุคคลที่สาม"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "detected by scanner"
 msgstr "ตรวจพบโดยเครื่องสแกน"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Replace data on next scan"
 msgstr "แทนที่ข้อมูลในการสแกนครั้งถัดไป"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Resource"
 msgstr "ทรัพยากร"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Block"
 msgstr "บล็อก"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Script"
 msgstr "สคริปต์"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Iframe"
 msgstr "ไอเฟรม"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Block non-essential resources until user consent is given"
 msgstr "บล็อกทรัพยากรที่ไม่จำเป็นจนกว่าจะได้รับความยินยอมจากผู้ใช้"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Enable Script and Content Blocking Switch"
 msgstr "เปิดสวิตช์บล็อกสคริปต์และเนื้อหา"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Enable Script and Content Blocking"
 msgstr "เปิดใช้งานการบล็อกสคริปต์และเนื้อหา"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Prevent non-essential scripts and embedded content from loading until user consent is given. Supported services are listed <a>here</a>."
 msgstr "ป้องกันไม่ให้สคริปต์และเนื้อหาที่ฝังที่ไม่จำเป็นโหลดจนกว่าจะได้รับความยินยอมจากผู้ใช้ บริการที่รองรับมีรายชื่ออยู่ <a>ที่นี่</a>"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "here"
 msgstr "ที่นี่"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Control where your cookie banner appears on your site."
 msgstr "ควบคุมตำแหน่งที่แบนเนอร์คุกกี้ของคุณปรากฏบนเว็บไซต์"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Want More Control over Your Cookie Banner?"
 msgstr "ต้องการควบคุมแบนเนอร์คุกกี้ของคุณมากขึ้นหรือไม่?"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Upgrade to hide it on selected pages, posts, archives, or on specific user roles."
 msgstr "อัปเกรดเพื่อซ่อนบนหน้าที่เลือก, โพสต์, แฟ้มเก็บ หรือบนบทบาทผู้ใช้เฉพาะ"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "The previously selected page no longer exists or could not be loaded."
 msgstr "หน้าที่เลือกไว้ก่อนหน้านี้ไม่มีอยู่หรือไม่สามารถโหลดได้"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "The selected page is not published and will not appear to visitors."
 msgstr "หน้าที่เลือกยังไม่ได้เผยแพร่และจะไม่ปรากฏแก่ผู้เยี่ยมชม"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Generate a cookie policy page or use a shortcode to display your cookie policy anywhere on your site."
 msgstr "สร้างหน้านโยบายคุกกี้หรือใช้รหัสย่อเพื่อแสดงนโยบายคุกกี้ของคุณที่ใดก็ได้บนเว็บไซต์"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Cookie Policy Page"
 msgstr "หน้านโยบายคุกกี้"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Clear selected page"
 msgstr "ล้างหน้าที่เลือก"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Select a Page"
 msgstr "เลือกหน้า"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "A link to this page will appear in the consent preferences modal footer."
 msgstr "ลิงก์ไปยังหน้านี้จะแสดงในส่วนท้ายของหน้าต่างการตั้งค่าความยินยอม"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Auto Generate"
 msgstr "สร้างอัตโนมัติ"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Automatically create a published Cookie Policy page containing a dynamically generated cookie table that always stays up to date."
 msgstr "สร้างหน้าหน้านโยบายคุกกี้ที่เผยแพร่โดยอัตโนมัติ ซึ่งมีตารางคุกกี้ที่สร้างขึ้นแบบไดนามิกและอัปเดตอยู่เสมอ"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Cookie Policy page created successfully!"
 msgstr "สร้างหน้าหน้านโยบายคุกกี้สำเร็จแล้ว!"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Failed to generate page. Please try again."
 msgstr "ไม่สามารถสร้างหน้าได้ กรุณาลองใหม่อีกครั้ง"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "An error occurred while generating the page. Please try again."
 msgstr "เกิดข้อผิดพลาดขณะสร้างหน้า กรุณาลองใหม่อีกครั้ง"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Page Already Linked"
 msgstr "หน้าเชื่อมโยงแล้ว"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Generate Cookie Policy Page"
 msgstr "สร้างหน้าหน้านโยบายคุกกี้"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Edit Page"
 msgstr "แก้ไขหน้า"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "View Page"
 msgstr "ดูหน้า"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Use this shortcode to display the cookie policy with a dynamically generated cookie table on any page or post. The table always reflects the latest scanned and custom cookies."
 msgstr "ใช้ shortcode นี้เพื่อแสดงนโยบายคุกกี้พร้อมตารางคุกกี้ที่สร้างขึ้นแบบไดนามิกบนหน้าใดก็ได้ ตารางนี้จะแสดงคุกกี้ที่สแกนและกำหนดเองล่าสุดเสมอ"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Please enter at least one region code"
 msgstr "กรุณาใส่รหัสภูมิภาคอย่างน้อยหนึ่งรหัส"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Invalid region code format. Use ISO 3166 codes like EU, US, US-CA, or GB."
 msgstr "รูปแบบรหัสภูมิภาคไม่ถูกต้อง ใช้รหัส ISO 3166 เช่น EU, US, US-CA หรือ GB"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "EU/EEA (GDPR)"
 msgstr "EU/EEA (GDPR)"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "California (CCPA)"
 msgstr "แคลิฟอร์เนีย (CCPA)"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "United Kingdom"
 msgstr "สหราชอาณาจักร"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Brazil (LGPD)"
 msgstr "บราซิล (LGPD)"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Edit Regional Rule"
 msgstr "แก้ไขกฎภูมิภาค"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Add Regional Rule"
 msgstr "เพิ่มกฎภูมิภาค"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Set default consent state for visitors from this region. Google uses the most specific match."
 msgstr "ตั้งค่าระดับความยินยอมเริ่มต้นสำหรับผู้เยี่ยมชมจากภูมิภาคนี้ Google จะใช้การจับคู่ที่เฉพาะเจาะจงที่สุด"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Add Rule"
 msgstr "เพิ่มกฎ"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Quick Presets"
 msgstr "การตั้งค่าล่วงหน้าอย่างรวดเร็ว"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Apply preset:"
 msgstr "ใช้การตั้งค่าล่วงหน้า:"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Region Codes"
 msgstr "รหัสภูมิภาค"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Comma-separated ISO 3166 codes: EU, US, US-CA, GB, BR, etc."
 msgstr "รหัส ISO 3166 คั่นด้วยเครื่องหมายจุลภาค: EU, US, US-CA, GB, BR เป็นต้น"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Default Consent State"
 msgstr "สถานะความยินยอมเริ่มต้น"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Choose which categories are granted by default for visitors from this region before they interact with the banner."
 msgstr "เลือกหมวดหมู่ที่ได้รับอนุญาตโดยค่าเริ่มต้นสำหรับผู้เยี่ยมชมจากภูมิภาคนี้ก่อนที่พวกเขาจะโต้ตอบกับแบนเนอร์"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Functional Storage"
 msgstr "การจัดเก็บแบบฟังก์ชัน"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Enables storage for site functionality like preferences and language."
 msgstr "เปิดใช้งานการจัดเก็บสำหรับฟังก์ชันของไซต์ เช่น การตั้งค่าและภาษา"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Functional storage default"
 msgstr "ค่าเริ่มต้นการจัดเก็บแบบฟังก์ชัน"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Analytics Storage"
 msgstr "การจัดเก็บวิเคราะห์"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Enables storage for analytics purposes like visit duration and page views."
 msgstr "เปิดใช้งานการจัดเก็บเพื่อวัตถุประสงค์วิเคราะห์ เช่น ระยะเวลาการเยี่ยมชมและการดูหน้า"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Analytics storage default"
 msgstr "ค่าเริ่มต้นการจัดเก็บวิเคราะห์"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Marketing / Ads Storage"
 msgstr "การจัดเก็บการตลาด/โฆษณา"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Enables storage for advertising purposes including ad personalization and user data."
 msgstr "เปิดใช้งานการจัดเก็บเพื่อวัตถุประสงค์โฆษณา รวมถึงการปรับแต่งโฆษณาและข้อมูลผู้ใช้"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Marketing storage default"
 msgstr "ค่าเริ่มต้นการจัดเก็บการตลาด"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Essential cookies (security_storage) are always granted. These defaults apply before the visitor interacts with the consent banner."
 msgstr "คุกกี้ที่จำเป็น (security_storage) จะได้รับอนุญาตเสมอ ค่าเริ่มต้นเหล่านี้ใช้ก่อนที่ผู้เยี่ยมชมจะโต้ตอบกับแบนเนอร์ความยินยอม"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Granted"
 msgstr "ได้รับอนุญาต"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Denied"
 msgstr "ถูกปฏิเสธ"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Active Regional Rules"
 msgstr "กฎภูมิภาคที่ใช้งานอยู่"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Set different default consent states per region. Google uses the most specific match (e.g., US-CA overrides US)."
 msgstr "ตั้งค่าสถานะความยินยอมเริ่มต้นแตกต่างกันตามภูมิภาค Google จะใช้การจับคู่ที่เฉพาะเจาะจงที่สุด (เช่น US-CA แทนที่ US)"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Edit rule for"
 msgstr "แก้ไขกฎสำหรับ"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Delete rule for"
 msgstr "ลบกฎสำหรับ"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "No regional rules configured. The global default (deny all except essential) applies to all visitors."
 msgstr "ยังไม่มีการตั้งค่ากฎภูมิภาค ค่าเริ่มต้นทั่วโลก (ปฏิเสธทั้งหมดยกเว้นที่จำเป็น) จะใช้กับผู้เยี่ยมชมทั้งหมด"
 
 #. translators: %s: comma-separated duplicate region codes
-#: build/admin.js:57
+#: build/admin.js:59
 #, js-format
 msgid "These region codes already exist in another rule: %s"
 msgstr "รหัสภูมิภาคเหล่านี้มีอยู่แล้วในกฎอื่น: %s"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Delete Regional Rule"
 msgstr "ลบกฎภูมิภาค"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Are you sure you want to delete this regional consent rule? Visitors from this region will use the global default."
 msgstr "คุณแน่ใจหรือไม่ว่าต้องการลบกฎความยินยอมภูมิภาคนี้? ผู้เยี่ยมชมจากภูมิภาคนี้จะใช้ค่าเริ่มต้นทั่วโลก"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Google Consent Mode v2"
 msgstr "โหมดความยินยอมของ Google v2"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Automatically communicate user consent preferences to Google services."
 msgstr "สื่อสารความต้องการความยินยอมของผู้ใช้ไปยังบริการของ Google โดยอัตโนมัติ"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Enable Google Consent Mode Switch"
 msgstr "เปิดใช้งานสวิตช์โหมดความยินยอมของ Google"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Enable Google Consent Mode"
 msgstr "เปิดใช้งานโหมดความยินยอมของ Google"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Supported services: Analytics 4, Google Ads, Tag Manager, Campaign Manager 360, Ad Manager, Floodlight, and DV360"
 msgstr "บริการที่รองรับ: Analytics 4, Google Ads, Tag Manager, Campaign Manager 360, Ad Manager, Floodlight และ DV360"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Wait Time (milliseconds)"
 msgstr "เวลารอ (มิลลิวินาที)"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "How long Google services wait for consent before making requests. Default: 500ms. Range: 0–2000ms."
 msgstr "ระยะเวลาที่บริการของ Google รอความยินยอมก่อนส่งคำขอ ค่าเริ่มต้น: 500ms ช่วง: 0–2000ms"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Mandatory for EU/EEA as of March 2024"
 msgstr "บังคับใช้สำหรับ EU/EEA ตั้งแต่มีนาคม 2024"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Google now requires Consent Mode v2 for all websites using Google services in the European Economic Area."
 msgstr "Google กำหนดให้ใช้โหมดความยินยอม v2 สำหรับเว็บไซต์ที่ใช้บริการ Google ในเขตเศรษฐกิจยุโรปทั้งหมด"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Learn more about Google Consent Mode v2 →"
 msgstr "เรียนรู้เพิ่มเติมเกี่ยวกับโหมดความยินยอมของ Google v2 →"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Show the cookie banner only where you want, based on visitor location."
 msgstr "แสดงแบนเนอร์คุกกี้เฉพาะในพื้นที่ที่คุณต้องการ ตามตำแหน่งผู้เยี่ยมชม"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Where should the banner appear?"
 msgstr "แบนเนอร์ควรแสดงที่ใด?"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Choose where the banner is shown. Visitors outside selected regions will not see it."
 msgstr "เลือกตำแหน่งที่จะแสดงแบนเนอร์ ผู้เยี่ยมชมที่อยู่นอกภูมิภาคที่เลือกจะไม่เห็นแบนเนอร์นี้"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Show to all visitors worldwide"
 msgstr "แสดงให้ผู้เยี่ยมชมทุกคนทั่วโลก"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Use the same experience for everyone, regardless of location."
 msgstr "ใช้ประสบการณ์เดียวกันสำหรับทุกคนโดยไม่คำนึงถึงตำแหน่ง"
 
-#: build/admin.js:51
-#: build/admin.js:57
+#: build/admin.js:53
+#: build/admin.js:59
 msgid "Pro"
 msgstr "Pro"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Show only where required by law"
 msgstr "แสดงเฉพาะในพื้นที่ที่กฎหมายกำหนด"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Target specific regions with tailored consent experiences."
 msgstr "กำหนดเป้าหมายภูมิภาคเฉพาะด้วยประสบการณ์ความยินยอมที่ปรับแต่งได้"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Mode: Show to all visitors worldwide"
 msgstr "โหมด: แสดงให้ผู้เยี่ยมชมทุกคนทั่วโลก"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Your existing banner settings apply to all visitors. No geographic targeting is active."
 msgstr "การตั้งค่าแบนเนอร์ที่มีอยู่ของคุณใช้กับผู้เยี่ยมชมทุกคน ไม่มีการกำหนดเป้าหมายทางภูมิศาสตร์"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Unlock Regional Targeting"
 msgstr "ปลดล็อกการกำหนดเป้าหมายภูมิภาค"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Show banner only in selected regions, create custom regional rules, and control fallback behavior."
 msgstr "แสดงแบนเนอร์เฉพาะในภูมิภาคที่เลือก สร้างกฎภูมิภาคที่กำหนดเอง และควบคุมพฤติกรรมสำรอง"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Location detection uses GeoLite2 data by MaxMind, available from <link>https://www.maxmind.com</link>."
 msgstr "การตรวจจับตำแหน่งใช้ข้อมูล GeoLite2 โดย MaxMind ซึ่งสามารถดูได้ที่ <link>https://www.maxmind.com</link>"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "IAB Transparency & Consent Framework"
 msgstr "กรอบความโปร่งใสและความยินยอมของ IAB"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Make your consent banner compliant with IAB TCF 2.3 and integrate with the Global Vendor List."
 msgstr "ทำให้แบนเนอร์ความยินยอมของคุณสอดคล้องกับ IAB TCF 2.3 และผสานรวมกับรายการผู้ขายทั่วโลก"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Unlock IAB TCF 2.3 Compliance - Coming Soon"
 msgstr "ปลดล็อกความสอดคล้องกับ IAB TCF 2.3 - เร็วๆ นี้"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Enable full TCF mode, generate TC strings, and display the IAB vendor list to your visitors."
 msgstr "เปิดใช้งานโหมด TCF เต็มรูปแบบ สร้างสตริง TC และแสดงรายการผู้ขาย IAB ให้ผู้เยี่ยมชมของคุณ"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Google Additional Consent (AC)"
 msgstr "ความยินยอมเพิ่มเติมของ Google (AC)"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Add Google Additional Consent alongside IAB TCF to handle ad-tech vendors not on the IAB Global Vendor List."
 msgstr "เพิ่มความยินยอมเพิ่มเติมของ Google ร่วมกับ IAB TCF เพื่อจัดการกับผู้ขายโฆษณาที่ไม่อยู่ในรายการผู้ขายทั่วโลกของ IAB"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Unlock Google Additional Consent - Coming Soon"
 msgstr "ปลดล็อกความยินยอมเพิ่มเติมของ Google - เร็วๆ นี้"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Generate the AC string, mirror the addtl_consent cookie, and display Google's Additional Consent provider list to your visitors - required for full Google Ads / GAM monetization."
 msgstr "สร้างสตริง AC ทำสำเนาคุกกี้ addtl_consent และแสดงรายการผู้ให้บริการความยินยอมเพิ่มเติมของ Google ให้ผู้เยี่ยมชมของคุณ - จำเป็นสำหรับการสร้างรายได้เต็มรูปแบบของ Google Ads / GAM"
 
@@ -3363,10 +3288,6 @@ msgid "Privacy compliance made effortless 🍪"
 msgstr "การปฏิบัติตามความเป็นส่วนตัวที่ง่ายดาย 🍪"
 
 #: build/onboarding.js:1
-msgid "Let's make your website transparent, trustworthy, and fully compliant in minutes. SureCookie automatically detects, categorizes, and configures cookies so you can focus on growing your business."
-msgstr "มาทำให้เว็บไซต์ของคุณโปร่งใส น่าเชื่อถือ และสอดคล้องตามกฎระเบียบภายในไม่กี่นาที SureCookie จะตรวจจับ จัดหมวดหมู่ และตั้งค่าคุกกี้โดยอัตโนมัติ เพื่อให้คุณมุ่งเน้นการขยายธุรกิจของคุณได้"
-
-#: build/onboarding.js:1
 msgid "Connect Your Account"
 msgstr "เชื่อมต่อบัญชีของคุณ"
 
@@ -3386,8 +3307,8 @@ msgstr "รายการความสามารถ"
 msgid "Connected to SureCookie"
 msgstr "เชื่อมต่อกับ SureCookie แล้ว"
 
-#: build/onboarding.js:1
-#: build/onboarding.js:7
+#: build/onboarding.js:2
+#: build/onboarding.js:9
 msgid "Back"
 msgstr "ย้อนกลับ"
 
@@ -3396,7 +3317,7 @@ msgid "Next"
 msgstr "ถัดไป"
 
 #: build/onboarding.js:1
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Skip"
 msgstr "ข้าม"
 
@@ -3408,99 +3329,95 @@ msgstr "กำลังเชื่อมต่อ…"
 msgid "Connect"
 msgstr "เชื่อมต่อ"
 
-#: build/onboarding.js:1
+#: build/onboarding.js:6
 msgid "Run a Quick Privacy Scan"
 msgstr "รันการสแกนความเป็นส่วนตัวอย่างรวดเร็ว"
 
-#: build/onboarding.js:1
+#: build/onboarding.js:6
 msgid "SureCookie will scan your website, detect all cookies, and categorize them automatically.<br/> This helps you stay compliant without spending hours identifying scripts manually."
 msgstr "SureCookie จะสแกนเว็บไซต์ของคุณ ตรวจจับคุกกี้ทั้งหมด และจัดหมวดหมู่โดยอัตโนมัติ<br/> สิ่งนี้ช่วยให้คุณปฏิบัติตามกฎระเบียบโดยไม่ต้องใช้เวลาหลายชั่วโมงในการระบุสคริปต์ด้วยตนเอง"
 
-#: build/onboarding.js:1
+#: build/onboarding.js:6
 msgid "Account not connected"
 msgstr "ยังไม่ได้เชื่อมต่อบัญชี"
 
-#: build/onboarding.js:1
+#: build/onboarding.js:6
 msgid "Please <a>go back</a> and connect your SureCookie account to enable cookie scanning."
 msgstr "กรุณา<a>ย้อนกลับ</a>และเชื่อมต่อบัญชี SureCookie ของคุณเพื่อเปิดใช้งานการสแกนคุกกี้"
 
-#: build/onboarding.js:2
+#: build/onboarding.js:7
 msgid "Your session expired. Please reconnect to continue."
 msgstr "เซสชันของคุณหมดอายุ กรุณาเชื่อมต่อใหม่เพื่อดำเนินการต่อ"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Connect Required"
 msgstr "ต้องเชื่อมต่อ"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Please connect your account to get free scanning credits."
 msgstr "กรุณาเชื่อมต่อบัญชีของคุณเพื่อรับเครดิตการสแกนฟรี"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "SureCookie is scanning your pages for cookies. This may take a few minutes."
 msgstr "SureCookie กำลังสแกนหน้าของคุณเพื่อหาคุกกี้ อาจใช้เวลาสักครู่"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Okay, just one last step…"
 msgstr "ตกลง ขั้นตอนสุดท้ายแล้ว…"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Help us tailor your SureCookie experience by sharing a bit about yourself:"
 msgstr "ช่วยเราปรับประสบการณ์ SureCookie ของคุณโดยการบอกข้อมูลเกี่ยวกับตัวคุณเล็กน้อย:"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "First Name"
 msgstr "ชื่อจริง"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Enter your first name"
 msgstr "กรอกชื่อจริงของคุณ"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Last Name"
 msgstr "นามสกุล"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Enter your last name"
 msgstr "กรอกนามสกุลของคุณ"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Email Address"
 msgstr "ที่อยู่อีเมล"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Enter your email address"
 msgstr "กรอกที่อยู่อีเมลของคุณ"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Finish"
 msgstr "เสร็จสิ้น"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Block non-essential cookies and trackers until explicit consent"
 msgstr "บล็อกคุกกี้และตัวติดตามที่ไม่จำเป็นจนกว่าจะได้รับความยินยอมอย่างชัดเจน"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Auto-discover common services, categorize them, and preconfigure safe rules"
 msgstr "ค้นหาบริการทั่วไปโดยอัตโนมัติ จัดหมวดหมู่ และตั้งค่ากฎที่ปลอดภัยล่วงหน้า"
 
-#: build/onboarding.js:7
-msgid "Keep all evidence of consent locally on the site, exportable on demand"
-msgstr "เก็บหลักฐานการยินยอมทั้งหมดไว้ในเว็บไซต์ สามารถส่งออกได้ตามต้องการ"
-
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "You're all set. Let's go live 🚀"
 msgstr "คุณพร้อมแล้ว ไปถ่ายทอดสดกันเถอะ 🚀"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "From consent logs to region-based preferences, SureCookie helps you stay compliant while building visitor trust."
 msgstr "ตั้งแต่บันทึกความยินยอมไปจนถึงการตั้งค่าความชอบตามภูมิภาค SureCookie ช่วยให้คุณปฏิบัติตามกฎระเบียบในขณะที่สร้างความไว้วางใจจากผู้เยี่ยมชม"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Here's what SureCookie will do for you now:"
 msgstr "นี่คือสิ่งที่ SureCookie จะทำให้คุณตอนนี้:"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "SureCookie Features"
 msgstr "คุณสมบัติของ SureCookie"
 
@@ -3539,7 +3456,7 @@ msgstr "ยอมรับคุกกี้ทั้งหมด"
 
 #: build/admin.js:2
 #: build/admin.js:31
-#: build/admin.js:57
+#: build/admin.js:59
 #: build/public.js:1
 msgid "Consent Forwarding"
 msgstr "การส่งต่อความยินยอม"
@@ -3547,10 +3464,6 @@ msgstr "การส่งต่อความยินยอม"
 #: build/admin.js:2
 msgid "Want custom brand colors?"
 msgstr "ต้องการสีแบรนด์ที่กำหนดเองหรือไม่?"
-
-#: build/admin.js:2
-msgid "Upgrade to SureCookie Pro to pick custom primary, secondary, foreground, and background colors for your banner."
-msgstr "อัปเกรดเป็น SureCookie Pro เพื่อเลือกสีหลัก สีรอง สีหน้า และสีพื้นหลังที่กำหนดเองสำหรับแบนเนอร์ของคุณ"
 
 #: build/admin.js:3
 #: build/admin.js:4
@@ -3602,10 +3515,6 @@ msgstr "โฮสต์เครื่องท้องถิ่น"
 msgid "Consent log export upgrade"
 msgstr "อัปเกรดการส่งออกบันทึกความยินยอม"
 
-#: build/admin.js:6
-msgid "Export consent logs"
-msgstr "ส่งออกบันทึกความยินยอม"
-
 #: build/admin.js:31
 #: build/public.js:1
 msgid "Preference sections"
@@ -3637,15 +3546,15 @@ msgstr "ไม่มีการตั้งค่าเว็บไซต์พ
 msgid "Cookie Notice"
 msgstr "ประกาศคุกกี้"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Share visitor consent across multiple sites so users do not have to consent again."
 msgstr "แชร์ความยินยอมของผู้เยี่ยมชมข้ามหลายเว็บไซต์เพื่อให้ผู้ใช้ไม่ต้องให้ความยินยอมอีกครั้ง"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Unlock Consent Forwarding"
 msgstr "ปลดล็อกการส่งต่อความยินยอม"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Automatically sync cookie consent across multiple domains and forward consent choices to connected services, without asking visitors to consent again."
 msgstr "ซิงค์ความยินยอมคุกกี้โดยอัตโนมัติข้ามหลายโดเมนและส่งต่อการเลือกความยินยอมไปยังบริการที่เชื่อมต่อโดยไม่ต้องขอให้ผู้เยี่ยมชมให้ความยินยอมอีกครั้ง"
 
@@ -3692,10 +3601,6 @@ msgid "Enter Banner Message"
 msgstr "ป้อนข้อความแบนเนอร์"
 
 #: build/admin.js:2
-msgid "You can add links and basic formatting like bold/italic to the banner message."
-msgstr "คุณสามารถเพิ่มลิงก์และการจัดรูปแบบพื้นฐาน เช่น ตัวหนา/ตัวเอียง ในข้อความแบนเนอร์ได้"
-
-#: build/admin.js:2
 msgid "Control how long consent stays valid and how consent records are stored."
 msgstr "ควบคุมระยะเวลาที่ความยินยอมยังคงใช้ได้และวิธีการจัดเก็บบันทึกความยินยอม"
 
@@ -3729,130 +3634,130 @@ msgstr "เมนูผู้ดูแลระบบ SureCookie"
 msgid "Toggle to show SureCookie in the main menu or under Settings → SureCookie."
 msgstr "สลับเพื่อแสดง SureCookie ในเมนูหลักหรือภายใต้ การตั้งค่า → SureCookie"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Connect Your AI Client"
 msgstr "เชื่อมต่อไคลเอนต์ AI ของคุณ"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Create an Application Password"
 msgstr "สร้างรหัสผ่านแอปพลิเคชัน"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Open Application Passwords"
 msgstr "เปิดรหัสผ่านแอปพลิเคชัน"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Add to your AI client:"
 msgstr "เพิ่มไปยังไคลเอนต์ AI ของคุณ:"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Learn more about the WordPress MCP Adapter"
 msgstr "เรียนรู้เพิ่มเติมเกี่ยวกับ WordPress MCP Adapter"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Claude Code"
 msgstr "Claude Code"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Claude Desktop"
 msgstr "Claude Desktop"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Cursor"
 msgstr "Cursor"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "VS Code"
 msgstr "VS Code"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "ChatGPT"
 msgstr "ChatGPT"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "go to Settings → Connectors → Add Connector, paste the endpoint URL, and use your WordPress username + Application Password."
 msgstr "ไปที่ การตั้งค่า → ตัวเชื่อมต่อ → เพิ่มตัวเชื่อมต่อ วาง URL จุดสิ้นสุด และใช้ชื่อผู้ใช้ WordPress + รหัสผ่านแอปพลิเคชันของคุณ"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Learn more about ChatGPT connectors"
 msgstr "เรียนรู้เพิ่มเติมเกี่ยวกับตัวเชื่อมต่อ ChatGPT"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "SureCookie Only"
 msgstr "เฉพาะ SureCookie"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Global"
 msgstr "ทั่วโลก"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Copy setup prompt for AI client"
 msgstr "คัดลอกพรอมต์การตั้งค่าสำหรับไคลเอนต์ AI"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Prompt copied! Paste it into your AI client."
 msgstr "คัดลอกพรอมต์แล้ว! วางลงในไคลเอนต์ AI ของคุณ"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Failed to copy prompt to clipboard"
 msgstr "ไม่สามารถคัดลอกพรอมต์ไปยังคลิปบอร์ดได้"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Copy JSON config"
 msgstr "คัดลอกการตั้งค่า JSON"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Copied to clipboard"
 msgstr "คัดลอกไปยังคลิปบอร์ดแล้ว"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Failed to copy to clipboard"
 msgstr "ไม่สามารถคัดลอกไปยังคลิปบอร์ดได้"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "MCP Adapter plugin not detected"
 msgstr "ไม่พบปลั๊กอิน MCP Adapter"
 
 #. translators: %s: WP MCP Adapter plugin name.
-#: build/admin.js:60
+#: build/admin.js:62
 #, js-format
 msgid "To connect AI clients to your site, the %s plugin is required. Download the latest release from GitHub, upload it via Plugins > Add New > Upload Plugin, and activate."
 msgstr "ในการเชื่อมต่อไคลเอนต์ AI กับไซต์ของคุณ จำเป็นต้องใช้ปลั๊กอิน %s ดาวน์โหลดเวอร์ชันล่าสุดจาก GitHub อัปโหลดผ่าน ปลั๊กอิน > เพิ่มใหม่ > อัปโหลดปลั๊กอิน และเปิดใช้งาน"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Download from GitHub"
 msgstr "ดาวน์โหลดจาก GitHub"
 
 #: build/admin.js:2
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "MCP"
 msgstr "MCP"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Configure AI client access to SureCookie through the Model Context Protocol."
 msgstr "กำหนดการเข้าถึงไคลเอนต์ AI ไปยัง SureCookie ผ่านโปรโตคอล Model Context"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Enable MCP"
 msgstr "เปิดใช้งาน MCP"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Allow AI clients like Claude, ChatGPT, and Cursor to manage your cookie banner, scanner, and consent settings through SureCookie. When disabled, no abilities are registered and AI clients cannot connect."
 msgstr "อนุญาตให้ไคลเอนต์ AI เช่น Claude, ChatGPT และ Cursor จัดการแบนเนอร์คุกกี้ เครื่องสแกน และการตั้งค่าความยินยอมผ่าน SureCookie เมื่อปิดใช้งาน จะไม่มีการลงทะเบียนความสามารถและไคลเอนต์ AI จะไม่สามารถเชื่อมต่อได้"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "WordPress Abilities API not available"
 msgstr "ไม่พบ WordPress Abilities API"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "MCP requires the WordPress Abilities API (WordPress 6.9 or later). Update WordPress to use this feature."
 msgstr "MCP ต้องการ WordPress Abilities API (WordPress 6.9 หรือใหม่กว่า) โปรดอัปเดต WordPress เพื่อใช้ฟีเจอร์นี้"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Unsaved changes"
 msgstr "การเปลี่ยนแปลงที่ยังไม่ได้บันทึก"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "The MCP endpoint becomes active only after you save your settings."
 msgstr "จุดเชื่อมต่อ MCP จะเริ่มทำงานก็ต่อเมื่อคุณบันทึกการตั้งค่าของคุณแล้วเท่านั้น"
 
@@ -3888,15 +3793,15 @@ msgstr "ไม่สามารถเริ่มการสแกนได้
 msgid "Scan triggered."
 msgstr "เริ่มการสแกนแล้ว"
 
-#: inc/modules/automatic-scanning/runner.php:99
+#: inc/modules/automatic-scanning/runner.php:100
 msgid "Automatic scan deferred: daily page budget reached. Retrying in ~24 hours."
 msgstr "การสแกนอัตโนมัติถูกเลื่อนออกไป: ถึงงบประมาณหน้ารายวันแล้ว จะลองใหม่ใน ~24 ชั่วโมง"
 
-#: inc/modules/automatic-scanning/runner.php:123
+#: inc/modules/automatic-scanning/runner.php:124
 msgid "Automatic scan skipped: a scan is already in progress."
 msgstr "ข้ามการสแกนอัตโนมัติ: กำลังดำเนินการสแกนอยู่แล้ว"
 
-#: inc/modules/automatic-scanning/runner.php:136
+#: inc/modules/automatic-scanning/runner.php:137
 msgid "Starting automatic (scheduled) scan."
 msgstr "เริ่มการสแกนอัตโนมัติ (ตามกำหนดเวลา)"
 
@@ -3925,17 +3830,13 @@ msgid "Cookie Scanning"
 msgstr "การสแกนคุกกี้"
 
 #: build/admin.js:2
-#: build/admin.js:52
+#: build/admin.js:54
 msgid "Manual"
 msgstr "ด้วยตนเอง"
 
 #: build/admin.js:2
 msgid "Automatic"
 msgstr "อัตโนมัติ"
-
-#: build/admin.js:2
-msgid "Join Waitlist"
-msgstr "เข้าร่วมรายชื่อรอ"
 
 #: build/admin.js:2
 msgid "Reset to default"
@@ -3993,7 +3894,7 @@ msgid "New"
 msgstr "ใหม่"
 
 #: build/admin.js:24
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Automatic Scanning"
 msgstr "การสแกนอัตโนมัติ"
 
@@ -4025,221 +3926,189 @@ msgstr "การสแกนครั้งถัดไป: %s"
 msgid "Scheduling is off"
 msgstr "ปิดการกำหนดเวลา"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Network-activated"
 msgstr "เปิดใช้งานในเครือข่าย"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Manage in Network Admin"
 msgstr "จัดการในผู้ดูแลระบบเครือข่าย"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Google Consent Mode is enabled, so SureCookie allows Google's Consent Mode scripts to function correctly. As a result, this script cannot be blocked."
 msgstr "โหมดความยินยอมของ Google ถูกเปิดใช้งาน ดังนั้น SureCookie จึงอนุญาตให้สคริปต์โหมดความยินยอมของ Google ทำงานได้อย่างถูกต้อง ด้วยเหตุนี้สคริปต์นี้จึงไม่สามารถถูกบล็อกได้"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Necessary"
 msgstr "จำเป็น"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "What Changed in the Last Scan"
 msgstr "มีการเปลี่ยนแปลงอะไรบ้างในการสแกนครั้งล่าสุด"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Cookies and tracker domains that changed compared to the previous scan."
 msgstr "คุกกี้และโดเมนตัวติดตามที่เปลี่ยนแปลงเมื่อเทียบกับการสแกนก่อนหน้า"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "No differences were detected compared to the previous scan."
 msgstr "ไม่พบความแตกต่างเมื่อเทียบกับการสแกนก่อนหน้า"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "New Cookies"
 msgstr "คุกกี้ใหม่"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "No Longer Detected"
 msgstr "ไม่พบอีกต่อไป"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Recategorized"
 msgstr "จัดหมวดหมู่ใหม่"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "New Tracker Domains"
 msgstr "โดเมนตัวติดตามใหม่"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Third-party"
 msgstr "บุคคลที่สาม"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Monthly"
 msgstr "รายเดือน"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Re-scan your site once a month."
 msgstr "สแกนไซต์ของคุณใหม่ทุกเดือน"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Weekly"
 msgstr "รายสัปดาห์"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Re-scan every week for faster drift detection."
 msgstr "สแกนใหม่ทุกสัปดาห์เพื่อการตรวจจับการเปลี่ยนแปลงที่รวดเร็วขึ้น"
 
-#: build/admin.js:51
-msgid "Pages from Manual Scan"
-msgstr "หน้าจากการสแกนด้วยตนเอง"
-
-#: build/admin.js:51
-msgid "Reuse the pages selected on the Cookie Scanner."
-msgstr "ใช้ซ้ำหน้าที่เลือกในตัวสแกนคุกกี้"
-
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "All Published Content"
 msgstr "เนื้อหาที่เผยแพร่ทั้งหมด"
 
-#: build/admin.js:51
-msgid "Scan published posts and pages, as per plan limit."
-msgstr "สแกนโพสต์และหน้าที่เผยแพร่ ตามขีดจำกัดแผน"
-
-#: build/admin.js:51
-msgid "Selected Pages"
-msgstr "หน้าเลือก"
-
-#: build/admin.js:51
-msgid "Choose specific pages to scan below."
-msgstr "เลือกหน้าที่ต้องการสแกนด้านล่าง"
-
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Re-scan your site on a schedule and get notified when cookies or trackers change."
 msgstr "สแกนไซต์ของคุณตามกำหนดเวลาและรับการแจ้งเตือนเมื่อคุกกี้หรือตัวติดตามเปลี่ยนแปลง"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Enable Automatic Scanning"
 msgstr "เปิดใช้งานการสแกนอัตโนมัติ"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Run scheduled scans in the background and detect changes automatically."
 msgstr "รันการสแกนตามกำหนดเวลาในพื้นหลังและตรวจจับการเปลี่ยนแปลงโดยอัตโนมัติ"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Scan Frequency"
 msgstr "ความถี่ในการสแกน"
 
-#: build/admin.js:51
-msgid "Pages to Scan"
-msgstr "หน้าที่จะสแกน"
-
-#: build/admin.js:51
-msgid "Select pages to scan…"
-msgstr "เลือกหน้าที่จะสแกน…"
-
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "WordPress cron is disabled"
 msgstr "WordPress cron ถูกปิดใช้งาน"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Scheduled scans rely on cron. Ask your host to set up a real server cron job so automatic scans run on time."
 msgstr "การสแกนตามกำหนดเวลาขึ้นอยู่กับ cron โปรดขอให้โฮสต์ของคุณตั้งค่า cron งานเซิร์ฟเวอร์จริงเพื่อให้การสแกนอัตโนมัติทำงานตรงเวลา"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Last Scan"
 msgstr "การสแกนล่าสุด"
 
 #. translators: %s: last scan date-time
-#: build/admin.js:52
+#: build/admin.js:54
 #, js-format
 msgid "Scanned on %s"
 msgstr "สแกนเมื่อ %s"
 
-#: build/admin.js:52
+#: build/admin.js:54
 msgid "Scheduled"
 msgstr "ตามกำหนด"
 
 #. translators: %d: number of new cookies
-#: build/admin.js:53
+#: build/admin.js:55
 #, js-format
 msgid "%d New Cookies"
 msgstr "%d คุกกี้ใหม่"
 
 #. translators: %d: number of cookies no longer detected
-#: build/admin.js:54
+#: build/admin.js:56
 #, js-format
 msgid "%d Removed"
 msgstr "%d ถูกลบ"
 
 #. translators: %d: number of recategorized cookies
-#: build/admin.js:55
+#: build/admin.js:57
 #, js-format
 msgid "%d Recategorized"
 msgstr "%d จัดหมวดหมู่ใหม่"
 
 #. translators: %d: number of new tracker domains
-#: build/admin.js:56
+#: build/admin.js:58
 #, js-format
 msgid "%d New Tracker Domains"
 msgstr "%d โดเมนตัวติดตามใหม่"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "View Changes"
 msgstr "ดูการเปลี่ยนแปลง"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "No scans yet - run your first scan to start monitoring changes."
 msgstr "ยังไม่มีการสแกน - เริ่มสแกนครั้งแรกเพื่อเริ่มติดตามการเปลี่ยนแปลง"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Stay Compliant Automatically"
 msgstr "รักษาความสอดคล้องโดยอัตโนมัติ"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Get weekly scans, instant alerts, smart classification, and automatic protection from new trackers."
 msgstr "รับการสแกนรายสัปดาห์ การแจ้งเตือนทันที การจัดประเภทอัจฉริยะ และการป้องกันอัตโนมัติจากตัวติดตามใหม่"
 
 #. translators: %d: maximum pages
-#: build/onboarding.js:7
+#: build/onboarding.js:6
 #, js-format
 msgid "SureCookie agent will visit them like real users to detect all cookies in use. Allowed %d pages per scan due to resource constraints."
 msgstr "ตัวแทน SureCookie จะเยี่ยมชมเหมือนผู้ใช้จริงเพื่อตรวจจับคุกกี้ทั้งหมดที่ใช้งาน อนุญาต %d หน้า ต่อการสแกนเนื่องจากข้อจำกัดของทรัพยากร"
 
-#: build/admin.js:6
-msgid "Upgrade to Pro to download CSV report for legal audits and GDPR Article 7 documentation."
-msgstr "อัปเกรดเป็น Pro เพื่อดาวน์โหลดรายงาน CSV สำหรับการตรวจสอบทางกฎหมายและเอกสาร GDPR บทความที่ 7"
-
 #. translators: 1: remaining pages, 2: total daily page budget
-#: build/admin.js:43
+#: build/admin.js:47
 #, js-format
 msgid "%1$d of %2$d daily pages remaining on this site"
 msgstr "%1$d จาก %2$d หน้าต่อวันที่เหลืออยู่ในไซต์นี้"
 
-#: build/admin.js:51
-#: build/onboarding.js:7
+#: build/admin.js:52
+#: build/onboarding.js:9
 msgid "<p>By scanning you accept our <a>terms and conditions</a>.</p>"
 msgstr "<p>โดยการสแกน คุณยอมรับ <a>ข้อกำหนดและเงื่อนไข</a> ของเรา</p>"
 
-#: build/admin.js:51
-#: build/onboarding.js:7
+#: build/admin.js:52
+#: build/onboarding.js:9
 msgid "Terms and Conditions"
 msgstr "ข้อกำหนดและเงื่อนไข"
 
-#: build/admin.js:51
+#: build/admin.js:52
 #: build/onboarding.js:1
 msgid "Cookie Scanning Not Available on Local Sites"
 msgstr "ไม่สามารถสแกนคุกกี้บนไซต์ท้องถิ่นได้"
 
-#: build/admin.js:51
+#: build/admin.js:52
 #: build/onboarding.js:1
 msgid "This site is running on a local or development environment that our cloud scanner cannot reach. Cookie scanning will be available once your site is live on a publicly accessible domain."
 msgstr "ไซต์นี้กำลังทำงานบนสภาพแวดล้อมท้องถิ่นหรือสภาพแวดล้อมการพัฒนาที่เครื่องสแกนคลาวด์ของเราไม่สามารถเข้าถึงได้ การสแกนคุกกี้จะพร้อมใช้งานเมื่อไซต์ของคุณเปิดใช้งานบนโดเมนที่เข้าถึงได้สาธารณะ"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Skip for Now"
 msgstr "ข้ามตอนนี้"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Stay in the loop and help shape SureCookie! Get feature updates, and help us build a better SureCookie by sharing how you use the plugin. <a>Terms and Conditions</a>"
 msgstr "ติดตามข่าวสารและช่วยกำหนดทิศทาง SureCookie! รับการอัปเดตฟีเจอร์ และช่วยเราสร้าง SureCookie ที่ดียิ่งขึ้นโดยการแบ่งปันวิธีที่คุณใช้ปลั๊กอินนี้ <a>ข้อกำหนดและเงื่อนไข</a>"
 
@@ -4247,7 +4116,7 @@ msgstr "ติดตามข่าวสารและช่วยกำหน
 msgid "Grow traffic of your website with SureRank - a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity."
 msgstr "เพิ่มการเข้าชมเว็บไซต์ของคุณด้วย SureRank - ปลั๊กอินชุดเครื่องมือ SEO ที่เบาสำหรับผู้ใช้ WordPress ที่ต้องการอันดับที่ดีขึ้นโดยไม่ยุ่งยากซับซ้อน"
 
-#: admin/rating-notice.php:138
+#: admin/rating-notice.php:232
 msgid "Amazing! SureCookie discovered cookies on your site - let's keep growing together!"
 msgstr "ยอดเยี่ยม! SureCookie ค้นพบคุกกี้บนไซต์ของคุณ - มาเติบโตไปด้วยกันต่อไป!"
 
@@ -4257,7 +4126,7 @@ msgstr "ยอดเยี่ยม! SureCookie ค้นพบคุกกี�
 msgid "Page failed: %1$s - %2$s"
 msgstr "หน้าล้มเหลว: %1$s - %2$s"
 
-#: inc/modules/site-scanner/saas-client.php:1371
+#: inc/modules/site-scanner/saas-client.php:1376
 msgid "Domain verification failed - please retry the scan."
 msgstr "การยืนยันโดเมนล้มเหลว - กรุณาลองสแกนใหม่อีกครั้ง"
 
@@ -4265,71 +4134,70 @@ msgstr "การยืนยันโดเมนล้มเหลว - กร
 msgid "WP-Cron disabled - scans won’t run automatically"
 msgstr "WP-Cron ถูกปิดใช้งาน - การสแกนจะไม่ทำงานโดยอัตโนมัติ"
 
-#: build/admin.js:49
-#: build/admin.js:50
-#: build/onboarding.js:7
+#: build/admin.js:40
+#: build/onboarding.js:2
 msgid "Consider Plan Upgrade"
 msgstr "พิจารณาอัปเกรดแผน"
 
 #. translators: 1: pages scanned, 2: pages submitted
-#: build/admin.js:51
+#: build/admin.js:52
 #, js-format
 msgid "Scanned %1$d of %2$d pages - your daily page budget is used up. The remaining pages will scan after it resets."
 msgstr "สแกนแล้ว %1$d จาก %2$d หน้า - โควตาหน้ารายวันของคุณถูกใช้หมดแล้ว หน้าที่เหลือจะถูกสแกนหลังจากโควตารีเซ็ต"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Update the environment variables"
 msgstr "อัปเดตตัวแปรสภาพแวดล้อม"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "WP_API_USERNAME"
 msgstr "WP_API_USERNAME"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Your WordPress username (prefilled)."
 msgstr "ชื่อผู้ใช้ WordPress ของคุณ (กรอกไว้ล่วงหน้า)"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "WP_API_PASSWORD"
 msgstr "WP_API_PASSWORD"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Replace \"your-application-password\" with the password from Step 1."
 msgstr "แทนที่ \"your-application-password\" ด้วยรหัสผ่านจากขั้นตอนที่ 1"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Verify Node.js version"
 msgstr "ตรวจสอบเวอร์ชัน Node.js"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "In your terminal, run:"
 msgstr "ในเทอร์มินัลของคุณ ให้รันคำสั่ง:"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "The version must be 20.1 or higher."
 msgstr "เวอร์ชันต้องเป็น 20.1 ขึ้นไป"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "If it is lower, run:"
 msgstr "หากต่ำกว่านั้น ให้รันคำสั่ง:"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Restart your AI client and paste the copied prompt again into your AI client."
 msgstr "รีสตาร์ทไคลเอนต์ AI ของคุณ แล้ววางพรอมต์ที่คัดลอกไว้ลงในไคลเอนต์ AI ของคุณอีกครั้ง"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Enjoy your AI client connected to your WordPress site!"
 msgstr "เพลิดเพลินกับไคลเอนต์ AI ที่เชื่อมต่อกับไซต์ WordPress ของคุณ!"
 
-#: admin/rating-notice.php:213
+#: admin/rating-notice.php:156
 msgid "Invalid nonce."
 msgstr "nonce ไม่ถูกต้อง."
 
-#: admin/rating-notice.php:215
+#: admin/rating-notice.php:158
 msgid "Unauthorized user."
 msgstr "ผู้ใช้ไม่ได้รับอนุญาต."
 
-#: admin/rating-notice.php:228
+#: admin/rating-notice.php:171
 msgid "Invalid parameters."
 msgstr "พารามิเตอร์ไม่ถูกต้อง."
 
@@ -4356,9 +4224,282 @@ msgid_plural "new tracker domains"
 msgstr[0] "โดเมนตัวติดตามใหม่"
 
 #: build/admin.js:28
-msgid "Do More with SureCookie Pro"
-msgstr "ทำได้มากขึ้นด้วย SureCookie Pro"
-
-#: build/admin.js:28
 msgid "More scan limits, geographic targeting, re-consent widget, and more."
 msgstr "ขีดจำกัดการสแกนมากขึ้น, การกำหนดเป้าหมายทางภูมิศาสตร์, วิดเจ็ตขอความยินยอมใหม่ และอื่นๆ."
+
+#: inc/integrations/presto-player/block-handler.php:276
+msgid "This audio is blocked until you accept cookies to load it."
+msgstr "เสียงนี้ถูกบล็อกจนกว่าคุณจะยอมรับคุกกี้เพื่อโหลดมัน"
+
+#: inc/integrations/presto-player/block-handler.php:280
+msgid "This video is blocked until you accept cookies to load it."
+msgstr "วิดีโอนี้ถูกบล็อกจนกว่าคุณจะยอมรับคุกกี้เพื่อโหลดมัน"
+
+#: build/admin.js:2
+msgid "Tools"
+msgstr "เครื่องมือ"
+
+#: build/admin.js:2
+msgid "You've used all available AI requests in your Free Plan. Upgrade to SureCookie premium to keep using AI features."
+msgstr "คุณใช้คำขอ AI ที่มีอยู่ทั้งหมดในแผนฟรีของคุณแล้ว อัปเกรดเป็น SureCookie พรีเมียมเพื่อใช้ฟีเจอร์ AI ต่อไป"
+
+#: build/admin.js:2
+msgid "Upgrade to SureCookie premium to access this feature."
+msgstr "อัปเกรดเป็น SureCookie พรีเมียมเพื่อเข้าถึงฟีเจอร์นี้"
+
+#: build/admin.js:2
+msgid "Is this button order not showing on the frontend?"
+msgstr "คำสั่งปุ่มนี้ไม่แสดงบนหน้าเว็บไซต์หรือไม่?"
+
+#: build/admin.js:2
+msgid "Visitors who match a region-specific rule will see the button order defined for that region. This global order is shown only to visitors who don't match any regional rules."
+msgstr "ผู้เยี่ยมชมที่ตรงกับกฎเฉพาะภูมิภาคจะเห็นคำสั่งปุ่มที่กำหนดสำหรับภูมิภาคนั้น คำสั่งทั่วโลกนี้จะแสดงเฉพาะผู้เยี่ยมชมที่ไม่ตรงกับกฎภูมิภาคใดๆ"
+
+#: build/admin.js:2
+msgid "Manage Geo Rules"
+msgstr "จัดการกฎภูมิศาสตร์"
+
+#: build/admin.js:2
+msgid "You can add links and basic formatting like bold/italic/link to the banner message."
+msgstr "คุณสามารถเพิ่มลิงก์และการจัดรูปแบบพื้นฐาน เช่น ตัวหนา/ตัวเอียง/ลิงก์ ไปยังข้อความแบนเนอร์ได้"
+
+#: build/admin.js:2
+msgid "Upgrade to SureCookie premium to pick custom primary, secondary, foreground, and background colors for your banner."
+msgstr "อัปเกรดเป็น SureCookie พรีเมียมเพื่อเลือกสีหลัก สีรอง สีหน้า และสีพื้นหลังที่กำหนดเองสำหรับแบนเนอร์ของคุณ"
+
+#: build/admin.js:6
+msgid "Export Consent Logs"
+msgstr "ส่งออกบันทึกความยินยอม"
+
+#: build/admin.js:6
+msgid "Upgrade to premium to download CSV report for legal audits and GDPR Article 7 documentation."
+msgstr "อัปเกรดเป็นพรีเมียมเพื่อดาวน์โหลดรายงาน CSV สำหรับการตรวจสอบทางกฎหมายและเอกสาร GDPR บทความ 7"
+
+#: build/admin.js:25
+msgid "Grab the Launch Offer"
+msgstr "รับข้อเสนอเปิดตัว"
+
+#: build/admin.js:28
+msgid "Do More with SureCookie Premium"
+msgstr "ทำได้มากขึ้นด้วย SureCookie พรีเมียม"
+
+#: build/admin.js:43
+#: build/onboarding.js:5
+msgid "Checking your scan limits…"
+msgstr "กำลังตรวจสอบขีดจำกัดการสแกนของคุณ…"
+
+#: build/admin.js:43
+#: build/onboarding.js:5
+msgid "Run your first scan to connect this site with SureCookie. Your plan's full scan limits unlock automatically once the connection is established."
+msgstr "ดำเนินการสแกนครั้งแรกเพื่อเชื่อมต่อเว็บไซต์นี้กับ SureCookie ขีดจำกัดการสแกนเต็มของแผนของคุณจะปลดล็อกโดยอัตโนมัติเมื่อการเชื่อมต่อเสร็จสมบูรณ์"
+
+#. translators: %d: maximum pages
+#: build/admin.js:44
+#, js-format
+msgid "We'll visit the selected content to detect all cookies in use. Allowed %d pages per scan due to resource constraints."
+msgstr "เราจะเยี่ยมชมเนื้อหาที่เลือกเพื่อตรวจจับคุกกี้ทั้งหมดที่ใช้งานอยู่ อนุญาต %d หน้า ต่อการสแกนเนื่องจากข้อจำกัดของทรัพยากร"
+
+#. translators: %d: maximum items
+#: build/admin.js:49
+#: build/onboarding.js:8
+#, js-format
+msgid "Select up to %d items to scan…"
+msgstr "เลือกสูงสุด %d รายการเพื่อสแกน…"
+
+#: build/admin.js:49
+#: build/onboarding.js:8
+msgid "Select Content"
+msgstr "เลือกเนื้อหา"
+
+#: build/admin.js:50
+#: build/onboarding.js:9
+msgid "Select the content you want to scan."
+msgstr "เลือกเนื้อหาที่คุณต้องการสแกน"
+
+#: build/admin.js:51
+msgid "Scanning your content for cookies. This may take a few minutes."
+msgstr "กำลังสแกนเนื้อหาของคุณเพื่อหาคุกกี้ อาจใช้เวลาสักครู่"
+
+#: build/admin.js:52
+msgid "Unlock Geo Rules, Advanced Scanning & more with Pro - Grab the launching offer!"
+msgstr "ปลดล็อกกฎภูมิศาสตร์ การสแกนขั้นสูง และอื่นๆ ด้วย Pro - รับข้อเสนอเปิดตัว!"
+
+#: build/admin.js:52
+#: build/onboarding.js:1
+msgid "Claim the Deal"
+msgstr "รับข้อเสนอ"
+
+#: build/admin.js:53
+msgid "Content from Manual Scan"
+msgstr "เนื้อหาจากการสแกนด้วยตนเอง"
+
+#: build/admin.js:53
+msgid "Reuse the content selected on the Cookie Scanner."
+msgstr "ใช้ซ้ำเนื้อหาที่เลือกในเครื่องสแกนคุกกี้"
+
+#: build/admin.js:53
+msgid "Scan all published content, as per plan limit."
+msgstr "สแกนเนื้อหาที่เผยแพร่ทั้งหมด ตามขีดจำกัดของแผน"
+
+#: build/admin.js:53
+msgid "Selected Content"
+msgstr "เนื้อหาที่เลือก"
+
+#: build/admin.js:53
+msgid "Choose specific content to scan below."
+msgstr "เลือกเนื้อหาเฉพาะเพื่อสแกนด้านล่าง"
+
+#: build/admin.js:53
+msgid "Content to Scan"
+msgstr "เนื้อหาที่จะสแกน"
+
+#: build/admin.js:53
+msgid "Select content to scan…"
+msgstr "เลือกเนื้อหาเพื่อสแกน…"
+
+#: build/onboarding.js:1
+msgid "Launch Offer - Save Big"
+msgstr "ข้อเสนอเปิดตัว - ประหยัดมาก"
+
+#: build/onboarding.js:1
+msgid "Limited Time"
+msgstr "เวลาจำกัด"
+
+#: build/onboarding.js:1
+msgid "Upgrade to Premium and unlock advanced scanning, geo rules, custom branding, and priority support."
+msgstr "อัปเกรดเป็นพรีเมียมและปลดล็อกการสแกนขั้นสูง กฎภูมิศาสตร์ การสร้างแบรนด์ที่กำหนดเอง และการสนับสนุนลำดับความสำคัญ"
+
+#: build/onboarding.js:1
+msgid "Failed to activate license. Please try again."
+msgstr "เปิดใช้งานใบอนุญาตไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"
+
+#: build/onboarding.js:1
+msgid "License Activated!"
+msgstr "เปิดใช้งานใบอนุญาตแล้ว!"
+
+#: build/onboarding.js:1
+msgid "Your license has been successfully activated."
+msgstr "ใบอนุญาตของคุณเปิดใช้งานเรียบร้อยแล้ว"
+
+#: build/onboarding.js:1
+msgid "Activation Failed"
+msgstr "การเปิดใช้งานล้มเหลว"
+
+#: build/onboarding.js:1
+msgid "An error occurred during activation. Please try again."
+msgstr "เกิดข้อผิดพลาดระหว่างการเปิดใช้งาน กรุณาลองใหม่อีกครั้ง"
+
+#: build/onboarding.js:1
+msgid "Invalid License Key"
+msgstr "รหัสใบอนุญาตไม่ถูกต้อง"
+
+#: build/onboarding.js:1
+msgid "Please enter a valid license key."
+msgstr "กรุณาใส่รหัสใบอนุญาตที่ถูกต้อง"
+
+#: build/onboarding.js:1
+msgid "Activate Your License"
+msgstr "เปิดใช้งานใบอนุญาตของคุณ"
+
+#: build/onboarding.js:1
+msgid "Activate your SureCookie license to unlock higher scan limits, automatically classify cookies, and get smart compliance recommendations."
+msgstr "เปิดใช้งานใบอนุญาต SureCookie ของคุณเพื่อปลดล็อกขีดจำกัดการสแกนที่สูงขึ้น จัดประเภทคุกกี้โดยอัตโนมัติ และรับคำแนะนำการปฏิบัติตามอย่างชาญฉลาด"
+
+#: build/onboarding.js:1
+msgid "License activated"
+msgstr "เปิดใช้งานใบอนุญาตแล้ว"
+
+#: build/onboarding.js:1
+msgid "Activating…"
+msgstr "กำลังเปิดใช้งาน…"
+
+#: build/admin.js:40
+#: build/onboarding.js:1
+#: build/onboarding.js:2
+msgid "Activate License"
+msgstr "เปิดใช้งานใบอนุญาต"
+
+#: build/onboarding.js:1
+msgid "License Key"
+msgstr "รหัสใบอนุญาต"
+
+#: build/onboarding.js:1
+msgid "Paste your license key here"
+msgstr "วางรหัสใบอนุญาตของคุณที่นี่"
+
+#. translators: %s: Package name (e.g., SureCookie Pro)
+#: build/onboarding.js:2
+#, js-format
+msgid "Activate your <strong>%s</strong> license to receive professional support and automatic updates directly from your WordPress dashboard. Don't have a license? <a>Get it here »</a>"
+msgstr "เปิดใช้งานใบอนุญาต <strong>%s</strong> ของคุณเพื่อรับการสนับสนุนระดับมืออาชีพและการอัปเดตอัตโนมัติโดยตรงจากแดชบอร์ด WordPress ของคุณ ไม่มีใบอนุญาตใช่ไหม? <a>รับได้ที่นี่ »</a>"
+
+#: build/onboarding.js:2
+msgid "Purchase a SureCookie license"
+msgstr "ซื้อใบอนุญาต SureCookie"
+
+#: build/admin.js:2
+msgid "View Plans"
+msgstr "ดูแผน"
+
+#: build/admin.js:4
+#: build/admin.js:5
+msgid "CONSENT RECORD"
+msgstr "บันทึกความยินยอม"
+
+#: build/admin.js:4
+#: build/admin.js:5
+msgid "This document contains a record of the consent choice stored by SureCookie. It may be used for internal documentation and review. Legal requirements may vary."
+msgstr "เอกสารนี้ประกอบด้วยบันทึกของตัวเลือกความยินยอมที่จัดเก็บโดย SureCookie ซึ่งอาจใช้สำหรับเอกสารภายในและการตรวจสอบ ข้อกำหนดทางกฎหมายอาจแตกต่างกันไป"
+
+#: build/admin.js:4
+msgid "This document is automatically generated by the SureCookie plugin and contains a record of the consent choice stored at the time of export. It may be used for internal documentation and review. Legal requirements may vary."
+msgstr "เอกสารนี้ถูกสร้างขึ้นโดยอัตโนมัติโดยปลั๊กอิน SureCookie และประกอบด้วยบันทึกของตัวเลือกความยินยอมที่จัดเก็บในเวลาที่ส่งออก ซึ่งอาจใช้สำหรับเอกสารภายในและการตรวจสอบ ข้อกำหนดทางกฎหมายอาจแตกต่างกันไป"
+
+#: build/admin.js:24
+msgid "Enter your custom CSS here"
+msgstr "ป้อน CSS ที่กำหนดเองของคุณที่นี่"
+
+#: build/admin.js:24
+msgid "Use !important to override inline styles"
+msgstr "ใช้ !important เพื่อแทนที่สไตล์แบบอินไลน์"
+
+#: build/admin.js:24
+msgid "Your cookie banner is enabled."
+msgstr "แบนเนอร์คุกกี้ของคุณเปิดใช้งานอยู่"
+
+#: build/admin.js:24
+msgid "Your cookie banner is currently disabled."
+msgstr "แบนเนอร์คุกกี้ของคุณถูกปิดใช้งานในขณะนี้"
+
+#: build/admin.js:40
+#: build/onboarding.js:2
+msgid "Activate SureCookie Pro"
+msgstr "เปิดใช้งาน SureCookie Pro"
+
+#. translators: %d: maximum pages
+#: build/admin.js:41
+#: build/onboarding.js:3
+#, js-format
+msgid "Your first scan can cover up to %d pages while we connect your site. Remove the extra pages to start - Your plan's full limits unlock automatically afterward."
+msgstr "การสแกนครั้งแรกของคุณสามารถครอบคลุมได้ถึง %d หน้าในขณะที่เรากำลังเชื่อมต่อเว็บไซต์ของคุณ ลบหน้าที่เกินออกเพื่อเริ่มต้น - ขีดจำกัดเต็มของแผนของคุณจะปลดล็อกโดยอัตโนมัติหลังจากนั้น"
+
+#. translators: %d: maximum pages
+#: build/admin.js:43
+#: build/onboarding.js:5
+#, js-format
+msgid "The free plan supports scanning up to %d pages. Upgrade now to scan more pages and keep your cookie list updated automatically."
+msgstr "แผนฟรีรองรับการสแกนได้สูงสุด %d หน้า อัปเกรดตอนนี้เพื่อสแกนหน้าเพิ่มเติมและรักษารายการคุกกี้ของคุณให้ทันสมัยโดยอัตโนมัติ"
+
+#. translators: %s: SureCookie plan tier, e.g. "Business"
+#: build/admin.js:53
+#, js-format
+msgid "%s version"
+msgstr "%s เวอร์ชัน"
+
+#: build/onboarding.js:1
+msgid "Let's help you discover cookies, configure consent choices, and improve how your website handles visitor privacy. SureCookie automatically detects and categorizes cookies so you can stay focused on growing your business."
+msgstr "ให้เราช่วยคุณค้นหาคุกกี้ กำหนดค่าตัวเลือกความยินยอม และปรับปรุงวิธีที่เว็บไซต์ของคุณจัดการความเป็นส่วนตัวของผู้เยี่ยมชม SureCookie ตรวจจับและจัดหมวดหมู่คุกกี้โดยอัตโนมัติเพื่อให้คุณสามารถมุ่งเน้นไปที่การเติบโตธุรกิจของคุณ"
+
+#: build/onboarding.js:9
+msgid "Keep consent records locally on the site and export individual records when needed"
+msgstr "เก็บบันทึกความยินยอมไว้ในเว็บไซต์และส่งออกบันทึกแต่ละรายการเมื่อจำเป็น"

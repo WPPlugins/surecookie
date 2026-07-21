@@ -2,10 +2,11 @@
 /**
  * Posts API.
  *
- * REST endpoints for searching posts suitable for the Cookie Policy page picker
- * and fetching a single post by ID. Defaults to the `page` post type only;
- * developers can extend the searchable list via the `surecookie_searchable_post_types`
- * filter (see `get_allowed_post_types()` below).
+ * REST endpoints for searching posts for the Cookie Policy and Site Scanner
+ * page pickers and fetching a single post by ID. Both surfaces default to the
+ * `page` post type; developers extend the searchable list per surface (via the
+ * request `context` arg) using the `surecookie_searchable_post_types` filter -
+ * see Get::searchable_post_types().
  *
  * @package SureCookie\Inc\API
  * @since 0.0.1-beta.2
@@ -13,6 +14,7 @@
 
 namespace SureCookie\Inc\API;
 
+use SureCookie\Inc\Functions\Get;
 use SureCookie\Inc\Functions\SendJson;
 use SureCookie\Inc\Traits\GetInstance;
 use WP_REST_Request;
@@ -58,6 +60,14 @@ class Posts extends Base {
 						'maximum'           => 50,
 						'sanitize_callback' => 'absint',
 						'validate_callback' => 'rest_validate_request_arg',
+						'description'       => 'Maximum number of results returned per post type.',
+					],
+					'context'  => [
+						'type'              => 'string',
+						'default'           => 'policy',
+						'enum'              => [ 'policy', 'scanner' ],
+						'sanitize_callback' => 'sanitize_key',
+						'validate_callback' => 'rest_validate_request_arg',
 					],
 				],
 			]
@@ -71,11 +81,18 @@ class Posts extends Base {
 				'callback'            => [ $this, 'get_post_by_id' ],
 				'permission_callback' => [ $this, 'validate_permission' ],
 				'args'                => [
-					'id' => [
+					'id'      => [
 						'required'          => true,
 						'type'              => 'integer',
 						'minimum'           => 1,
 						'sanitize_callback' => 'absint',
+						'validate_callback' => 'rest_validate_request_arg',
+					],
+					'context' => [
+						'type'              => 'string',
+						'default'           => 'policy',
+						'enum'              => [ 'policy', 'scanner' ],
+						'sanitize_callback' => 'sanitize_key',
 						'validate_callback' => 'rest_validate_request_arg',
 					],
 				],
@@ -84,10 +101,14 @@ class Posts extends Base {
 	}
 
 	/**
-	 * Search published posts suitable for the Cookie Policy page picker.
+	 * Search published posts for a page picker, grouped by post type.
 	 *
-	 * Defaults to the `page` post type only; the allowed list is extensible via
-	 * the `surecookie_searchable_post_types` filter. Results are ordered
+	 * Both the Cookie Policy picker (context = 'policy') and the Site Scanner
+	 * picker (context = 'scanner') default to the `page` post type; the allowed
+	 * list is extensible per surface via the `surecookie_searchable_post_types`
+	 * filter. One capped query runs per allowed post type so every type is
+	 * represented in the results, and each row is tagged with its post type so
+	 * the client can group the dropdown. Within a type, results are ordered
 	 * alphabetically when no search term is given, or by relevance otherwise.
 	 *
 	 * @param WP_REST_Request $request Full data about the request.
@@ -97,9 +118,10 @@ class Posts extends Base {
 	public function search_posts( WP_REST_Request $request ): void {
 		// Values are already sanitized and validated by route arg definitions.
 		$search   = $request->get_param( 'search' );
-		$per_page = $request->get_param( 'per_page' );
+		$per_type = $request->get_param( 'per_page' ); // Cap is applied per post type.
+		$context  = $request->get_param( 'context' );
 
-		$allowed_post_types = $this->get_allowed_post_types();
+		$allowed_post_types = Get::searchable_post_types( $context );
 
 		// Guard: WP_Query treats `'post_type' => []` as `'post'`, which would silently
 		// include the default post type even if a filter attempted to remove it.
@@ -108,35 +130,47 @@ class Posts extends Base {
 			return;
 		}
 
-		$args = [
-			'post_type'      => $allowed_post_types,
-			'post_status'    => 'publish',
-			'posts_per_page' => $per_page,
-			'orderby'        => 'title',
-			'order'          => 'ASC',
-			'no_found_rows'  => true, // Skips COUNT query - pagination not needed here.
-		];
-
-		if ( ! empty( $search ) ) {
-			$args['s']       = $search;
-			$args['orderby'] = 'relevance';
-			unset( $args['order'] );
-		}
-
-		$query = new \WP_Query( $args );
 		$posts = [];
 
-		foreach ( $query->posts as $post ) {
-			if ( ! ( $post instanceof \WP_Post ) ) {
-				continue;
-			}
-			$posts[] = [
-				'id'    => $post->ID,
-				// Use the raw stored title instead of get_the_title() - that function runs the
-				// `the_title` filter chain (SEO/translation plugins) which we don't want for an
-				// admin JSON picker where the raw title is the source of truth.
-				'title' => wp_strip_all_tags( $post->post_title ),
+		// One query per type keeps every group represented - a broad search term
+		// can't let one dominant type crowd the others out of a single shared cap.
+		foreach ( $allowed_post_types as $post_type ) {
+			$type_object = get_post_type_object( $post_type );
+			$type_label  = $type_object instanceof \WP_Post_Type
+				? $type_object->labels->name
+				: ucfirst( $post_type );
+
+			$args = [
+				'post_type'              => $post_type,
+				'post_status'            => 'publish',
+				'posts_per_page'         => $per_type,
+				'orderby'                => 'title',
+				'order'                  => 'ASC',
+				'no_found_rows'          => true, // Skips COUNT query - pagination not needed here.
+				'update_post_term_cache' => false, // Skip term cache for performance.
+				'update_post_meta_cache' => false, // Skip meta cache for performance.
 			];
+
+			if ( ! empty( $search ) ) {
+				$args['s']       = $search;
+				$args['orderby'] = 'relevance';
+				unset( $args['order'] );
+			}
+
+			foreach ( ( new \WP_Query( $args ) )->posts as $post ) {
+				if ( ! ( $post instanceof \WP_Post ) ) {
+					continue;
+				}
+				$posts[] = [
+					'id'         => $post->ID,
+					// Use the raw stored title instead of get_the_title() - that function runs the
+					// `the_title` filter chain (SEO/translation plugins) which we don't want for an
+					// admin JSON picker where the raw title is the source of truth.
+					'title'      => wp_strip_all_tags( $post->post_title ),
+					'type'       => $post->post_type,
+					'type_label' => $type_label,
+				];
+			}
 		}
 
 		SendJson::success( [ 'data' => $posts ] );
@@ -160,7 +194,7 @@ class Posts extends Base {
 		if (
 			! ( $post instanceof \WP_Post )
 			|| $post->post_status !== 'publish'
-			|| ! in_array( $post->post_type, $this->get_allowed_post_types(), true )
+			|| ! in_array( $post->post_type, Get::searchable_post_types( $request->get_param( 'context' ) ), true )
 		) {
 			SendJson::error( [ 'message' => __( 'Post not found.', 'surecookie' ) ], 404 );
 			return;
@@ -186,51 +220,17 @@ class Posts extends Base {
 			}
 		}
 
+		$type_object = get_post_type_object( $post->post_type );
+
 		SendJson::success(
 			[
-				'id'     => $post->ID,
-				'title'  => wp_strip_all_tags( $post->post_title ),
-				'status' => $post->post_status,
-				'link'   => $link,
+				'id'         => $post->ID,
+				'title'      => wp_strip_all_tags( $post->post_title ),
+				'status'     => $post->post_status,
+				'link'       => $link,
+				'type'       => $post->post_type,
+				'type_label' => $type_object instanceof \WP_Post_Type ? $type_object->labels->name : ucfirst( $post->post_type ),
 			]
-		);
-	}
-
-	/**
-	 * Get the allowed post types for cookie policy page selection.
-	 *
-	 * Defaults to `['page']` only. Developers can extend the searchable list
-	 * via the `surecookie_searchable_post_types` filter - the filter result
-	 * is the source of truth, including removal of `page` if explicitly chosen.
-	 *
-	 * @since 0.0.1-beta.2
-	 * @return array<int, string> Indexed array of post type slugs.
-	 */
-	private function get_allowed_post_types(): array {
-		$post_types = [ 'page' => 'page' ];
-
-		/**
-		 * Filter the post types searchable via the Cookie Policy page picker.
-		 *
-		 * Defaults to `['page']`. Return a superset to opt in to additional
-		 * post types (e.g., a 'policy-pages' CPT from a legal-pages plugin).
-		 *
-		 * Example (child theme `functions.php`):
-		 *
-		 *     add_filter( 'surecookie_searchable_post_types', function ( $types ) {
-		 *         $types['policy-pages'] = 'policy-pages';
-		 *         return $types;
-		 *     } );
-		 *
-		 * This filter does NOT affect the Cookie Scanner "Select Pages" surface,
-		 * which is page-locked for MVP and uses WordPress core's `/wp/v2/pages`
-		 * endpoint directly.
-		 *
-		 * @param array<string, string> $post_types Post type slugs keyed by slug.
-		 * @since 0.0.1-beta.2
-		 */
-		return array_values(
-			(array) apply_filters( 'surecookie_searchable_post_types', $post_types )
 		);
 	}
 }

@@ -51,6 +51,58 @@ class Get {
 	}
 
 	/**
+	 * Get the post types selectable in a SureCookie picker.
+	 *
+	 * Single source of truth for both the Cookie Policy page picker
+	 * ($context = 'policy') and the Site Scanner page picker ($context =
+	 * 'scanner'). Both default to the `page` post type; the list is extensible
+	 * per surface via the `surecookie_searchable_post_types` filter. The result
+	 * is always intersected with public post types and stripped of `attachment`
+	 * so a filter can never surface private, non-existent, or media types.
+	 *
+	 * @param string $context Picker surface: 'policy' or 'scanner'.
+	 * @since 1.2.4
+	 * @return array<int, string> Indexed array of post type slugs.
+	 */
+	public static function searchable_post_types( string $context = 'policy' ): array {
+		$post_types = [ 'page' => 'page' ];
+
+		/**
+		 * Filter the post types selectable in a SureCookie picker.
+		 *
+		 * Fires for the Cookie Policy picker ($context = 'policy') and the Site
+		 * Scanner picker ($context = 'scanner'). Defaults to ['page'] for both.
+		 * Return a superset to opt additional PUBLIC post types in; branch on
+		 * $context to target a single surface.
+		 *
+		 * Example - add a `product` CPT to the SCANNER only (functions.php):
+		 *
+		 *     add_filter( 'surecookie_searchable_post_types', function ( $types, $context ) {
+		 *         if ( 'scanner' === $context ) {   // omit the check to target both surfaces
+		 *             $types['product'] = 'product'; // must be registered public => true
+		 *         }
+		 *         return $types;
+		 *     }, 10, 2 );
+		 *
+		 * @param array<string, string> $post_types Post type slugs keyed by slug.
+		 * @param string                $context    'policy' | 'scanner'.
+		 * @since 1.2.4 Added the $context parameter.
+		 * @since 0.0.1-beta.2
+		 */
+		$post_types = (array) apply_filters( 'surecookie_searchable_post_types', $post_types, $context );
+
+		// Guard against non-public / non-existent slugs a filter may have added,
+		// and drop media - attachment titles are noise in a page picker. Strip
+		// by value with array_diff (not unset by key): array_intersect preserves
+		// the filter's keys, so an indexed return like ['page','attachment']
+		// would keep numeric keys and slip past a keyed unset.
+		$post_types = array_intersect( $post_types, get_post_types( [ 'public' => true ] ) );
+		$post_types = array_diff( $post_types, [ 'attachment' ] );
+
+		return array_values( $post_types );
+	}
+
+	/**
 	 * Get cookie categories definitions.
 	 *
 	 * Single source of truth for all cookie category descriptions.

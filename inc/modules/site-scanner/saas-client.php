@@ -1066,11 +1066,14 @@ class SaasClient {
 	 * @param string      $account_ref Opaque UUID from billing portal OAuth.
 	 * @param string|null $license_id  SureCart license UUID (Pro path only).
 	 * @param string|null $license_key SureCart license key - one-time only.
+	 * @return bool True if the linkage request was dispatched; false if the site
+	 *              isn't registered yet or there was nothing to send, so the
+	 *              caller keeps retrying until registration lands.
 	 */
-	public function link_billing_account( string $account_ref, ?string $license_id = null, ?string $license_key = null ): void {
+	public function link_billing_account( string $account_ref, ?string $license_id = null, ?string $license_key = null ): bool {
 
 		if ( $this->get_api_key() === '' ) {
-			return; // Site not registered; OAuth flow can re-fire after registration.
+			return false; // Site not registered; caller re-fires after registration.
 		}
 
 		$payload = [];
@@ -1085,7 +1088,7 @@ class SaasClient {
 		}
 
 		if ( $payload === [] ) {
-			return;
+			return false;
 		}
 
 		$body = (string) wp_json_encode( $payload );
@@ -1101,6 +1104,8 @@ class SaasClient {
 				'body'     => $body,
 			]
 		);
+
+		return true;
 	}
 
 	/**

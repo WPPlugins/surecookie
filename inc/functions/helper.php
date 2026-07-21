@@ -165,6 +165,33 @@ class Helper {
 	}
 
 	/**
+	 * Check if SureCookie Pro is installed, whether or not it is active.
+	 *
+	 * Lets the UI distinguish "install and activate" from "buy a license" when
+	 * nudging users toward premium scan limits.
+	 *
+	 * @since x.x.x
+	 * @return bool True if the Pro plugin files are present.
+	 */
+	public static function is_pro_installed(): bool {
+		if ( self::is_pro_active() ) {
+			return true;
+		}
+
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		foreach ( array_keys( get_plugins() ) as $plugin ) {
+			if ( strpos( (string) $plugin, 'surecookie-pro/' ) === 0 ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * Build a UTM-ready surecookie.com URL.
 	 *
 	 * `utm_source` is injected automatically by BSF_UTM_Analytics based on the recorded

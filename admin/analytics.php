@@ -126,7 +126,7 @@ class Analytics {
 				'plugin_slug'       => 'surecookie-pro',
 				'popup_title'       => 'Quick Feedback',
 				'support_url'       => Helper::get_marketing_link( 'contact/', 'deactivation_survey_support' ),
-				'popup_description' => 'If you have a moment, please share why you are deactivating SureCookie Pro:',
+				'popup_description' => 'If you have a moment, please share why you are deactivating SureCookie premium version:',
 				'show_on_screens'   => [ 'plugins', 'plugins-network' ],
 				'plugin_version'    => SURECOOKIE_PRO_VERSION,
 			];
@@ -313,7 +313,17 @@ class Analytics {
 			? sanitize_text_field( $bsf_referrers['surecookie'] )
 			: 'self';
 
-		$events->track( 'plugin_activated', SURECOOKIE_VERSION, [ 'source' => $source ] );
+		// Emit a fixed flag as the event_value and carry the plugin version in
+		// properties['version']. Keeps the KPI value-breakdown a single row per
+		// event instead of accumulating one row per release (@since 1.2.4).
+		$events->track(
+			'plugin_activated',
+			'activated',
+			[
+				'version' => SURECOOKIE_VERSION,
+				'source'  => $source,
+			]
+		);
 
 		// ── 2. plugin_updated ────────────────────────────────────────────
 		// Use the version captured on `plugins_loaded` (before Maintenance::init
@@ -324,14 +334,25 @@ class Analytics {
 			$events->flush_pushed( [ 'plugin_updated' ] );
 			$events->track(
 				'plugin_updated',
-				SURECOOKIE_VERSION,
-				[ 'from_version' => $saved_version ]
+				'updated',
+				[
+					'from_version' => $saved_version,
+					'to_version'   => SURECOOKIE_VERSION,
+				]
 			);
 		}
 
+		// ── user_active_version (recurring version heartbeat) ────────────
+		// Reports the version each ACTIVE site is currently on. $force re-queues
+		// it every cycle so the latest version always wins and it survives the
+		// one-time dedup (same mechanism as plugin_updated). This is the one
+		// event whose value stays the version by design - the KPI breakdown then
+		// shows the active-install count per release (@since 1.2.4).
+		$events->track( 'user_active_version', SURECOOKIE_VERSION, [], true );
+
 		// ── 3. onboarding_completed ──────────────────────────────────────
 		if ( get_option( SURECOOKIE_ONBOARDING_COMPLETED_OPTION, false ) ) {
-			$events->track( 'onboarding_completed', SURECOOKIE_VERSION );
+			$events->track( 'onboarding_completed', 'completed', [ 'version' => SURECOOKIE_VERSION ] );
 		}
 
 		// ── 4. onboarding_skipped ────────────────────────────────────────
@@ -340,8 +361,11 @@ class Analytics {
 		if ( ! get_option( SURECOOKIE_ONBOARDING_COMPLETED_OPTION, false ) && $days_since_install >= 3 ) {
 			$events->track(
 				'onboarding_skipped',
-				SURECOOKIE_VERSION,
-				[ 'days_since_install' => (string) $days_since_install ]
+				'skipped',
+				[
+					'version'            => SURECOOKIE_VERSION,
+					'days_since_install' => (string) $days_since_install,
+				]
 			);
 		}
 
@@ -354,8 +378,9 @@ class Analytics {
 			$law_name       = is_array( $compliance_law ) ? ( $compliance_law['name'] ?? '' ) : '';
 			$events->track(
 				'banner_configured',
-				SURECOOKIE_VERSION,
+				'configured',
 				[
+					'version'            => SURECOOKIE_VERSION,
 					'days_since_install' => (string) $days_since_install,
 					'compliance_law'     => (string) $law_name,
 				]
@@ -375,8 +400,11 @@ class Analytics {
 			$pages_count = (int) get_option( 'surecookie_first_scan_pages_count', 0 );
 			$events->track(
 				'first_scan_started',
-				SURECOOKIE_VERSION,
-				[ 'pages_count' => (string) $pages_count ]
+				'started',
+				[
+					'version'     => SURECOOKIE_VERSION,
+					'pages_count' => (string) $pages_count,
+				]
 			);
 		}
 
@@ -385,8 +413,9 @@ class Analytics {
 			$pages_scanned = (int) get_option( 'surecookie_first_scan_pages_scanned', 0 );
 			$events->track(
 				'first_scan_completed',
-				SURECOOKIE_VERSION,
+				'completed',
 				[
+					'version'            => SURECOOKIE_VERSION,
 					'days_since_install' => (string) $days_since_install,
 					'pages_scanned'      => (string) $pages_scanned,
 				]
@@ -399,8 +428,11 @@ class Analytics {
 		if ( $first_consent > 0 ) {
 			$events->track(
 				'first_consent_recorded',
-				SURECOOKIE_VERSION,
-				[ 'days_since_install' => (string) $days_since_install ]
+				'recorded',
+				[
+					'version'            => SURECOOKIE_VERSION,
+					'days_since_install' => (string) $days_since_install,
+				]
 			);
 		}
 
@@ -415,7 +447,8 @@ class Analytics {
 		if ( ! empty( $custom_cookies ) && is_array( $custom_cookies ) ) {
 			$events->track(
 				'first_custom_cookie_added',
-				(string) count( $custom_cookies )
+				'added',
+				[ 'count' => (string) count( $custom_cookies ) ]
 			);
 		}
 
@@ -427,7 +460,8 @@ class Analytics {
 		if ( ! empty( $nudges['upgrade_banner']['count'] ) ) {
 			$events->track(
 				'upgrade_banner_dismissed',
-				(string) $nudges['upgrade_banner']['count']
+				'dismissed',
+				[ 'count' => (string) $nudges['upgrade_banner']['count'] ]
 			);
 		}
 
@@ -436,7 +470,8 @@ class Analytics {
 		if ( ! empty( $nudges['consent_log_report']['count'] ) ) {
 			$events->track(
 				'consent_log_report_nudge_dismissed',
-				(string) $nudges['consent_log_report']['count']
+				'dismissed',
+				[ 'count' => (string) $nudges['consent_log_report']['count'] ]
 			);
 		}
 
@@ -471,8 +506,11 @@ class Analytics {
 		if ( get_option( 'surecookie_first_auto_scan_started_flag', false ) ) {
 			$events->track(
 				'first_auto_scan_started',
-				SURECOOKIE_VERSION,
-				[ 'frequency' => (string) get_option( 'surecookie_first_auto_scan_frequency', '' ) ]
+				'started',
+				[
+					'version'   => SURECOOKIE_VERSION,
+					'frequency' => (string) get_option( 'surecookie_first_auto_scan_frequency', '' ),
+				]
 			);
 		}
 
@@ -487,9 +525,12 @@ class Analytics {
 		}
 
 		// ── 20. cookie_policy_page_configured ────────────────────────────
-		$policy_page_id = (int) Settings::get( 'cookie_policy_page_id' );
-		if ( $policy_page_id > 0 ) {
-			$events->track( 'cookie_policy_page_configured', (string) $policy_page_id );
+		// Emit a fixed 'configured' flag - never the page ID. The value only
+		// needs to signal that a policy page is assigned; sending the raw ID
+		// made every site a distinct event_value and flooded the KPI breakdown
+		// with one row per ID (@since 1.2.4).
+		if ( (int) Settings::get( 'cookie_policy_page_id' ) > 0 ) {
+			$events->track( 'cookie_policy_page_configured', 'configured' );
 		}
 
 		// ── 21. custom_css_applied ───────────────────────────────────────

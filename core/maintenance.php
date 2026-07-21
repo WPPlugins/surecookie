@@ -12,6 +12,7 @@ namespace SureCookie\Core;
 use SureCookie\Inc\Database\ConsentLog;
 use SureCookie\Inc\Database\Init as DB_Init;
 use SureCookie\Inc\Traits\GetInstance;
+use SureCookie\Inc\Utils\Logger;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -112,7 +113,7 @@ class Maintenance {
 				self::store_db_version();
 			}
 		} catch ( \Throwable $e ) {
-			error_log( 'SureCookie: schema upgrade failed - ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			Logger::get_instance()->log( 'SureCookie: schema upgrade failed - ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 		}
 	}
 
@@ -252,7 +253,7 @@ class Maintenance {
 	 * @return bool
 	 */
 	private static function is_sqlite(): bool {
-		return ( defined( 'DB_ENGINE' ) && 'sqlite' === DB_ENGINE )
+		return ( defined( 'DB_ENGINE' ) && DB_ENGINE === 'sqlite' )
 			|| defined( 'SQLITE_DB_DROPIN_VERSION' );
 	}
 }

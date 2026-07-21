@@ -10,6 +10,7 @@
 
 namespace SureCookie\Inc\Modules\GoogleConsentMode;
 
+use SureCookie\Inc\Functions\ConsentState;
 use SureCookie\Inc\Functions\Settings;
 use SureCookie\Inc\Traits\GetInstance;
 
@@ -139,32 +140,30 @@ class Consent_Handler {
 	 * @since 0.0.0-alpha.1
 	 */
 	private function generate_consent_script(): string {
-		// Parse consent cookie with security validation (Critical Fix #6).
-		$consent_cookie = $this->parse_consent_cookie();
+		// ::preferences() normalizes each value with a strict `=== true` check and
+		// rejects the whole cookie if any required key isn't a real boolean, so a
+		// tampered cookie with string "false" can't bypass the ternary in
+		// map_to_google_consent(). ::has_recorded_choice() distinguishes
+		// "no/invalid cookie" from "user declined all" for region-default skip.
+		$cookie_preferences = ConsentState::preferences();
+		$has_recorded       = ConsentState::has_recorded_choice();
 
 		// Check for Global Privacy Control (CCPA) - Critical Fix #3.
 		$gpc_enabled = $this->is_gpc_enabled();
 
-		// Determine preferences.
+		$default_denied = [
+			'essential'  => true,
+			'functional' => false,
+			'analytics'  => false,
+			'marketing'  => false,
+		];
+
 		if ( $gpc_enabled ) {
-			// Respect GPC signal - deny all tracking.
-			$preferences = [
-				'essential'  => true,
-				'functional' => false,
-				'analytics'  => false,
-				'marketing'  => false,
-			];
-		} elseif ( $consent_cookie && isset( $consent_cookie['preferences'] ) ) {
-			// User has existing consent.
-			$preferences = $consent_cookie['preferences'];
+			$preferences = $default_denied;
+		} elseif ( $cookie_preferences !== null ) {
+			$preferences = $cookie_preferences;
 		} else {
-			// First-time visitor - deny all except essential.
-			$preferences = [
-				'essential'  => true,
-				'functional' => false,
-				'analytics'  => false,
-				'marketing'  => false,
-			];
+			$preferences = $default_denied;
 		}
 
 		// Map to Google consent parameters.
@@ -198,7 +197,7 @@ class Consent_Handler {
 		$output .= 'gtag(\'consent\', \'default\', ' . $json_state . ');' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Already JSON-encoded with XSS flags.
 
 		// Region-specific consent defaults (Google Consent Mode v2 region parameter).
-		$output .= $this->generate_region_consent_defaults( $consent_cookie, $gpc_enabled, $wait_time, $json_flags );
+		$output .= $this->generate_region_consent_defaults( $has_recorded, $gpc_enabled, $wait_time, $json_flags );
 
 		$output .= '</script>';
 
@@ -213,16 +212,16 @@ class Consent_Handler {
 	 *
 	 * @see https://developers.google.com/tag-platform/security/guides/consent#region-specific_behavior
 	 *
-	 * @param array<string, mixed>|null $consent_cookie Parsed consent cookie or null.
-	 * @param bool                      $gpc_enabled    Whether GPC is active.
-	 * @param int                       $wait_time      Validated wait time in ms.
-	 * @param int                       $json_flags     JSON encoding flags.
+	 * @param bool $has_recorded_choice Whether the visitor has already recorded a consent choice.
+	 * @param bool $gpc_enabled         Whether GPC is active.
+	 * @param int  $wait_time           Validated wait time in ms.
+	 * @param int  $json_flags          JSON encoding flags.
 	 * @return string Additional gtag consent default calls for regions.
 	 * @since 0.0.1-beta.1
 	 */
-	private function generate_region_consent_defaults( $consent_cookie, $gpc_enabled, $wait_time, $json_flags ): string {
+	private function generate_region_consent_defaults( bool $has_recorded_choice, $gpc_enabled, $wait_time, $json_flags ): string {
 		// If user already has consent or GPC is active, region defaults are not needed because the global default already reflects the correct state.
-		if ( $gpc_enabled || ( $consent_cookie && isset( $consent_cookie['preferences'] ) ) ) {
+		if ( $gpc_enabled || $has_recorded_choice ) {
 			return '';
 		}
 
@@ -315,45 +314,6 @@ class Consent_Handler {
 		}
 
 		return $output;
-	}
-
-	/**
-	 * Parse consent cookie with security validation.
-	 *
-	 * Critical Fix #6: Secure cookie parsing.
-	 *
-	 * @return array<string, mixed>|null Parsed consent data or null if invalid.
-	 * @since 0.0.0-alpha.1
-	 */
-	private function parse_consent_cookie(): ?array {
-		if ( ! isset( $_COOKIE['surecookie_user_consent'] ) ) {
-			return null;
-		}
-
-		// Correct order: unescape, decode, then sanitize.
-		$raw_value     = wp_unslash( $_COOKIE['surecookie_user_consent'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized immediately via wp_unslash → urldecode → sanitize_text_field.
-		$decoded_value = urldecode( $raw_value );
-		$cookie_value  = sanitize_text_field( $decoded_value );
-
-		// Decode JSON with error handling.
-		$decoded = json_decode( $cookie_value, true );
-
-		// Validate structure.
-		if ( ! is_array( $decoded ) ||
-			! isset( $decoded['preferences'] ) ||
-			! is_array( $decoded['preferences'] ) ) {
-			return null;
-		}
-
-		// Validate required preference keys and their types.
-		$required_keys = [ 'essential', 'functional', 'analytics', 'marketing' ];
-		foreach ( $required_keys as $key ) {
-			if ( ! isset( $decoded['preferences'][ $key ] ) || ! is_bool( $decoded['preferences'][ $key ] ) ) {
-				return null;
-			}
-		}
-
-		return $decoded;
 	}
 
 	/**

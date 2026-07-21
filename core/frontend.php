@@ -75,7 +75,7 @@ class Frontend {
 	 * @return string The original tag, or the non-render-blocking variant for our handle.
 	 */
 	public function async_public_style( string $tag, string $handle, string $href ): string {
-		if ( 'surecookie-public' !== $handle ) {
+		if ( $handle !== 'surecookie-public' ) {
 			return $tag;
 		}
 
@@ -94,8 +94,7 @@ class Frontend {
 	 * @return void
 	 */
 	public function enqueue_public_assets(): void {
-		// Early bail if in admin area or the banner is not enabled.
-		if ( is_admin() || ! Settings::get( 'banner_enabled' ) ) {
+		if ( ! $this->should_enqueue_public_assets() ) {
 			return;
 		}
 
@@ -162,5 +161,80 @@ class Frontend {
 
 		// Localize frontend data using utility.
 		LocalizeData::localize_frontend_script( 'surecookie-public' );
+	}
+
+	/**
+	 * Whether the public frontend assets should be enqueued for this request.
+	 *
+	 * Keeps the bundle loading when the banner is globally disabled but a
+	 * re-consent entry point is still active on the page.
+	 *
+	 * @since 1.2.4
+	 * @return bool
+	 */
+	public function should_enqueue_public_assets(): bool {
+		if ( is_admin() ) {
+			return false;
+		}
+
+		if ( Settings::get( 'banner_enabled' ) ) {
+			return true;
+		}
+
+		return $this->has_active_reconsent_surface();
+	}
+
+	/**
+	 * Whether the current request exposes any re-consent entry point.
+	 *
+	 * @since 1.2.4
+	 * @return bool
+	 */
+	private function has_active_reconsent_surface(): bool {
+		if ( Validate::not_empty( Settings::get( 'reconsent_menu_id' ) ) ) {
+			return true;
+		}
+
+		if ( Settings::get( 'floating_widget_enabled' ) === true ) {
+			return true;
+		}
+
+		return $this->current_page_has_reconsent_shortcode();
+	}
+
+	/**
+	 * Whether the current page content contains the re-consent shortcode.
+	 *
+	 * @since 1.2.4
+	 * @return bool
+	 */
+	private function current_page_has_reconsent_shortcode(): bool {
+		if ( ! function_exists( 'has_shortcode' ) ) {
+			return false;
+		}
+
+		global $post, $wp_query;
+
+		$posts = [];
+
+		if ( isset( $post ) && is_object( $post ) ) {
+			$posts[] = $post;
+		}
+
+		if ( isset( $wp_query->posts ) && is_array( $wp_query->posts ) ) {
+			$posts = array_merge( $posts, $wp_query->posts );
+		}
+
+		foreach ( $posts as $maybe_post ) {
+			if ( ! is_object( $maybe_post ) || empty( $maybe_post->post_content ) ) {
+				continue;
+			}
+
+			if ( has_shortcode( (string) $maybe_post->post_content, 'surecookie_reconsent_button' ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 }

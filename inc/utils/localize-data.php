@@ -29,7 +29,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Handles all localized script data for admin and frontend
  */
 class LocalizeData {
-
 	/**
 	 * Maximum age, in hourly buckets, for which an expired token may be
 	 * exchanged for a fresh one (~30 days). Covers long page-cache TTLs
@@ -82,6 +81,8 @@ class LocalizeData {
 			'pricing_hide_branding_settings' => [ 'pricing/', 'pricing_hide_branding_settings' ],
 			'pricing_reconsent_banner'       => [ 'pricing/', 'pricing_reconsent_banner' ],
 			'pricing_onboarding_scan'        => [ 'pricing/', 'pricing_onboarding_scan' ],
+			'pricing_onboarding_finish'      => [ 'pricing/', 'pricing_onboarding_finish' ],
+			'pricing_quick_access'           => [ 'pricing/', 'pricing_quick_access' ],
 			'pricing_upgrade_cpt'            => [ 'pricing/', 'pricing_upgrade_cpt' ],
 			'pricing_upgrade_notice'         => [ 'pricing/', 'pricing_upgrade_notice' ],
 			'pricing_geo_rules_banner'       => [ 'pricing/', 'pricing_geo_rules_banner' ],
@@ -159,6 +160,7 @@ class LocalizeData {
 					'window_days' => ConsentLog::active_site_window_days(),
 				],
 				'is_pro_active'              => Helper::is_pro_active(),
+				'is_pro_installed'           => Helper::is_pro_installed(),
 				'website_links'              => self::get_website_links(),
 				'core_version'               => SURECOOKIE_VERSION,
 				'eu_countries'               => Get::eu_countries(),
@@ -307,6 +309,8 @@ class LocalizeData {
 		return [
 			'termsConditionsURL' => Helper::get_marketing_link( 'terms-and-conditions/', 'onboarding_terms_conditions' ),
 			'is_pro_active'      => Helper::is_pro_active(),
+			'is_pro_installed'   => Helper::is_pro_installed(),
+			'adminUrl'           => admin_url(),
 			'website_links'      => self::get_website_links(),
 			'maxScanPages'       => SiteScannerUtils::get_max_scan_pages(),
 			'isCronAvailable'    => (bool) $cron_status,

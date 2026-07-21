@@ -1392,3 +1392,22 @@
 		border: 1px solid canvastext;
 	}
 }
+
+/* Compatibility CSS - Presto Player placeholder: Stands on its own (no hidden iframe sibling).
+   Wrapper stays transparent so the card's box-shadow renders against the page
+   background like the normal iframe-blocker placeholder. Aspect-ratio sizing
+   is applied inline from the block's `aspect_ratio` attribute. */
+.surecookie-placeholder.surecookie-placeholder-presto {
+	position: relative;
+	width: 100%;
+	min-height: 80px;
+}
+.surecookie-placeholder.surecookie-placeholder-presto .surecookie-placeholder-content {
+	position: absolute;
+	inset: 0;
+}
+/* Audio variant — no aspect-ratio, fixed-ish height for the message + button card. */
+.surecookie-placeholder.surecookie-placeholder-audio {
+	min-height: 96px;
+}
+/* Presto Player Compatibility CSS Complete. */

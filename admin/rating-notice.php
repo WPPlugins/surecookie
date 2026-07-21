@@ -102,68 +102,11 @@ class Rating_Notice {
 			]
 		);
 
+		// Adjust the styling of notice image element.
+		add_action( 'astra_notice_before_markup_' . self::NOTICE_ID, [ $this, 'print_notice_styles' ] );
+
 		// Load the click-tracking script only when the notice actually renders.
 		add_action( 'astra_notice_after_markup_' . self::NOTICE_ID, [ $this, 'enqueue_tracking_script' ] );
-	}
-
-	/**
-	 * Build the HTML markup for the notice body.
-	 *
-	 * Mirrors SureForms' `build_notice_markup` structure so styling inherits
-	 * from the shared BSF_Admin_Notices stylesheet already enqueued by the library.
-	 *
-	 * The "Rate SureCookie" button carries both `button-primary` and
-	 * `astra-notice-close` classes plus `target="_blank"`. The library's
-	 * `_dismissNoticeNew` handler detects this combination and fires the
-	 * dismiss AJAX + `window.open( …, '_blank' )` in a single action.
-	 *
-	 * @since 1.0.0
-	 * @return string
-	 */
-	private function build_message(): string {
-		$logo_url = SURECOOKIE_URL . 'assets/images/surecookie--brand-colored.svg';
-		$snooze   = (string) WEEK_IN_SECONDS;
-
-		ob_start();
-		?>
-		<div class="notice-image">
-			<img
-				src="<?php echo esc_url( $logo_url ); ?>"
-				class="custom-logo"
-				alt="SureCookie"
-			/>
-		</div>
-		<div class="notice-content">
-			<div class="notice-heading">
-				<?php esc_html_e( 'Amazing! SureCookie discovered cookies on your site - let\'s keep growing together!', 'surecookie' ); ?>
-			</div>
-			<?php esc_html_e( 'If SureCookie has been helpful, would you mind taking a moment to leave a 5-star review on WordPress.org?', 'surecookie' ); ?>
-			<br />
-			<div class="astra-review-notice-container">
-				<a
-					href="<?php echo esc_url( self::REVIEW_URL ); ?>"
-					class="button-primary astra-notice-close"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<?php esc_html_e( 'Rate SureCookie', 'surecookie' ); ?>
-				</a>
-				<span class="dashicons dashicons-clock" aria-hidden="true"></span>
-				<a
-					href="#"
-					data-repeat-notice-after="<?php echo esc_attr( $snooze ); ?>"
-					class="astra-notice-close"
-				>
-					<?php esc_html_e( 'Maybe later', 'surecookie' ); ?>
-				</a>
-				<span class="dashicons dashicons-smiley" aria-hidden="true"></span>
-				<a href="#" class="astra-notice-close">
-					<?php esc_html_e( 'I already did', 'surecookie' ); ?>
-				</a>
-			</div>
-		</div>
-		<?php
-		return (string) ob_get_clean();
 	}
 
 	/**
@@ -235,5 +178,85 @@ class Rating_Notice {
 				wp_send_json_success();
 			}
 		}
+	}
+
+	/**
+	 * Print scoped notice styles. Fires only when this notice renders.
+	 *
+	 * @return void
+	 */
+	public function print_notice_styles(): void {
+		?>
+		<style>
+			#<?php echo esc_attr( self::NOTICE_ID ); ?> .notice-image {
+				align-self: normal;
+				margin-top: 4px;
+			}
+
+			#<?php echo esc_attr( self::NOTICE_ID ); ?> .notice-image img.custom-logo {
+				max-width: 32px;
+			}
+		</style>
+		<?php
+	}
+
+	/**
+	 * Build the HTML markup for the notice body.
+	 *
+	 * Mirrors SureForms' `build_notice_markup` structure so styling inherits
+	 * from the shared BSF_Admin_Notices stylesheet already enqueued by the library.
+	 *
+	 * The "Rate SureCookie" button carries both `button-primary` and
+	 * `astra-notice-close` classes plus `target="_blank"`. The library's
+	 * `_dismissNoticeNew` handler detects this combination and fires the
+	 * dismiss AJAX + `window.open( …, '_blank' )` in a single action.
+	 *
+	 * @since 1.0.0
+	 * @return string
+	 */
+	private function build_message(): string {
+		$logo_url = SURECOOKIE_URL . 'assets/images/surecookie--brand-colored.svg';
+		$snooze   = (string) WEEK_IN_SECONDS;
+
+		ob_start();
+		?>
+		<div class="notice-image">
+			<img
+				src="<?php echo esc_url( $logo_url ); ?>"
+				class="custom-logo"
+				alt="SureCookie"
+			/>
+		</div>
+		<div class="notice-content">
+			<div class="notice-heading">
+				<?php esc_html_e( 'Amazing! SureCookie discovered cookies on your site - let\'s keep growing together!', 'surecookie' ); ?>
+			</div>
+			<?php esc_html_e( 'If SureCookie has been helpful, would you mind taking a moment to leave a 5-star review on WordPress.org?', 'surecookie' ); ?>
+			<br />
+			<div class="astra-review-notice-container">
+				<a
+					href="<?php echo esc_url( self::REVIEW_URL ); ?>"
+					class="button-primary astra-notice-close"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<?php esc_html_e( 'Rate SureCookie', 'surecookie' ); ?>
+				</a>
+				<span class="dashicons dashicons-clock" aria-hidden="true"></span>
+				<a
+					href="#"
+					data-repeat-notice-after="<?php echo esc_attr( $snooze ); ?>"
+					class="astra-notice-close"
+				>
+					<?php esc_html_e( 'Maybe later', 'surecookie' ); ?>
+				</a>
+				<span class="dashicons dashicons-smiley" aria-hidden="true"></span>
+				<a href="#" class="astra-notice-close">
+					<?php esc_html_e( 'I already did', 'surecookie' ); ?>
+				</a>
+			</div>
+		</div>
+		<?php
+		return (string) ob_get_clean();
 	}
 }

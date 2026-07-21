@@ -74,7 +74,7 @@ msgid "Upgrade"
 msgstr "升级"
 
 #: admin/onboarding.php:59
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Onboarding"
 msgstr "入门"
 
@@ -94,19 +94,19 @@ msgstr "WordPress邮件经常丢失或进入垃圾邮件，因为网络主机不
 msgid "The Spectra extends the Gutenberg functionality with several unique and feature-rich blocks that help build websites faster."
 msgstr "Spectra扩展了Gutenberg功能，提供多个独特且功能丰富的区块，帮助更快构建网站。"
 
-#: admin/rating-notice.php:140
+#: admin/rating-notice.php:234
 msgid "If SureCookie has been helpful, would you mind taking a moment to leave a 5-star review on WordPress.org?"
 msgstr "如果SureCookie对您有帮助，您愿意花点时间在WordPress.org上留下五星好评吗？"
 
-#: admin/rating-notice.php:149
+#: admin/rating-notice.php:243
 msgid "Rate SureCookie"
 msgstr "评价SureCookie"
 
-#: admin/rating-notice.php:157
+#: admin/rating-notice.php:251
 msgid "Maybe later"
 msgstr "也许以后"
 
-#: admin/rating-notice.php:161
+#: admin/rating-notice.php:255
 msgid "I already did"
 msgstr "我已经评价过了"
 
@@ -285,7 +285,7 @@ msgid "Plugin is already inactive."
 msgstr "插件已处于非激活状态。"
 
 #: inc/api/plugin.php:228
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Plugin deactivated successfully."
 msgstr "插件停用成功。"
 
@@ -293,7 +293,7 @@ msgstr "插件停用成功。"
 msgid "Conflicting plugins retrieved."
 msgstr "冲突插件已检索。"
 
-#: inc/api/posts.php:165
+#: inc/api/posts.php:199
 msgid "Post not found."
 msgstr "未找到帖子。"
 
@@ -313,43 +313,43 @@ msgstr "未找到数据"
 msgid "Settings updated"
 msgstr "设置已更新"
 
-#: inc/functions/get.php:66
+#: inc/functions/get.php:118
 msgid "Essential Cookies"
 msgstr "必要的Cookie"
 
-#: inc/functions/get.php:67
+#: inc/functions/get.php:119
 msgid "Required for basic website functionality."
 msgstr "网站基本功能所必需。"
 
-#: inc/functions/get.php:72
+#: inc/functions/get.php:124
 msgid "Functional Cookies"
 msgstr "功能性Cookie"
 
-#: inc/functions/get.php:73
+#: inc/functions/get.php:125
 msgid "Enable features like saved preferences and personalized content."
 msgstr "启用保存偏好和个性化内容等功能。"
 
-#: inc/functions/get.php:78
+#: inc/functions/get.php:130
 msgid "Analytics Cookies"
 msgstr "分析Cookie"
 
-#: inc/functions/get.php:79
+#: inc/functions/get.php:131
 msgid "Help us understand how visitors use our site so we can improve it."
 msgstr "帮助我们了解访客如何使用我们的网站，以便改进。"
 
-#: inc/functions/get.php:84
+#: inc/functions/get.php:136
 msgid "Marketing Cookies"
 msgstr "营销Cookie"
 
-#: inc/functions/get.php:85
+#: inc/functions/get.php:137
 msgid "Used to show you relevant ads based on your interests."
 msgstr "用于根据您的兴趣向您展示相关广告。"
 
-#: inc/functions/get.php:90
+#: inc/functions/get.php:142
 msgid "Uncategorized Cookies"
 msgstr "未分类Cookie"
 
-#: inc/functions/get.php:91
+#: inc/functions/get.php:143
 msgid "Cookies that haven't been categorized yet."
 msgstr "尚未分类的Cookie。"
 
@@ -406,14 +406,14 @@ msgid "No user email found in the decrypted data."
 msgstr "解密数据中未找到用户邮箱。"
 
 #: inc/modules/cookie-policy/api.php:76
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Cookie Policy page already exists."
 msgstr "Cookie政策页面已存在。"
 
 #: inc/modules/cookie-policy/api.php:90
 #: build/admin.js:2
 #: build/admin.js:31
-#: build/admin.js:51
+#: build/admin.js:53
 #: build/public.js:1
 msgid "Cookie Policy"
 msgstr "Cookie政策"
@@ -552,11 +552,11 @@ msgstr "最后更新：%s"
 msgid "This website"
 msgstr "本网站"
 
-#: inc/modules/google-consent-mode/consent-handler.php:123
+#: inc/modules/google-consent-mode/consent-handler.php:124
 msgid "SureCookie:"
 msgstr "SureCookie："
 
-#: inc/modules/google-consent-mode/consent-handler.php:125
+#: inc/modules/google-consent-mode/consent-handler.php:126
 msgid "Google Site Kit's Consent Mode is active. Please disable it in Site Kit settings to use SureCookie's implementation."
 msgstr "Google Site Kit的同意模式已启用。请在Site Kit设置中禁用它以使用SureCookie的实现。"
 
@@ -574,12 +574,15 @@ msgstr "无法禁用提示。请重试。"
 msgid "\"%s\" has been disabled."
 msgstr "\"%s\" 已被禁用。"
 
+#. translators: %s: Service name (e.g., YouTube, Vimeo, Bunny.net).
 #. translators: %s: Service name (e.g., YouTube, Google Maps)
+#: inc/integrations/presto-player/block-handler.php:285
 #: inc/modules/script-blocking/blocker.php:1041
 #, php-format
 msgid "This content is blocked because it requires %s cookies."
 msgstr "此内容被阻止，因为它需要 %s Cookie。"
 
+#: inc/integrations/presto-player/block-handler.php:223
 #: inc/modules/script-blocking/blocker.php:1048
 msgid "Accept & Load"
 msgstr "接受并加载"
@@ -761,41 +764,41 @@ msgstr "需要身份验证。"
 msgid "Failed to fetch quota."
 msgstr "获取配额失败。"
 
-#: inc/modules/site-scanner/saas-client.php:1196
+#: inc/modules/site-scanner/saas-client.php:1201
 msgid "Another registration is already in progress. Please try again in a moment."
 msgstr "另一个注册正在进行中。请稍后再试。"
 
-#: inc/modules/site-scanner/saas-client.php:1226
+#: inc/modules/site-scanner/saas-client.php:1231
 msgid "Could not determine site domain."
 msgstr "无法确定站点域名。"
 
-#: inc/modules/site-scanner/saas-client.php:1238
+#: inc/modules/site-scanner/saas-client.php:1243
 msgid "Could not generate a secure registration nonce. Please retry."
 msgstr "无法生成安全注册随机数。请重试。"
 
-#: inc/modules/site-scanner/saas-client.php:1266
+#: inc/modules/site-scanner/saas-client.php:1271
 msgid "Failed to encode registration request."
 msgstr "编码注册请求失败。"
 
 #. translators: %s: error message from the network call
-#: inc/modules/site-scanner/saas-client.php:1288
+#: inc/modules/site-scanner/saas-client.php:1293
 #, php-format
 msgid "Could not reach the SureCookie service: %s"
 msgstr "无法连接 SureCookie 服务：%s"
 
-#: inc/modules/site-scanner/saas-client.php:1302
+#: inc/modules/site-scanner/saas-client.php:1307
 msgid "Registration could not be initiated."
 msgstr "无法启动注册。"
 
-#: inc/modules/site-scanner/saas-client.php:1318
+#: inc/modules/site-scanner/saas-client.php:1323
 msgid "Received an invalid verification token. Please retry."
 msgstr "收到无效的验证令牌。请重试。"
 
-#: inc/modules/site-scanner/saas-client.php:1336
+#: inc/modules/site-scanner/saas-client.php:1341
 msgid "Failed to encode verification completion."
 msgstr "编码验证完成失败。"
 
-#: inc/modules/site-scanner/saas-client.php:1610
+#: inc/modules/site-scanner/saas-client.php:1615
 msgid "Failed to fetch results."
 msgstr "获取结果失败。"
 
@@ -956,7 +959,7 @@ msgstr "我们使用 Cookie 及类似技术来帮助个性化内容、定制和�
 #: inc/utils/options.php:174
 #: build/admin.js:4
 #: build/admin.js:5
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Cookie Preferences"
 msgstr "Cookie 偏好"
 
@@ -1004,8 +1007,9 @@ msgstr "取消扫描失败。"
 #: build/admin.js:2
 #: build/admin.js:24
 #: build/admin.js:34
-#: build/admin.js:51
-#: build/admin.js:60
+#: build/admin.js:52
+#: build/admin.js:53
+#: build/admin.js:62
 msgid "Failed to load settings"
 msgstr "加载设置失败"
 
@@ -1044,8 +1048,8 @@ msgstr "365 天"
 msgid "Never"
 msgstr "从不"
 
-#: build/admin.js:40
-#: build/admin.js:51
+#: build/admin.js:44
+#: build/admin.js:52
 msgid "Cookie Scanner"
 msgstr "Cookie 扫描器"
 
@@ -1067,12 +1071,12 @@ msgid "Layout"
 msgstr "布局"
 
 #: build/admin.js:2
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Visibility"
 msgstr "可见性"
 
 #: build/admin.js:2
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Re-Consent"
 msgstr "重新同意"
 
@@ -1082,12 +1086,12 @@ msgid "Custom CSS"
 msgstr "自定义 CSS"
 
 #: build/admin.js:2
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Geographic Targeting"
 msgstr "地理定位"
 
 #: build/admin.js:2
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Resource Blocking"
 msgstr "资源阻止"
 
@@ -1140,7 +1144,7 @@ msgstr "删除"
 
 #: build/admin.js:2
 #: build/admin.js:24
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Save"
 msgstr "保存"
 
@@ -1203,31 +1207,18 @@ msgid "Free Plan Limit Reached"
 msgstr "免费计划限制已达"
 
 #: build/admin.js:2
-msgid "You've used all available AI requests in your Free Plan. Upgrade to SureCookie Pro to keep using AI features."
-msgstr "您已使用完免费计划中的所有 AI 请求。升级到 SureCookie Pro 以继续使用 AI 功能。"
-
-#: build/admin.js:2
 #: build/admin.js:6
-#: build/admin.js:50
+#: build/admin.js:28
+#: build/admin.js:34
+#: build/admin.js:40
+#: build/admin.js:52
+#: build/onboarding.js:2
 msgid "Upgrade Now"
 msgstr "立即升级"
 
 #: build/admin.js:2
 msgid "Unlock this feature"
 msgstr "解锁此功能"
-
-#: build/admin.js:2
-msgid "Upgrade to SureCookie Pro to access this feature."
-msgstr "升级到 SureCookie Pro 以访问此功能。"
-
-#: build/admin.js:2
-#: build/admin.js:28
-#: build/admin.js:34
-#: build/admin.js:49
-#: build/admin.js:51
-#: build/onboarding.js:7
-msgid "Upgrade to Pro"
-msgstr "升级到 Pro"
 
 #: build/admin.js:2
 msgid "WordPress updates API not available."
@@ -1296,8 +1287,9 @@ msgstr "配置显示在您的 Cookie 同意横幅和偏好设置模态框中的�
 #: build/admin.js:2
 #: build/admin.js:24
 #: build/admin.js:34
-#: build/admin.js:51
-#: build/admin.js:60
+#: build/admin.js:52
+#: build/admin.js:53
+#: build/admin.js:62
 msgid "An error occurred while loading settings. Please refresh the page to try again."
 msgstr "加载设置时发生错误。请刷新页面重试。"
 
@@ -1350,10 +1342,6 @@ msgid "Preference Modal Description"
 msgstr "偏好设置模态框描述"
 
 #: build/admin.js:2
-msgid "Shown at the top of the preference modal. Use {cookie_policy_link} anywhere in the text to position the Cookie Policy link inline."
-msgstr "显示在偏好设置模态框顶部。在文本中任何位置使用 {cookie_policy_link} 以内联显示 Cookie 政策链接。"
-
-#: build/admin.js:2
 msgid "Preference modal description cannot be empty."
 msgstr "偏好设置模态框描述不能为空。"
 
@@ -1368,10 +1356,6 @@ msgstr "按钮顺序"
 #: build/admin.js:2
 msgid "Drag and drop to reorder buttons. This order can be overridden per Geographic Targeting Rule."
 msgstr "拖放以重新排序按钮。此顺序可被地理定位规则覆盖。"
-
-#: build/admin.js:2
-msgid "Drag and drop to reorder buttons."
-msgstr "拖放以重新排序按钮。"
 
 #: build/admin.js:2
 msgid "Banner Layout"
@@ -1473,7 +1457,7 @@ msgstr "同意详情"
 
 #: build/admin.js:4
 #: build/admin.js:21
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Unknown"
 msgstr "未知"
 
@@ -1518,16 +1502,6 @@ msgstr "下载 PDF"
 #, js-format
 msgid "Download PDF for consent log from %s"
 msgstr "下载 %s 的同意日志 PDF"
-
-#: build/admin.js:4
-#: build/admin.js:5
-msgid "PROOF OF CONSENT"
-msgstr "同意证明"
-
-#: build/admin.js:4
-#: build/admin.js:5
-msgid "This document serves as legal proof of consent given by the user in accordance with GDPR and other applicable privacy regulations."
-msgstr "本文件作为用户根据 GDPR 及其他适用隐私法规所给予同意的法律证明。"
 
 #: build/admin.js:5
 msgid "Session Summary"
@@ -1582,7 +1556,7 @@ msgstr "同意预设"
 #: build/admin.js:4
 #: build/admin.js:5
 #: build/admin.js:21
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Category"
 msgstr "类别"
 
@@ -1597,10 +1571,6 @@ msgstr "生成日期"
 #: build/admin.js:4
 msgid "Website"
 msgstr "网站"
-
-#: build/admin.js:4
-msgid "This document is automatically generated by the SureCookie plugin and serves as proof of user consent for cookie usage and data processing in accordance with GDPR and other applicable privacy regulations. The information contained in this document is accurate and complete to the best of our knowledge at the time of generation."
-msgstr "本文件由 SureCookie 插件自动生成，作为用户同意使用 Cookie 及根据 GDPR 及其他适用隐私法规进行数据处理的证明。根据我们在生成时的最佳知识，文件中包含的信息准确且完整。"
 
 #. translators: %s: consent log timestamp
 #: build/admin.js:6
@@ -1799,7 +1769,7 @@ msgid "Help shape the future of SureCookie. Share how you use the plugin so we c
 msgstr "帮助塑造 SureCookie 的未来。分享您如何使用该插件，以便我们构建重要功能，更快修复问题，并做出更明智的决策。"
 
 #: build/admin.js:34
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Learn More"
 msgstr "了解更多"
 
@@ -1828,12 +1798,12 @@ msgid "Duration (Days)"
 msgstr "持续时间（天）"
 
 #: build/admin.js:21
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Type"
 msgstr "类型"
 
 #: build/admin.js:21
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Uncategorized"
 msgstr "未分类"
 
@@ -2170,14 +2140,6 @@ msgid "Cookie Banner"
 msgstr "Cookie 横幅"
 
 #: build/admin.js:24
-msgid "Your website is compliant with cookie consent regulations"
-msgstr "您的网站符合 Cookie 同意法规"
-
-#: build/admin.js:24
-msgid "Your website is not compliant with cookie consent regulations"
-msgstr "您的网站不符合 Cookie 同意法规"
-
-#: build/admin.js:24
 #: build/admin.js:28
 msgid "Configure"
 msgstr "配置"
@@ -2246,7 +2208,7 @@ msgid "You're all set! SureCookie is ready to protect your site."
 msgstr "您已准备就绪！SureCookie 已准备好保护您的网站。"
 
 #: build/admin.js:28
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Go to Dashboard"
 msgstr "前往仪表板"
 
@@ -2392,7 +2354,7 @@ msgstr "确认我的选择"
 msgid "Powered by SureCookie (opens in new tab)"
 msgstr "由 SureCookie 提供支持（新标签页打开）"
 
-#: inc/utils/localize-data.php:217
+#: inc/utils/localize-data.php:219
 #: build/admin.js:34
 #: build/public.js:4
 msgid "Powered by"
@@ -2538,7 +2500,7 @@ msgid "Possible causes: scan server under heavy load, your site is unreachable f
 msgstr "可能原因：扫描服务器负载过重，您的网站无法从我们的扫描器访问，或某页面导致浏览器超时。"
 
 #: build/admin.js:40
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Cancelling…"
 msgstr "正在取消…"
 
@@ -2583,742 +2545,705 @@ msgid "contact our support team"
 msgstr "联系我们的支持团队"
 
 #: build/admin.js:40
-#: build/admin.js:51
-#: build/onboarding.js:1
+#: build/admin.js:53
+#: build/onboarding.js:2
 msgid "(no title)"
 msgstr "(无标题)"
 
 #: build/admin.js:40
-#: build/onboarding.js:1
+#: build/onboarding.js:2
 msgid "Failed to initiate scan"
 msgstr "启动扫描失败"
 
-#: build/admin.js:40
-#: build/admin.js:51
+#: build/admin.js:44
+#: build/admin.js:52
 msgid "Scan your website to detect all cookies being used."
 msgstr "扫描您的网站以检测所有使用的 Cookie。"
 
 #. translators: 1: remaining scans, 2: total daily scans
-#: build/admin.js:41
-#: build/onboarding.js:2
+#: build/admin.js:45
+#: build/onboarding.js:7
 #, js-format
 msgid "You have %1$d of %2$d daily scans remaining"
 msgstr "您今天还有 %1$d 次共 %2$d 次扫描剩余"
 
 #. translators: %s: time until reset (e.g. "4h 22m")
-#: build/admin.js:42
-#: build/admin.js:44
+#: build/admin.js:46
+#: build/admin.js:48
 #, js-format
 msgid "Resets in %s"
 msgstr "将在 %s 后重置"
 
-#: build/admin.js:44
-#: build/onboarding.js:2
+#: build/admin.js:48
+#: build/onboarding.js:7
 msgid "Limits refreshed."
 msgstr "限制已刷新。"
 
-#: build/admin.js:44
-#: build/onboarding.js:2
+#: build/admin.js:48
+#: build/onboarding.js:7
 msgid "Failed to refresh limits."
 msgstr "刷新限制失败。"
 
-#: build/admin.js:44
+#: build/admin.js:48
 msgid "Your session expired. Please reload to reconnect."
 msgstr "您的会话已过期。请重新加载以重新连接。"
 
-#: build/admin.js:44
-#: build/onboarding.js:2
+#: build/admin.js:48
+#: build/onboarding.js:7
 msgid "We couldn't fetch your limits right now. Please try again in a moment."
 msgstr "我们暂时无法获取您的限制。请稍后再试。"
 
-#: build/admin.js:44
-#: build/onboarding.js:2
+#: build/admin.js:48
+#: build/onboarding.js:7
 msgid "Refreshing…"
 msgstr "正在刷新…"
 
-#: build/admin.js:44
-#: build/onboarding.js:2
+#: build/admin.js:48
+#: build/onboarding.js:7
 msgid "Refresh limits"
 msgstr "刷新限制"
 
 #. translators: %d: maximum pages
-#: build/admin.js:45
-#: build/onboarding.js:3
-#, js-format
-msgid "Select up to %d pages to scan…"
-msgstr "最多选择 %d 个页面进行扫描…"
-
-#: build/admin.js:45
-#: build/onboarding.js:3
-msgid "Select Pages"
-msgstr "选择页面"
-
-#. translators: %d: maximum pages
-#: build/admin.js:46
-#: build/onboarding.js:4
+#: build/admin.js:50
+#: build/onboarding.js:9
 #, js-format
 msgid "You have selected more than %d pages"
 msgstr "您已选择超过 %d 个页面"
 
-#: build/admin.js:46
-#: build/onboarding.js:4
-msgid "Select the pages you want to scan."
-msgstr "选择您想扫描的页面。"
-
 #. translators: %d: maximum pages
-#: build/admin.js:47
-#: build/onboarding.js:5
+#: build/admin.js:42
+#: build/onboarding.js:4
 #, js-format
 msgid "Your plan supports scanning up to %d pages. Please remove extra pages to continue."
 msgstr "您的计划支持扫描最多 %d 个页面。请移除多余页面以继续。"
 
-#. translators: %d: maximum pages
-#: build/admin.js:48
-#: build/onboarding.js:6
-#, js-format
-msgid "The free plan supports scanning up to %d pages. To scan additional pages and keep your cookie list updated automatically, join the waitlist."
-msgstr "免费计划支持扫描最多 %d 个页面。要扫描更多页面并自动保持 Cookie 列表更新，请加入等待名单。"
-
-#. translators: %d: maximum pages
-#: build/admin.js:49
-#, js-format
-msgid "We'll visit these pages to detect all cookies in use. Allowed %d pages per scan due to resource constraints."
-msgstr "我们将访问这些页面以检测所有使用的 Cookie。由于资源限制，每次扫描允许 %d 个页面。"
-
-#: build/admin.js:49
+#: build/admin.js:50
 msgid "Daily Limit Reached"
 msgstr "每日限制已达"
 
 #. translators: 1: scans used, 2: scan limit
-#: build/admin.js:50
+#: build/admin.js:51
 #, js-format
 msgid "You've used %1$d of %2$d daily scans. Your credits will refresh automatically tomorrow."
 msgstr "您已使用 %1$d 次，共 %2$d 次每日扫描。您的额度将于明天自动刷新。"
 
-#: build/admin.js:50
+#: build/admin.js:51
 msgid "You've used all your scan credits for today. Your credits will refresh automatically tomorrow."
 msgstr "您今天的扫描额度已用完。您的额度将于明天自动刷新。"
 
-#: build/admin.js:50
-#: build/onboarding.js:7
+#: build/admin.js:51
+#: build/onboarding.js:9
 msgid "Scan Started!"
 msgstr "扫描已开始！"
 
-#: build/admin.js:50
-msgid "Scanning your pages for cookies. This may take a few minutes."
-msgstr "正在扫描您的页面以检测 Cookie。此过程可能需要几分钟。"
-
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Network error occurred"
 msgstr "发生网络错误"
 
-#: build/admin.js:51
-#: build/onboarding.js:7
+#: build/admin.js:52
+#: build/onboarding.js:9
 msgid "Scanning…"
 msgstr "正在扫描…"
 
-#: build/admin.js:51
-#: build/onboarding.js:7
+#: build/admin.js:52
+#: build/onboarding.js:9
 msgid "Start Scan"
 msgstr "开始扫描"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "View Scanning Logs"
 msgstr "查看扫描日志"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Cancel Stuck Scan"
 msgstr "取消卡住的扫描"
 
-#: build/admin.js:51
+#: build/admin.js:52
 #: build/onboarding.js:1
 msgid "WordPress Cron is Disabled"
 msgstr "WordPress 定时任务被禁用"
 
-#: build/admin.js:51
+#: build/admin.js:52
 #: build/onboarding.js:1
 msgid "The WordPress cron system is not working on your site. Cookie scanning may not work as expected. Please enable WP-Cron or set up a server cron job to ensure proper functionality."
 msgstr "您的网站上的 WordPress 定时任务系统无法正常工作。Cookie 扫描可能无法按预期运行。请启用 WP-Cron 或设置服务器定时任务以确保正常功能。"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Select"
 msgstr "选择"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Configure how the \"Cookie Preferences\" button appears on your site, allowing users to update their consent at any time."
 msgstr "配置“Cookie 偏好”按钮在您网站上的显示方式，允许用户随时更新其同意。"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "No re-consent method active"
 msgstr "无重新同意方法激活"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Visitors won't be able to update their cookie preferences unless you add a menu item or place the shortcode on a page. You can safely ignore this if the shortcode is already added."
 msgstr "除非您添加菜单项或将短代码放置在页面上，否则访客将无法更新其 Cookie 偏好设置。如果短代码已添加，则可以安全忽略此提示。"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Button Label"
 msgstr "按钮标签"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "The label shown on the Cookie Preferences link."
 msgstr "显示在 Cookie 偏好链接上的标签。"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Menu Level"
 msgstr "菜单级别"
 
-#: build/admin.js:51
+#: build/admin.js:52
+#: build/admin.js:53
 msgid "Shortcode"
 msgstr "短代码"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Floating Widget"
 msgstr "浮动小部件"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Select a WordPress menu to automatically add the Cookie Preferences link to it. When clicked, it opens the consent preferences modal directly."
 msgstr "选择一个 WordPress 菜单以自动添加 Cookie 偏好链接。点击时，会直接打开同意偏好设置的弹窗。"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "No WordPress menus found."
 msgstr "未找到 WordPress 菜单。"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Create a menu in Appearance > Menus."
 msgstr "请在“外观 > 菜单”中创建菜单。"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Select Menu"
 msgstr "选择菜单"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Use this shortcode to display the Cookie Preferences link anywhere on your site. When clicked, it opens the consent preferences modal directly."
 msgstr "使用此短代码可在网站任何位置显示 Cookie 偏好链接。点击时，会直接打开同意偏好设置的弹窗。"
 
-#: build/admin.js:51
+#: build/admin.js:52
+#: build/admin.js:53
 msgid "Shortcode Copied!"
 msgstr "短代码已复制！"
 
-#: build/admin.js:51
+#: build/admin.js:52
+#: build/admin.js:53
 msgid "Could not copy to clipboard. Please copy the shortcode manually."
 msgstr "无法复制到剪贴板。请手动复制短代码。"
 
-#: build/admin.js:51
+#: build/admin.js:52
+#: build/admin.js:53
 msgid "Copied!"
 msgstr "已复制！"
 
-#: build/admin.js:51
+#: build/admin.js:52
+#: build/admin.js:53
 msgid "Copy shortcode"
 msgstr "复制短代码"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Enable Floating Widget"
 msgstr "启用浮动小部件"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "to show a floating cookie preferences button on every page."
 msgstr "在每个页面显示浮动的 Cookie 偏好按钮。"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Failed to deactivate plugin."
 msgstr "插件停用失败。"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Conflicting Plugins Detected."
 msgstr "检测到冲突插件。"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "It's recommended to deactivate them to avoid issues."
 msgstr "建议停用它们以避免问题。"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Deactivate Plugin"
 msgstr "停用插件"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Conflicting Plugins Detected"
 msgstr "检测到冲突插件"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "The following plugins may conflict with SureCookie. It's recommended to deactivate them to avoid issues."
 msgstr "以下插件可能与 SureCookie 冲突。建议停用它们以避免问题。"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Version:"
 msgstr "版本："
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Deactivation successful. Reloading the page in 3 seconds."
 msgstr "停用成功。页面将在 3 秒后重新加载。"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "The plugin could not be deactivated. Please try again."
 msgstr "插件无法停用。请重试。"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Deactivating…"
 msgstr "正在停用…"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Deactivate"
 msgstr "停用"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Close"
 msgstr "关闭"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Preview:"
 msgstr "预览："
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "ON"
 msgstr "开启"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "OFF"
 msgstr "关闭"
 
-#: build/admin.js:51
-msgid "Upgrade to Pro to unlock advanced features like Geo Rules, Advanced Scanning, and more."
-msgstr "升级到专业版以解锁高级功能，如地理规则、高级扫描等。"
-
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "What's New?"
 msgstr "新功能？"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Free version"
 msgstr "免费版"
 
-#: build/admin.js:51
-msgid "Pro version"
-msgstr "专业版"
-
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Knowledge Base"
 msgstr "知识库"
 
-#: build/admin.js:51
-#: build/admin.js:56
+#: build/admin.js:53
+#: build/admin.js:58
 msgid "Analytics"
 msgstr "分析"
 
-#: build/admin.js:51
-#: build/admin.js:56
+#: build/admin.js:53
+#: build/admin.js:58
 msgid "Marketing"
 msgstr "营销"
 
-#: build/admin.js:51
-#: build/admin.js:56
+#: build/admin.js:53
+#: build/admin.js:58
 msgid "Functional"
 msgstr "功能性"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Essential"
 msgstr "必需"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Detected Resources"
 msgstr "检测到的资源"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "No scan data available. Run a scan to detect third-party resources."
 msgstr "无扫描数据。请运行扫描以检测第三方资源。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "detected by scanner"
 msgstr "由扫描器检测到"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Replace data on next scan"
 msgstr "在下次扫描时替换数据"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Resource"
 msgstr "资源"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Block"
 msgstr "阻止"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Script"
 msgstr "脚本"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Iframe"
 msgstr "内嵌框架"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Block non-essential resources until user consent is given"
 msgstr "在用户同意前阻止非必需资源"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Enable Script and Content Blocking Switch"
 msgstr "启用脚本和内容阻止开关"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Enable Script and Content Blocking"
 msgstr "启用脚本和内容阻止"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Prevent non-essential scripts and embedded content from loading until user consent is given. Supported services are listed <a>here</a>."
 msgstr "在用户同意前，阻止非必需脚本和嵌入内容加载。支持的服务列表见<a>这里</a>。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "here"
 msgstr "这里"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Control where your cookie banner appears on your site."
 msgstr "控制您的 Cookie 横幅在网站上的显示位置。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Want More Control over Your Cookie Banner?"
 msgstr "想要更多控制您的 Cookie 横幅？"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Upgrade to hide it on selected pages, posts, archives, or on specific user roles."
 msgstr "升级以在选定的页面、文章、存档或特定用户角色上隐藏它。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "The previously selected page no longer exists or could not be loaded."
 msgstr "之前选择的页面不存在或无法加载。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "The selected page is not published and will not appear to visitors."
 msgstr "所选页面未发布，访客将无法看到。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Generate a cookie policy page or use a shortcode to display your cookie policy anywhere on your site."
 msgstr "生成一个 Cookie 政策页面，或使用短代码在网站的任何位置显示您的 Cookie 政策。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Cookie Policy Page"
 msgstr "Cookie 政策页面"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Clear selected page"
 msgstr "清除所选页面"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Select a Page"
 msgstr "选择页面"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "A link to this page will appear in the consent preferences modal footer."
 msgstr "该页面的链接将显示在同意偏好设置模态框的页脚中。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Auto Generate"
 msgstr "自动生成"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Automatically create a published Cookie Policy page containing a dynamically generated cookie table that always stays up to date."
 msgstr "自动创建一个已发布的 Cookie 政策页面，包含动态生成且始终保持最新的 Cookie 表。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Cookie Policy page created successfully!"
 msgstr "Cookie 政策页面创建成功！"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Failed to generate page. Please try again."
 msgstr "生成页面失败。请重试。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "An error occurred while generating the page. Please try again."
 msgstr "生成页面时发生错误。请重试。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Page Already Linked"
 msgstr "页面已链接"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Generate Cookie Policy Page"
 msgstr "生成 Cookie 政策页面"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Edit Page"
 msgstr "编辑页面"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "View Page"
 msgstr "查看页面"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Use this shortcode to display the cookie policy with a dynamically generated cookie table on any page or post. The table always reflects the latest scanned and custom cookies."
 msgstr "使用此短代码在任何页面或文章上显示带有动态生成 Cookie 表的 Cookie 政策。该表始终反映最新扫描和自定义的 Cookie。"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Please enter at least one region code"
 msgstr "请输入至少一个地区代码"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Invalid region code format. Use ISO 3166 codes like EU, US, US-CA, or GB."
 msgstr "地区代码格式无效。请使用 ISO 3166 代码，如 EU、US、US-CA 或 GB。"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "EU/EEA (GDPR)"
 msgstr "欧盟/欧洲经济区（GDPR）"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "California (CCPA)"
 msgstr "加利福尼亚（CCPA）"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "United Kingdom"
 msgstr "英国"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Brazil (LGPD)"
 msgstr "巴西（LGPD）"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Edit Regional Rule"
 msgstr "编辑地区规则"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Add Regional Rule"
 msgstr "添加地区规则"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Set default consent state for visitors from this region. Google uses the most specific match."
 msgstr "为来自该地区的访客设置默认同意状态。Google 使用最具体的匹配。"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Add Rule"
 msgstr "添加规则"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Quick Presets"
 msgstr "快速预设"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Apply preset:"
 msgstr "应用预设："
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Region Codes"
 msgstr "地区代码"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Comma-separated ISO 3166 codes: EU, US, US-CA, GB, BR, etc."
 msgstr "逗号分隔的 ISO 3166 代码：EU、US、US-CA、GB、BR 等。"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Default Consent State"
 msgstr "默认同意状态"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Choose which categories are granted by default for visitors from this region before they interact with the banner."
 msgstr "选择在访客与横幅交互前，来自该地区的访客默认被授予的类别。"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Functional Storage"
 msgstr "功能性存储"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Enables storage for site functionality like preferences and language."
 msgstr "启用用于站点功能（如偏好设置和语言）的存储。"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Functional storage default"
 msgstr "功能性存储默认值"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Analytics Storage"
 msgstr "分析存储"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Enables storage for analytics purposes like visit duration and page views."
 msgstr "启用用于分析目的（如访问时长和页面浏览量）的存储。"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Analytics storage default"
 msgstr "分析存储默认值"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Marketing / Ads Storage"
 msgstr "营销/广告存储"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Enables storage for advertising purposes including ad personalization and user data."
 msgstr "启用用于广告目的，包括广告个性化和用户数据的存储。"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Marketing storage default"
 msgstr "营销存储默认值"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Essential cookies (security_storage) are always granted. These defaults apply before the visitor interacts with the consent banner."
 msgstr "基本 Cookie（security_storage）始终被授予。这些默认值适用于访客与同意横幅交互之前。"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Granted"
 msgstr "已授予"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Denied"
 msgstr "已拒绝"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Active Regional Rules"
 msgstr "活动地区规则"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Set different default consent states per region. Google uses the most specific match (e.g., US-CA overrides US)."
 msgstr "为不同地区设置不同的默认同意状态。Google 使用最具体的匹配（例如，US-CA 覆盖 US）。"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Edit rule for"
 msgstr "编辑规则针对"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Delete rule for"
 msgstr "删除规则针对"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "No regional rules configured. The global default (deny all except essential) applies to all visitors."
 msgstr "未配置区域规则。全局默认（除必要项外全部拒绝）适用于所有访客。"
 
 #. translators: %s: comma-separated duplicate region codes
-#: build/admin.js:57
+#: build/admin.js:59
 #, js-format
 msgid "These region codes already exist in another rule: %s"
 msgstr "这些区域代码已存在于另一条规则中：%s"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Delete Regional Rule"
 msgstr "删除区域规则"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Are you sure you want to delete this regional consent rule? Visitors from this region will use the global default."
 msgstr "您确定要删除此区域同意规则吗？来自该区域的访客将使用全局默认设置。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Google Consent Mode v2"
 msgstr "Google 同意模式 v2"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Automatically communicate user consent preferences to Google services."
 msgstr "自动将用户同意偏好传达给 Google 服务。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Enable Google Consent Mode Switch"
 msgstr "启用 Google 同意模式开关"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Enable Google Consent Mode"
 msgstr "启用 Google 同意模式"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Supported services: Analytics 4, Google Ads, Tag Manager, Campaign Manager 360, Ad Manager, Floodlight, and DV360"
 msgstr "支持的服务：Analytics 4、Google Ads、Tag Manager、Campaign Manager 360、Ad Manager、Floodlight 和 DV360"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Wait Time (milliseconds)"
 msgstr "等待时间（毫秒）"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "How long Google services wait for consent before making requests. Default: 500ms. Range: 0–2000ms."
 msgstr "Google 服务在发出请求前等待同意的时间。默认：500毫秒。范围：0–2000毫秒。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Mandatory for EU/EEA as of March 2024"
 msgstr "2024年3月起欧盟/欧洲经济区强制要求"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Google now requires Consent Mode v2 for all websites using Google services in the European Economic Area."
 msgstr "Google 现要求在欧洲经济区使用 Google 服务的所有网站采用同意模式 v2。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Learn more about Google Consent Mode v2 →"
 msgstr "了解更多关于 Google 同意模式 v2 →"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Show the cookie banner only where you want, based on visitor location."
 msgstr "仅在您希望的位置根据访客位置显示 cookie 横幅。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Where should the banner appear?"
 msgstr "横幅应显示在哪里？"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Choose where the banner is shown. Visitors outside selected regions will not see it."
 msgstr "选择横幅显示的位置。选定区域外的访客将看不到横幅。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Show to all visitors worldwide"
 msgstr "向全球所有访客显示"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Use the same experience for everyone, regardless of location."
 msgstr "为所有人提供相同体验，无论其位置如何。"
 
-#: build/admin.js:51
-#: build/admin.js:57
+#: build/admin.js:53
+#: build/admin.js:59
 msgid "Pro"
 msgstr "专业版"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Show only where required by law"
 msgstr "仅在法律要求的地方显示"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Target specific regions with tailored consent experiences."
 msgstr "针对特定区域提供定制的同意体验。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Mode: Show to all visitors worldwide"
 msgstr "模式：向全球所有访客显示"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Your existing banner settings apply to all visitors. No geographic targeting is active."
 msgstr "您现有的横幅设置适用于所有访客。未启用地理定位目标。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Unlock Regional Targeting"
 msgstr "解锁区域定位"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Show banner only in selected regions, create custom regional rules, and control fallback behavior."
 msgstr "仅在选定区域显示横幅，创建自定义区域规则，并控制回退行为。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Location detection uses GeoLite2 data by MaxMind, available from <link>https://www.maxmind.com</link>."
 msgstr "位置检测使用 MaxMind 的 GeoLite2 数据，来源于 <link>https://www.maxmind.com</link>。"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "IAB Transparency & Consent Framework"
 msgstr "IAB 透明度与同意框架"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Make your consent banner compliant with IAB TCF 2.3 and integrate with the Global Vendor List."
 msgstr "使您的同意横幅符合 IAB TCF 2.3 标准，并与全球供应商列表集成。"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Unlock IAB TCF 2.3 Compliance - Coming Soon"
 msgstr "解锁 IAB TCF 2.3 合规 - 即将推出"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Enable full TCF mode, generate TC strings, and display the IAB vendor list to your visitors."
 msgstr "启用完整 TCF 模式，生成 TC 字符串，并向访客显示 IAB 供应商列表。"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Google Additional Consent (AC)"
 msgstr "Google 额外同意 (AC)"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Add Google Additional Consent alongside IAB TCF to handle ad-tech vendors not on the IAB Global Vendor List."
 msgstr "在 IAB TCF 之外添加 Google 额外同意，以处理不在 IAB 全球供应商列表中的广告技术供应商。"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Unlock Google Additional Consent - Coming Soon"
 msgstr "解锁谷歌附加同意 - 即将推出"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Generate the AC string, mirror the addtl_consent cookie, and display Google's Additional Consent provider list to your visitors - required for full Google Ads / GAM monetization."
 msgstr "生成 AC 字符串，镜像 addtl_consent cookie，并向您的访客显示谷歌的附加同意提供者列表 - 这是实现完整谷歌广告 / GAM 变现所必需的。"
 
@@ -3363,10 +3288,6 @@ msgid "Privacy compliance made effortless 🍪"
 msgstr "轻松实现隐私合规 🍪"
 
 #: build/onboarding.js:1
-msgid "Let's make your website transparent, trustworthy, and fully compliant in minutes. SureCookie automatically detects, categorizes, and configures cookies so you can focus on growing your business."
-msgstr "让我们在几分钟内使您的网站透明、可信且完全合规。SureCookie 会自动检测、分类和配置 Cookie，让您专注于发展业务。"
-
-#: build/onboarding.js:1
 msgid "Connect Your Account"
 msgstr "连接您的账户"
 
@@ -3386,8 +3307,8 @@ msgstr "功能列表"
 msgid "Connected to SureCookie"
 msgstr "已连接到 SureCookie"
 
-#: build/onboarding.js:1
-#: build/onboarding.js:7
+#: build/onboarding.js:2
+#: build/onboarding.js:9
 msgid "Back"
 msgstr "返回"
 
@@ -3396,7 +3317,7 @@ msgid "Next"
 msgstr "下一步"
 
 #: build/onboarding.js:1
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Skip"
 msgstr "跳过"
 
@@ -3408,99 +3329,95 @@ msgstr "连接中…"
 msgid "Connect"
 msgstr "连接"
 
-#: build/onboarding.js:1
+#: build/onboarding.js:6
 msgid "Run a Quick Privacy Scan"
 msgstr "运行快速隐私扫描"
 
-#: build/onboarding.js:1
+#: build/onboarding.js:6
 msgid "SureCookie will scan your website, detect all cookies, and categorize them automatically.<br/> This helps you stay compliant without spending hours identifying scripts manually."
 msgstr "SureCookie 将扫描您的网站，自动检测所有 Cookie 并进行分类。<br/> 这帮助您无需花费数小时手动识别脚本即可保持合规。"
 
-#: build/onboarding.js:1
+#: build/onboarding.js:6
 msgid "Account not connected"
 msgstr "账户未连接"
 
-#: build/onboarding.js:1
+#: build/onboarding.js:6
 msgid "Please <a>go back</a> and connect your SureCookie account to enable cookie scanning."
 msgstr "请<a>返回</a>并连接您的 SureCookie 账户以启用 Cookie 扫描。"
 
-#: build/onboarding.js:2
+#: build/onboarding.js:7
 msgid "Your session expired. Please reconnect to continue."
 msgstr "您的会话已过期。请重新连接以继续。"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Connect Required"
 msgstr "需要连接"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Please connect your account to get free scanning credits."
 msgstr "请连接您的账户以获取免费扫描额度。"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "SureCookie is scanning your pages for cookies. This may take a few minutes."
 msgstr "SureCookie 正在扫描您的页面中的 Cookie。此过程可能需要几分钟。"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Okay, just one last step…"
 msgstr "好的，只剩最后一步…"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Help us tailor your SureCookie experience by sharing a bit about yourself:"
 msgstr "通过分享一些您的信息，帮助我们为您定制 SureCookie 体验："
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "First Name"
 msgstr "名字"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Enter your first name"
 msgstr "请输入您的名字"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Last Name"
 msgstr "姓氏"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Enter your last name"
 msgstr "请输入您的姓氏"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Email Address"
 msgstr "电子邮件地址"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Enter your email address"
 msgstr "请输入您的电子邮件地址"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Finish"
 msgstr "完成"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Block non-essential cookies and trackers until explicit consent"
 msgstr "阻止非必要的 Cookie 和追踪器，直到获得明确同意"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Auto-discover common services, categorize them, and preconfigure safe rules"
 msgstr "自动发现常见服务，对其进行分类，并预配置安全规则"
 
-#: build/onboarding.js:7
-msgid "Keep all evidence of consent locally on the site, exportable on demand"
-msgstr "将所有同意证据保存在本地网站，支持按需导出"
-
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "You're all set. Let's go live 🚀"
 msgstr "一切就绪。让我们上线吧 🚀"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "From consent logs to region-based preferences, SureCookie helps you stay compliant while building visitor trust."
 msgstr "从同意日志到基于区域的偏好设置，SureCookie 帮助您保持合规，同时建立访客信任。"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Here's what SureCookie will do for you now:"
 msgstr "以下是 SureCookie 现在将为您做的事情："
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "SureCookie Features"
 msgstr "SureCookie 功能"
 
@@ -3539,7 +3456,7 @@ msgstr "接受所有 Cookie"
 
 #: build/admin.js:2
 #: build/admin.js:31
-#: build/admin.js:57
+#: build/admin.js:59
 #: build/public.js:1
 msgid "Consent Forwarding"
 msgstr "同意转发"
@@ -3547,10 +3464,6 @@ msgstr "同意转发"
 #: build/admin.js:2
 msgid "Want custom brand colors?"
 msgstr "想要自定义品牌颜色吗？"
-
-#: build/admin.js:2
-msgid "Upgrade to SureCookie Pro to pick custom primary, secondary, foreground, and background colors for your banner."
-msgstr "升级到 SureCookie Pro，选择横幅的自定义主色、次色、前景色和背景色。"
 
 #: build/admin.js:3
 #: build/admin.js:4
@@ -3602,10 +3515,6 @@ msgstr "本地主机"
 msgid "Consent log export upgrade"
 msgstr "同意日志导出升级"
 
-#: build/admin.js:6
-msgid "Export consent logs"
-msgstr "导出同意日志"
-
 #: build/admin.js:31
 #: build/public.js:1
 msgid "Preference sections"
@@ -3637,15 +3546,15 @@ msgstr "未配置合作站点。"
 msgid "Cookie Notice"
 msgstr "Cookie 通知"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Share visitor consent across multiple sites so users do not have to consent again."
 msgstr "跨多个站点共享访客同意，避免用户重复同意。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Unlock Consent Forwarding"
 msgstr "解锁同意转发"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Automatically sync cookie consent across multiple domains and forward consent choices to connected services, without asking visitors to consent again."
 msgstr "自动同步多个域的 Cookie 同意，并将同意选择转发给连接的服务，无需再次请求访客同意。"
 
@@ -3692,10 +3601,6 @@ msgid "Enter Banner Message"
 msgstr "输入横幅消息"
 
 #: build/admin.js:2
-msgid "You can add links and basic formatting like bold/italic to the banner message."
-msgstr "您可以向横幅消息添加链接和基本格式，如加粗/斜体。"
-
-#: build/admin.js:2
 msgid "Control how long consent stays valid and how consent records are stored."
 msgstr "控制同意的有效期限以及同意记录的存储方式。"
 
@@ -3717,130 +3622,130 @@ msgstr "SureCookie 管理菜单"
 msgid "Toggle to show SureCookie in the main menu or under Settings → SureCookie."
 msgstr "切换以在主菜单或设置 → SureCookie 下显示 SureCookie。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Connect Your AI Client"
 msgstr "连接您的 AI 客户端"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Create an Application Password"
 msgstr "创建应用密码"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Open Application Passwords"
 msgstr "打开应用密码"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Add to your AI client:"
 msgstr "添加到您的 AI 客户端："
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Learn more about the WordPress MCP Adapter"
 msgstr "了解更多关于 WordPress MCP 适配器的信息"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Claude Code"
 msgstr "Claude 代码"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Claude Desktop"
 msgstr "Claude 桌面版"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Cursor"
 msgstr "Cursor"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "VS Code"
 msgstr "VS Code"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "ChatGPT"
 msgstr "ChatGPT"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "go to Settings → Connectors → Add Connector, paste the endpoint URL, and use your WordPress username + Application Password."
 msgstr "前往设置 → 连接器 → 添加连接器，粘贴端点 URL，并使用您的 WordPress 用户名 + 应用密码。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Learn more about ChatGPT connectors"
 msgstr "了解更多关于 ChatGPT 连接器的信息"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "SureCookie Only"
 msgstr "仅限 SureCookie"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Global"
 msgstr "全局"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Copy setup prompt for AI client"
 msgstr "复制 AI 客户端的设置提示"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Prompt copied! Paste it into your AI client."
 msgstr "提示已复制！请粘贴到您的 AI 客户端中。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Failed to copy prompt to clipboard"
 msgstr "复制提示到剪贴板失败"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Copy JSON config"
 msgstr "复制 JSON 配置"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Copied to clipboard"
 msgstr "已复制到剪贴板"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Failed to copy to clipboard"
 msgstr "复制到剪贴板失败"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "MCP Adapter plugin not detected"
 msgstr "未检测到 MCP 适配器插件"
 
 #. translators: %s: WP MCP Adapter plugin name.
-#: build/admin.js:60
+#: build/admin.js:62
 #, js-format
 msgid "To connect AI clients to your site, the %s plugin is required. Download the latest release from GitHub, upload it via Plugins > Add New > Upload Plugin, and activate."
 msgstr "连接 AI 客户端到您的网站需要 %s 插件。请从 GitHub 下载最新版本，通过插件 > 添加新插件 > 上传插件上传并激活。"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Download from GitHub"
 msgstr "从 GitHub 下载"
 
 #: build/admin.js:2
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "MCP"
 msgstr "MCP"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Configure AI client access to SureCookie through the Model Context Protocol."
 msgstr "通过模型上下文协议配置 AI 客户端访问 SureCookie。"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Enable MCP"
 msgstr "启用 MCP"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Allow AI clients like Claude, ChatGPT, and Cursor to manage your cookie banner, scanner, and consent settings through SureCookie. When disabled, no abilities are registered and AI clients cannot connect."
 msgstr "允许 Claude、ChatGPT 和 Cursor 等 AI 客户端通过 SureCookie 管理您的 cookie 横幅、扫描器和同意设置。禁用时，不会注册任何权限，AI 客户端无法连接。"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "WordPress Abilities API not available"
 msgstr "WordPress 权限 API 不可用"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "MCP requires the WordPress Abilities API (WordPress 6.9 or later). Update WordPress to use this feature."
 msgstr "MCP 需要 WordPress 能力 API（WordPress 6.9 或更高版本）。请更新 WordPress 以使用此功能。"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "Unsaved changes"
 msgstr "未保存的更改"
 
-#: build/admin.js:60
+#: build/admin.js:62
 msgid "The MCP endpoint becomes active only after you save your settings."
 msgstr "只有在您保存设置后，MCP 端点才会激活。"
 
@@ -3876,15 +3781,15 @@ msgstr "无法启动扫描。请重试。"
 msgid "Scan triggered."
 msgstr "扫描已触发。"
 
-#: inc/modules/automatic-scanning/runner.php:99
+#: inc/modules/automatic-scanning/runner.php:100
 msgid "Automatic scan deferred: daily page budget reached. Retrying in ~24 hours."
 msgstr "自动扫描已推迟：达到每日页面预算。约24小时后重试。"
 
-#: inc/modules/automatic-scanning/runner.php:123
+#: inc/modules/automatic-scanning/runner.php:124
 msgid "Automatic scan skipped: a scan is already in progress."
 msgstr "自动扫描已跳过：扫描已在进行中。"
 
-#: inc/modules/automatic-scanning/runner.php:136
+#: inc/modules/automatic-scanning/runner.php:137
 msgid "Starting automatic (scheduled) scan."
 msgstr "开始自动（计划）扫描。"
 
@@ -3913,17 +3818,13 @@ msgid "Cookie Scanning"
 msgstr "Cookie 扫描"
 
 #: build/admin.js:2
-#: build/admin.js:52
+#: build/admin.js:54
 msgid "Manual"
 msgstr "手动"
 
 #: build/admin.js:2
 msgid "Automatic"
 msgstr "自动"
-
-#: build/admin.js:2
-msgid "Join Waitlist"
-msgstr "加入候补名单"
 
 #: build/admin.js:2
 msgid "Reset to default"
@@ -3981,7 +3882,7 @@ msgid "New"
 msgstr "新建"
 
 #: build/admin.js:24
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Automatic Scanning"
 msgstr "自动扫描"
 
@@ -4013,221 +3914,189 @@ msgstr "下次扫描：%s"
 msgid "Scheduling is off"
 msgstr "调度已关闭"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Network-activated"
 msgstr "网络激活"
 
-#: build/admin.js:51
+#: build/admin.js:52
 msgid "Manage in Network Admin"
 msgstr "在网络管理中管理"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Google Consent Mode is enabled, so SureCookie allows Google's Consent Mode scripts to function correctly. As a result, this script cannot be blocked."
 msgstr "已启用 Google 同意模式，因此 SureCookie 允许 Google 的同意模式脚本正常运行。因此，该脚本无法被阻止。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Necessary"
 msgstr "必要的"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "What Changed in the Last Scan"
 msgstr "上次扫描中的变化"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Cookies and tracker domains that changed compared to the previous scan."
 msgstr "与上次扫描相比发生变化的 Cookie 和跟踪器域名。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "No differences were detected compared to the previous scan."
 msgstr "与上次扫描相比未检测到差异。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "New Cookies"
 msgstr "新 Cookie"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "No Longer Detected"
 msgstr "不再检测到"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Recategorized"
 msgstr "重新分类"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "New Tracker Domains"
 msgstr "新跟踪器域名"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Third-party"
 msgstr "第三方"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Monthly"
 msgstr "每月"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Re-scan your site once a month."
 msgstr "每月重新扫描您的网站。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Weekly"
 msgstr "每周"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Re-scan every week for faster drift detection."
 msgstr "每周重新扫描以更快检测漂移。"
 
-#: build/admin.js:51
-msgid "Pages from Manual Scan"
-msgstr "手动扫描的页面"
-
-#: build/admin.js:51
-msgid "Reuse the pages selected on the Cookie Scanner."
-msgstr "重用 Cookie 扫描器中选择的页面。"
-
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "All Published Content"
 msgstr "所有已发布内容"
 
-#: build/admin.js:51
-msgid "Scan published posts and pages, as per plan limit."
-msgstr "扫描已发布的帖子和页面，按计划限制。"
-
-#: build/admin.js:51
-msgid "Selected Pages"
-msgstr "选定页面"
-
-#: build/admin.js:51
-msgid "Choose specific pages to scan below."
-msgstr "在下面选择要扫描的特定页面。"
-
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Re-scan your site on a schedule and get notified when cookies or trackers change."
 msgstr "按计划重新扫描您的网站，并在 Cookie 或跟踪器发生变化时收到通知。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Enable Automatic Scanning"
 msgstr "启用自动扫描"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Run scheduled scans in the background and detect changes automatically."
 msgstr "在后台运行计划扫描并自动检测变化。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Scan Frequency"
 msgstr "扫描频率"
 
-#: build/admin.js:51
-msgid "Pages to Scan"
-msgstr "要扫描的页面"
-
-#: build/admin.js:51
-msgid "Select pages to scan…"
-msgstr "选择要扫描的页面…"
-
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "WordPress cron is disabled"
 msgstr "WordPress 定时任务已禁用"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Scheduled scans rely on cron. Ask your host to set up a real server cron job so automatic scans run on time."
 msgstr "计划扫描依赖于定时任务。请联系您的主机设置真实的服务器定时任务，以确保自动扫描按时运行。"
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Last Scan"
 msgstr "上次扫描"
 
 #. translators: %s: last scan date-time
-#: build/admin.js:52
+#: build/admin.js:54
 #, js-format
 msgid "Scanned on %s"
 msgstr "扫描于 %s"
 
-#: build/admin.js:52
+#: build/admin.js:54
 msgid "Scheduled"
 msgstr "已计划"
 
 #. translators: %d: number of new cookies
-#: build/admin.js:53
+#: build/admin.js:55
 #, js-format
 msgid "%d New Cookies"
 msgstr "%d 个新 Cookie"
 
 #. translators: %d: number of cookies no longer detected
-#: build/admin.js:54
+#: build/admin.js:56
 #, js-format
 msgid "%d Removed"
 msgstr "%d 个已移除"
 
 #. translators: %d: number of recategorized cookies
-#: build/admin.js:55
+#: build/admin.js:57
 #, js-format
 msgid "%d Recategorized"
 msgstr "%d 个重新分类"
 
 #. translators: %d: number of new tracker domains
-#: build/admin.js:56
+#: build/admin.js:58
 #, js-format
 msgid "%d New Tracker Domains"
 msgstr "%d 个新跟踪器域名"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "View Changes"
 msgstr "查看变化"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "No scans yet - run your first scan to start monitoring changes."
 msgstr "尚无扫描 - 运行首次扫描以开始监控变化。"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Stay Compliant Automatically"
 msgstr "自动保持合规"
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Get weekly scans, instant alerts, smart classification, and automatic protection from new trackers."
 msgstr "获取每周扫描、即时警报、智能分类和对新跟踪器的自动保护。"
 
 #. translators: %d: maximum pages
-#: build/onboarding.js:7
+#: build/onboarding.js:6
 #, js-format
 msgid "SureCookie agent will visit them like real users to detect all cookies in use. Allowed %d pages per scan due to resource constraints."
 msgstr "SureCookie 代理将像真实用户一样访问它们以检测所有使用中的 Cookie。由于资源限制，每次扫描允许 %d 个页面。"
 
-#: build/admin.js:6
-msgid "Upgrade to Pro to download CSV report for legal audits and GDPR Article 7 documentation."
-msgstr "升级到专业版以下载用于法律审计和GDPR第7条文档的CSV报告。"
-
 #. translators: 1: remaining pages, 2: total daily page budget
-#: build/admin.js:43
+#: build/admin.js:47
 #, js-format
 msgid "%1$d of %2$d daily pages remaining on this site"
 msgstr "%1$d 个 %2$d 每日页面剩余在此站点"
 
-#: build/admin.js:51
-#: build/onboarding.js:7
+#: build/admin.js:52
+#: build/onboarding.js:9
 msgid "<p>By scanning you accept our <a>terms and conditions</a>.</p>"
 msgstr "<p>通过扫描，您接受我们的 <a>条款和条件</a>。</p>"
 
-#: build/admin.js:51
-#: build/onboarding.js:7
+#: build/admin.js:52
+#: build/onboarding.js:9
 msgid "Terms and Conditions"
 msgstr "条款和条件"
 
-#: build/admin.js:51
+#: build/admin.js:52
 #: build/onboarding.js:1
 msgid "Cookie Scanning Not Available on Local Sites"
 msgstr "本地站点不可用Cookie扫描"
 
-#: build/admin.js:51
+#: build/admin.js:52
 #: build/onboarding.js:1
 msgid "This site is running on a local or development environment that our cloud scanner cannot reach. Cookie scanning will be available once your site is live on a publicly accessible domain."
 msgstr "此站点运行在本地或开发环境中，我们的云扫描器无法访问。Cookie扫描将在您的站点上线并可公开访问后可用。"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Skip for Now"
 msgstr "暂时跳过"
 
-#: build/onboarding.js:7
+#: build/onboarding.js:9
 msgid "Stay in the loop and help shape SureCookie! Get feature updates, and help us build a better SureCookie by sharing how you use the plugin. <a>Terms and Conditions</a>"
 msgstr "保持关注并帮助塑造SureCookie！获取功能更新，并通过分享您如何使用插件来帮助我们构建更好的SureCookie。<a>条款和条件</a>"
 
@@ -4235,7 +4104,7 @@ msgstr "保持关注并帮助塑造SureCookie！获取功能更新，并通过�
 msgid "Grow traffic of your website with SureRank - a lightweight SEO toolkit plugin for WordPress users who want better rankings without the complexity."
 msgstr "使用 SureRank 提升您网站的流量 - 一款轻量级的 WordPress SEO 工具包插件，专为希望获得更好排名而无需复杂操作的用户打造。"
 
-#: admin/rating-notice.php:138
+#: admin/rating-notice.php:232
 msgid "Amazing! SureCookie discovered cookies on your site - let's keep growing together!"
 msgstr "太棒了！SureCookie 在您的网站上发现了 Cookie - 让我们一起继续成长！"
 
@@ -4245,7 +4114,7 @@ msgstr "太棒了！SureCookie 在您的网站上发现了 Cookie - 让我们一
 msgid "Page failed: %1$s - %2$s"
 msgstr "页面失败：%1$s - %2$s"
 
-#: inc/modules/site-scanner/saas-client.php:1371
+#: inc/modules/site-scanner/saas-client.php:1376
 msgid "Domain verification failed - please retry the scan."
 msgstr "域名验证失败 - 请重新尝试扫描。"
 
@@ -4253,71 +4122,70 @@ msgstr "域名验证失败 - 请重新尝试扫描。"
 msgid "WP-Cron disabled - scans won’t run automatically"
 msgstr "WP-Cron 已禁用 - 扫描将不会自动运行"
 
-#: build/admin.js:49
-#: build/admin.js:50
-#: build/onboarding.js:7
+#: build/admin.js:40
+#: build/onboarding.js:2
 msgid "Consider Plan Upgrade"
 msgstr "考虑升级计划"
 
 #. translators: 1: pages scanned, 2: pages submitted
-#: build/admin.js:51
+#: build/admin.js:52
 #, js-format
 msgid "Scanned %1$d of %2$d pages - your daily page budget is used up. The remaining pages will scan after it resets."
 msgstr "已扫描 %2$d 个页面中的 %1$d 个 - 您的每日页面预算已用完。剩余页面将在预算重置后扫描。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Update the environment variables"
 msgstr "更新环境变量"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "WP_API_USERNAME"
 msgstr "WP_API_USERNAME"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Your WordPress username (prefilled)."
 msgstr "您的 WordPress 用户名（已预填）。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "WP_API_PASSWORD"
 msgstr "WP_API_PASSWORD"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Replace \"your-application-password\" with the password from Step 1."
 msgstr "将 \"your-application-password\" 替换为步骤 1 中的密码。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Verify Node.js version"
 msgstr "验证 Node.js 版本"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "In your terminal, run:"
 msgstr "在终端中运行："
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "The version must be 20.1 or higher."
 msgstr "版本必须为 20.1 或更高。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "If it is lower, run:"
 msgstr "如果版本较低，请运行："
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Restart your AI client and paste the copied prompt again into your AI client."
 msgstr "重启您的 AI 客户端，并将复制的提示再次粘贴到您的 AI 客户端中。"
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "Enjoy your AI client connected to your WordPress site!"
 msgstr "尽情使用已连接到您 WordPress 站点的 AI 客户端吧！"
 
-#: admin/rating-notice.php:213
+#: admin/rating-notice.php:156
 msgid "Invalid nonce."
 msgstr "无效的随机数。"
 
-#: admin/rating-notice.php:215
+#: admin/rating-notice.php:158
 msgid "Unauthorized user."
 msgstr "未授权的用户。"
 
-#: admin/rating-notice.php:228
+#: admin/rating-notice.php:171
 msgid "Invalid parameters."
 msgstr "参数无效。"
 
@@ -4358,9 +4226,282 @@ msgid_plural "new tracker domains"
 msgstr[0] "新追踪域"
 
 #: build/admin.js:28
-msgid "Do More with SureCookie Pro"
-msgstr "使用 SureCookie Pro 做更多事情"
-
-#: build/admin.js:28
 msgid "More scan limits, geographic targeting, re-consent widget, and more."
 msgstr "更多扫描限制、地理定位、重新同意小部件等功能。"
+
+#: inc/integrations/presto-player/block-handler.php:276
+msgid "This audio is blocked until you accept cookies to load it."
+msgstr "此音频被阻止，直到您接受加载它所需的 Cookie。"
+
+#: inc/integrations/presto-player/block-handler.php:280
+msgid "This video is blocked until you accept cookies to load it."
+msgstr "此视频被阻止，直到您接受加载它所需的 Cookie。"
+
+#: build/admin.js:2
+msgid "Tools"
+msgstr "工具"
+
+#: build/admin.js:2
+msgid "You've used all available AI requests in your Free Plan. Upgrade to SureCookie premium to keep using AI features."
+msgstr "您已在免费计划中使用完所有可用的 AI 请求。升级到 SureCookie 高级版以继续使用 AI 功能。"
+
+#: build/admin.js:2
+msgid "Upgrade to SureCookie premium to access this feature."
+msgstr "升级到 SureCookie 高级版以访问此功能。"
+
+#: build/admin.js:2
+msgid "Is this button order not showing on the frontend?"
+msgstr "此按钮顺序未在前端显示吗？"
+
+#: build/admin.js:2
+msgid "Visitors who match a region-specific rule will see the button order defined for that region. This global order is shown only to visitors who don't match any regional rules."
+msgstr "符合特定区域规则的访客将看到为该区域定义的按钮顺序。此全局顺序仅显示给不符合任何区域规则的访客。"
+
+#: build/admin.js:2
+msgid "Manage Geo Rules"
+msgstr "管理地理规则"
+
+#: build/admin.js:2
+msgid "You can add links and basic formatting like bold/italic/link to the banner message."
+msgstr "您可以向横幅消息添加链接和基本格式，如加粗/斜体/链接。"
+
+#: build/admin.js:2
+msgid "Upgrade to SureCookie premium to pick custom primary, secondary, foreground, and background colors for your banner."
+msgstr "升级到 SureCookie 高级版以选择横幅的自定义主色、次色、前景色和背景色。"
+
+#: build/admin.js:6
+msgid "Export Consent Logs"
+msgstr "导出同意日志"
+
+#: build/admin.js:6
+msgid "Upgrade to premium to download CSV report for legal audits and GDPR Article 7 documentation."
+msgstr "升级到高级版以下载用于法律审计和 GDPR 第7条文档的 CSV 报告。"
+
+#: build/admin.js:25
+msgid "Grab the Launch Offer"
+msgstr "抢先享受启动优惠"
+
+#: build/admin.js:28
+msgid "Do More with SureCookie Premium"
+msgstr "使用 SureCookie 高级版做更多事情"
+
+#: build/admin.js:43
+#: build/onboarding.js:5
+msgid "Checking your scan limits…"
+msgstr "正在检查您的扫描限制…"
+
+#: build/admin.js:43
+#: build/onboarding.js:5
+msgid "Run your first scan to connect this site with SureCookie. Your plan's full scan limits unlock automatically once the connection is established."
+msgstr "运行您的首次扫描以将此站点连接到 SureCookie。连接建立后，您的计划完整扫描限制将自动解锁。"
+
+#. translators: %d: maximum pages
+#: build/admin.js:44
+#, js-format
+msgid "We'll visit the selected content to detect all cookies in use. Allowed %d pages per scan due to resource constraints."
+msgstr "我们将访问所选内容以检测所有使用的 Cookie。由于资源限制，每次扫描允许 %d 页。"
+
+#. translators: %d: maximum items
+#: build/admin.js:49
+#: build/onboarding.js:8
+#, js-format
+msgid "Select up to %d items to scan…"
+msgstr "选择最多 %d 个项目进行扫描…"
+
+#: build/admin.js:49
+#: build/onboarding.js:8
+msgid "Select Content"
+msgstr "选择内容"
+
+#: build/admin.js:50
+#: build/onboarding.js:9
+msgid "Select the content you want to scan."
+msgstr "选择您想扫描的内容。"
+
+#: build/admin.js:51
+msgid "Scanning your content for cookies. This may take a few minutes."
+msgstr "正在扫描您的内容以检测 Cookie。此过程可能需要几分钟。"
+
+#: build/admin.js:52
+msgid "Unlock Geo Rules, Advanced Scanning & more with Pro - Grab the launching offer!"
+msgstr "通过 Pro 版解锁地理规则、高级扫描等功能 - 抢先享受启动优惠！"
+
+#: build/admin.js:52
+#: build/onboarding.js:1
+msgid "Claim the Deal"
+msgstr "领取优惠"
+
+#: build/admin.js:53
+msgid "Content from Manual Scan"
+msgstr "手动扫描的内容"
+
+#: build/admin.js:53
+msgid "Reuse the content selected on the Cookie Scanner."
+msgstr "重用 Cookie 扫描器中选择的内容。"
+
+#: build/admin.js:53
+msgid "Scan all published content, as per plan limit."
+msgstr "扫描所有已发布内容，按计划限制执行。"
+
+#: build/admin.js:53
+msgid "Selected Content"
+msgstr "已选内容"
+
+#: build/admin.js:53
+msgid "Choose specific content to scan below."
+msgstr "在下面选择要扫描的特定内容。"
+
+#: build/admin.js:53
+msgid "Content to Scan"
+msgstr "扫描内容"
+
+#: build/admin.js:53
+msgid "Select content to scan…"
+msgstr "选择要扫描的内容…"
+
+#: build/onboarding.js:1
+msgid "Launch Offer - Save Big"
+msgstr "启动优惠 - 大幅节省"
+
+#: build/onboarding.js:1
+msgid "Limited Time"
+msgstr "限时优惠"
+
+#: build/onboarding.js:1
+msgid "Upgrade to Premium and unlock advanced scanning, geo rules, custom branding, and priority support."
+msgstr "升级到高级版，解锁高级扫描、地理规则、自定义品牌和优先支持。"
+
+#: build/onboarding.js:1
+msgid "Failed to activate license. Please try again."
+msgstr "激活许可证失败。请重试。"
+
+#: build/onboarding.js:1
+msgid "License Activated!"
+msgstr "许可证已激活！"
+
+#: build/onboarding.js:1
+msgid "Your license has been successfully activated."
+msgstr "您的许可证已成功激活。"
+
+#: build/onboarding.js:1
+msgid "Activation Failed"
+msgstr "激活失败"
+
+#: build/onboarding.js:1
+msgid "An error occurred during activation. Please try again."
+msgstr "激活过程中发生错误。请重试。"
+
+#: build/onboarding.js:1
+msgid "Invalid License Key"
+msgstr "无效的许可证密钥"
+
+#: build/onboarding.js:1
+msgid "Please enter a valid license key."
+msgstr "请输入有效的许可证密钥。"
+
+#: build/onboarding.js:1
+msgid "Activate Your License"
+msgstr "激活您的许可证"
+
+#: build/onboarding.js:1
+msgid "Activate your SureCookie license to unlock higher scan limits, automatically classify cookies, and get smart compliance recommendations."
+msgstr "激活您的 SureCookie 许可证以解锁更高的扫描限制，自动分类 Cookie，并获得智能合规建议。"
+
+#: build/onboarding.js:1
+msgid "License activated"
+msgstr "许可证已激活"
+
+#: build/onboarding.js:1
+msgid "Activating…"
+msgstr "正在激活…"
+
+#: build/admin.js:40
+#: build/onboarding.js:1
+#: build/onboarding.js:2
+msgid "Activate License"
+msgstr "激活许可证"
+
+#: build/onboarding.js:1
+msgid "License Key"
+msgstr "许可证密钥"
+
+#: build/onboarding.js:1
+msgid "Paste your license key here"
+msgstr "在此粘贴您的许可证密钥"
+
+#. translators: %s: Package name (e.g., SureCookie Pro)
+#: build/onboarding.js:2
+#, js-format
+msgid "Activate your <strong>%s</strong> license to receive professional support and automatic updates directly from your WordPress dashboard. Don't have a license? <a>Get it here »</a>"
+msgstr "激活您的 <strong>%s</strong> 许可证，以便直接从您的 WordPress 仪表盘获得专业支持和自动更新。没有许可证？<a>点击这里获取 »</a>"
+
+#: build/onboarding.js:2
+msgid "Purchase a SureCookie license"
+msgstr "购买 SureCookie 许可证"
+
+#: build/admin.js:2
+msgid "View Plans"
+msgstr "查看计划"
+
+#: build/admin.js:4
+#: build/admin.js:5
+msgid "CONSENT RECORD"
+msgstr "同意记录"
+
+#: build/admin.js:4
+#: build/admin.js:5
+msgid "This document contains a record of the consent choice stored by SureCookie. It may be used for internal documentation and review. Legal requirements may vary."
+msgstr "此文档包含由 SureCookie 存储的同意选择记录。它可用于内部文档和审查。法律要求可能有所不同。"
+
+#: build/admin.js:4
+msgid "This document is automatically generated by the SureCookie plugin and contains a record of the consent choice stored at the time of export. It may be used for internal documentation and review. Legal requirements may vary."
+msgstr "此文档由 SureCookie 插件自动生成，包含导出时存储的同意选择记录。它可用于内部文档和审查。法律要求可能有所不同。"
+
+#: build/admin.js:24
+msgid "Enter your custom CSS here"
+msgstr "在此输入您的自定义 CSS"
+
+#: build/admin.js:24
+msgid "Use !important to override inline styles"
+msgstr "使用 !important 来覆盖内联样式"
+
+#: build/admin.js:24
+msgid "Your cookie banner is enabled."
+msgstr "您的 Cookie 横幅已启用。"
+
+#: build/admin.js:24
+msgid "Your cookie banner is currently disabled."
+msgstr "您的 Cookie 横幅当前已禁用。"
+
+#: build/admin.js:40
+#: build/onboarding.js:2
+msgid "Activate SureCookie Pro"
+msgstr "激活 SureCookie Pro"
+
+#. translators: %d: maximum pages
+#: build/admin.js:41
+#: build/onboarding.js:3
+#, js-format
+msgid "Your first scan can cover up to %d pages while we connect your site. Remove the extra pages to start - Your plan's full limits unlock automatically afterward."
+msgstr "您的首次扫描最多可覆盖 %d 页，同时我们连接您的网站。删除多余页面即可开始 - 您的计划完整限制随后会自动解锁。"
+
+#. translators: %d: maximum pages
+#: build/admin.js:43
+#: build/onboarding.js:5
+#, js-format
+msgid "The free plan supports scanning up to %d pages. Upgrade now to scan more pages and keep your cookie list updated automatically."
+msgstr "免费计划支持扫描最多 %d 页。立即升级以扫描更多页面并自动保持您的 Cookie 列表更新。"
+
+#. translators: %s: SureCookie plan tier, e.g. "Business"
+#: build/admin.js:53
+#, js-format
+msgid "%s version"
+msgstr "%s 版本"
+
+#: build/onboarding.js:1
+msgid "Let's help you discover cookies, configure consent choices, and improve how your website handles visitor privacy. SureCookie automatically detects and categorizes cookies so you can stay focused on growing your business."
+msgstr "让我们帮助您发现 Cookie，配置同意选择，并改善您的网站如何处理访客隐私。SureCookie 会自动检测和分类 Cookie，让您专注于发展业务。"
+
+#: build/onboarding.js:9
+msgid "Keep consent records locally on the site and export individual records when needed"
+msgstr "在网站本地保存同意记录，并在需要时导出单个记录"

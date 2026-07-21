@@ -13,6 +13,7 @@
 
 namespace SureCookie\Inc\Modules\AutomaticScanning;
 
+use SureCookie\Inc\Functions\Get;
 use SureCookie\Inc\Functions\Settings;
 use SureCookie\Inc\Modules\SiteScanner\SaasClient;
 use SureCookie\Inc\Modules\SiteScanner\Utils;
@@ -201,7 +202,11 @@ class Runner {
 	}
 
 	/**
-	 * Permalinks of published posts/pages, capped to the plan's page limit.
+	 * Permalinks of published content, capped to the plan's page limit.
+	 *
+	 * Covers the `post` + `page` baseline plus any custom post types opted into
+	 * the scanner via the `surecookie_searchable_post_types` filter, so "All
+	 * Published Content" stays in sync with what the manual picker can select.
 	 *
 	 * @since 1.2.0
 	 * @return array<int, string>
@@ -209,19 +214,36 @@ class Runner {
 	private function all_published_urls(): array {
 		$max = max( 1, (int) Utils::get_max_scan_pages() );
 
-		$ids = get_posts(
+		$post_types = array_values(
+			array_unique(
+				array_merge( [ 'post', 'page' ], Get::searchable_post_types( 'scanner' ) )
+			)
+		);
+
+		$query = new \WP_Query(
 			[
-				'post_type'      => [ 'post', 'page' ],
-				'post_status'    => 'publish',
-				'posts_per_page' => $max,
-				'fields'         => 'ids',
-				'orderby'        => 'date',
-				'order'          => 'DESC',
-				'no_found_rows'  => true,
+				'post_type'              => $post_types,
+				'post_status'            => 'publish',
+				'posts_per_page'         => $max,
+				'fields'                 => 'ids',
+				'orderby'                => 'date',
+				'order'                  => 'DESC',
+				'no_found_rows'          => true,
+				'update_post_term_cache' => false, // Skip term cache for performance.
+				'update_post_meta_cache' => false, // Skip meta cache for performance.
 			]
 		);
 
-		return $this->ids_to_permalinks( is_array( $ids ) ? $ids : [] );
+		// WP_Query returns int IDs here (fields => 'ids'), but its typed return is
+		// int|WP_Post; normalize each entry to an int ID so ids_to_permalinks() receives int[].
+		$ids = array_map(
+			static function ( $post ) {
+				return $post instanceof \WP_Post ? $post->ID : (int) $post;
+			},
+			is_array( $query->posts ) ? $query->posts : []
+		);
+
+		return $this->ids_to_permalinks( $ids );
 	}
 
 	/**

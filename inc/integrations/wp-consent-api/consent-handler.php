@@ -12,6 +12,7 @@
 
 namespace SureCookie\Inc\Integrations\WpConsentApi;
 
+use SureCookie\Inc\Functions\ConsentState;
 use SureCookie\Inc\Functions\Settings;
 use SureCookie\Inc\Traits\GetInstance;
 
@@ -69,7 +70,7 @@ class Consent_Handler {
 		}
 
 		$category_map      = self::get_full_category_map();
-		$preferences       = $this->parse_consent_cookie();
+		$preferences       = ConsentState::preferences();
 		$essential_wp_type = $category_map['essential'] ?? null;
 
 		if ( empty( $preferences ) ) {
@@ -179,47 +180,4 @@ class Consent_Handler {
 		return $map;
 	}
 
-	/**
-	 * Parse the SureCookie consent cookie.
-	 *
-	 * Reuses the same parsing logic as the GCM Consent_Handler for consistency.
-	 *
-	 * @return array<string, bool>|null Preferences array or null if no cookie.
-	 * @since 0.0.1-beta.1
-	 */
-	private function parse_consent_cookie(): ?array {
-		if ( ! isset( $_COOKIE['surecookie_user_consent'] ) ) {
-			return null;
-		}
-
-		/**
-		 * Unslash → URL-decode → JSON parse.
-		 *
-		 * Note: sanitize_text_field is intentionally omitted because it can corrupt URL-encoded JSON (e.g., stripping %XX sequences). Instead, we rely on json_decode + structural validation + boolval casting below for safe data handling.
-		 *
-		 * @since 0.0.1-beta.1
-		 */
-		$raw_cookie   = wp_unslash( $_COOKIE['surecookie_user_consent'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON is validated structurally below; sanitize_text_field corrupts URL-encoded JSON.
-		$cookie_value = urldecode( $raw_cookie );
-		$decoded      = json_decode( $cookie_value, true );
-
-		if (
-			! is_array( $decoded ) ||
-			! isset( $decoded['preferences'] ) ||
-			! is_array( $decoded['preferences'] )
-		) {
-			return null;
-		}
-
-		// Validate that all default category keys are present.
-		$required_keys = [ 'essential', 'functional', 'analytics', 'marketing' ];
-		foreach ( $required_keys as $key ) {
-			if ( ! isset( $decoded['preferences'][ $key ] ) ) {
-				return null;
-			}
-		}
-
-		// Cast all preference values to boolean to prevent truthy-string bypass.
-		return array_map( 'boolval', $decoded['preferences'] );
-	}
 }

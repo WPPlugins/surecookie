@@ -14,6 +14,7 @@
 namespace SureCookie\Inc\Integrations;
 
 use SureCookie\Inc\Integrations\Multilingual\Init as Multilingual;
+use SureCookie\Inc\Integrations\PrestoPlayer\Init as Presto_Player;
 use SureCookie\Inc\Integrations\Wordpress\Init as Wordpress_Abilities;
 use SureCookie\Inc\Integrations\WpConsentApi\Init as Wp_Consent_Api;
 use SureCookie\Inc\Traits\GetInstance;
@@ -52,5 +53,8 @@ class Init {
 
 		// WP Consent API integration.
 		Wp_Consent_Api::get_instance();
+
+		// Presto Player block-level content blocker (gated inside Init).
+		Presto_Player::get_instance();
 	}
 }

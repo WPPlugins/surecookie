@@ -141,29 +141,6 @@ class Known_Scripts {
 	}
 
 	/**
-	 * Merge two datasets, category by category, with `$override` winning per
-	 * service so remote/cached data stays authoritative while the bundled
-	 * baseline fills any categories/services the override does not include.
-	 *
-	 * @param array<string, array<string, mixed>> $base     Baseline dataset (bundled).
-	 * @param array<string, array<string, mixed>> $override Authoritative dataset (remote/cache).
-	 * @since 1.2.3
-	 * @return array<string, array<string, mixed>>
-	 */
-	private function merge_datasets( array $base, array $override ): array {
-		foreach ( $override as $category => $services ) {
-			if ( ! is_array( $services ) || ! isset( $base[ $category ] ) || ! is_array( $base[ $category ] ) ) {
-				$base[ $category ] = $services;
-				continue;
-			}
-
-			$base[ $category ] = array_merge( $base[ $category ], $services );
-		}
-
-		return $base;
-	}
-
-	/**
 	 * Get all known scripts grouped by category.
 	 *
 	 * @since 0.0.1
@@ -203,6 +180,29 @@ class Known_Scripts {
 		// Fall back to the bundled baseline (not empty) so blocking keeps running
 		// until the next request repopulates from cache/remote.
 		$this->scripts = $this->get_bundled_data();
+	}
+
+	/**
+	 * Merge two datasets, category by category, with `$override` winning per
+	 * service so remote/cached data stays authoritative while the bundled
+	 * baseline fills any categories/services the override does not include.
+	 *
+	 * @param array<string, array<string, mixed>> $base     Baseline dataset (bundled).
+	 * @param array<string, array<string, mixed>> $override Authoritative dataset (remote/cache).
+	 * @since 1.2.3
+	 * @return array<string, array<string, mixed>>
+	 */
+	private function merge_datasets( array $base, array $override ): array {
+		foreach ( $override as $category => $services ) {
+			if ( ! is_array( $services ) || ! isset( $base[ $category ] ) || ! is_array( $base[ $category ] ) ) {
+				$base[ $category ] = $services;
+				continue;
+			}
+
+			$base[ $category ] = array_merge( $base[ $category ], $services );
+		}
+
+		return $base;
 	}
 
 	/**
