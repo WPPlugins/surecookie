@@ -291,7 +291,7 @@ class Options {
 	 * hardcoded, so a new rich_text field is covered automatically.
 	 *
 	 * @return array<string>
-	 * @since x.x.x
+	 * @since 1.3.1
 	 */
 	public static function get_rich_text_options() {
 		$configs = array_filter(

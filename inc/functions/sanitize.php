@@ -112,7 +112,7 @@ class Sanitize {
 	 * before re-running kses. Stabilize loop as in self::stylesheet().
 	 *
 	 * @param mixed $value Value to sanitize.
-	 * @since x.x.x
+	 * @since 1.3.1
 	 * @return string
 	 */
 	public static function rich_text_after_decode( $value ) {
@@ -133,7 +133,7 @@ class Sanitize {
 	 * Apply self::rich_text_after_decode() to every rich-text key in a settings array.
 	 *
 	 * @param array<string, mixed> $settings Settings dataset.
-	 * @since x.x.x
+	 * @since 1.3.1
 	 * @return array<string, mixed>
 	 */
 	public static function rich_text_keys_after_decode( array $settings ): array {

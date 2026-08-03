@@ -4,7 +4,7 @@ Tags: cookie consent, cookie banner, gdpr, ccpa, privacy
 Requires at least: 6.7
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://www.paypal.me/BrainstormForce
@@ -505,6 +505,8 @@ For cookie scanning, selected page URLs and site verification details are sent t
 7. Cookie policy page.
 
 == Upgrade Notice ==
+= 1.3.1 =
+Cookies with the same name are no longer duplicated when scanned again. Scanned cookies now update existing entries instead of being added again.
 
 = 1.3.0 =
 Adds the Known Services library, browser-based scanning for sites where the scanner is blocked, the new Scripts and Embeds page, bulk cookie category changes, remembered manual categories, and duplicate cookie fixes.
@@ -519,6 +521,9 @@ Adds AI Assistants integration, HTML support in banner content fields, improved 
 Initial public release of SureCookie.
 
 == Changelog ==
+= 1.3.1 - 03-August-2026 =
+- Fix: Prevented duplicate cookies by ensuring scanned cookies with the same name are update existing entries instead of being added again.
+
 = 1.3.0 - 03-August-2026 =
 - New: Introducing "Known Services", a library of popular third-party services (Google Analytics, Meta Pixel, YouTube, Stripe, Hotjar and more) that you can add in one click. Adding a service declares its cookies in your cookie list and cookie policy, and blocks its scripts and embeds until consent, without waiting for a scan to find them. The free plan includes 5 services; SureCookie Pro unlocks the full automated library of 150+ services. ( https://surecookie.com/docs/using-known-services/ )
 - New: Introducing Assisted Scanner mechanism i.e. "Scan from Your Browser", a fallback scan for sites where the hosting firewall blocks SureCookie Scanner agent. ( https://surecookie.com/docs/scanning-your-site-from-your-browser/ )

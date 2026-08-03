@@ -671,9 +671,10 @@ class Sync {
 				// assisted scan mints its own id for a cookie it saw first, and the cloud
 				// scanner derives ids server-side from data a browser can't see, so the ids
 				// never agree - without this the cookie stores under both and prints twice.
-				$absorb_assisted = $scan_type === 'saas'
-					&& ! Normalizer::is_assisted_signature( (string) $signature_id );
-				$identity_key    = $absorb_assisted ? Cookie_Identity::key_for( $new_cookie ) : '';
+				$incoming_identity = Cookie_Identity::key_for( $new_cookie );
+				$incoming_assisted = Normalizer::is_assisted_signature( (string) $signature_id );
+				$incoming_observed = self::is_observation_row( $new_cookie );
+				$absorb_assisted   = $scan_type === 'saas' && ! $incoming_assisted;
 
 				// Remove the rows this cookie replaces, from ALL categories: the same
 				// signature_id (same cookie seen again); a catalog-declared row for the same
@@ -685,6 +686,7 @@ class Sync {
 				// invalidate the indexes still to be visited.
 				$found_existing = false;
 				$to_remove      = [];
+				$replaced       = null;
 
 				foreach ( $existing_cookies as $existing_category => $existing_category_cookies ) {
 					foreach ( $existing_category_cookies as $index => $existing_cookie ) {
@@ -692,11 +694,21 @@ class Sync {
 						$same_signature     = $existing_signature === $signature_id;
 						$superseded         = $absorb_assisted
 							&& Normalizer::is_assisted_signature( $existing_signature )
-							&& Cookie_Identity::key_for( $existing_cookie ) === $identity_key;
+							&& Cookie_Identity::key_for( $existing_cookie ) === $incoming_identity;
 
-						if ( $same_signature || $superseded || $this->supersedes_declared( $existing_cookie, $new_cookie ) ) {
+						// Same cookie, new signature id: the scan API hashes a TTL bucket
+						// into that id, so an unchanged cookie can return a different one
+						// and evicting by id alone appended a second row every scan.
+						// Same-provenance only, so assisted never overwrites cloud.
+						$resurveyed = $incoming_observed
+							&& self::is_observation_row( $existing_cookie )
+							&& $incoming_assisted === Normalizer::is_assisted_signature( $existing_signature )
+							&& Cookie_Identity::key_for( $existing_cookie ) === $incoming_identity;
+
+						if ( $same_signature || $superseded || $resurveyed || $this->supersedes_declared( $existing_cookie, $new_cookie ) ) {
 							$to_remove[ $existing_category ][] = $index;
 							$found_existing                    = true;
+							$replaced                          = $replaced ?? $existing_cookie;
 						}
 					}
 				}
@@ -708,8 +720,18 @@ class Sync {
 					$existing_cookies[ $existing_category ] = array_values( $existing_cookies[ $existing_category ] );
 				}
 
-				// Add new cookie to its category.
-				$existing_cookies[ $category ][] = $new_cookie;
+				if ( is_array( $replaced ) ) {
+					$new_cookie = self::inherit_from_replaced( $new_cookie, $replaced );
+				}
+
+				// Bucket by the possibly-inherited category, not the scan's.
+				$target_category = (string) ( $new_cookie['category'] ?? $category );
+
+				if ( ! isset( $existing_cookies[ $target_category ] ) ) {
+					$existing_cookies[ $target_category ] = [];
+				}
+
+				$existing_cookies[ $target_category ][] = $new_cookie;
 
 				// Track if new or updated.
 				if ( $found_existing ) {
@@ -766,7 +788,7 @@ class Sync {
 	private function supersedes_declared( array $existing, array $incoming ): bool {
 		// Stored row is the catalog stand-in and incoming is a real observation, so the
 		// observation replaces it. Two declared rows dedupe by deterministic signature;
-		// two observed rows are a signature change the by-signature logic above owns.
+		// two observed rows pair up on identity via `$resurveyed` in the caller.
 		if ( ! self::is_declared_row( $existing ) || self::is_declared_row( $incoming ) ) {
 			return false;
 		}
@@ -827,6 +849,80 @@ class Sync {
 		}
 
 		return strncmp( (string) ( $row['signature_id'] ?? '' ), 'declared:', 9 ) === 0;
+	}
+
+	/**
+	 * Fill blanks in a row from the row it replaces, so a re-scan enriches rather
+	 * than strips it.
+	 *
+	 * The scan API sends classification only when the SaaS resolved a canonical, so
+	 * a re-scan can arrive with no provider/purpose/description and an
+	 * `uncategorized` category. Cloud-path counterpart of
+	 * {@see Normalizer::merge_without_downgrade()}, on the stored row shape.
+	 *
+	 * @param array<string, mixed> $incoming Row about to be stored.
+	 * @param array<string, mixed> $existing Row it replaces.
+	 * @since 1.3.1
+	 * @return array<string, mixed>
+	 */
+	private static function inherit_from_replaced( array $incoming, array $existing ): array {
+		foreach ( [ 'provider', 'purpose', 'description', 'expires' ] as $field ) {
+			if ( self::is_blank_field( $incoming[ $field ] ?? null ) && ! self::is_blank_field( $existing[ $field ] ?? null ) ) {
+				$incoming[ $field ] = $existing[ $field ];
+			}
+		}
+
+		// An omitted flag and an explicit false are indistinguishable after
+		// transform, so never turn a stored true into a false.
+		foreach ( [ 'httpOnly', 'secure' ] as $flag ) {
+			if ( ! empty( $existing[ $flag ] ) ) {
+				$incoming[ $flag ] = true;
+			}
+		}
+
+		// `uncategorized` means the scan had no classification, not a decision. An
+		// admin pin already sits on $incoming via CookieCategoryMemory and wins.
+		$existing_category = (string) ( $existing['category'] ?? '' );
+
+		if ( ( $incoming['category'] ?? '' ) === 'uncategorized'
+			&& $existing_category !== ''
+			&& $existing_category !== 'uncategorized'
+			&& CookieCategoryMemory::remembered_category( $incoming ) === ''
+		) {
+			$incoming['category'] = $existing_category;
+		}
+
+		return $incoming;
+	}
+
+	/**
+	 * Whether a stored field carries no usable value.
+	 *
+	 * @param mixed $value Field value.
+	 * @since 1.3.1
+	 * @return bool
+	 */
+	private static function is_blank_field( $value ): bool {
+		return $value === null || ( is_string( $value ) && trim( $value ) === '' );
+	}
+
+	/**
+	 * Whether a row is a scan observation, and so may be replaced when a later scan
+	 * re-observes the same cookie.
+	 *
+	 * Excludes catalog-declared rows (paired by {@see self::supersedes_declared()})
+	 * and hand-added `custom_` rows, which a scan must never drop.
+	 *
+	 * @param array<string, mixed> $row Cookie row.
+	 * @since 1.3.1
+	 * @return bool
+	 */
+	private static function is_observation_row( array $row ): bool {
+		if ( self::is_declared_row( $row ) ) {
+			return false;
+		}
+
+		return strncmp( (string) ( $row['signature_id'] ?? '' ), 'custom_', 7 ) !== 0;
 	}
 
 	/**

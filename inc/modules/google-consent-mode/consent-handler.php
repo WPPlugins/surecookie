@@ -348,7 +348,7 @@ class Consent_Handler {
 	 * everything.
 	 *
 	 * @param array<string, bool> $default_denied The all-denied baseline.
-	 * @since x.x.x
+	 * @since 1.3.1
 	 * @return array<string, bool>
 	 */
 	private function global_default_preferences( array $default_denied ): array {
